@@ -22,3 +22,5 @@
 ## 开包稀有度图标
 
 0.16 美工交付目录内有属性纹样、能量、硬币、火焰等素材；历史研究索引还记录了 RareMark 钻、星、冠模型及稀有度预制件。发行版的钻石与星章使用 Microsoft Fluent Emoji 的三维 PNG，按卡牌稀有度和反闪加工组合，原始像素和 MIT 许可随资源包提供。APK 内的许可位于 assets/pack-effects-license.txt。[Gem stone](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gem%20stone/3D) · [Star](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Star/3D)
+
+0.19.5 在原商品专题核对了三款 25 张装正面，分别采用 red、green、blue 的 card2 商品图，来源及文件摘要见 booster_fronts。揭卡标记改用本项目绘制的切面徽章、实际档位字母和反闪标识。历史索引中有 RareMark 模型名称，现有美工交付目录内未找到可直接使用的成品章。[包装来源](https://www.pokemon.cn/special-tcg-sun_moon)

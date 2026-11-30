@@ -2539,17 +2539,35 @@
       "usage": "Official 5-card product front, trimmed to pouch bounds",
       "sha256": "f9cfd84a9f410243b9bbc5b1701f9a33eeff3d4287344eda99cfa7890bc67c67"
     },
+    "packs/CSM1aC-25.png": {
+      "source": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_red_card2.png",
+      "product": "https://www.pokemon.cn/special-tcg-sun_moon",
+      "usage": "Official 25-card product front, trimmed to pouch bounds",
+      "sha256": "dc5bc090fc1938637f8ec00789dde176dd9d017b0393009338dd09176b3a47ef"
+    },
     "packs/CSM1bC.png": {
       "source": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_green_card1.png",
       "product": "https://www.pokemon.cn/special-tcg-sun_moon",
       "usage": "Official 5-card product front, trimmed to pouch bounds",
       "sha256": "d76d1472cd355a4c222078415eac6d93cda823b96dc7cb3bee76d6f59b90b6c7"
     },
+    "packs/CSM1bC-25.png": {
+      "source": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_green_card2.png",
+      "product": "https://www.pokemon.cn/special-tcg-sun_moon",
+      "usage": "Official 25-card product front, trimmed to pouch bounds",
+      "sha256": "40a5ae3a4934b4980c15109a26f75385bc7c575f037512866a6d1c8a64fc12c6"
+    },
     "packs/CSM1cC.png": {
       "source": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_blue_card1.png",
       "product": "https://www.pokemon.cn/special-tcg-sun_moon",
       "usage": "Official 5-card product front, trimmed to pouch bounds",
       "sha256": "be6f4a057e1554e0f5779fc7c44e0a13d646e8307b897b4469bc9599f4780127"
+    },
+    "packs/CSM1cC-25.png": {
+      "source": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_blue_card2.png",
+      "product": "https://www.pokemon.cn/special-tcg-sun_moon",
+      "usage": "Official 25-card product front, trimmed to pouch bounds",
+      "sha256": "52cb9ebeec5edc8891314c4c3846fcc3a36fce6939bed6769a858ffc0f46529d"
     }
   }
 }

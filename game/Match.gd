@@ -18,6 +18,7 @@ var restored:=true
 var persistent:=false
 var coin_shown:=false
 var save_ok:=true
+var save_path:=Store.BATTLE
 
 func _init(spec: Dictionary, staged:=false, counts: Dictionary={}, resume: Dictionary={}) -> void:
 	gsm.action_logged.connect(record_action)
@@ -65,10 +66,13 @@ func add_entry(deck: DeckData, entry: Dictionary, count: int) -> void:
 
 func checkpoint() -> void:
 	if not persistent or not restored: return
+	var snapshot:={"seed":battle_seed,"deck":chosen,"opponent":opponent_deck,"actions":journal,"coin":coin_shown}
 	if gsm.game_state.is_game_over():
-		if FileAccess.file_exists(Store.BATTLE): save_ok=DirAccess.remove_absolute(Store.BATTLE)==OK
-	else:
-		save_ok=Store.write(Store.BATTLE,{"seed":battle_seed,"deck":chosen,"opponent":opponent_deck,"actions":journal,"coin":coin_shown})
+		if save_path==Store.BATTLE:
+			if FileAccess.file_exists(save_path): save_ok=DirAccess.remove_absolute(save_path)==OK
+			return
+		snapshot.winner=gsm.game_state.winner_index
+	save_ok=Store.write(save_path,snapshot)
 
 # Store public commands by zone position. The engine seed reproduces both hidden decks.
 func act(kind: String,side: int,value: Variant=0,target: PokemonSlot=null, choices: Array=[]) -> bool:

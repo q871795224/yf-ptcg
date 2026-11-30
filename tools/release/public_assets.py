@@ -44,11 +44,12 @@ def restore_authored(assets: Path, source: Path):
 def booster_fronts(assets: Path):
     result={}
     for code,color in [('CSM1aC','red'),('CSM1bC','green'),('CSM1cC','blue')]:
-        name=f'packs/{code}.png'
-        result[name]=dict(source=f'https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_{color}_card1.png',
-                          product='https://www.pokemon.cn/special-tcg-sun_moon',
-                          usage='Official 5-card product front, trimmed to pouch bounds',
-                          sha256=hashlib.sha256((assets/name).read_bytes()).hexdigest())
+        for size,suffix,image in [(5,'',1),(25,'-25',2)]:
+            name=f'packs/{code}{suffix}.png'
+            result[name]=dict(source=f'https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_{color}_card{image}.png',
+                              product='https://www.pokemon.cn/special-tcg-sun_moon',
+                              usage=f'Official {size}-card product front, trimmed to pouch bounds',
+                              sha256=hashlib.sha256((assets/name).read_bytes()).hexdigest())
     return result
 
 

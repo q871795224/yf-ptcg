@@ -115,7 +115,7 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
     if pack_notes.exists():
         (docs/'research').mkdir(exist_ok=True)
         shutil.copyfile(pack_notes,docs/'research/pack-opening.md')
-    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n0.18 重做牌组列表、总览和编辑，支持卡牌区域滑动，并修正支援者排版和全图卡构图。继续保留经确认的美工资源；来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)。设计见 [手机图鉴与牌组](notes/collection-ui.md)。\n\n0.19 加入开包、收藏与按持有量组牌。下一步接入训练家挑战和奖励。Android 实机验收随版本试玩继续。产品路线见 [ROADMAP.md](ROADMAP.md)，验证记录见 Releases 的更新说明。\n')
+    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n0.18 重做牌组列表、总览和编辑，支持卡牌区域滑动，并修正支援者排版和全图卡构图。继续保留经确认的美工资源；来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)。设计见 [手机图鉴与牌组](notes/collection-ui.md)。\n\n0.19 加入开包、收藏与按持有量组牌。0.19.5 开放训练家冒险第 1–4 关、首胜奖励和商店。Android 实机验收随版本试玩继续。产品路线见 [ROADMAP.md](ROADMAP.md)，验证记录见 Releases 的更新说明。\n')
     readme=ROOT/'README.md'
     if not readme.exists():readme=ROOT/'docs/README-public.md'
     text=readme.read_text()

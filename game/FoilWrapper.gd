@@ -12,6 +12,7 @@ const COLS:=48
 const ROWS:=24
 const TAP_DELAY:=.37
 var print_texture: Texture2D
+var stack_size:=1
 var ink:=Color.WHITE
 var cutting:=false
 var locked:=false
@@ -47,7 +48,8 @@ func _ready() -> void:
 	var camera:=Camera3D.new()
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
 	camera.keep_aspect=Camera3D.KEEP_HEIGHT
-	camera.size=CAMERA_HEIGHT
+	camera.size=camera_height()
+	camera.position.y=camera_offset()
 	camera.position.z=6.
 	view.add_child(camera)
 	for angles: Vector3 in [Vector3(-16,-28,0),Vector3(20,144,0)]:
@@ -68,6 +70,14 @@ func _ready() -> void:
 		face.material_override=material
 		materials.append(material)
 		pouch.add_child(face)
+		if cutting:
+			for layer in range(1,stack_size):
+				var copy:=MeshInstance3D.new()
+				copy.mesh=face.mesh
+				copy.material_override=material
+				# Stagger the top crimps toward the upper right of the front pouch.
+				copy.position=Vector3(layer*.020,layer*.046,-layer*.30)
+				pouch.add_child(copy)
 	var image:=TextureRect.new()
 	image.texture=view.get_texture()
 	image.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
@@ -133,9 +143,15 @@ func recenter() -> void:
 	reset_pose.tween_method(func(v: float): yaw=v; pose(),yaw,0.,.25)
 	reset_pose.tween_method(func(v: float): pitch=v; pose(),pitch,0.,.25)
 
+func camera_height() -> float:
+	return CAMERA_HEIGHT+(.6 if cutting and stack_size>1 else 0.)
+
+func camera_offset() -> float:
+	return .24 if cutting and stack_size>1 else 0.
+
 func seal_line() -> Rect2:
-	var width_px:=size.x*2./(CAMERA_HEIGHT*view.size.x/view.size.y)
-	var y:=size.y*(.5+(CUT_V-.5)*HEIGHT/CAMERA_HEIGHT)
+	var width_px:=size.x*2./(camera_height()*view.size.x/view.size.y)
+	var y:=size.y*(.5+((CUT_V-.5)*HEIGHT+camera_offset())/camera_height())
 	return Rect2((size.x-width_px)*.5,y,width_px,0.)
 
 func set_cut(value: float) -> void:

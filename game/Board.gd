@@ -3,6 +3,7 @@ signal leave_board
 var chosen_deck: Dictionary={}
 var resume_data: Dictionary={}
 var local_game:=false
+var save_path:=Practice.Store.BATTLE
 
 const Practice = preload("res://Match.gd")
 const Coin = preload("res://OpeningCoin.gd")
@@ -111,6 +112,7 @@ func new_match(staged := false) -> void:
 	game = Practice.new(spec,staged,chosen_deck,resume_data)
 	resume_data={}
 	if not game.restored: return
+	game.save_path=save_path
 	game.persistent=local_game and not staged
 	game.checkpoint()
 	opening_selected=null
@@ -328,8 +330,8 @@ func refresh() -> void:
 			"拿完奖赏卡": reason=winner+"领取了全部奖赏卡"
 			"deck_out": reason=loser+"在回合开始时无法抽牌"
 		caption(layer,reason,Rect2(24,475,492,53),21)
-		button(layer,"再来一局",Rect2(165,548,210,50),new_match)
-		if local_game: button(layer,"主菜单",Rect2(165,615,210,48),func(): leave_board.emit())
+		if save_path==Practice.Store.BATTLE: button(layer,"再来一局",Rect2(165,548,210,50),new_match)
+		if local_game: button(layer,"返回冒险" if save_path!=Practice.Store.BATTLE else "主菜单",Rect2(165,615,210,48),func(): leave_board.emit())
 	elif game.interaction!=null and not busy:
 		if pending_attack_visual.is_empty() and game.interaction.kind in ["attack","granted_attack"]:
 			pending_attack_visual=attack_visual(game.interaction.owner,game.interaction.action_index,game.interaction.kind=="granted_attack")

@@ -1,5 +1,7 @@
 extends Control
 
+const Adventure=preload("res://AdventureRoom.gd")
+var route_edit:=false
 const Face=preload("res://LayeredFace.gd")
 const Board=preload("res://Board.gd")
 const Packs=preload("res://PackCollection.gd")
@@ -163,6 +165,7 @@ func resume_match() -> void:
 
 func home() -> void:
 	scene_name="home"
+	route_edit=false
 	adventure_edit=false
 	gallery_editing=false
 	reset(page)
@@ -172,7 +175,8 @@ func home() -> void:
 	surface(page,TEAL,0,535,540,6)
 	label(page,"宝可梦卡牌对战",34,558,480,79,47,NAVY,true)
 	label(page,"简体中文首发  /  A 标卡池",38,644,465,40,20,TEAL)
-	button(page,"开始对战",36,742,468,74,begin,true)
+	button(page,"开始对战",36,742,224,74,begin)
+	button(page,"训练家冒险",280,742,224,74,adventure_room,true)
 	var last:=button(page,"继续对战",36,830,468,69,resume_match)
 	last.disabled=not FileAccess.file_exists(Store.BATTLE)
 	button(page,"卡牌图鉴",36,918,224,69,gallery)
@@ -187,13 +191,34 @@ func home() -> void:
 	var active:=str(library.active)
 	label(page,"当前牌组　"+("火草练习牌组" if active.is_empty() else active),38,694,462,34,17,TEAL)
 
-func pack_room() -> void:
+func adventure_room() -> void:
+	reset(page)
+	reset(overlay)
+	scene_name="adventure"
+	route_edit=false
+	adventure_edit=false
+	gallery_editing=false
+	var room:=Adventure.new()
+	place(page,room,0,0,540,1200)
+	room.setup(self)
+
+func edit_route_deck() -> void:
+	route_edit=true
+	adventure_edit=true
+	working=packs.state.adventure.deck.duplicate()
+	editing="冒险出战牌组"
+	draft_name=editing
+	dirty=false
+	deck_scroll=0
+	edit_deck()
+
+func pack_room(reward:=false) -> void:
 	scene_name="packs"
 	reset(page)
 	reset(overlay)
 	var room:=preload("res://PackRoom.gd").new()
 	place(page,room,0,0,540,1200)
-	room.setup(self,packs)
+	room.setup(self,packs,reward)
 
 func open_owned_gallery() -> void:
 	adventure_edit=false
@@ -225,7 +250,7 @@ func begin() -> void:
 		button(body,"开始新局",239,213,185,55,func(): launch({},true),true)
 	else: launch({},true)
 
-func launch(saved: Dictionary,persist: bool) -> void:
+func launch(saved: Dictionary,persist: bool,save_path:=Store.BATTLE) -> void:
 	if saved.is_empty() and not str(library.active).is_empty() and (not library.lists.has(library.active) or not deck_ready(library.lists[library.active])):
 		var body := dialog("出战牌组需要调整",348)
 		label(body,"请在图鉴中检查牌组并重新设为出战。",24,106,410,70,18)
@@ -235,6 +260,7 @@ func launch(saved: Dictionary,persist: bool) -> void:
 	reset(overlay)
 	scene_name="battle"
 	board=Board.new()
+	board.save_path=save_path
 	board.local_game=persist
 	board.resume_data=saved
 	if library.lists.has(library.active): board.chosen_deck=counts_by_uid(library.lists[library.active])
@@ -248,11 +274,13 @@ func launch(saved: Dictionary,persist: bool) -> void:
 		button(body,"返回",30,204,392,55,func(): reset(overlay))
 
 func leave() -> void:
+	var from_route:=is_instance_valid(board) and board.save_path==Adventure.BATTLE
 	if is_instance_valid(board):
 		remove_child(board)
 		board.queue_free()
 		board=null
-	home()
+	if from_route: adventure_room()
+	else: home()
 
 func dialog(title: String,height: int,width:=452) -> Panel:
 	reset(overlay)
@@ -686,7 +714,8 @@ func leave_deck() -> void:
 	else: leave_saved_deck()
 
 func leave_saved_deck() -> void:
-	if adventure_edit: open_owned_gallery()
+	if route_edit: adventure_room()
+	elif adventure_edit: open_owned_gallery()
 	else: deck_panel()
 
 func deck_actions() -> void:
@@ -763,6 +792,18 @@ func deck_notice(message: String) -> void:
 	button(body,"返回牌组",24,132,403,56,func(): deck_contents(deck_mode=="edit"))
 
 func save_list(activate: bool) -> void:
+	if route_edit:
+		if not deck_ready(working):
+			deck_notice("出战牌组需满 60 张并符合规则")
+			return
+		var next:=packs.state.duplicate(true)
+		next.adventure.deck=working.duplicate()
+		if not packs.commit(next):
+			deck_notice("冒险牌组保存失败")
+			return
+		dirty=false
+		adventure_room()
+		return
 	if adventure_edit:
 		if not Store.write(ADVENTURE_DECK,{"cards":working}):
 			deck_notice("保存失败，请检查存储空间")

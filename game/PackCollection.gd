@@ -40,14 +40,26 @@ func commit(next: Dictionary) -> bool:
 	state=next
 	return true
 
-func open(series: int) -> bool:
+func open(series: int, pack_size:=5, quantity:=1, reward:=false) -> bool:
 	if not readable or not pending().is_empty() or series<0 or series>=pools.size(): return false
+	if pack_size not in [5,25] or quantity not in [1,10]: return false
 	var pool: Array=pools[series]
 	var plain:=pool.filter(func(c: Dictionary): return not is_foil(c))
 	var regular_foil:=pool.filter(func(c: Dictionary): return is_foil(c) and c.rarity not in SPECIAL)
 	var high:=pool.filter(func(c: Dictionary): return c.rarity in SPECIAL)
 	if plain.is_empty() or regular_foil.is_empty() or high.is_empty(): return false
 	var next:=state.duplicate(true)
+	var pulls: Array=[]
+	for i in quantity:
+		if not draw_one(next,pulls,pool,plain,regular_foil,high,pack_size): return false
+	next.pending={"series":series,"pulls":pulls,"seen":0,"pack_size":pack_size,"quantity":quantity}
+	if reward:
+		if not next.get("adventure",{}).get("reward_due",false) or quantity!=1 or pack_size!=5: return false
+		next.adventure.reward_due=false
+		next.pending.reward=true
+	return commit(next)
+
+func draw_one(next: Dictionary,pulls: Array,pool: Array,plain: Array,regular_foil: Array,high: Array,pack_size: int) -> bool:
 	var misses: Dictionary=next.get("misses",{})
 	var sampled: Array[Dictionary]=[]
 	var drawn_ranks: Dictionary={}
@@ -59,13 +71,18 @@ func open(series: int) -> bool:
 		drawn_ranks[rank]=true
 
 	# Keep the existing natural foil draw when there is room around the guarantees.
-	if sampled.size()<5:
-		var candidates:=high if rng.randi_range(1,NATURAL_HIGH_ONE_IN)==1 else regular_foil
+	if sampled.size()<pack_size:
+		var candidates:=high if rng.randi_range(1,6 if pack_size==25 else NATURAL_HIGH_ONE_IN)==1 else regular_foil
 		var foil: Dictionary=candidates[rng.randi_range(0,candidates.size()-1)]
 		if not drawn_ranks.has(foil.rarity):
 			sampled.append(foil)
 			drawn_ranks[foil.rarity]=true
-	while sampled.size()<5:
+	if pack_size==25:
+		while sampled.size()<5:
+			var extra: Dictionary=regular_foil[rng.randi_range(0,regular_foil.size()-1)]
+			sampled.append(extra)
+			drawn_ranks[extra.rarity]=true
+	while sampled.size()<pack_size:
 		sampled.append(plain[rng.randi_range(0,plain.size()-1)])
 	for i in range(sampled.size()-1,0,-1):
 		var j:=rng.randi_range(0,i)
@@ -76,14 +93,12 @@ func open(series: int) -> bool:
 	for rank: String in GUARANTEE:
 		misses[rank]=0 if drawn_ranks.has(rank) else int(misses.get(rank,0))+1
 	next.misses=misses
-	var pulls: Array=[]
 	for card in sampled:
 		var id: String=card.id
 		var copies:=int(next.counts.get(id,0))+1
 		next.counts[id]=copies
 		pulls.append({"id":id,"copies":copies})
-	next.pending={"series":series,"pulls":pulls,"seen":0}
-	return commit(next)
+	return true
 
 func view_card(index: int) -> bool:
 	if pending().is_empty() or index<0 or index>=pending().pulls.size(): return false
