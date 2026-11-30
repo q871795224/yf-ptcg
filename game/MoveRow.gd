@@ -52,6 +52,11 @@ func _draw() -> void:
 		return
 	if ruled:
 		draw_polyline(PackedVector2Array([Vector2(0,4),Vector2(18,0),Vector2(width,3)]),Color(.27,.22,.34,.54),3,true)
+	var gx:=bool(move.get("is_gx_attack",false)) or str(move.name).ends_with("GX")
+	if gx:
+		var band:=PackedVector2Array([Vector2(0,11),Vector2(width,11),Vector2(width-20,58),Vector2(0,58)])
+		draw_polygon(band,PackedColorArray([Color("#174371"),Color("#10274f"),Color("#17476b"),Color("#287fac")]))
+		draw_line(Vector2(2,11),Vector2(width,11),Color("#84d6ec"),2,true)
 	var x := 8
 	if ability:
 		# Shear a true rounded capsule; the silver bevel and text share its transform.
@@ -76,8 +81,10 @@ func _draw() -> void:
 	var px := 41
 	while px>16 and heading.get_string_size(move.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width-28-w-left:
 		px -= 1
-	lettering(heading,Vector2(left,50),move.name,px,Color("922336") if ability else INK)
-	lettering(heading,Vector2(width-14-w,50),damage,45,INK)
+	if gx: draw_string(heading,Vector2(left,50),move.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px,Color.WHITE)
+	else: lettering(heading,Vector2(left,50),move.name,px,Color("922336") if ability else INK)
+	if gx: draw_string(heading,Vector2(width-19-w,50),damage,HORIZONTAL_ALIGNMENT_LEFT,-1,45,Color.WHITE)
+	else: lettering(heading,Vector2(width-14-w,50),damage,45,INK)
 	var body_pos := Vector2(14,65+body_font.get_ascent(BODY))
 	draw_multiline_string_outline(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,1,PAPER,WRAP)
 	draw_multiline_string(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,INK,WRAP)

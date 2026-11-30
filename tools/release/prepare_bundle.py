@@ -31,6 +31,13 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
     for name,expected in {**provenance.get('generated_assets',{}),**provenance.get('authored_assets',{})}.items():
         if sha256(project/'assets'/name)!=expected:raise ValueError('Tracked visual asset changed: '+name)
     gallery=json.loads((project/'gallery.json').read_text())
+    prints=provenance['card_images'].get('complete_chinese_prints',{})
+    complete={c['id']:c for c in gallery if c.get('full_print')}
+    if set(prints)!=set(complete) or {p.stem for p in (project/'assets/prints').glob('*.png')}!=set(prints):
+        raise ValueError('Complete print inventory differs from gallery')
+    for key,card in complete.items():
+        if card['full_print']!='res://assets/prints/'+key+'.png' or sha256(project/'assets/prints'/(key+'.png'))!=prints[key]['sha256']:
+            raise ValueError('Complete print source mismatch: '+key)
     references={**provenance['card_images']['sources'],**provenance['card_images'].get('authored_illustrations',{})}
     for key,spec in provenance['card_images'].get('authored_illustrations',{}).items():
         if sha256(project/'print_art'/(key+'-art.bin'))!=spec['sha256']:raise ValueError('Authored illustration changed: '+key)

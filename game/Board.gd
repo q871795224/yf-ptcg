@@ -186,6 +186,8 @@ func art(parent: Control, texture: Texture2D, rect: Rect2) -> TextureRect:
 	image.size = rect.size
 	return image
 
+var thumbnails: Dictionary={}
+
 func prepare_faces() -> void:
 	for record: Dictionary in spec.cards:
 		var uid: String=record.set_code+"_"+record.card_index
@@ -193,8 +195,23 @@ func prepare_faces() -> void:
 		if record.card_type in ["Item","Supporter","Tool","Stadium","Special Energy"]:
 			records[uid].attacks=[{"name":record.tag,"text":record.description,"cost":"","damage":""}]
 
+	var gallery: Array=JSON.parse_string(FileAccess.get_file_as_string("res://gallery.json"))
+	for card: Dictionary in gallery:
+		if not records.has(card.uid) or not card.has("full_print"): continue
+		var record: Dictionary=records[card.uid]
+		record.full_print=card.full_print
+		record.rarity=card.rarity
+		if card.has("foil"): record.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 
-func make_face(record: Dictionary,board: bool) -> Texture2D:
+func thumbnail(card: CardData) -> Texture2D:
+	var uid:=card.get_uid()
+	if records[uid].has("full_print"): return load(records[uid].full_print)
+	if fronts.has(uid): return fronts[uid]
+	if not thumbnails.has(uid): thumbnails[uid]=make_face(records[uid],false,true)
+	return thumbnails[uid]
+
+
+func make_face(record: Dictionary,board: bool,small:=false) -> Texture2D:
 	var viewport:=SubViewport.new()
 	viewport.disable_3d=true
 	viewport.transparent_bg=true
@@ -209,10 +226,17 @@ func make_face(record: Dictionary,board: bool) -> Texture2D:
 		viewport.size_2d_override_stretch=true
 		viewport.size=Vector2i(320,447)
 		viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+	elif record.has("full_print"):
+		face=preload("res://LayeredFace.gd").new()
 	else:
 		var framed:=PlainFace.new()
 		framed.board_face=board
 		face=framed
+	if small:
+		viewport.size_2d_override=Vector2i(PlainFace.FACE)
+		viewport.size_2d_override_stretch=true
+		viewport.size=Vector2i(188,263)
+		viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
 	viewport.add_child(face)
 	face.size=PlainFace.FACE
 	var display := record.duplicate(true)
@@ -231,6 +255,7 @@ func player_input() -> bool:
 	return game.interaction==null and not busy and not focus.visible and not state.is_game_over() and state.phase==GameState.GamePhase.MAIN and state.current_player_index==0 and game.gsm.get_pending_decision_snapshot().is_empty()
 
 func refresh() -> void:
+	effect_choices.sync()
 	hand_buttons.clear()
 	board_buttons.clear()
 	clear(hud)
@@ -462,8 +487,22 @@ func draw_hand(p: PlayerState) -> void:
 		if setup:
 			var ring:=Glow.new()
 			ring.attach(pick,1.,6)
-			ring.material.set_shader_parameter("ink",Color("#3668ff"))
 			pick.set_meta("opening_card",card)
+		if effect_choices.on_hand():
+			var index: int=effect_choices.step().items.find(card)
+			pick.disabled=index<0
+			if pick.disabled:
+				pick.modulate.a=.52
+			else:
+				var glow:=Glow.new()
+				glow.attach(pick,.8,7)
+				var ordinal: int=effect_choices.selected.find(index)
+				if ordinal>=0:
+					var mark:=caption(pick,str(ordinal+1),Rect2(6,5,28,28),17)
+					mark.add_theme_stylebox_override("normal",box(Color("#186495"),14))
+				pick.button_down.connect(func(): held=false)
+				pick.pressed.connect(func(): if not held: effect_choices.pick(index))
+			continue
 		var inspect:=open_focus.bind(card.card_data,null,true,false,card)
 		card_gesture(pick,inspect,select_hand.bind(card),card)
 	scroll.set_deferred("scroll_horizontal",hand_scroll)
@@ -491,6 +530,7 @@ func inspect_held() -> void:
 	inspect_action.call()
 
 func _input(event: InputEvent) -> void:
+	if modal.get_child_count()>0: return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			press_at=event.position
@@ -556,6 +596,9 @@ func start_drag(card: CardInstance,at: Vector2) -> void:
 			drop_slots.append(slot)
 	elif card.is_basic_pokemon() and game.can_bench(0,card):
 		drop_polygons.append(projected_zone(Vector2(270,892),Vector2(462,115)))
+		drop_slots.append(null)
+	elif game.can_train(0,card):
+		drop_polygons.append(PackedVector2Array([Vector2(14,210),Vector2(526,210),Vector2(526,945),Vector2(14,945)]))
 		drop_slots.append(null)
 	else: return
 	drop_light=preload("res://DropLight.gd").new()
@@ -1421,29 +1464,30 @@ func focus_action(index: int) -> void:
 		game.act("declare_ability",0,action.index,action.slot)
 		refresh()
 
+func card_sheet(title: String) -> Control:
+	clear(modal)
+	var sheet:=preload("res://CardSheet.gd").new()
+	modal.add_child(sheet)
+	sheet.setup(self,title)
+	return sheet
+
 func show_discard(side: int) -> void:
 	if not player_input(): return
-	var layer:=board_ribbon("我方弃牌区" if side==0 else "对手弃牌区",560,true)
-	var scroll:=ScrollContainer.new()
-	layer.add_child(scroll)
-	scroll.position=Vector2(24,625); scroll.size=Vector2(492,400)
-	var list:=VBoxContainer.new()
-	scroll.add_child(list)
+	var sheet:=card_sheet("我方弃牌区" if side==0 else "对手弃牌区")
 	var cards:=game.gsm.game_state.players[side].discard_pile
+	if cards.is_empty(): caption(sheet,"弃牌区为空",Rect2(25,520,490,60),20,true)
 	for i in cards.size():
 		var card: CardInstance=cards[i]
 		var effect:=game.gsm.effect_processor.get_effect(card.card_data.effect_id)
 		var usable: bool=side==0 and effect!=null and effect.has_method("can_use_from_discard") and effect.can_use_from_discard(card,game.gsm.game_state)
-		var pick:=Button.new()
-		list.add_child(pick)
-		pick.custom_minimum_size=Vector2(470,62)
-		pick.text=("复原 · " if usable else "")+card.get_name()
-		pick.add_theme_font_size_override("font_size",19)
-		pick.pressed.connect(func():
-			if usable: game.act("declare_discard_ability",0,i); refresh()
-			else: clear(modal); open_focus(card.card_data,null,false,false)
+		var label:=("复原 · " if usable else "")+card.get_name()
+		sheet.add_card(card.card_data,label,0,true,func():
+			if usable:
+				game.act("declare_discard_ability",0,i)
+				refresh()
+			else: sheet.inspect(card.card_data)
 		)
-	button(layer,"返回牌桌",Rect2(180,1070,180,48),refresh)
+	button(sheet,"返回牌桌",Rect2(170,1050,200,54),refresh)
 
 func show_granted_attacks(slot: PokemonSlot) -> void:
 	refresh()

@@ -267,10 +267,22 @@ func collection_panel(parent: Control,x: int,y: int,w: int,h: int) -> Panel:
 func collection_tabs(parent: Control, decks: bool) -> void:
 	var tabs:=collection_panel(parent,14,114,512,76)
 	var album:=button(tabs,"卡牌图鉴",10,10,240,56,gallery,not decks)
-	album.icon=collection_icon(false)
+	set_tab_icon(album,false)
 	var saved:=button(tabs,"我的牌组",261,10,240,56,deck_panel,decks)
-	saved.icon=collection_icon(true)
+	set_tab_icon(saved,true)
 	if not decks: deck_button=saved
+
+func set_tab_icon(tab: Button, deck: bool) -> void:
+	tab.icon=collection_icon(deck)
+	var gap:=10
+	tab.add_theme_constant_override("h_separation",gap)
+	var text_width:=tab.get_theme_font("font").get_string_size(tab.text,HORIZONTAL_ALIGNMENT_LEFT,-1,tab.get_theme_font_size("font_size")).x
+	var inset:=floorf((tab.size.x-text_width-tab.icon.get_width()-gap)*.5)
+	for state in ["normal","hover","pressed","disabled"]:
+		var style: StyleBox=tab.get_theme_stylebox(state).duplicate()
+		style.content_margin_left=inset
+		style.content_margin_right=inset
+		tab.add_theme_stylebox_override(state,style)
 
 func collection_icon(deck: bool) -> Texture2D:
 	var paths:='<rect x="5" y="2" width="15" height="20" rx="2"/><rect x="8" y="6" width="9" height="12" rx="1"/><path d="M2 6v16q0 2 2 2h13"/>'
@@ -452,12 +464,13 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.reverse=card.reverse
 	data.rarity=card.rarity
 	data.full_art=card.full_art
+	data.full_print=card.get("full_print","")
 	data.stage={"1阶进化":"Stage 1","2阶进化":"Stage 2"}.get(card.sub,card.sub)
 	data.uid=card.uid
 	data.tag=card.sub
 	data.card_type="Pokemon" if card.kind=="宝可梦" else ("Basic Energy" if card.sub=="基本能量" else card.kind)
 	data.energy_provides=data.energy_type
-	if card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
+	if data.full_print=="" and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
 	if card.has("foil"):
 		data.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 	var gx:bool=card.kind=="宝可梦" and str(card.name).ends_with("GX")
@@ -465,8 +478,7 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 		for move: Dictionary in data.attacks:
 			if str(move.name).ends_with("GX"):
 				move.text=str(move.text).trim_suffix(GX_ATTACK_REMINDER).strip_edges()
-	if card.sub=="支援者":
-		data.rule=str(data.rule).replace(SUPPORTER_REMINDER,"").replace("在自己的回合只可以使用 1 张支援者卡。","").strip_edges()
+	data.rule=Face.effect_text(str(data.rule), card.sub)
 	if data.rule!="" and card.kind!="能量" and not (gx and data.rule==GX_PRIZE_RULE):
 		data.attacks.append({"name":"" if card.kind=="训练家" else "规则","cost":"","damage":"","text":data.rule})
 	return data

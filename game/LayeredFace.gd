@@ -33,12 +33,20 @@ var symbols := ENERGY.duplicate()
 var portrait: Texture2D
 var surface := ShaderMaterial.new()
 
+static func effect_text(value: String, category: String) -> String:
+	if category in ["支援者","Supporter"]:
+		return value.replace("在自己的回合只可以使用1张支援者卡。","").replace("在自己的回合只可以使用 1 张支援者卡。","").strip_edges()
+	if category in ["物品","Item"]:
+		return value.replace("在自己的回合可以使用任意张物品卡。","").strip_edges()
+	return value
+
 static func display_record(value: Dictionary) -> Dictionary:
 	var result:=value.duplicate(true)
-	if result.get("card_type","")=="Supporter" or result.get("tag","")=="支援者":
+	var category:=str(result.get("tag",result.get("card_type","")))
+	if category in ["物品","Item","支援者","Supporter"] or result.get("card_type","") in ["Item","Supporter"]:
 		for move: Dictionary in result.get("attacks",[]):
-			move.text=str(move.get("text","")).replace("在自己的回合只可以使用1张支援者卡。","").replace("在自己的回合只可以使用 1 张支援者卡。","").strip_edges()
-			if str(move.get("name","")) in ["规则","支援者"]: move.name=""
+			move.text=effect_text(str(move.get("text","")),category)
+			if str(move.get("name","")) in ["规则","支援者","物品"]: move.name=""
 	return result
 
 static func print_finish(record: Dictionary) -> int:
@@ -59,6 +67,7 @@ uniform vec4 affinity : source_color;
 uniform bool battle_focus;
 uniform float rules_top;
 uniform bool engraved = false;
+uniform bool printed = false;
 // Sample as linear data. RG is the engraved slope, B selects the foil, A its colour travel.
 uniform sampler2D foil_relief : filter_linear, repeat_disable;
 
@@ -94,7 +103,11 @@ void fragment() {
 	float prism = smoothstep(.78,1.,sweep)*min(1.,abs(sin(angle))*2.);
 	metal += prism*(vec3(.08)+.10*cos(UV.y*12.+angle*3.+vec3(0.,2.1,4.2)));
 	metal += .12*smoothstep(.72,1.,sin(edge*.72));
-	float bottom = smoothstep(rules_top-.14,rules_top+.02,UV.y)*(battle_focus ? .18 : .71);
+	if (printed) {
+		vec3 printed_ink= engraved ? engraved_print(art,UV,.55) : print_reflection(art,UV,.30);
+		COLOR=vec4(printed_ink,1.-smoothstep(-1.,0.,d));
+	} else {
+	float bottom = smoothstep(rules_top-.14,rules_top+.02,UV.y)*(battle_focus ? .08 : .22);
 	vec3 face = mix(art,mix(vec3(.96,.94,.97),affinity.rgb,.32),bottom);
 	float glint = max(0.,1.-abs(UV.x + .32*UV.y-.67-.58*sin(angle))*13.);
 	if (engraved) {
@@ -108,6 +121,7 @@ void fragment() {
 	c = mix(c,vec3(.27,.23,.34),.80*(1.-smoothstep(0.,1.6,abs(edge-15.))));
 	c = mix(c,vec3(1.),.78*(1.-smoothstep(0.,1.4,abs(edge-19.))));
 	COLOR = vec4(c,1.-smoothstep(-1.,0.,d));
+	}
 }"""
 	surface.shader = shader
 	art_plate.material = surface
@@ -127,7 +141,9 @@ func bind(value: Dictionary, typeface: Font) -> void:
 	var relief: Texture2D = card.get("foil_relief")
 	surface.set_shader_parameter("engraved",relief != null)
 	surface.set_shader_parameter("foil_relief",relief)
-	art_plate.texture = card.get("artwork_texture")
+	var printed:=not str(card.get("full_print","")).is_empty()
+	surface.set_shader_parameter("printed",printed)
+	art_plate.texture = load(card.full_print) if printed else card.get("artwork_texture")
 	if not art_plate.texture: art_plate.texture = load(card.illustration)
 	portrait = load(card.portrait) if card.has("portrait") else null
 	for row in move_rows:
@@ -135,7 +151,7 @@ func bind(value: Dictionary, typeface: Font) -> void:
 		row.queue_free()
 	move_rows.clear()
 	var top := 1084.0
-	if not battle_focus:
+	if not battle_focus and not printed:
 		var entries: Array = card.abilities + card.attacks
 		for i in entries.size():
 			var row := MoveRow.new()
@@ -172,7 +188,7 @@ func ink(type: Font, at: Vector2, value: String, px: int, color := INK, outline 
 	draw_string(type,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
 
 func _draw() -> void:
-	if card.is_empty(): return
+	if card.is_empty() or not str(card.get("full_print","")).is_empty(): return
 	var tint := Color(str(TINT.get(card.energy_type,"beb9b3")))
 	# Sloped nameplate and a thin ember-coloured lip echo the printed ex frame.
 	var plate := PackedVector2Array([Vector2(30,43),Vector2(56,26),Vector2(790,26),Vector2(810,48),Vector2(799,102),Vector2(482,102),Vector2(450,119),Vector2(29,119)])

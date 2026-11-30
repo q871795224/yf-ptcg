@@ -2077,7 +2077,453 @@
         "sha256": "e4a6985ef1c793449a1d6128b862b1b6d3071b40e22a15f4aa2542b8812968f2"
       }
     },
-    "derived_layout": "0.18: full-art clean windows retain printed scale and position; engraving maps follow the same registration."
+    "derived_layout": "Full-art Pokémon use complete Chinese print images. Other template art and engravings follow their registered windows.",
+    "complete_chinese_prints": {
+      "1112": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/24.png",
+        "sha256": "3e24e465b52a53d022b822ef78e5922fcec2ef585c619bab18cb629a536ea2a3"
+      },
+      "1133": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/45.png",
+        "sha256": "8aba6b1f9c636809bfc2d43e3fa525d7ab4b6b6983c7d3c49dc79eca5a400a58"
+      },
+      "1136": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/48.png",
+        "sha256": "4a1cec62419f4c14cf359109007d8af908dce9614a70b0b4cb3f744c8f61a6fc"
+      },
+      "1164": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/76.png",
+        "sha256": "15e50620b684f9711cbec6be0c4041e5fc7a3153e103b12e07ae6bfba39ad6a8"
+      },
+      "1166": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/78.png",
+        "sha256": "be79fc80f3009ea2be3e756618f128a132a62c94c8a93b030d9160b3b1e89098"
+      },
+      "1205": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/117.png",
+        "sha256": "1cff2aff5b13f0cc7de1c1b9182785d5786aa51770d0073180371d7c99500bbc"
+      },
+      "1208": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/120.png",
+        "sha256": "506f6516a6f233fa3c67d1c8bcfdeff366760376311b8f3fd6dc646844271be4"
+      },
+      "1212": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/124.png",
+        "sha256": "da8e81431d2cf18feb77ff310c03366698df42cbc86fc26dff66d9e5695fa050"
+      },
+      "1230": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/142.png",
+        "sha256": "d38b12e4cfa8b1f614a7d6fd672a5d1443dfdabf7ff3cf17cf506de9df207236"
+      },
+      "1245": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/157.png",
+        "sha256": "b9e27fa3b52bad7f39f6dfd8b04feebd0f5a1be936fff170c8586fd015e54ef2"
+      },
+      "1266": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/178.png",
+        "sha256": "71e2c98ae358e010df6c29fab988e44f7c2b0eb3005137b78ac98005d6b7ce12"
+      },
+      "1287": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/199.png",
+        "sha256": "7bcfdf1ff5778cadb06f5d1b359cbe509fcf52306fdddc28059739c796fd77ce"
+      },
+      "1307": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/219.png",
+        "sha256": "33ace1f37f5b568cb8c74cb22bd69e2e155bc143ea2e77ac7d56487701f883a3"
+      },
+      "1412": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/324.png",
+        "sha256": "92ce0c023937fb8872abea1dfaccc48730d52650e3eec032891819b8a0984cf7"
+      },
+      "1418": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/330.png",
+        "sha256": "450b2acea2cb51e51b9d2202016f36d6cbd4ff153fac842ccb7f260f7565ed94"
+      },
+      "104": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/6.png",
+        "sha256": "eb22d1e0703706b3b0c0af4382e74357d680ed9cfc2f5b11ce383b575726adce"
+      },
+      "113": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/22.png",
+        "sha256": "a830e6262b100a7cb396c366da064b6491fe62e69e6b5838e1e9098269c3a63b"
+      },
+      "114": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/23.png",
+        "sha256": "0b1dde327509f586e8e8f7cde726c8f7c9616c744c476a8a644051642f9836c9"
+      },
+      "130": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/51.png",
+        "sha256": "ddb2949032b6d982b105f563dd1baaee8f042c3bcbaac437c21dcdee2d0ac4bf"
+      },
+      "131": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/52.png",
+        "sha256": "c1fe2b0e674fff29cbf7b9ea2d96a3f3968040ced4c1496a3cae97507970d573"
+      },
+      "134": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/57.png",
+        "sha256": "2f47f4597266bc0c16ba5f031ab571d66fe95fa2c8738db2e10e20ab44ccdcd5"
+      },
+      "154": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/94.png",
+        "sha256": "f9c7b019bc1098b3610bd0d78b2e9fd52a1058e96a9e846856e09c09d4bfef42"
+      },
+      "157": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/99.png",
+        "sha256": "1ef322573eaccf173b028c6bcacab761a801f76d698bd18188dd238e8d73a4d3"
+      },
+      "158": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/100.png",
+        "sha256": "ca19aaebe9b6ef415fc464cf700c9988910e3a5e4c09df9f5e1171090cb2d129"
+      },
+      "159": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/101.png",
+        "sha256": "99cd81f015057e0533bbd8f11bd9b9f49680966ac658a24faef249be3ce85c2a"
+      },
+      "176": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/132.png",
+        "sha256": "b0d406612d8e35273485f46f5f6db6976423a2175025a837bb0b73a78670716c"
+      },
+      "190": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/155.png",
+        "sha256": "4ff38f31b6a721a9cf4ac4316582fb4b6f827cfaf66673578a003d56eead877d"
+      },
+      "193": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/160.png",
+        "sha256": "40bbf1ba8c1edd2e562b27ba70340f62808ec082a304f16ede5cc36876c48ede"
+      },
+      "268": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/287.png",
+        "sha256": "739644311bcde48d4239348a5ea9a5b3a79c2566b0354f5c1a199492d06c9226"
+      },
+      "269": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/288.png",
+        "sha256": "cc20b4b84f240fa4578ad0e03c3ff9910a149a4b282ff50454778f25bc477731"
+      },
+      "271": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/290.png",
+        "sha256": "026d3f13a8a40a206d0d726f74bc0e051f3931915752f335441af873a61c9360"
+      },
+      "272": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/291.png",
+        "sha256": "a0f1b5988b95c623a1485ff0777e9358934d6e70ff22f6fcd0f2aafb4fb2861f"
+      },
+      "274": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/293.png",
+        "sha256": "d0aac7699924acf52e2c718fcde64fd087aae664a7a5bccf88bb7066b9eb931f"
+      },
+      "275": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/294.png",
+        "sha256": "cd48876a30405ff2853494d7204c81ad2ef901031ea798fe9134d67edfb37a6d"
+      },
+      "277": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/296.png",
+        "sha256": "64e0cd227b5e9c3f1949fa132e190f0b3286a82a14e097b211ba374ebe3e8a81"
+      },
+      "278": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/297.png",
+        "sha256": "8f1afba1d2e54a5b62ed965c30bbce88f8842498c5672cab50ec402da8bd5235"
+      },
+      "279": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/298.png",
+        "sha256": "4bde9e0f253afed55a9d2e78bbfbb823ee9b11203ac85e5959980215e6e21869"
+      },
+      "290": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/309.png",
+        "sha256": "0785d9a91109c2027a064243df8f02578f23b3b626a6fb363b16364228d15a56"
+      },
+      "291": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/310.png",
+        "sha256": "e015bd0a6acad5b839d39a5c60284a4b458a5865a7f0ba746c2031740f144435"
+      },
+      "293": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/312.png",
+        "sha256": "6fda27f876a1704aedc027ed8f12d9aecd7b8e13fadae24d39d6ac23b9bd6d57"
+      },
+      "294": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/313.png",
+        "sha256": "67f31ac3b014942015f480430263bc6862449e9eb47c9b5e4a466d24e5dbdf3c"
+      },
+      "295": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/314.png",
+        "sha256": "848b6b6d405279cbd5d9e559acf7a7a6793813eecf41755d12fb077da382a6d4"
+      },
+      "299": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/318.png",
+        "sha256": "e25f6563019a2b4e0821a8b78f18a2fc44d8f883fd1499b44cccf7704bb8b7e9"
+      },
+      "300": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/319.png",
+        "sha256": "45bd8ca5886c6ee61e32bc0c4ba1b99423127ae58fa0b1939b99082a632287a2"
+      },
+      "302": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/321.png",
+        "sha256": "a6d4cd010aebd84d6bb5a5d91b826ce3fb172dd2d946473f436f16af8a5f9a99"
+      },
+      "303": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/322.png",
+        "sha256": "1bc7115e56028d25a090a1260f129253501e68b7c93d4394b291fd3c67ea77b0"
+      },
+      "304": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/323.png",
+        "sha256": "c8f2b80acd54040d665e9d2eecae0087780cc80bf9c3bd101933ece3ee0dbb74"
+      },
+      "461": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/54.png",
+        "sha256": "124f909cd500c019d8d603ee618b300f8c3bbe0e877dd3f4d31814f370ca2b6e"
+      },
+      "465": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/61.png",
+        "sha256": "c202e9fbc2b25fda76a2f165087942ec34b81612be003a63317b10537381e301"
+      },
+      "471": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/72.png",
+        "sha256": "3dfd30f8f173b868b647fc0e0e63da392974dd0aac8aad2e7de28dd983c011d8"
+      },
+      "472": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/73.png",
+        "sha256": "1e1d05b6b6db0efe2005e5555a5092ceff1b9026ac608052dd9a7c5e2107e8d7"
+      },
+      "474": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/76.png",
+        "sha256": "6524b68d674db3cfb66c19dc43dc85ac9bb7003bcdf837fa4009c81b1dac545c"
+      },
+      "497": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/118.png",
+        "sha256": "0b957c5e985b0352578f37bb4f058a0b37684c468b15573dd78daf7637a7f3c6"
+      },
+      "501": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/125.png",
+        "sha256": "c0f819872569d5239542ab2cbd38909c0d098e3a310ac6f5a607c557944e1314"
+      },
+      "503": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/128.png",
+        "sha256": "c39e17bcb1d0cd425f6e8db2327fa98fbeb4f1fb39aeb0db657acb22f9de2856"
+      },
+      "512": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/144.png",
+        "sha256": "d21862a3f842462a12ad6426d6f6242de5dc6a7512f836c0516904689caac2cd"
+      },
+      "514": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/147.png",
+        "sha256": "cd0366e0ee11c4b08d92e9cffa543e710b83324076654641c7a68b9f762a7c40"
+      },
+      "517": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/152.png",
+        "sha256": "8c50349cc2b254f2c4e3d1d50c9d3094cec6dfda6297e358668f354897af4317"
+      },
+      "522": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/160.png",
+        "sha256": "92492a3db68263f7ce330d147509fbca3a77a8ed00bf441e80def19feb3b9b39"
+      },
+      "531": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/176.png",
+        "sha256": "f0e7674d9f2c2f40c3a70921b87bf7b93210b8294acda7abc82df59fa5fda58a"
+      },
+      "536": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/183.png",
+        "sha256": "8123ea14cca367dd024cb856b76fff9052dd50d6aa5b00cb4f709d76f7178a49"
+      },
+      "548": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/205.png",
+        "sha256": "019de40873893eaf37496bce43dbf23f91e8ad60e7a87b0413e7546498f16ed5"
+      },
+      "593": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/281.png",
+        "sha256": "f8f7d1a2aa045856a66ee43777e0bfcece6b0495958d016c050d6fc2ac34b3bc"
+      },
+      "594": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/282.png",
+        "sha256": "594495e97c57be2d2a8c5e16ef7f1f3f09a8cb0d64d8f989118ed55ede9c743d"
+      },
+      "595": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/283.png",
+        "sha256": "ad52cd4113ddb4c3731d5e6bab29e4f6d4d09278529069780e3ba8b8d9269880"
+      },
+      "597": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/285.png",
+        "sha256": "1eadb0e05d5932e3549f6039715cceb1864480d390b715df7ba4398ab40f5b98"
+      },
+      "598": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/286.png",
+        "sha256": "1f522da05eae04b29b29f9a5a5e7e7829ab7aa7a7280006b777a613ad98e1f62"
+      },
+      "599": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/287.png",
+        "sha256": "d0817c0fa35c1115e068fd70207f421afca8b518d0e89ce2c5925eda560fa182"
+      },
+      "600": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/288.png",
+        "sha256": "844ff295f734187da57822aa53952fd30269a06143504ab4c2537c38719e12f0"
+      },
+      "601": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/289.png",
+        "sha256": "55bab820bf90848ed96103d6684baf3268550fb4467dc28062aee8374adb1cc0"
+      },
+      "602": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/290.png",
+        "sha256": "aec3c87c741e0050ef1a0da89f86a813cdaa7c437aaafa1deafc780eccdbe3ce"
+      },
+      "604": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/292.png",
+        "sha256": "a299f3564a2f8cb7ce6ec62e0497aad9444310bea71d384928b3d15ea3f4595d"
+      },
+      "605": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/293.png",
+        "sha256": "b9be9d5f224a9c1d17807a451395b0840b5f4b5090e30f8700c5baaec208accb"
+      },
+      "615": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/303.png",
+        "sha256": "b3da62b0e9a54329c9d0c37e8dace21be53932e7e2024b034e16565803739892"
+      },
+      "616": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/304.png",
+        "sha256": "88b3b3aa6a4b9e502398e3408df6f8c6122b8ff37888e24b9319e62f20031106"
+      },
+      "618": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/306.png",
+        "sha256": "8226b0105d859587ba8c498d2c47bda9a10b44fecbc954caf113457ac76a3cc0"
+      },
+      "619": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/307.png",
+        "sha256": "4664002854a9ffeb6c95bbbb0583eedb26a06984c3641ceecde1ea0509f0bab5"
+      },
+      "620": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/308.png",
+        "sha256": "db469dba2d3bcfe94853f57ff6f9ebbbc79850ae429d8338d3221af8296644ce"
+      },
+      "621": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/309.png",
+        "sha256": "3716744ff67bcd685890ab299ca881bfc27d80479e0d59b0a9f0c3aa81412d0c"
+      },
+      "622": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/310.png",
+        "sha256": "a89d88d57193d619e11b2b5a9aec3e77d89c7ca81c7f8ec1b660fec01b5301e9"
+      },
+      "624": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/312.png",
+        "sha256": "33fe4b8c6af08e2dc97e1bd6b3d714c9b08d0712f8ca449ba2172dfd3c10cc46"
+      },
+      "625": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/313.png",
+        "sha256": "a4e280c81b0070692fe9d1fa1171bce2b9ba2818f312b2263e58013bdb9b420c"
+      },
+      "626": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/314.png",
+        "sha256": "5a884c669fa9cf599e7a2123d425abcdcfb3facf9909c935e0f8ca58d2474171"
+      },
+      "627": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/315.png",
+        "sha256": "548e45e76576bb58a69cd32f597da5cb1df34a649282324d418adde5d4584b2c"
+      },
+      "760": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/8.png",
+        "sha256": "89e4c713a61e8b8a86fa515487801b0f240233c974e2e93a96efb3037782373e"
+      },
+      "770": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/27.png",
+        "sha256": "af0ce4e342d178e7c575cff76d206865783273a97c075570fee2e34d10f609c2"
+      },
+      "790": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/60.png",
+        "sha256": "c71e1f5049a843e2f2afd36552f4d45634d1853364c8c27e580b84a107cf3728"
+      },
+      "791": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/61.png",
+        "sha256": "b0c136f9bce72cda1071c94021837cd8a629f9f09fd6b85a24518243a2a499a2"
+      },
+      "815": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/105.png",
+        "sha256": "4638801153a16448d3b2b12d36a017bb83e4e181793cbe630648d785a265c6c0"
+      },
+      "819": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/112.png",
+        "sha256": "cfa23f16867095b00551b5df078f3eb5f10a991579b9add7655d7e3a4eccd484"
+      },
+      "820": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/113.png",
+        "sha256": "16a59c593995cdcea1296d2ef92632f815363bb992397646ca7dd25aea7940f7"
+      },
+      "831": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/133.png",
+        "sha256": "a5b64b36bd20620f8fe7ef20c1d8275fa3978cd46e9ae11e42610c03c496eb11"
+      },
+      "838": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/146.png",
+        "sha256": "985212a96f3dd382594d90a59f00832ee417e5580e275de197574d45a1025fd7"
+      },
+      "855": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/173.png",
+        "sha256": "3899543d696fcede05dc3032ac503e4ccdb90d31eae27461b3116564bd94ae8f"
+      },
+      "857": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/176.png",
+        "sha256": "a37b79f94ae0b4269504f0746a249034d9b853742c2b9d6fb4aa7cb6d2fd1a89"
+      },
+      "870": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/201.png",
+        "sha256": "b0130bb44942fb40e43231cb3a027c583442898e0f8aeb30d6940b0831871784"
+      },
+      "872": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/204.png",
+        "sha256": "39e6c753109cd5a806b18a632fa28a9c4b0ca6623d25a243aaa7be84820bd391"
+      },
+      "924": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/288.png",
+        "sha256": "1c9aba55f5da71f5c9a88111fe7bda0ffeea34b69de6c1eb4d03b2c531b198c0"
+      },
+      "928": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/292.png",
+        "sha256": "fc23e8cbf021161d5c437c467002c99002f7fd0260fbd6d79e3948b337e1c7b7"
+      },
+      "931": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/295.png",
+        "sha256": "4317b78e2cd9a93fb64aaf6383b5cd1e36a30f1346365887f93ee2642782b061"
+      },
+      "932": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/296.png",
+        "sha256": "6e3f207f582e7adfb7cf2aa64aedbb470992898be6b06205e70189bf980c0565"
+      },
+      "933": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/297.png",
+        "sha256": "0b3450a544be71278c7b4b3d0c7ecedf498cc432ca201a4f7589b41b2a75a2b2"
+      },
+      "934": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/298.png",
+        "sha256": "8884bd0d11acc66b8806185e08bff51be6b8d5665c21b7a809ba88bc37bdfe36"
+      },
+      "936": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/300.png",
+        "sha256": "eb67d4016b2fe2660891da4ce912c7a2c24676c385aebcd5ba3c6d02847569f8"
+      },
+      "946": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/310.png",
+        "sha256": "94fa6553b9b7e866d028c2b7d04229c414f268ff31b0157a0230986a0ebbe5e0"
+      },
+      "952": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/316.png",
+        "sha256": "08a86efc7557d2447986c451160e433157db82a879417391be34cf9611c0daba"
+      },
+      "953": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/317.png",
+        "sha256": "3569f6755f25e28687b6ed9697c587aed49ddf42d099973f2ba7f69dc36edf28"
+      },
+      "954": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/318.png",
+        "sha256": "7b9f28a1aeda9d16aaab845b9bb545bd7159bf7c2bc12d8d896ec096a1e46c30"
+      },
+      "955": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/319.png",
+        "sha256": "77e20ca1675f38e40427a246a4e0a4b7d71aeacf7d3ed0fb652e989057db7eed"
+      },
+      "957": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/321.png",
+        "sha256": "75067fe3c0d2c59cc030defc53b167a42d034b58bda5ed1185cff42fe3aa18e5"
+      },
+      "958": {
+        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/322.png",
+        "sha256": "4acf9d24691409047770181475387de217a5165e7894b169e30672775f6e0e96"
+      }
+    }
   },
   "other_assets": {
     "font": "Upstream Noto Sans SC, SIL OFL-1.1; see assets/font-license.txt",

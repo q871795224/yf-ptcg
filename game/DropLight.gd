@@ -23,11 +23,11 @@ void fragment(){
 		d=min(d,-inside*edge);
 	}
 	float pulse=.5-.5*cos(TIME*2.65);
-	float rim=(1.-smoothstep(1.4,2.1,abs(d-2.)))*(.63+.37*pulse);
+	float rim=(1.-smoothstep(2.4,3.1,abs(d-2.)))*(.63+.37*pulse);
 	float halo=exp(-abs(d-2.)/4.)*(.21+.28*pulse);
 	float shade=(green?.12:.49)*smoothstep(0.,2.,d);
 	float a=max(shade,max(rim,halo));
-	vec3 color=vec3(.035,.16+.11*pulse,1.);
+	vec3 color=vec3(.08,.54+.08*pulse,.92);
 	COLOR=vec4(mix(vec3(.10,.13,.17),color,max(rim,halo)/max(a,.001)),a);
 }"""
 	var mat:=ShaderMaterial.new()

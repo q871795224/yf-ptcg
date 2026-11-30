@@ -3,6 +3,20 @@ extends "res://LayeredFace.gd"
 const ART := Rect2(38,153,764,473)
 const RULES_TOP := 654.
 const RULES_BOTTOM := 1075.
+# Normalized centers in the visible rules field, with seal radii in face pixels.
+const STAMPS := {
+	"G":[Vector3(.27,.29,65),Vector3(.46,.48,100),Vector3(.66,.68,65),Vector3(.80,.84,36)],
+	"R":[Vector3(.20,.80,50),Vector3(.35,.56,60),Vector3(.48,.25,92),Vector3(.61,.54,72),Vector3(.78,.79,48)],
+	"W":[Vector3(.13,.49,43),Vector3(.27,.29,50),Vector3(.43,.28,64),Vector3(.58,.51,61),Vector3(.72,.72,50),Vector3(.86,.68,43)],
+	"L":[Vector3(.66,.13,55),Vector3(.49,.34,67),Vector3(.35,.53,52),Vector3(.60,.51,55),Vector3(.44,.78,78)],
+	"P":[Vector3(.49,.49,114),Vector3(.29,.25,32),Vector3(.21,.56,42),Vector3(.33,.81,48),Vector3(.65,.81,52),Vector3(.77,.45,57)],
+	"F":[Vector3(.22,.80,67),Vector3(.42,.62,77),Vector3(.62,.44,87),Vector3(.80,.22,61)],
+	"D":[Vector3(.28,.18,44),Vector3(.17,.43,56),Vector3(.20,.70,67),Vector3(.36,.84,74),Vector3(.60,.77,58),Vector3(.78,.54,40)],
+	"M":[Vector3(.27,.29,72),Vector3(.72,.29,72),Vector3(.27,.74,72),Vector3(.72,.74,72)],
+	"Y":[Vector3(.23,.45,46),Vector3(.39,.25,67),Vector3(.57,.45,101),Vector3(.72,.18,32),Vector3(.77,.65,45),Vector3(.42,.83,40)],
+	"N":[Vector3(.17,.79,37),Vector3(.31,.65,49),Vector3(.50,.65,62),Vector3(.68,.50,75),Vector3(.65,.23,87)],
+	"C":[Vector3(.18,.29,55),Vector3(.49,.29,55),Vector3(.81,.29,55),Vector3(.32,.73,55),Vector3(.66,.73,55)]
+}
 var foil_window: TextureRect
 var artwork: Texture2D
 var affinity := Color.WHITE
@@ -17,6 +31,8 @@ func _ready() -> void:
 uniform vec4 tint : source_color;
 uniform float angle;
 uniform bool reverse_print;
+uniform vec3 stamps[8];
+uniform int stamp_count;
 uniform bool grass;
 uniform sampler2D emblem : filter_linear;
 float medallion(vec2 offset,float radius) {
@@ -41,14 +57,12 @@ void fragment(){
 	vec3 pigment=mix(base,light,wash);
 	float stamp=0.;
 	if (reverse_print) {
-		vec2 offset=p-vec2(420.,811.);
-		float big=medallion(offset,169.);
-		// A ring of smaller, upright energy stamps surrounds the centre seal.
-		float a=floor(atan(offset.y,offset.x)/.523599+.5)*.523599;
-		vec2 satellite=vec2(cos(a),sin(a))*302.;
-		float small=medallion(offset-satellite,46.);
+		for(int i=0;i<8;i++){
+			if(i>=stamp_count) break;
+			vec2 delta=p-vec2(stamps[i].x*840.,640.+stamps[i].y*430.);
+			if(length(delta)<stamps[i].z) stamp=max(stamp,medallion(delta,stamps[i].z));
+		}
 		vec3 foil_base=grass ? vec3(.15,.53,.30) : tint.rgb*.62;
-		stamp=max(big,small);
 		pigment=mix(foil_base,light,.12+.22*wash+.43*stamp);
 	} else {
 		float motif=texture(TEXTURE,fract(UV*vec2(1.7,1.45))).g;
@@ -117,6 +131,10 @@ func bind(value: Dictionary,typeface: Font) -> void:
 	art_plate.texture=load("res://assets/pattern_"+pattern+".png")
 	surface.set_shader_parameter("tint",affinity)
 	surface.set_shader_parameter("grass",code=="G")
+	var stamps:=PackedVector3Array(STAMPS.get(code,STAMPS.C))
+	surface.set_shader_parameter("stamp_count",stamps.size())
+	stamps.resize(8)
+	surface.set_shader_parameter("stamps",stamps)
 	surface.set_shader_parameter("emblem",symbols.get(code,symbols.C))
 	surface.set_shader_parameter("reverse_print",card.get("reverse",false) and card.card_type=="Pokemon" and symbols.has(code))
 	artwork=card.get("artwork_texture")
@@ -152,10 +170,14 @@ func _draw() -> void:
 	draw_polygon(title_band,PackedColorArray([dark.darkened(.24),dark.darkened(.12),dark.lightened(.25),dark.lightened(.20),dark,dark.darkened(.08),dark.darkened(.2)]))
 	draw_line(Vector2(32,138),Vector2(786,138),PEARL,3,true)
 	var tag: String=card.get("tag","基础")
-	draw_rect(Rect2(48,59,79,39),affinity.lightened(.62))
-	draw_string(display_font,Vector2(48,88),tag,HORIZONTAL_ALIGNMENT_CENTER,79,fit_size(font,tag,25,78),INK)
+	var title_x:=146
+	if tag in ["物品","Item"]:
+		title_x=54
+	else:
+		draw_rect(Rect2(48,59,79,39),affinity.lightened(.62))
+		draw_string(display_font,Vector2(48,88),tag,HORIZONTAL_ALIGNMENT_CENTER,79,fit_size(font,tag,25,78),INK)
 	var px:=fit_size(display_font,card.name,56,438)
-	draw_string(display_font,Vector2(146,105),card.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px,PEARL)
+	draw_string(display_font,Vector2(title_x,105),card.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px,PEARL)
 	if not battle_focus and not board_face and card.card_type=="Pokemon":
 		var hp:=str(int(card.get("remaining",card.hp)))
 		draw_string(display_font,Vector2(562,99),"HP",HORIZONTAL_ALIGNMENT_RIGHT,40,27,PEARL)

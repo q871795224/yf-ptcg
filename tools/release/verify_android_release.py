@@ -32,6 +32,13 @@ def verify(apk,tools,jdk,expected_certificate=None):
         gallery=json.loads(z.read('assets/gallery.json'));data=json.loads(z.read('assets/data.json'));provenance=json.loads(z.read('assets/asset-provenance.json'))
         if len(gallery)!=604 or len(data['cards'])!=461 or not all(c['playable'] for c in gallery):raise ValueError('A pool coverage changed')
         if provenance.get('pocket_extracted_assets') is not False:raise ValueError('Private Pocket asset profile')
+        prints=provenance['card_images'].get('complete_chinese_prints',{})
+        names=set(z.namelist())
+        for card in gallery:
+            if card.get('full_print'):
+                asset='assets/'+card['full_print'].removeprefix('res://')
+                if card['id'] not in prints or asset+'.import' not in names:
+                    raise ValueError('Missing full print in APK: '+card['id'])
         references={**provenance['card_images']['sources'],**provenance['card_images'].get('authored_illustrations',{})}
         if not all(c['artwork']in references for c in gallery):raise ValueError('Untracked illustration remains')
         for key,spec in provenance['card_images'].get('authored_illustrations',{}).items():

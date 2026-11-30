@@ -303,6 +303,7 @@ func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 	detail.color = Color(.07,.12,.21,.45 if skill else .10)
 	floating.show()
 	var desired=preload("res://EnergyFace.gd") if record.card_type=="Basic Energy" else preload("res://PlainCardFace.gd")
+	if record.has("full_print"): desired=Face
 	if floating.layer.get_script()!=desired: floating.replace_face(desired.new())
 	floating.present(front,skill)
 	floating.use_layered(record,font)

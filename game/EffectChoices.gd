@@ -23,7 +23,7 @@ func field_targets() -> Array:
 		if not item is PokemonSlot: return []
 	return items
 
-func show() -> void:
+func sync() -> void:
 	var session: RefCounted=board.game.interaction
 	if session==null or session.chooser()!=0: return
 	if token!=session.token or session_id!=session.get_instance_id():
@@ -32,34 +32,83 @@ func show() -> void:
 		selected.clear()
 		source_index=-1
 		scroll_offset=0
+
+func on_hand() -> bool:
+	var session: RefCounted=board.game.interaction
+	if session==null or session.chooser()!=0: return false
+	var current:=step()
+	if current.get("id","")!="discard_cards" or current.get("items",[]).is_empty(): return false
+	var hand: Array=board.game.gsm.game_state.players[0].hand
+	for card: Variant in current.items:
+		if not card in hand: return false
+	return true
+
+func show() -> void:
+	var session: RefCounted=board.game.interaction
+	if session==null or session.chooser()!=0: return
 	var current:=step()
 	var targets:=field_targets()
 	var on_field:=not targets.is_empty()
 	var parent: Control=board.hud
 	var mode: String=current.get("ui_mode","")
-	if on_field:
+	var hand_cost:=on_hand()
+	var readonly: bool=current.get("readonly",false) or current.get("id","")=="empty_search_view_deck"
+	var visual:=false
+	if hand_cost:
+		var prompt: Label=board.caption(parent,"%s   %d / %d" % [current.title,selected.size(),current.max_select],Rect2(23,857,494,46),23)
+		prompt.add_theme_stylebox_override("normal",board.box(Color("#243f51ee"),18))
+	elif on_field:
 		board.caption(parent,str(current.get("title","选择目标")),Rect2(15,184,510,52),21,true)
 		if mode=="card_assignment":
 			show_items(parent,current.get("source_items",[]),current.get("source_labels",[]),Rect2(12,968,516,160),true)
 		elif mode=="counter_distribution":
 			board.caption(parent,"点击目标"+str(current.get("counter_verb","放置"))+" 1 个伤害指示物",Rect2(20,1020,500,45),21,true)
 	else:
-		parent=board.board_ribbon(str(current.get("title","选择卡牌")),580,true)
-		show_items(parent,current.get("items",[]),current.get("labels",[]),Rect2(25,642,490,355),false)
+		var items: Array=current.get("card_items",current.get("items",[]))
+		visual=current.has("card_items") or current.get("presentation","")=="cards" or not items.is_empty()
+		for item: Variant in items:
+			if not item is CardInstance and not item is CardData: visual=false; break
+		if visual:
+			parent=board.card_sheet(str(current.get("title","选择卡牌")))
+			show_cards(parent,items,current,readonly)
+		else:
+			parent=board.board_ribbon(str(current.get("title","选择卡牌")),580,true)
+			show_items(parent,current.get("items",[]),current.get("labels",[]),Rect2(25,642,490,355),false)
 	var amount:=selected.size()
 	if mode=="counter_distribution":
 		amount=0
 		for pair: Array in selected: amount+=pair[1]
 	var minimum:=int(current.get("min_select",current.get("total_counters",1)))
 	var maximum:=int(current.get("max_select",current.get("total_counters",1)))
-	var y:=1140 if on_field else 1075
+	var y:=918 if hand_cost else (1140 if on_field else 1075)
 	var counter:="已选 %d" % amount
 	if maximum>=0: counter+=" / %d" % maximum
-	board.caption(parent,counter,Rect2(20,y-52,500,40),20,not (parent==board.modal or not on_field))
-	var confirm_button: Button=board.button(parent,"继续" if current.get("readonly",false) else ("确认" if amount>0 or minimum>0 else "不选并继续"),Rect2(278,y,230,48),confirm)
+	if not hand_cost and not readonly: board.caption(parent,counter,Rect2(20,y-52,500,40),20,on_field or visual)
+	var confirm_button: Button=board.button(parent,"继续" if readonly else ("确认" if amount>0 or minimum>0 else "不选并继续"),Rect2(278,y,230,48),confirm)
 	confirm_button.disabled=amount<minimum or (maximum>=0 and amount>maximum)
-	board.button(parent,"重选",Rect2(146,y,116,48),func(): selected.clear(); source_index=-1; board.refresh())
+	if not readonly: board.button(parent,"重选",Rect2(146,y,116,48),func(): selected.clear(); source_index=-1; board.refresh())
 	if session.can_cancel(): board.button(parent,"取消",Rect2(20,y,110,48),cancel)
+
+func show_cards(sheet: Control,items: Array,current: Dictionary,readonly: bool) -> void:
+	var labels: Array=current.get("choice_labels",current.get("labels",[]))
+	var indices: Array=current.get("card_indices",[])
+	var order:=range(items.size())
+	if current.get("visible_scope","")==BaseEffect.VISIBLE_SCOPE_OWN_FULL_DECK:
+		order.sort_custom(func(a: int,b: int):
+			if indices.size()==items.size() and (indices[a]<0)!=(indices[b]<0): return indices[a]>=0
+			return label_for(items[a],labels,a)<label_for(items[b],labels,b)
+		)
+	for raw: int in order:
+		var item: Variant=items[raw]
+		var index: int=indices[raw] if raw<indices.size() else raw
+		var ordinal:=selected.find(index)+1
+		var legal:=index>=0
+		if ordinal==0 and current_name_count(item)>=int(current.get("max_per_name",999)): legal=false
+		var card: CardData=item.card_data if item is CardInstance else item
+		sheet.add_card(card,label_for(item,labels,raw),ordinal,legal or readonly,sheet.inspect.bind(card) if readonly else pick.bind(index))
+	if items.is_empty(): board.caption(sheet,"没有可选卡牌",Rect2(30,510,480,60),21,true)
+	sheet.scroll.set_deferred("scroll_vertical",scroll_offset)
+	sheet.scroll.get_v_scroll_bar().value_changed.connect(func(value: float): scroll_offset=int(value))
 
 func show_items(parent: Control,items: Array,labels: Array,rect: Rect2,assignment: bool) -> void:
 	var mapping: Array=[]
