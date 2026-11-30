@@ -35,6 +35,32 @@ func get_attack_unusable_reason(state: GameState,side: int,index: int,processor:
 	if allow_sleep: active.status_conditions.asleep=asleep
 	return reason
 
+## Match attached energy for a display row. Attack legality (turn, position, GX) stays separate.
+func attack_energy_display(slot: PokemonSlot,attack: Dictionary,processor: EffectProcessor,state: GameState) -> Dictionary:
+	var cost:=CardData.normalize_attack_cost(attack.get("cost",""))
+	var colorless:=processor.get_attack_colorless_cost_modifier(slot,attack,state)
+	cost=_remove_cost_symbols(cost,"C",-colorless) if colorless<0 else cost+"C".repeat(colorless)
+	var reduction:=maxi(0,-processor.get_attack_any_cost_modifier(slot,attack,state))
+	var best: Dictionary={}
+	var most:=-1
+	for candidate: String in _get_all_any_cost_removals(cost,reduction):
+		var paid:=PackedByteArray()
+		paid.resize(candidate.length())
+		var reserved:=""
+		# Reserve specific requirements before spending surplus energy on colorless symbols.
+		for colorless_pass: bool in [false,true]:
+			for i in candidate.length():
+				var symbol:=candidate.substr(i,1)
+				if (symbol=="C")!=colorless_pass: continue
+				if has_enough_energy(slot,reserved+symbol,processor,state):
+					paid[i]=1
+					reserved+=symbol
+		if reserved.length()>most:
+			best={"cost":candidate,"energy_paid":paid}
+			most=reserved.length()
+		if most==candidate.length(): break
+	return best
+
 func basic_attack_blocked(state: GameState,side: int,slot: PokemonSlot,processor: EffectProcessor) -> bool:
 	if slot==null or processor==null or side not in [0,1] or not slot.get_card_data().is_basic_pokemon(): return false
 	var opposing:=state.players[1-side].active_pokemon

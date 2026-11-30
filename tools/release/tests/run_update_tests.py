@@ -3,7 +3,7 @@ import argparse,shutil,subprocess,time,hashlib,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 
-def run(godot,source,out,gui=True,apk=None):
+def run(godot,source,out,gui=False,apk=None):
     project=out/'project';out.mkdir(parents=True,exist_ok=True)
     shutil.copytree(source,project,dirs_exist_ok=True)
     # Exported binary settings override project.godot. Keep the runtime resources,
@@ -36,8 +36,7 @@ def run(godot,source,out,gui=True,apk=None):
         endpoint='http://127.0.0.1:'+portfile.read_text().strip()
         (out/'screenshots').mkdir(exist_ok=True)
         for name,graphical,success in [('update_flow_check',False,'UPDATE_FLOW_PASS'),('update_touch_check',True,'UPDATE_TOUCH_PASS')]:
-            if graphical and not gui:continue
-            args=[] if graphical else ['--headless']
+            args=[] if graphical and gui else ['--headless']
             args += ['--script',str(Path(__file__).with_name(name+'.gd')),'--',endpoint]
             args += [str(out/'screenshots')] if graphical else ([str(apk)] if apk else [])
             godot_run(name,args,success)
@@ -47,5 +46,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--godot',type=Path,required=True)
     parser.add_argument('--project',type=Path,default=ROOT/'game');parser.add_argument('--out',type=Path,default=ROOT/'.local/update-tests')
     parser.add_argument('--apk',type=Path)
-    parser.add_argument('--headless-only',action='store_true');a=parser.parse_args()
-    run(a.godot.resolve(),a.project.resolve(),a.out.resolve(),not a.headless_only,a.apk.resolve() if a.apk else None)
+    display=parser.add_mutually_exclusive_group()
+    display.add_argument('--gui',action='store_true',help='Open the updater window and capture screenshots')
+    display.add_argument('--headless-only',dest='gui',action='store_false')
+    parser.set_defaults(gui=False)
+    a=parser.parse_args()
+    run(a.godot.resolve(),a.project.resolve(),a.out.resolve(),a.gui,a.apk.resolve() if a.apk else None)

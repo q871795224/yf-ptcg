@@ -3,19 +3,15 @@ extends "res://LayeredFace.gd"
 const ART := Rect2(38,153,764,473)
 const RULES_TOP := 654.
 const RULES_BOTTOM := 1075.
-# Normalized centers in the visible rules field, with seal radii in face pixels.
-const STAMPS := {
-	"G":[Vector3(.27,.29,65),Vector3(.46,.48,100),Vector3(.66,.68,65),Vector3(.80,.84,36)],
-	"R":[Vector3(.20,.80,50),Vector3(.35,.56,60),Vector3(.48,.25,92),Vector3(.61,.54,72),Vector3(.78,.79,48)],
-	"W":[Vector3(.13,.49,43),Vector3(.27,.29,50),Vector3(.43,.28,64),Vector3(.58,.51,61),Vector3(.72,.72,50),Vector3(.86,.68,43)],
-	"L":[Vector3(.66,.13,55),Vector3(.49,.34,67),Vector3(.35,.53,52),Vector3(.60,.51,55),Vector3(.44,.78,78)],
-	"P":[Vector3(.49,.49,114),Vector3(.29,.25,32),Vector3(.21,.56,42),Vector3(.33,.81,48),Vector3(.65,.81,52),Vector3(.77,.45,57)],
-	"F":[Vector3(.22,.80,67),Vector3(.42,.62,77),Vector3(.62,.44,87),Vector3(.80,.22,61)],
-	"D":[Vector3(.28,.18,44),Vector3(.17,.43,56),Vector3(.20,.70,67),Vector3(.36,.84,74),Vector3(.60,.77,58),Vector3(.78,.54,40)],
-	"M":[Vector3(.27,.29,72),Vector3(.72,.29,72),Vector3(.27,.74,72),Vector3(.72,.74,72)],
-	"Y":[Vector3(.23,.45,46),Vector3(.39,.25,67),Vector3(.57,.45,101),Vector3(.72,.18,32),Vector3(.77,.65,45),Vector3(.42,.83,40)],
-	"N":[Vector3(.17,.79,37),Vector3(.31,.65,49),Vector3(.50,.65,62),Vector3(.68,.50,75),Vector3(.65,.23,87)],
-	"C":[Vector3(.18,.29,55),Vector3(.49,.29,55),Vector3(.81,.29,55),Vector3(.32,.73,55),Vector3(.66,.73,55)]
+# A centered seal and mirrored side rows, after the Chinese Sun & Moon reverse prints.
+# Horizontal pitch, vertical pitch, side glyph radius, alternate-row offset (face pixels).
+const REVERSE_REPEAT := {
+	"G":Vector4(138,134,64,0), "R":Vector4(138,128,67,12),
+	"W":Vector4(137,130,65,20), "L":Vector4(133,124,60,15),
+	"P":Vector4(137,130,67,0), "F":Vector4(133,132,69,0),
+	"D":Vector4(138,129,64,16), "M":Vector4(133,135,59,8),
+	"Y":Vector4(142,137,66,17), "N":Vector4(141,134,66,25),
+	"C":Vector4(134,132,63,0)
 }
 var foil_window: TextureRect
 var artwork: Texture2D
@@ -31,15 +27,14 @@ func _ready() -> void:
 uniform vec4 tint : source_color;
 uniform float angle;
 uniform bool reverse_print;
-uniform vec3 stamps[8];
-uniform int stamp_count;
+uniform vec4 repeat_layout;
 uniform bool grass;
 uniform sampler2D emblem : filter_linear;
-float medallion(vec2 offset,float radius) {
+float stamp_ink(vec2 offset,float radius,bool center) {
 	vec2 uv=offset/(2.*radius)+.5;
 	vec4 symbol=texture(emblem,clamp(uv,vec2(0.),vec2(1.)));
 	float dark=symbol.a*(1.-smoothstep(.035,.22,max(max(symbol.r,symbol.g),symbol.b)));
-	return (1.-smoothstep(.97,1.,length(offset)/radius))*(1.-dark);
+	return (1.-smoothstep(.97,1.,length(offset)/radius))*(center ? 1.-dark : dark);
 }
 float grain(vec2 p) {
 	return sin(p.x*.021+sin(p.y*.015)*2.)*sin(p.y*.024+sin(p.x*.019));
@@ -57,11 +52,18 @@ void fragment(){
 	vec3 pigment=mix(base,light,wash);
 	float stamp=0.;
 	if (reverse_print) {
-		for(int i=0;i<8;i++){
-			if(i>=stamp_count) break;
-			vec2 delta=p-vec2(stamps[i].x*840.,640.+stamps[i].y*430.);
-			if(length(delta)<stamps[i].z) stamp=max(stamp,medallion(delta,stamps[i].z));
-		}
+		vec2 local=p-vec2(420.,855.);
+		float main_radius=184.;
+		// Fold at the vertical axis so the symbols on either side are balanced.
+		float row=floor(local.y/repeat_layout.y+.5);
+		float offset=mod(abs(row),2.)*repeat_layout.w;
+		float side_x=abs(local.x)-205.-offset;
+		float column=floor(side_x/repeat_layout.x+.5);
+		vec2 cell=vec2(side_x-column*repeat_layout.x,local.y-row*repeat_layout.y);
+		float side=column>=0. ? stamp_ink(cell,repeat_layout.z,false) : 0.;
+		float center=stamp_ink(local,main_radius,true);
+		stamp=max(center,side*smoothstep(main_radius+4.,main_radius+12.,length(local)));
+		stamp*=smoothstep(625.,647.,p.y)*(1.-smoothstep(1064.,1085.,p.y));
 		vec3 foil_base=grass ? vec3(.15,.53,.30) : tint.rgb*.62;
 		pigment=mix(foil_base,light,.12+.22*wash+.43*stamp);
 	} else {
@@ -131,10 +133,7 @@ func bind(value: Dictionary,typeface: Font) -> void:
 	art_plate.texture=load("res://assets/pattern_"+pattern+".png")
 	surface.set_shader_parameter("tint",affinity)
 	surface.set_shader_parameter("grass",code=="G")
-	var stamps:=PackedVector3Array(STAMPS.get(code,STAMPS.C))
-	surface.set_shader_parameter("stamp_count",stamps.size())
-	stamps.resize(8)
-	surface.set_shader_parameter("stamps",stamps)
+	surface.set_shader_parameter("repeat_layout",REVERSE_REPEAT.get(code,REVERSE_REPEAT.C))
 	surface.set_shader_parameter("emblem",symbols.get(code,symbols.C))
 	surface.set_shader_parameter("reverse_print",card.get("reverse",false) and card.card_type=="Pokemon" and symbols.has(code))
 	artwork=card.get("artwork_texture")

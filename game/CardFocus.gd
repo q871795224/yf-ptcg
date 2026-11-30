@@ -320,7 +320,7 @@ func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 			row.bind(move,false,font,energy_icons)
 			btn.disabled=not allowed[i]
 			btn.tooltip_text=str(record.get("attack_reasons",[])[i]) if record.has("attack_reasons") else ""
-			row.modulate=Color.WHITE if allowed[i] else Color("b3bdc7")
+			row.modulate=Color.WHITE
 			btn.get_child(0).visible=true
 			var surface: ColorRect=btn.get_child(0)
 			var mat:=action_material.duplicate() as ShaderMaterial

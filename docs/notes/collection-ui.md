@@ -10,4 +10,8 @@
 
 回归：`test_full_art_registration.py` 使用独立坐标标记检测插画位移；旧版会失败。`collection_touch_check.gd` 从普通界面验证列表、总览、编辑、鼠标/手指滑动、保存、出战、复制、重命名与重启恢复。`collection_card_check.gd` 保留模板和原参考图截图。发布工具在最终 APK 的编译资源上执行两项界面回归。
 
-本轮范围包括牌组管理与分类张数；能量需求、进化链缺口和起手模拟仍属于路线图阶段 3 的后续内容。
+牌组管理与分类张数已交付。招式能量提示随场上卡牌展示。后续构筑工作随开包收藏接入冒险牌组的持有量筛选。
+
+### 反闪实卡排布
+
+简中首发 A 池的 11 种属性各取一张反闪印刷对照。皮皮、吉利蛋和走路草的招式区中央都有一枚大圆章，侧边按行重复小属性符号。中央用圆面衬出深色符号，侧边直接印浅色符号。开发版按这个结构排布，两侧镜像，依属性微调行距、错位和符号尺寸。参考图来自带反闪标记的简中印刷条目。[皮皮](https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/115.png) · [吉利蛋](https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/185.png) · [走路草](https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/1.png)

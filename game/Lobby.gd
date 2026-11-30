@@ -2,6 +2,10 @@ extends Control
 
 const Face=preload("res://LayeredFace.gd")
 const Board=preload("res://Board.gd")
+const Packs=preload("res://PackCollection.gd")
+const ADVENTURE_DECK:="user://a-adventure-deck-v1.save"
+var packs: Packs
+var adventure_edit:=false
 const Store=preload("res://LocalStore.gd")
 const NAVY:=Color("#344759")
 const PAPER:=Color("#e8f2f6")
@@ -62,6 +66,7 @@ func _ready() -> void:
 		by_id[c.id]=c
 		if not versions.has(c.group): versions[c.group]=[]
 		versions[c.group].append(c)
+	packs=Packs.new(catalog)
 	presets=JSON.parse_string(FileAccess.get_file_as_string("res://presets.json"))
 	library=Store.read(Store.DECKS)
 	if not library.has("lists"): library={"lists":{},"active":""}
@@ -158,6 +163,8 @@ func resume_match() -> void:
 
 func home() -> void:
 	scene_name="home"
+	adventure_edit=false
+	gallery_editing=false
 	reset(page)
 	reset(overlay)
 	surface(page,PAPER,0,0,540,1200)
@@ -168,7 +175,8 @@ func home() -> void:
 	button(page,"开始对战",36,742,468,74,begin,true)
 	var last:=button(page,"继续对战",36,830,468,69,resume_match)
 	last.disabled=not FileAccess.file_exists(Store.BATTLE)
-	button(page,"卡牌图鉴",36,918,468,69,gallery)
+	button(page,"卡牌图鉴",36,918,224,69,gallery)
+	button(page,"开包",280,918,224,69,pack_room,true)
 	button(page,"检查更新",36,1036,224,60,func():
 		update_visible=true
 		show_update()
@@ -178,6 +186,36 @@ func home() -> void:
 	label(page,"版本 "+str(updater.config.get("version_name","")),38,1110,462,34,16,TEAL)
 	var active:=str(library.active)
 	label(page,"当前牌组　"+("火草练习牌组" if active.is_empty() else active),38,694,462,34,17,TEAL)
+
+func pack_room() -> void:
+	scene_name="packs"
+	reset(page)
+	reset(overlay)
+	var room:=preload("res://PackRoom.gd").new()
+	place(page,room,0,0,540,1200)
+	room.setup(self,packs)
+
+func open_owned_gallery() -> void:
+	adventure_edit=false
+	gallery_editing=false
+	term=""
+	kind="全部类别"
+	element="全部属性"
+	subset="已收藏"
+	gallery()
+
+func edit_adventure_deck() -> void:
+	adventure_edit=true
+	working=Store.read(ADVENTURE_DECK).get("cards",{}).duplicate()
+	editing="冒险牌组"
+	draft_name=editing
+	dirty=false
+	deck_scroll=0
+	edit_deck()
+
+func available_copies(card: Dictionary) -> int:
+	if card.sub=="基本能量": return 60
+	return int(packs.counts().get(card.id,0))
 
 func begin() -> void:
 	if FileAccess.file_exists(Store.BATTLE):
@@ -309,7 +347,9 @@ func gallery() -> void:
 	scene_name="gallery"
 	reset(overlay)
 	reset(page)
-	collection_background(page,"添加卡牌" if gallery_editing else "自己的卡牌",edit_deck if gallery_editing else home,"完成" if gallery_editing else "",edit_deck)
+	var collected:=subset=="已收藏" and not gallery_editing
+	var action:="完成" if gallery_editing else ("组牌" if collected else "")
+	collection_background(page,"添加卡牌" if gallery_editing else ("我的收藏" if collected else "自己的卡牌"),edit_deck if gallery_editing else home,action,edit_deck if gallery_editing else edit_adventure_deck)
 	if gallery_editing:
 		var summary:=collection_panel(page,14,114,512,76)
 		label(summary,editing if not editing.is_empty() else "新牌组",17,9,331,27,20,NAVY,true)
@@ -325,7 +365,8 @@ func gallery() -> void:
 	search.text_changed.connect(func(value: String): term=value.strip_edges(); filter_cards())
 	choose(page,["全部类别","宝可梦","训练家","能量"],kind,18,155,func(v): kind=v)
 	choose(page,["全部属性","草","火","水","雷","超","斗","恶","钢","妖","龙","无"],element,182,148,func(v): element=v)
-	choose(page,["全部卡牌","已接入对战","牌组内"],subset,339,183,func(v): subset=v)
+	var filters:=["可用卡牌","牌组内"] if adventure_edit else ["全部卡牌","已收藏","已接入对战","牌组内"]
+	choose(page,filters,subset,339,183,func(v): subset=v)
 	status=label(page,"",22,330,496,31,17,TEAL)
 	entries=Control.new()
 	place(page,entries,14,373,512,792)
@@ -407,19 +448,24 @@ func filter_cards() -> void:
 		if subset=="已接入对战" and not c.playable: continue
 		if subset=="牌组内" and not working.has(c.id): continue
 		if not term.is_empty() and not term.to_lower() in (str(c.name)+" "+str(c.uid)).to_lower(): continue
-		if seen.has(c.group): continue
+		if subset=="已收藏" and not packs.counts().has(c.id): continue
+		if adventure_edit and available_copies(c)==0: continue
+		if subset!="已收藏" and seen.has(c.group): continue
 		seen[c.group]=true
 		matches_list.append(c)
-	status.text="%d 种卡牌"%matches_list.size()
+	status.text=("%d 个已收藏版本" if subset=="已收藏" else "%d 种卡牌")%matches_list.size()
 	var counts: Dictionary={}
 	if gallery_editing:
 		for c: Dictionary in matches_list:
 			var count:=0
 			for version: Dictionary in versions[c.group]: count+=int(working.get(version.id,0))
 			counts[c.id]=count
+	elif subset=="已收藏": counts=packs.counts()
 	gallery_scroll=card_grid(entries,matches_list,Rect2(0,0,512,792),open_detail,counts)
 	gallery_scroll.blocked_by_overlay=overlay
-	if matches_list.is_empty(): label(entries,"没有符合条件的卡",106,247,320,80,23)
+	if matches_list.is_empty():
+		label(entries,"还没有开过卡包" if subset=="已收藏" and packs.counts().is_empty() else "没有符合条件的卡",106,247,320,80,23)
+		if not gallery_editing and subset=="已收藏" and packs.counts().is_empty(): button(entries,"去开包",154,338,200,54,pack_room,true)
 
 func total() -> int:
 	var n:=0
@@ -486,6 +532,8 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 func card_detail(card: Dictionary) -> void:
 	var body:=dialog(card.name,1054,524)
 	var prints: Array=versions[card.group]
+	if adventure_edit or (scene_name=="gallery" and subset=="已收藏"):
+		prints=prints.filter(func(c): return available_copies(c)>0 if adventure_edit else packs.counts().has(c.id))
 	var idx:=prints.find(card)
 	var view:=preload("res://FloatingCard.gd").new()
 	view.layer=make_face(card)
@@ -512,15 +560,20 @@ func card_detail(card: Dictionary) -> void:
 	indicator.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	label(body,str(card.rarity)+("　·　同插画英文版" if original else ""),25,860,480,40,17,TEAL)
 	var count:=int(working.get(card.id,0))
-	if detail_editable or detail_in_deck:
+	if adventure_edit:
+		label(body,"牌组 %d 张   ·   "%count+("基本能量自由添加" if card.sub=="基本能量" else "收藏 %d 张"%available_copies(card)),25,910,480,42,20)
+	elif detail_editable or detail_in_deck:
 		label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,910,480,42,20)
+	elif packs.counts().has(card.id):
+		label(body,"已收藏 %d 张"%int(packs.counts()[card.id]),25,910,480,42,20)
 	if detail_editable:
 		button(body,"−",26,971,75,58,change.bind(card,-1)).disabled=count==0
-		button(body,"＋",112,971,75,58,change.bind(card,1),true).disabled=total()>=60 or (card.sub!="基本能量" and name_count(card)>=4)
+		button(body,"＋",112,971,75,58,change.bind(card,1),true).disabled=total()>=60 or (adventure_edit and count>=available_copies(card)) or (card.sub!="基本能量" and name_count(card)>=4)
 	button(body,"完成",330,971,170,58,func(): detail_return.call())
 
 func change(card: Dictionary,delta: int) -> void:
 	var count:=int(working.get(card.id,0))+delta
+	if adventure_edit and count>available_copies(card): return
 	if count<0 or (delta>0 and (total()>=60 or (card.sub!="基本能量" and name_count(card)>=4))): return
 	if count==0: working.erase(card.id)
 	else: working[card.id]=count
@@ -528,6 +581,7 @@ func change(card: Dictionary,delta: int) -> void:
 	card_detail(card)
 
 func deck_panel() -> void:
+	adventure_edit=false
 	gallery_editing=false
 	deck_mode="library"
 	reset(overlay)
@@ -593,7 +647,10 @@ func deck_contents(edit: bool=false) -> void:
 	named.placeholder_text="牌组名称"
 	named.text=draft_name
 	place(overlay,named,20,116,412,55)
-	if edit:
+	if edit and adventure_edit:
+		named.hide()
+		label(overlay,editing,22,113,420,58,27,NAVY,true)
+	elif edit:
 		named.text_changed.connect(func(value): draft_name=value; dirty=true)
 	else:
 		named.hide()
@@ -611,7 +668,7 @@ func deck_contents(edit: bool=false) -> void:
 	if edit:
 		button(overlay,"添加卡牌",20,1094,500,65,func():
 			gallery_editing=true
-			term="";kind="全部类别";element="全部属性";subset="全部卡牌"
+			term="";kind="全部类别";element="全部属性";subset="可用卡牌" if adventure_edit else "全部卡牌"
 			gallery()
 		,true)
 	else:
@@ -624,8 +681,12 @@ func leave_deck() -> void:
 		if is_instance_valid(named): draft_name=named.text
 		var body:=dialog("保存牌组修改？",330)
 		button(body,"继续编辑",24,106,403,52,edit_deck)
-		button(body,"不保存",24,183,190,55,func(): dirty=false; deck_panel())
+		button(body,"不保存",24,183,190,55,func(): dirty=false; leave_saved_deck())
 		button(body,"保存",230,183,197,55,func(): save_list(false),true)
+	else: leave_saved_deck()
+
+func leave_saved_deck() -> void:
+	if adventure_edit: open_owned_gallery()
 	else: deck_panel()
 
 func deck_actions() -> void:
@@ -702,6 +763,13 @@ func deck_notice(message: String) -> void:
 	button(body,"返回牌组",24,132,403,56,func(): deck_contents(deck_mode=="edit"))
 
 func save_list(activate: bool) -> void:
+	if adventure_edit:
+		if not Store.write(ADVENTURE_DECK,{"cards":working}):
+			deck_notice("保存失败，请检查存储空间")
+			return
+		dirty=false
+		open_owned_gallery()
+		return
 	var key: String=(named.text if is_instance_valid(named) else draft_name).strip_edges()
 	draft_name=key
 	if key.is_empty() or key=="@starter":

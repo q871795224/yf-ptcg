@@ -62,7 +62,7 @@ python3 -m unittest discover -s tools/release/tests -p 'test_*.py'
 godot --headless --path game --script tools/release/tests/update_policy_check.gd
 ```
 
-`run_update_tests.py` 会复制隔离测试工程、启动本地 HTTP 服务并运行这些测试；可用 `--project game --godot <Godot可执行文件>` 指定工程和运行器，使用 `--headless-only` 跳过图形点击。底层 `update_fixture.py` 配合 `update_flow_check.gd` 与 `update_touch_check.gd` 验证下载、错误、取消和界面。测试通过子类替换传输地址；正式应用的更新地址固定为配置仓库的 HTTPS GitHub Releases。保存类测试必须使用名为 `yf-ptcg-update-test` 的隔离 Godot 用户目录。
+`run_update_tests.py` 会复制隔离测试工程、启动本地 HTTP 服务并运行这些测试；可用 `--project game --godot <Godot可执行文件>` 指定工程和运行器。默认无窗口运行，仍然模拟点击；单独运行时加 `--gui` 才开窗截图。底层 `update_fixture.py` 配合 `update_flow_check.gd` 与 `update_touch_check.gd` 验证下载、错误、取消和界面。测试通过子类替换传输地址；正式应用的更新地址固定为配置仓库的 HTTPS GitHub Releases。保存类测试必须使用名为 `yf-ptcg-update-test` 的隔离 Godot 用户目录。
 
 规则回归脚本位于 `tools/pocket/tests`。当前应覆盖卡池入口、22 套预组、原主题整局、旧存档及手机比例界面。导出时必须检查 Godot 日志中的解析和脚本错误，不能仅凭进程返回码判断成功。
 

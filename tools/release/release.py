@@ -17,7 +17,7 @@ def defaults(root=ROOT):
         godot=str(root/'.local/tools/godot-mac/Godot.app/Contents/MacOS/Godot'),sdk=str(root/'.local/tools/android-sdk'),
         jdk='/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home',template=str(root/'.local/tools/android-build/android_debug.apk'),
         keystore=str(root/'.local/work/pocket/mobile-apk/config/debug.keystore'),key_alias='androiddebugkey',certificate=CERT,
-        repository='q871795224/yf-ptcg',gui=True,tool_path=os.environ.get('PATH','/usr/bin:/bin'),legacy_save=str(root/'.local/work/pocket/a-theme/legacy.save'))
+        repository='q871795224/yf-ptcg',gui=False,tool_path=os.environ.get('PATH','/usr/bin:/bin'),legacy_save=str(root/'.local/work/pocket/a-theme/legacy.save'))
     path=root/'.local/release-config.json'
     if path.exists():cfg.update(json.loads(path.read_text()))
     return cfg
@@ -28,7 +28,7 @@ def doctor(cfg):
     return dict(ok=all(value for key,value in checks.items() if key!='launchctl'),checks=checks,config=str(Path(cfg['root'])/'.local/release-config.json'))
 
 def checked_run(args,log,cwd=None,env=None):
-    with Path(log).open('a') as stream:
+    with Path(log).open('w') as stream:
         result=subprocess.run(list(map(str,args)),cwd=cwd,env=env,stdout=stream,stderr=subprocess.STDOUT,timeout=3600)
     if result.returncode:raise RuntimeError(f'Command failed ({result.returncode}); see {log}')
     if Path(args[0]).name=='Godot' and re.search(r'(?:SCRIPT ERROR:|Parse Error:|\bERROR:)',Path(log).read_text()):raise RuntimeError(f'Godot reported an error; see {log}')
@@ -91,7 +91,7 @@ def test(job,state):
     tools=job/'inputs/tools/release'
     checked_run([sys.executable,'-m','unittest','discover','-s',tools/'tests','-p','test_*.py'],job/'tooling-tests.log')
     args=[sys.executable,tools/'tests/run_update_tests.py','--godot',cfg['godot'],'--project',exported,'--out',job/'updater-tests','--apk',job/'game.apk']
-    if not cfg['gui']:args.append('--headless-only')
+    if cfg['gui']:args.append('--gui')
     checked_run(args,job/'updater-tests.log')
     # Rules/save regression uses another directory, never the updater cache or player saves.
     binary=exported/'project.binary'
@@ -101,7 +101,7 @@ def test(job,state):
     checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'standard_a_theme_check.gd'],job/'rules.log')
     if Path(cfg['legacy_save']).is_file():checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'legacy_resume_check.gd','--','read',cfg['legacy_save']],job/'legacy-save.log')
     # Verify the shipped collection UI using its normal buttons and drag input.
-    for name in ['collection_touch_check','collection_card_check','a_shared_touch_check','a_advanced_touch_check']:
+    for name in ['collection_touch_check','collection_card_check','a_shared_touch_check','a_advanced_touch_check','pack_open_check']:
         args=[cfg['godot']]
         if not cfg['gui']:args.append('--headless')
         args+=['--path',exported,'--script',checks/(name+'.gd'),'--',job/'collection-screenshots']
@@ -240,7 +240,11 @@ def main():
         freeze_inputs(ROOT,job/'inputs');shutil.copyfile(args.notes_file,job/'release-notes.md')
         write(job/'state.json',dict(config=cfg,status='created',completed=[],created_at=time.time()))
         result=launch(job,args.foreground)
-    elif args.command=='_worker':worker(args.job.resolve());return
+    elif args.command=='_worker':
+        job=args.job.resolve()
+        # launchd may invoke this command again after an error. Only an explicit launch queues a run.
+        if json.loads((job/'state.json').read_text())['status']=='queued':worker(job)
+        return
     elif args.command=='resume':result=launch(args.job.resolve(),args.foreground)
     elif args.command=='cancel':
         job=args.job.resolve();state=json.loads((job/'state.json').read_text())

@@ -450,7 +450,7 @@ func draw_slot(side: int,slot: PokemonSlot,index: int,center: Vector2,width: flo
 	elif player_input():
 		var pick:=button(hud,"",rect,Callable(),true)
 		var inspect:=open_focus.bind(slot.get_card_data(),slot,false,false)
-		card_gesture(pick,inspect,select_slot.bind(slot) if side==0 else inspect)
+		card_gesture(pick,inspect,select_slot.bind(slot) if side==0 else open_focus.bind(slot.get_card_data(),slot,false,true))
 		board_buttons[slot]=pick
 
 func draw_hand(p: PlayerState) -> void:
@@ -676,12 +676,13 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 	var allowed: Array=[]
 	focus_actions.clear()
 	if moves:
+		var own: bool=slot.pokemon_stack.back().owner_index==0
 		record.attack_reasons=[]
 		var displayed: Array=[]
 		for i in cd.abilities.size():
 			displayed.append({"name":"特性 · "+str(cd.abilities[i].name),"text":cd.abilities[i].text,"cost":"","damage":""})
-			allowed.append(game.gsm.effect_processor.can_use_ability(slot,game.gsm.game_state,i))
-			record.attack_reasons.append(game.gsm.effect_processor.get_ability_unusable_reason(slot,game.gsm.game_state,i))
+			allowed.append(own and game.gsm.effect_processor.can_use_ability(slot,game.gsm.game_state,i))
+			record.attack_reasons.append(game.gsm.effect_processor.get_ability_unusable_reason(slot,game.gsm.game_state,i) if own else "对手的宝可梦")
 			focus_actions.append({"kind":"ability","index":i,"slot":slot})
 			var ability:=game.gsm.effect_processor.get_ability_effect(slot,i,game.gsm.game_state)
 			if ability!=null and ability.has_method("get_granted_attacks_for_target") and slot==game.gsm.game_state.players[0].active_pokemon:
@@ -689,10 +690,12 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 				focus_actions[focus_actions.size()-1].kind="granted_menu"
 				record.attack_reasons[record.attack_reasons.size()-1]="弃牌区没有可用的基础宝可梦招式"
 		for i in cd.attacks.size():
-			displayed.append(record.attacks[i])
+			var move: Dictionary=record.attacks[i].duplicate()
+			move.merge(game.gsm.rule_validator.attack_energy_display(slot,cd.attacks[i],game.gsm.effect_processor,game.gsm.game_state),true)
+			displayed.append(move)
 			var active:=slot==game.gsm.game_state.players[0].active_pokemon
 			allowed.append(active and game.gsm.can_use_attack(0,i))
-			record.attack_reasons.append(game.gsm.get_attack_unusable_reason(0,i) if active else "战斗场的宝可梦才能使用招式")
+			record.attack_reasons.append(game.gsm.get_attack_unusable_reason(0,i) if active else ("战斗场的宝可梦才能使用招式" if own else "对手的宝可梦"))
 			focus_actions.append({"kind":"attack","index":i,"slot":slot})
 		record.attacks=displayed
 	if hand_card: hand_buttons[hand_card].modulate.a=0.

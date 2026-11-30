@@ -87,7 +87,43 @@ func run() -> void:
 	await tap(board.board_buttons[victim])
 	check(board.game.interaction==null and victim.damage_counters==20,"field tap places Feather Arrow counters")
 	await snap("shared-05-feather-result")
+	await check_field_energy()
 	if not failed: print("A_SHARED_TOUCH_PASS checks=",checks)
 	board.queue_free()
 	await settle()
 	quit(1 if failed else 0)
+
+func check_field_energy() -> void:
+	fixture()
+	var state: GameState=board.game.gsm.game_state
+	var p:=state.players[0]
+	var foe:=state.players[1].active_pokemon
+	var basic:=p.active_pokemon.get_card_data()
+	var bench:=p.bench[0]
+	bench.get_top_card().card_data=basic
+	var double_energy:=add_card("CSM1DC_324")
+	p.hand.erase(double_energy)
+	bench.attached_energy.append(double_energy)
+	board.refresh()
+	await settle()
+	await tap(board.board_buttons[bench])
+	check(board.focus.secondary_row.move.energy_paid==PackedByteArray([0,1]),"bench double colorless pays only the neutral part of Fire Tail")
+	check(board.focus.unused_skill.disabled,"bench attack stays disabled while its payable energy is visible")
+	await snap("energy-bench")
+	board.focus.close_card()
+	var rainbow:=add_card("CSM1aC_151")
+	p.hand.erase(rainbow)
+	bench.attached_energy.append(rainbow)
+	board.refresh()
+	await settle()
+	await tap(board.board_buttons[bench])
+	check(board.focus.secondary_row.move.energy_paid==PackedByteArray([1,1]),"rainbow pays fire beside double colorless on bench")
+	board.focus.close_card()
+	await settle()
+	await tap(board.board_buttons[p.active_pokemon])
+	check(board.focus.secondary_row.move.energy_paid==PackedByteArray([0,0]),"active display uses its own attached cards")
+	board.focus.close_card()
+	await settle()
+	await tap(board.board_buttons[foe])
+	check(board.focus.secondary_row.move.energy_paid==PackedByteArray([0,0]) and board.focus.detail_attack.disabled,"opponent costs are visible read-only")
+	board.focus.close_card()

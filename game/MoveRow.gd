@@ -71,8 +71,12 @@ func _draw() -> void:
 		draw_string(heading,Vector2(6,43),"特性",HORIZONTAL_ALIGNMENT_CENTER,142,30,Color.WHITE)
 		draw_set_transform(Vector2.ZERO,0,Vector2.ONE*k)
 	else:
-		for symbol in str(move.cost):
-			if icons.has(symbol): draw_texture_rect(icons[symbol],Rect2(x,11,38,38),false)
+		var cost:=str(move.cost)
+		var paid: PackedByteArray=move.get("energy_paid",PackedByteArray())
+		for i in cost.length():
+			var symbol:=cost.substr(i,1)
+			var tint:=Color.WHITE if paid.is_empty() or paid[i]!=0 else Color(.30,.32,.35,.65)
+			if icons.has(symbol): draw_texture_rect(icons[symbol],Rect2(x,11,38,38),false,tint)
 			else: lettering(body_font,Vector2(x,48),symbol,28,INK)
 			x += 39
 	var damage := str(move.get("damage",""))
