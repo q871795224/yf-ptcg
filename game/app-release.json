@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version_name": "0.19.5",
-  "version_code": 28,
+  "version_name": "0.19.6",
+  "version_code": 29,
   "package_name": "org.yfptcg.amidgame",
   "github_repository": "q871795224/yf-ptcg"
 }

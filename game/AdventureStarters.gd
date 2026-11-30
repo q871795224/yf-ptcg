@@ -51,3 +51,35 @@ static func deck(front: int,back: int) -> Dictionary:
 	var cards: Dictionary=FRONTS[front].duplicate()
 	for id: String in BACKS[back]: cards[id]=int(cards.get(id,0))+int(BACKS[back][id])
 	return cards
+
+# Add copies of the rival's original GX, its evolution line and search cards.
+const RIVAL_SUPPORT := {
+	"1287":["1093","1336"], "1112":["1109","1110","1340"],
+	"1133":["1130","1131","1340"], "1164":["1161","1162","1340"],
+	"1166":["1165","1336"], "1208":["1411","1367"], "1205":["1204","1336"],
+	"1230":["1229","1411"], "1212":["1209","1210","1340"],
+	"1307":["1306","1411"], "1266":["1411","1334"]
+}
+const GYM_LEAD := "1230"
+# Rockruff and Lycanroc GX, backed by Solrock and Gliscor.
+const GYM_DECK := {
+	"1229":4, "1230":3, "1221":3, "1214":3, "1215":2, "1224":2,
+	"6":13, "1411":3, "1334":4, "1336":3, "1344":3, "1356":2,
+	"1351":1, "1324":2, "1400":4, "1382":3, "1367":3, "1368":2
+}
+
+static func rival_rematch(front: int, back: int) -> Dictionary:
+	var cards:=deck(front,back)
+	var lead: String=LEADS[front]
+	var support: Array=[lead]+RIVAL_SUPPORT[lead]
+	# The back half always supplies ten basic energies, including in mixed decks.
+	var energy: String=""
+	for id: String in BACKS[back]:
+		if int(id) in range(1,10):
+			energy=id
+			break
+	for id: String in support:
+		if int(cards.get(id,0))<4:
+			cards[id]=int(cards.get(id,0))+1
+			cards[energy]-=1
+	return cards

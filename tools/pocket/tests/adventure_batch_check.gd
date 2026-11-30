@@ -93,6 +93,80 @@ func adventure() -> void:
 	await tap(find(lobby.page,"训练家冒险"))
 	check(find(lobby.page,"巢穴球").disabled and old_battle==Store.read(Store.BATTLE),"shop saved independently from free battle")
 
+	await finish_chapter(old_battle)
+
+func end_route_battle(winner: int) -> void:
+	lobby.board.game.gsm.game_state.winner_index=winner
+	lobby.board.game.gsm.game_state.phase=GameState.GamePhase.GAME_OVER
+	lobby.board.game.checkpoint()
+	lobby.leave()
+	await settle()
+
+func finish_chapter(free_battle: Dictionary) -> void:
+	var first_three: Array=lobby.packs.state.adventure.enemies.duplicate(true)
+	var old_deck: Dictionary=lobby.packs.state.adventure.deck.duplicate()
+	var wallet: int=lobby.packs.state.adventure.coins
+	var collection: Dictionary=lobby.packs.counts().duplicate()
+	await tap(find(lobby.page,"前往第 5 关"))
+	var route: Dictionary=lobby.packs.state.adventure
+	check(route.step==5 and route.enemies.size()==5 and route.enemies.slice(0,3)==first_three,"extend the three saved opponents once")
+	check(route.deck==old_deck and route.coins==wallet and lobby.packs.counts()==collection and "1334" in route.sold,"retain old deck, inventory, coins and shop purchase")
+	var enemies: Array=route.enemies.duplicate(true)
+	var lead_pair: Array=enemies[0]
+	var first_enemy: Dictionary=Starters.deck(lead_pair[0],lead_pair[1])
+	var rival_lead: String=Starters.LEADS[lead_pair[0]]
+	for i in 20:
+		var upgraded:=Starters.rival_rematch(i,Starters.PARTNERS[i])
+		var base:=Starters.deck(i,Starters.PARTNERS[i])
+		check(lobby.deck_ready(upgraded) and upgraded[Starters.LEADS[i]]>base[Starters.LEADS[i]],"all rival lineups reinforce the original GX legally")
+	for step in [5,6,7]:
+		await tap(find(lobby.page,"开始挑战"))
+		var enemy: Dictionary=lobby.board.game.opponent_deck
+		if step==7:
+			check(enemy[lobby.by_id[rival_lead].uid]>first_enemy[rival_lead],"second rival fields more of the same GX")
+		else:
+			var pair: Array=enemies[step-2]
+			check(enemy==lobby.counts_by_uid(Starters.deck(pair[0],pair[1])),"trainer uses persisted half-deck pair")
+		await end_route_battle(0)
+		await tap(find(lobby.page,"领取 3 枚代币"))
+		check(lobby.packs.state.adventure.step==step+1,"advance after victory")
+	check(lobby.deck_ready(Starters.GYM_DECK),"legal gym list")
+	var shop_price: int=lobby.packs.state.adventure.coins
+	var before_item:=int(lobby.packs.counts().get("1351",0))
+	await tap(find(lobby.page,"救援担架"))
+	await tap(find(lobby.page,"调整冒险牌组"))
+	await tap(find(lobby.overlay,"保存"))
+	check(find(lobby.page,"救援担架").disabled and lobby.packs.state.adventure.coins==shop_price-2 and lobby.packs.counts()["1351"]==before_item+1,"summit shop saves stock, coins and grants while editing")
+	await tap(find(lobby.page,"前往岩峰道馆"))
+	await tap(find(lobby.page,"开始挑战"))
+	var gym: Dictionary=lobby.board.game.opponent_deck.duplicate()
+	check(gym==lobby.counts_by_uid(Starters.GYM_DECK) and gym.has(lobby.by_id[Starters.GYM_LEAD].uid),"gym matches the scout report")
+	var seed_value: int=lobby.board.game.battle_seed
+	lobby.leave()
+	await tap(find(lobby.page,"继续挑战"))
+	check(lobby.board.game.battle_seed==seed_value,"gym can resume in progress")
+	await end_route_battle(1)
+	check(lobby.packs.state.adventure.step==9 and not lobby.packs.state.adventure.has("badges") and lobby.packs.state.adventure.coins==shop_price-2,"defeat leaves the gym available without a payout")
+	await tap(find(lobby.page,"调整冒险牌组"))
+	await tap(find(lobby.overlay,"保存"))
+	await tap(find(lobby.page,"开始挑战"))
+	check(lobby.board.game.opponent_deck==gym,"retry the same leader after editing")
+	var stale: Dictionary=Store.read(Adventure.BATTLE)
+	stale.winner=0
+	await end_route_battle(0)
+	var completed: Dictionary=lobby.packs.state.adventure.duplicate(true)
+	check(completed.step==10 and completed.badges==["岩峰徽章"] and completed.coins==shop_price,"first badge and payout persist together")
+	check(Store.write(Adventure.BATTLE,stale),"simulate stale terminal checkpoint after an interrupted cleanup")
+	await tap(find(lobby.page,"返回首页"))
+	lobby.queue_free()
+	await settle()
+	await enter()
+	lobby.home()
+	await tap(find(lobby.page,"训练家冒险"))
+	check(lobby.packs.state.adventure==completed and lobby.packs.state.adventure.enemies==enemies,"relaunch preserves the first badge without repeating rewards")
+	check(Store.read(Store.BATTLE)==free_battle,"chapter never changes free battle")
+	DirAccess.remove_absolute(Adventure.BATTLE)
+
 func run() -> void:
 	if not OS.get_user_data_dir().contains("yf-ptcg-a-theme-test"): quit(1); return
 	create_timer(75).timeout.connect(func(): push_error("ADVENTURE_BATCH_TIMEOUT"); quit(1))
