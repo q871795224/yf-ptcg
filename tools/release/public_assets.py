@@ -6,6 +6,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 
+def trainer_source(name):
+    kanto = {'blue.png': 'rival_early', 'brock.png': 'leader_brock'}
+    if name in kanto:
+        return 'https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/trainers/front_pics/' + kanto[name] + '_front_pic.png'
+    return 'https://play.pokemonshowdown.com/sprites/trainers/' + name
+
+
 def generate_reserve_fire(assets: Path):
     assets.mkdir(parents=True, exist_ok=True)
     # Each frame is drawn from geometry. Black is transparent under additive blending.
@@ -64,7 +71,7 @@ def write_provenance(project: Path, authored: dict, gallery: list, art_index: di
             'provenance_correction':{'confirmed_by':'Project maintainer','date':'2026-11-30',
                 'statement':'Original coin, energy motifs, fire, element patterns and standalone illustrations were supplied by the project art team. Prior Pocket extraction attribution was incorrect; legacy filenames and index keys are retained for compatibility.'},
             'booster_fronts':booster_fronts(project/'assets'),
-            'trainer_sprites':{f'trainers/{p.name}':{'source':f'https://play.pokemonshowdown.com/sprites/trainers/{p.name}',
+            'trainer_sprites':{f'trainers/{p.name}':{'source':trainer_source(p.name),
                 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted((project/'assets/trainers').glob('*.png'))},
             'visual_baseline':'0.16', 'authored_assets':authored, 'generated_assets':{},
             'reserve_effects':{'yf_fire_v1':{'file':'assets/reserve/yf-fire-v1.png','enabled':False,

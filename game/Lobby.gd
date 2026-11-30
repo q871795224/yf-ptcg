@@ -206,7 +206,7 @@ func edit_route_deck() -> void:
 	route_edit=true
 	adventure_edit=true
 	working=packs.state.adventure.deck.duplicate()
-	editing="冒险出战牌组"
+	editing="冒险出战牌组 %d"%int(packs.state.adventure.get("slot",1))
 	draft_name=editing
 	dirty=false
 	deck_scroll=0
@@ -270,7 +270,7 @@ func launch(saved: Dictionary,persist: bool,save_path:=Store.BATTLE) -> void:
 	board.save_path=save_path
 	if save_path==Adventure.BATTLE:
 		var run: Dictionary=packs.state.adventure
-		board.battle_names=[run.player_name,Adventure.NAMES[int(run.step)-1]]
+		board.battle_names=[run.player_name,Adventure.trainer_name(run)]
 	board.local_game=persist
 	board.resume_data=saved
 	if library.lists.has(library.active): board.chosen_deck=counts_by_uid(library.lists[library.active])
@@ -410,7 +410,7 @@ func gallery() -> void:
 	place(page,entries,14,373,512,792)
 	filter_cards()
 
-func card_grid(parent: Control, values: Array, area: Rect2, pick: Callable, counts: Dictionary={}) -> ScrollContainer:
+func card_grid(parent: Control, values: Array, area: Rect2, pick: Callable, counts: Dictionary={}, caption:=Callable()) -> ScrollContainer:
 	var scroll:=CollectionScroll.new()
 	place(parent,scroll,area.position.x,area.position.y,area.size.x,area.size.y)
 	var content:=CollectionGrid.new()
@@ -428,13 +428,14 @@ func card_grid(parent: Control, values: Array, area: Rect2, pick: Callable, coun
 		item.pressed.connect(pick.bind(c))
 		item.ready.connect(thumbnail.bind(item,c))
 		var count:=int(counts.get(c.id,0))
-		if count>0:
+		var badge_text:=str(caption.call(c)) if caption.is_valid() else ("×%d"%count if count>0 else "")
+		if not badge_text.is_empty():
 			var badge:=Panel.new()
 			badge.mouse_filter=MOUSE_FILTER_IGNORE
-			badge.z_index=2
 			badge.add_theme_stylebox_override("panel",skin(Color("#3e638f"),11))
-			place(item,badge,108,178,52,32)
-			label(badge,"×%d"%count,4,0,45,31,18,Color.WHITE,true).mouse_filter=MOUSE_FILTER_IGNORE
+			var w:=80 if caption.is_valid() else 52
+			place(item,badge,160-w,178,w,32)
+			label(badge,badge_text,4,0,w-7,31,18,Color.WHITE,true).mouse_filter=MOUSE_FILTER_IGNORE
 		return item
 	)
 	return scroll
@@ -474,7 +475,8 @@ func thumbnail(item: Button,card: Dictionary,rect:=Rect2(4,3,156,211)) -> void:
 	viewport.add_child(face)
 	face.size=face.FACE
 	face.bind(template_data(card,true),theme.default_font)
-	picture(item,viewport.get_texture(),rect.position.x,rect.position.y,rect.size.x,rect.size.y)
+	var image:=picture(item,viewport.get_texture(),rect.position.x,rect.position.y,rect.size.x,rect.size.y)
+	item.move_child(image,0)
 
 func filter_cards() -> void:
 	reset(entries)

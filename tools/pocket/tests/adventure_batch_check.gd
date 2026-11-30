@@ -2,6 +2,8 @@ extends "pack_open_check.gd"
 
 const Adventure=preload("res://AdventureRoom.gd")
 const Starters=preload("res://AdventureStarters.gd")
+const CardGrid=preload("res://CollectionGrid.gd")
+const Face=preload("res://LayeredFace.gd")
 
 func batch() -> void:
 	var slider: HSlider=room.stage.get_node("PackFormat")
@@ -102,6 +104,7 @@ func adventure() -> void:
 		await tap(find(lobby.page,"开始挑战"))
 		var seed_value: int=lobby.board.game.battle_seed
 		check(lobby.board.battle_names[0]=="阿星","saved player name reaches battle")
+		if step==1: check(lobby.board.battle_names[1]=="青绿","rival name in battle")
 		check(lobby.board.game.save_path==Adventure.BATTLE and lobby.board.game.restored,"battle launched with adventure decks")
 		lobby.leave()
 		await tap(find(lobby.page,"继续挑战"))
@@ -141,17 +144,52 @@ func adventure() -> void:
 			var before:=int(lobby.packs.counts(true).get("1334",0))
 			await tap(find(lobby.page,"领取 巢穴球"))
 			check(lobby.packs.counts(true)["1334"]==before+1 and lobby.packs.counts()==personal.counts,"card prize credited only once to current adventure")
-		else: await tap(find(lobby.page,"领取 3 枚代币"))
+		else: await tap(find(lobby.page,"领取 3 枚金币"))
+	await shop_and_slots()
 	var coins: int=lobby.packs.state.adventure.coins
 	var copies:=int(lobby.packs.counts(true).get("1334",0))
-	await tap(find(lobby.page,"巢穴球"))
+	await buy_print("1334")
 	check(lobby.packs.state.adventure.coins==coins-2 and lobby.packs.counts(true)["1334"]==copies+1,"shop charges and grants together")
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	await tap(find(lobby.page,"继续冒险"))
-	check(find(lobby.page,"巢穴球").disabled and old_battle==Store.read(Store.BATTLE),"shop saved independently from free battle")
+	await check_sold("1334")
+	check(old_battle==Store.read(Store.BATTLE),"shop saved independently from free battle")
 
 	await finish_chapter(old_battle)
+
+func shop_and_slots() -> void:
+	var before: Dictionary=lobby.packs.state.adventure.duplicate(true)
+	var personal: Dictionary=lobby.packs.counts().duplicate()
+	var energy: String=before.deck.keys().filter(func(id): return lobby.by_id[id].sub=="基本能量")[0]
+	var room_ui: Control=lobby.page.get_child(0)
+	var previous:=int(before.counts[energy])
+	var alternate: String="1" if energy!="1" else "2"
+	await tap(find(lobby.page,"能量"))
+	await buy_print(alternate)
+	await tap(find(lobby.page,"切换牌组"))
+	await tap(find(lobby.overlay,"牌组 2"))
+	check(lobby.packs.state.adventure.slot==2 and lobby.packs.state.adventure.deck==before.deck and lobby.packs.counts(true).get(alternate)==before.counts.get(alternate,0)+1,"copy a playable deck without adding inventory")
+	await tap(find(lobby.page,"调整冒险牌组"))
+	# Slot 1 must still reserve the original maximum.
+	lobby.working[energy]-=1
+	lobby.working[alternate]=int(lobby.working.get(alternate,0))+1
+	await tap(find(lobby.overlay,"保存"))
+	room_ui=lobby.page.get_child(0)
+	check(room_ui.meltable(energy)==previous-before.deck[energy],"inactive first deck protects its energy")
+	await tap(find(lobby.page,"能量"))
+	await buy_print(energy)
+	check(lobby.packs.state.adventure.coins==before.coins-2 and lobby.packs.counts(true)[energy]==previous+1,"energy purchase at one gold")
+	await tap(find(lobby.page,"熔卡"))
+	await tap(card_tile(lobby.page,energy))
+	await tap(find(lobby.overlay,"熔掉 1 张"))
+	check(lobby.packs.counts(true)[energy]==previous and room_ui.meltable(energy)==previous-before.deck[energy] and lobby.packs.counts()==personal,"sell exactly one surplus copy without touching personal cards")
+	if previous==before.deck[energy]: room_ui.trade(lobby.by_id[energy])
+	check(lobby.packs.counts(true)[energy]==previous,"repeated melt cannot destroy reserved cards")
+	await tap(find(lobby.page,"切换牌组"))
+	await tap(find(lobby.overlay,"牌组 1"))
+	check(lobby.packs.state.adventure.deck==before.deck and lobby.packs.state.adventure.other_decks["2"][energy]==before.deck[energy]-1,"switch restores each independently edited list")
+	await tap(find(lobby.page,"精选"))
 
 func end_route_battle(winner: int) -> void:
 	lobby.board.game.gsm.game_state.winner_index=winner
@@ -163,12 +201,35 @@ func end_route_battle(winner: int) -> void:
 func check_print(parent: Control,card: Dictionary) -> void:
 	var matched:=false
 	for child in parent.find_children("*","Control",true,false):
-		if child.get_script()!=preload("res://LayeredFace.gd"): continue
+		if not child is Face: continue
 		if child.card.get("uid")!=card.uid: continue
 		matched=true
-		check(child.art_plate.texture==load(card.full_print),"adventure uses the complete printed GX face")
+		if card.has("full_print"): check(child.art_plate.texture==load(card.full_print),"adventure uses the complete printed GX face")
 		check(is_equal_approx(child.scale.x,child.scale.y),"GX card keeps uniform scale")
 	check(matched,"expected GX visible")
+
+func card_tile(parent: Control,id: String) -> Button:
+	for scroll: ScrollContainer in parent.find_children("*","ScrollContainer",true,false):
+		var grid=scroll.get_child(0)
+		if not grid is CardGrid: continue
+		for i in grid.records.size():
+			if grid.records[i].id!=id: continue
+			scroll.scroll_vertical=floori(i/3.0)*grid.ROW_HEIGHT
+			grid.refresh()
+			break
+	for button: Button in parent.find_children("*","Button",true,false):
+		if button.get_meta("card_id","")==id: return button
+	check(false,"expected visible card "+id)
+	return null
+
+func buy_print(id: String) -> void:
+	await tap(card_tile(lobby.page,id))
+	await tap(find(lobby.overlay,"购买 1 张"))
+
+func check_sold(id: String) -> void:
+	await tap(card_tile(lobby.page,id))
+	check(find(lobby.overlay,"已售罄").disabled,"featured stock unavailable after purchase")
+	await tap(find(lobby.overlay,"返回"))
 
 func finish_chapter(free_battle: Dictionary) -> void:
 	var first_three: Array=lobby.packs.state.adventure.enemies.duplicate(true)
@@ -196,19 +257,36 @@ func finish_chapter(free_battle: Dictionary) -> void:
 			var pair: Array=enemies[step-2]
 			check(enemy==lobby.counts_by_uid(Starters.deck(pair[0],pair[1])),"trainer uses persisted half-deck pair")
 		await end_route_battle(0)
-		await tap(find(lobby.page,"领取 3 枚代币"))
+		await tap(find(lobby.page,"领取 3 枚金币"))
 		check(lobby.packs.state.adventure.step==step+1,"advance after victory")
 	check(lobby.deck_ready(Starters.GYM_DECK),"legal gym list")
 	check_print(lobby.page,lobby.by_id[Starters.GYM_LEAD])
+	await tap(find(lobby.page,"高稀"))
+	var shop: Control=lobby.page.get_child(0)
+	var gold_ball: Dictionary=lobby.by_id["964"]
+	var wallet_before: int=shop.run.coins
+	var gold_before:=int(shop.run.counts.get("964",0))
+	check(shop.price(gold_ball)==14 and shop.on_shelf(gold_ball) and wallet_before>=14,"summit sells affordable UR at fourteen gold")
+	var scroll: ScrollContainer=shop.find_children("*","ScrollContainer",true,false)[0]
+	scroll.scroll_vertical=999999
+	await settle()
+	await buy_print("964")
+	check(shop.run.coins==wallet_before-14 and shop.run.counts["964"]==gold_before+1,"gold printing enters the adventure pool at listed price")
+	if shop.run.coins<14:
+		shop.trade(gold_ball)
+		check(shop.run.counts["964"]==gold_before+1,"insufficient balance cannot grant a card")
+	await tap(find(lobby.page,"精选"))
 	var shop_price: int=lobby.packs.state.adventure.coins
 	var before_item:=int(lobby.packs.counts(true).get("1351",0))
-	await tap(find(lobby.page,"救援担架"))
+	await buy_print("1351")
 	await tap(find(lobby.page,"调整冒险牌组"))
 	await tap(find(lobby.overlay,"保存"))
-	check(find(lobby.page,"救援担架").disabled and lobby.packs.state.adventure.coins==shop_price-2 and lobby.packs.counts(true)["1351"]==before_item+1,"summit shop saves stock, coins and grants while editing")
-	await tap(find(lobby.page,"前往岩峰道馆"))
+	await check_sold("1351")
+	check(lobby.packs.state.adventure.coins==shop_price-2 and lobby.packs.counts(true)["1351"]==before_item+1,"summit shop saves stock, coins and grants while editing")
+	await tap(find(lobby.page,"前往尼比道馆"))
 	await tap(find(lobby.page,"开始挑战"))
 	var gym: Dictionary=lobby.board.game.opponent_deck.duplicate()
+	check(lobby.board.battle_names[1]=="小刚","Brock named in battle log")
 	check(gym==lobby.counts_by_uid(Starters.GYM_DECK) and gym.has(lobby.by_id[Starters.GYM_LEAD].uid),"gym matches the scout report")
 	var seed_value: int=lobby.board.game.battle_seed
 	lobby.leave()
@@ -224,8 +302,24 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	stale.winner=0
 	await end_route_battle(0)
 	check_print(lobby.page,lobby.by_id[Starters.GYM_LEAD])
+	var personal: Dictionary=lobby.packs.counts().duplicate()
+	var prior:=int(lobby.packs.counts(true).get("477",0))
+	var deck_before: Dictionary=lobby.packs.state.adventure.deck.duplicate()
+	await tap(find(lobby.page,"选择馆主赠卡"))
+	await tap(card_tile(lobby.overlay,"477"))
+	await tap(find(lobby.overlay,"返回选择"))
+	await tap(find(lobby.overlay,"返回"))
+	lobby.home()
+	await tap(find(lobby.page,"训练家冒险"))
+	await tap(find(lobby.page,"继续冒险"))
+	await tap(find(lobby.page,"选择馆主赠卡"))
+	await tap(card_tile(lobby.overlay,"477"))
+	await tap(find(lobby.overlay,"领取这张"))
+	var chapter: Control=lobby.page.get_child(0)
+	chapter.take_gift("477")
+	check(lobby.packs.state.adventure.gym_gift=="477" and lobby.packs.counts(true)["477"]==prior+1 and lobby.packs.counts()==personal and lobby.packs.state.adventure.deck==deck_before,"one selected gym printing enters only this adventure; the active deck remains legal")
 	var completed: Dictionary=lobby.packs.state.adventure.duplicate(true)
-	check(completed.step==10 and completed.badges==["岩峰徽章"] and completed.coins==shop_price,"first badge and payout persist together")
+	check(completed.step==10 and completed.badges==["灰色徽章"] and completed.coins==shop_price,"first badge and payout persist together")
 	check(Store.write(Adventure.BATTLE,stale),"simulate stale terminal checkpoint after an interrupted cleanup")
 	await tap(find(lobby.page,"返回首页"))
 	lobby.queue_free()
@@ -235,6 +329,20 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	await tap(find(lobby.page,"训练家冒险"))
 	check(lobby.packs.state.adventure==completed and lobby.packs.state.adventure.enemies==enemies,"relaunch preserves the first badge without repeating rewards")
 	check(Store.read(Store.BATTLE)==free_battle,"chapter never changes free battle")
+	var compatible: Dictionary=lobby.packs.state.duplicate(true)
+	compatible.adventure.erase("gym_gift")
+	compatible.adventure.erase("gym_leader")
+	compatible.adventure.badges=["岩峰徽章"]
+	check(lobby.packs.commit(compatible),"legacy completed chapter")
+	lobby.adventure_room()
+	var old_room: Control=lobby.page.get_child(0)
+	check(old_room.gym_deck()==Starters.ROARK_DECK and not old_room.gym_deck().has(Starters.GYM_LEAD),"old badge offers the actual former leader lineup")
+	old_room.take_gift(Starters.GYM_LEAD)
+	check(not old_room.run.has("gym_gift"),"old gift rejects a card outside its actual deck")
+	old_room.take_gift(Starters.ROARK_LEAD)
+	check(old_room.run.gym_gift==Starters.ROARK_LEAD,"old champion can claim their own leader's gift")
+	compatible.adventure=completed
+	check(lobby.packs.commit(compatible),"restore completed Brock chapter")
 	await restart_checks(completed,free_battle)
 
 func restart_checks(completed: Dictionary,free_battle: Dictionary) -> void:

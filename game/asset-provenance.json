@@ -2786,6 +2786,14 @@
     "trainers/ruinmaniac.png": {
       "source": "https://play.pokemonshowdown.com/sprites/trainers/ruinmaniac.png",
       "sha256": "777dd15226c88aeff1c7ba565188c9b90bc46d3785777f0b2f423a0347ebcb1c"
+    },
+    "trainers/blue.png": {
+      "source": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/trainers/front_pics/rival_early_front_pic.png",
+      "sha256": "d69fdf915335a1396a56cca9f5cb00aed481c1ecd4365a4f9959905d43132bbc"
+    },
+    "trainers/brock.png": {
+      "source": "https://raw.githubusercontent.com/pret/pokefirered/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/trainers/front_pics/leader_brock_front_pic.png",
+      "sha256": "7f0c8d90d6583a1daea553160a12483cb78459c9ecb7f74eb3ba85e230404734"
     }
   }
 }

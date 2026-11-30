@@ -38,3 +38,7 @@
 ## 0.19.8 简中整卡与模板
 
 本版移除 0.19.7 的去字修补底板。143 条全图印刷使用完整简中卡，补齐了 29 张训练家和 3 张特殊能量的原版。28 张较大简中图经宝可梦中国商品页逐张核对，其他随包简中整卡来自 Cryst’s Cards Database。普通卡模板沿用独立插画或真实插画窗。印刷计数、尺寸和来源见[首发 A 池图源盘点](research/a-pool-artwork.md)。
+
+## 0.19.10 关都训练家
+
+小刚与青绿使用《火红／叶绿》的训练家正面像素图，取自 pret/pokefirered 的固定版本。发行资源清单记录两张图片的地址和文件摘要。[小刚](https://github.com/pret/pokefirered/blob/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/trainers/front_pics/leader_brock_front_pic.png) · [青绿](https://github.com/pret/pokefirered/blob/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/trainers/front_pics/rival_early_front_pic.png)

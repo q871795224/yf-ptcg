@@ -60,9 +60,16 @@ const RIVAL_SUPPORT := {
 	"1230":["1229","1411"], "1212":["1209","1210","1340"],
 	"1307":["1306","1411"], "1266":["1411","1334"]
 }
-const GYM_LEAD := "1230"
-# Rockruff and Lycanroc GX, backed by Solrock and Gliscor.
+# Brock uses the matching A-pool Geodude line, its Alolan lightning printing.
+const GYM_LEAD := "479"
 const GYM_DECK := {
+	"477":4, "478":3, "479":2, "1165":3, "1166":2, "1171":2,
+	"4":14, "1411":2, "1334":4, "1336":3, "1340":3, "1344":2,
+	"1351":1, "1317":2, "1400":4, "1382":4, "1367":3, "1391":2
+}
+const ROARK_LEAD := "1230"
+# Retain the exact roster for prior victories and battles in progress.
+const ROARK_DECK := {
 	"1229":4, "1230":3, "1221":3, "1214":3, "1215":2, "1224":2,
 	"6":13, "1411":3, "1334":4, "1336":3, "1344":3, "1356":2,
 	"1351":1, "1324":2, "1400":4, "1382":3, "1367":3, "1368":2
