@@ -1,0 +1,4 @@
+interface:
+  display_name: "yf-ptcg 发布"
+  short_description: "通过项目 CLI 在后台构建、测试和发布 APK，查询状态并从检查点恢复失败任务"
+  default_prompt: "使用 $yf-ptcg-release 准备本次 Android 版本并启动后台发布任务。"

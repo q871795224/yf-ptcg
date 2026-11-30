@@ -577,11 +577,16 @@ func show_update() -> void:
 	action.disabled=updater.busy()
 	button(body,"取消下载" if updater.busy() else "关闭",26,565,188,57,close_update)
 	label(body,"安装由 Android 系统确认，原有存档会保留。",26,642,402,44,15,TEAL)
+	if updater.cached_download_size()>0 and not updater.busy():
+		update_progress.size.x=250
+		button(body,"清理安装包",292,264,132,38,updater.clear_download)
 	update_download_progress()
 
 func update_download_progress() -> void:
 	if not is_instance_valid(update_progress): return
-	if updater.state!="downloading": update_progress.text=""; return
+	if updater.state!="downloading":
+		update_progress.text="安装包缓存  %.1f MB" % (updater.cached_download_size()/1048576.) if updater.cached_download_size()>0 else ""
+		return
 	var progress:=updater.progress()
 	var total:=int(progress.total)
 	var downloaded:=int(progress.downloaded)

@@ -1,6 +1,7 @@
 extends Node
 signal changed
 const Policy=preload("res://UpdatePolicy.gd")
+const Metadata=preload("res://ApkMetadata.gd")
 const Installer=preload("res://AndroidInstaller.gd")
 const PART:="user://updates/update.part"
 const APK:="user://updates/update.apk"
@@ -19,6 +20,8 @@ func _ready() -> void:
 	if config.is_empty():
 		var value: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://app-release.json"))
 		if value is Dictionary: config=value
+	remove_partial()
+	cleanup_installed_download()
 
 func busy() -> bool: return state in ["checking","downloading","verifying"]
 func status(next: String,text: String) -> void:
@@ -94,7 +97,31 @@ func install_update() -> void:
 	if busy() or state not in ["ready","permission","installing"]: return
 	if not file_matches(APK): status("error","安装包校验失败，请重新下载"); return
 	var outcome: Dictionary=installer.request_install(APK,str(config.package_name),int(info.version_code))
+	if outcome.get("discard_download",false):
+		if FileAccess.file_exists(APK): DirAccess.remove_absolute(APK)
+	elif outcome.state=="error":
+		# The verified download survives transient permission / installer failures.
+		outcome.state="ready"
 	status(str(outcome.state),str(outcome.message))
+
+func cached_download_size() -> int:
+	if not FileAccess.file_exists(APK): return 0
+	var file:=FileAccess.open(APK,FileAccess.READ)
+	if file==null: return 0
+	var size:=file.get_length();file.close();return size
+
+func cleanup_installed_download() -> void:
+	if not FileAccess.file_exists(APK): return
+	var metadata:=Metadata.read_apk(APK)
+	if metadata.get("ok",false) and metadata.package_name==config.get("package_name","") and metadata.version_code<=int(config.get("version_code",0)):
+		DirAccess.remove_absolute(APK)
+
+func clear_download() -> void:
+	cancel()
+	if FileAccess.file_exists(APK) and DirAccess.remove_absolute(APK)!=OK:
+		status("error","无法清理安装包，请稍后重试");return
+	var next:="idle" if info.is_empty() else ("current" if int(info.version_code)<=int(config.get("version_code",0)) else "available")
+	status(next,"已清理下载的安装包，牌组和对战存档已保留。")
 
 func progress() -> Dictionary:
 	return {"downloaded":request_node.get_downloaded_bytes() if is_instance_valid(request_node) and state=="downloading" else 0,"total":int(info.get("size",0))}

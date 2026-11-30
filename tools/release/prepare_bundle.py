@@ -89,9 +89,11 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
 '''.format(**config)
     (game/'export_presets.cfg').write_text(portable)
     tool_dest=source_repo/'tools/release';tool_dest.mkdir(parents=True,exist_ok=True)
-    for name in ['prepare_bundle.py','fetch_assets.py','public_assets.py','finalize_apk.py','verify_android_release.py']:
+    for name in ['release.py','prepare_bundle.py','fetch_assets.py','public_assets.py','finalize_apk.py','verify_android_release.py']:
         shutil.copyfile(ROOT/'tools/release'/name,tool_dest/name)
     shutil.copytree(ROOT/'tools/release/tests',tool_dest/'tests',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+    skill=ROOT/'.agents/skills/yf-ptcg-release'
+    if skill.exists():shutil.copytree(skill,source_repo/'.agents/skills/yf-ptcg-release',dirs_exist_ok=True)
     tests=source_repo/'tools/pocket/tests';tests.mkdir(parents=True,exist_ok=True)
     for p in (ROOT/'tools/pocket/tests').glob('*.gd'):shutil.copyfile(p,tests/p.name)
     docs=source_repo/'docs';docs.mkdir(exist_ok=True)
@@ -131,6 +133,7 @@ This is an unofficial, noncommercial fan project.
 - 素材通过同版本 Release 资源包获取，来源与校验值保存在 game/asset-provenance.json。Apache 代码许可不覆盖第三方宝可梦图像。
 - 保留既有规则、AI 和本地存档，修复与发布适配避免顺带改动样式。
 - 发版递增版本码，沿用包名及签名，检查最终 APK、存档恢复和首页更新流程；真机未测须明确写出。
+- 发布、查询和恢复任务优先使用 `.agents/skills/yf-ptcg-release/SKILL.md` 与 `python3 tools/release/release.py`；后台任务无需持续轮询。
 - 密钥、存档、Godot 缓存和临时产物不进入源码提交。
 ''')
     (source_repo/'.gitignore').write_text('''game/.godot/

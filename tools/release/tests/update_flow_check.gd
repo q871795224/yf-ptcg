@@ -7,6 +7,10 @@ class FixtureUpdater extends Updater:
 	func latest_url() -> String: return endpoint+"/"+mode+"/update.json"
 	func transport_url(url: String) -> String:
 		return url if url.begins_with(endpoint) else endpoint+"/"+mode+"/"+url.get_file()
+class ErrorInstaller extends RefCounted:
+	var discard:=false
+	func request_install(_path: String,_package_name: String,_version_code: int) -> Dictionary:
+		return {"state":"error","message":"Fixture install failure","discard_download":discard}
 class FakeInstaller extends RefCounted:
 	var calls:=0
 	func request_install(path: String,package_name: String,version_code: int) -> Dictionary:
@@ -42,6 +46,15 @@ func run() -> void:
 	updater.install_update();check(updater.state=="installing" and installer.calls==2,"retry installation after returning from settings")
 	updater.check_update();await until(updater,["ready","error"])
 	check(updater.state=="ready","reuse validated cached APK")
+	var failure:=ErrorInstaller.new();updater.installer=failure
+	updater.install_update()
+	check(updater.state=="ready" and updater.file_matches(Updater.APK),"installer failure keeps verified APK available for retry")
+	check(updater.cached_download_size()>0,"cached APK size exposed")
+	updater.clear_download()
+	check(updater.state=="available" and not FileAccess.file_exists(Updater.APK),"explicit clear removes complete download")
+	updater.download_update();await until(updater,["ready","error"])
+	failure.discard=true;updater.install_update()
+	check(updater.state=="error" and not FileAccess.file_exists(Updater.APK),"actual metadata mismatch discards incompatible APK")
 	DirAccess.remove_absolute(Updater.APK)
 	updater.mode="current";updater.check_update();await until(updater,["current","error"])
 	check(updater.state=="current","same version does not offer downgrade")
@@ -60,6 +73,15 @@ func run() -> void:
 	updater.mode="normal";updater.check_update();updater.cancel();updater.check_update();await until(updater,["available","error"])
 	check(updater.state=="available","late canceled request cannot replace newer state")
 	check(Store.read(Store.BATTLE).get("sentinel")=="battle" and Store.read(Store.DECKS).get("sentinel")=="decks","update leaves both save files unchanged")
+	var args:=OS.get_cmdline_user_args()
+	if args.size()>1:
+		var source:=ZIPReader.new();check(source.open(args[1])==OK,"open real APK cleanup fixture")
+		var zip:=ZIPPacker.new();check(zip.open(Updater.APK)==OK,"write cached manifest fixture")
+		zip.start_file("AndroidManifest.xml");zip.write_file(source.read_file("AndroidManifest.xml"));zip.close_file();zip.close();source.close()
+		updater.config.version_code=2147483647
+		updater.cleanup_installed_download()
+		check(not FileAccess.file_exists(Updater.APK),"installed version removes stale cached APK")
+	check(Store.read(Store.BATTLE).get("sentinel")=="battle" and Store.read(Store.DECKS).get("sentinel")=="decks","cache cleanup preserves both save files")
 	updater.queue_free();await process_frame
 	if not failed: print("UPDATE_FLOW_PASS checks=",checks)
 	quit(1 if failed else 0)

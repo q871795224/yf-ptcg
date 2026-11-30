@@ -29,7 +29,10 @@ func run() -> void:
 	await tap(find(lobby.overlay,"继续安装"));check(updater.state=="installing","continue button retries system installer")
 	await tap(find(lobby.overlay,"关闭"))
 	check(not lobby.update_visible and lobby.scene_name=="home","close returns to home")
-	DirAccess.remove_absolute(updater.APK)
+	await tap(find(lobby.page,"检查更新"));await until(["ready","error"])
+	await tap(find(lobby.overlay,"清理安装包"))
+	check(updater.state=="available" and not FileAccess.file_exists(updater.APK),"clear download UI removes cached APK")
+	check(lobby.update_progress.text=="","cache size disappears after clear")
 	updater.mode="slow"
 	await tap(find(lobby.page,"检查更新"));await until(["available","error"])
 	await tap(find(lobby.overlay,"下载 APK"))

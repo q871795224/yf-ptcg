@@ -2,6 +2,24 @@
 
 面向项目维护者。本项目通过 GitHub Releases 分发 APK，首页更新器读取同一仓库的最新正式发行版。游戏源码和产品路线保存在仓库，卡图、字体等资源通过同版本资源包提供。
 
+## 项目 CLI 与后台任务
+
+项目级 skill 位于 `.agents/skills/yf-ptcg-release/SKILL.md`。日常发布优先使用 CLI，下面的底层命令用于排障。
+
+```sh
+python3 tools/release/release.py doctor
+python3 tools/release/release.py start --version 0.17.3 --code 20 \
+  --title '修复 Android 更新安装与缓存管理' --notes-file docs/releases/0.17.3.md --publish
+python3 tools/release/release.py status --job <任务路径>
+python3 tools/release/release.py resume --job <任务路径>
+```
+
+`start` 默认通过 macOS launchctl 启动独立任务；关闭对话不影响执行。任务状态、步骤日志、冻结输入和产物保存在 `.local/releases/`，一次只运行一个发布。无需持续轮询；需要时查看一次 `status`。`cancel --job <路径>` 停止本任务，保留已上传或已发布内容。失败停止，修复外部条件后 `resume` 跳过已完成步骤；输入代码有变更时新建任务。发布阶段会拒绝混入冻结后新增的源码改动。
+
+不加 `--publish` 只生成可审核结果；加上才推送和发布。其他系统可加 `--foreground`，交给自己的进程管理器运行。`.local/release-config.json` 可覆盖 `project`、`source_repo`、`godot`、`sdk`、`jdk`、`template`、`keystore`、`key_alias`、`certificate`、`repository`、`gui`、`legacy_save`；未设置时 `doctor` 检查本项目现有工作机路径。密钥及配置不进入 Git。非当前调试签名通过 `YF_PTCG_KEYSTORE_PASSWORD` 传入密码；后台任务需自行具备该凭据环境。
+
+CLI 校验最终 APK 的清单元数据、签名及全部下载更新路径，再验证规则整局与可用的旧存档；完整附件先上传 draft，逐份比对 GitHub 的长度和 SHA-256 后才设为 latest，并真实下载最终 APK。任务结果写入 JSON，模型只需读取摘要及失败步骤日志。Android 系统安装仍需设备验收。
+
 ## 发行文件
 
 | 文件 | 用途 |
@@ -55,3 +73,9 @@ godot --headless --path game --script tools/release/tests/update_policy_check.gd
 更新器只管理 `user://updates/` 中的下载文件，不清理牌组或对战存档。取消、下载失败或校验失败会清除未完成文件。已完成且校验匹配的 APK 可以重试安装。
 
 0.16 没有更新入口，用户首次安装 0.17 必须手动下载。Android 真机安装授权、覆盖升级与不同厂商安装器的行为，需要在设备上单独验收。
+
+## 更新包保存与清理
+
+完整下载保存在应用私有目录 `user://updates/update.apk`（Android 的应用 `files/updates/`），临时下载为 `update.part`。它们不出现在系统下载列表。关闭更新窗口保留完整包，下载失败／取消清除临时文件。更新界面可查看已缓存大小并点击“清理安装包”；成功升级后，下次启动自动删除不高于当前已安装版本的缓存，牌组与对战存档保留。
+
+安装前直接读取 APK 的二进制 `AndroidManifest.xml` 检查实际包名与版本码，再交 Android 读取与安装。当前 Godot 4.7.1 Android 桥接仅支持静态字段，用 `JavaObject.get()` 读取 `PackageInfo.packageName/versionCode` 会失败，旧版因此误报信息不符。已校验的包在临时安装失败时保留供重试；真正的包名／版本不符则清理。0.17.2 及以前遇到此错误时，需要手动下载修复版并覆盖安装；不要清除应用数据或先卸载。
