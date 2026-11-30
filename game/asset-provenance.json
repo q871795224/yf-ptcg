@@ -1,25 +1,43 @@
 {
   "profile": "public",
   "pocket_extracted_assets": false,
-  "generated_assets": {
-    "effect.png": "84e1c956dc1ab87343a1e02ea342d88dbb302cafcd817bc5b2854163470f08b4",
-    "energy-motifs.png": "30e509b326631041688c8f54f98b20d37610295f808c015f1f41e8432ec706a6",
-    "coin-heads.png": "7a3e837ef6258c2ea688d8f10acb8158c8991284763d3e83259fd46c6b4e6f01",
-    "coin-tails.png": "703a13bf701de7a738e86d58441ae460753189f310206e89abfe2cfea5ba8041",
-    "coin.obj": "94d375afd5d1ff794eb68b7ad580ca6cab9c3742c94fff0c67298591adaeb1f2",
-    "pattern_G.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
-    "pattern_R.png": "ac9a88cba267adcb999cefa253f2b9ae4275fdb1ee8e96945a59d9e92ad5a687",
-    "pattern_W.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
-    "pattern_L.png": "80a252b241b41a1b768cf660fae3674198b8a2a2f8817657eb991b8ceb2cf5e4",
-    "pattern_P.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
-    "pattern_F.png": "75bac7f7be6bf2cd650b478282b88a00b6760038c9ee40faa833458b31bc8d87",
-    "pattern_D.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
-    "pattern_M.png": "ac9a88cba267adcb999cefa253f2b9ae4275fdb1ee8e96945a59d9e92ad5a687",
-    "pattern_N.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
-    "pattern_C.png": "80a252b241b41a1b768cf660fae3674198b8a2a2f8817657eb991b8ceb2cf5e4"
+  "provenance_correction": {
+    "confirmed_by": "Project maintainer",
+    "date": "2026-11-30",
+    "statement": "Original coin, energy motifs, fire, element patterns and standalone illustrations were supplied by the project art team. Prior Pocket extraction attribution was incorrect; legacy filenames and index keys are retained for compatibility."
+  },
+  "visual_baseline": "0.16",
+  "authored_assets": {
+    "coin.obj": "48a4fa3176673a95f5c309388220a9d6cce7ddb2a55e44bab447d91b921e0115",
+    "coin-heads.png": "2e721e86d1c5474bc48d4c61649cf7eb7c74f5a50fc446b084124ba43c39f169",
+    "coin-tails.png": "2bac11f39a3ff45fd04e3681b14bb1f61d2a57d361b4c31c3da4e47c4297c1ff",
+    "effect.png": "fe9a885d5605b2fd00dcf84311eb7a654973a666d984fe49a98a1fd8d809f689",
+    "energy-motifs.png": "885e695f3b29880cd2b0bdc9aac2962909ffd6d469e75f8bd3d3d1f84d8c047d",
+    "pattern_C.png": "ce3d9dc98008e66de0875a475da44d3671a5476838f28b65470971881437a821",
+    "pattern_D.png": "7d93496e56da34733635f8b938000008890d49eb8998942e458d27af8e55758d",
+    "pattern_F.png": "c938b040aeb9ea61209e3388493aa5ca5cb7c16b91918cddb22587642dca9ec5",
+    "pattern_G.png": "1cc88c495833fb82224b77b0896da0311d20f986a7d31b6de690fd4fe2804ea9",
+    "pattern_L.png": "e2a8440c350fcdedc98f9bffa30ed0fdea244b71cddb1d489d9bdc4d52320a13",
+    "pattern_M.png": "4439f7969506fabb76e73298f947537e8c38428621c45bc8e309b705ffc4b6d3",
+    "pattern_N.png": "841b6fbe7ea3c17168554edaac150e2501b3bc6a4b83bb62149ebb5ba0ab08e6",
+    "pattern_P.png": "c82977f8b427e8e87799715856c5167eee85960e663038bbd5d2eeb74c58838e",
+    "pattern_R.png": "5b48a212cee812fb4b5f0256f1a1afe47580aaddd44cce90df4eace78a5b3fdd",
+    "pattern_W.png": "8bb5a96d5f3063b769998fa03af32326f454e8b29c690914c72771a885dd7ae5"
+  },
+  "generated_assets": {},
+  "reserve_effects": {
+    "yf_fire_v1": {
+      "file": "assets/reserve/yf-fire-v1.png",
+      "enabled": false,
+      "cols": 2,
+      "rows": 8,
+      "fps": 30,
+      "source": "Project procedural fire from 0.17.1",
+      "sha256": "84e1c956dc1ab87343a1e02ea342d88dbb302cafcd817bc5b2854163470f08b4"
+    }
   },
   "card_images": {
-    "source": "Existing print scan reference index; artwork cropped from printed cards, no Pocket illustration overrides.",
+    "source": "Printed card references plus standalone illustrations supplied by the project art team.",
     "sources": {
       "sm1-10": {
         "url": "https://images.pokemontcg.io/sm1/10_hires.png",
@@ -1795,6 +1813,268 @@
         "url": "https://images.pokemontcg.io/smp/SM90_hires.png",
         "sha256": "931cdb4b922b644d5baad2d3de34a8e26c785c69c73940e80e9faf871322c360",
         "art_bottom": 0.477
+      }
+    },
+    "authored_illustrations": {
+      "cPK_10_013090_00_FUSHIGIBANA_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "6c64b9deb242a2312f0084ea97d277304dc0fceec8113188ba014fb9ab9a193e"
+      },
+      "cPK_10_008610_00_MOJUMBO_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "fe999084495733a016f760d05d3ff0160f7787aa3824a8bfdea6a14bf081f17b"
+      },
+      "cPK_10_019400_00_NOCTUS_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "4873d312760889e92450f0e3b83d31231edb81a814e31b88535be6f0c8b72d0a"
+      },
+      "cPK_10_004930_00_SHAYMIN_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "142a541e1d95c350e6ed7b678422b0ede715892e5aa2dfd3588dcc33e7161105"
+      },
+      "cPK_10_011060_00_OHROT_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "af57acfdf8bae51ab80fd889bacc6f2aadcc2ad9b8574bd67420f6342455374b"
+      },
+      "cPK_10_005900_00_MOKUROH_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "9e8657106a483b1de43cf47d350ef8df654097984723e33fa4e4f9bb4fe09765"
+      },
+      "cPK_10_005920_00_FUKUTHROW_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "0729ec17a72b5a2369cc01a6a3745268935467af782ee2d3663594c96d5c8cd2"
+      },
+      "cPK_10_002270_00_MERLARVA_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "adc5daf99fc882ac44b261a8d9910907a1a9d7316569afb69fab330bb7371df8"
+      },
+      "cPK_10_006110_00_NYABBY_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "bc29fe3f3a103f1c7950b8a9f789481e8858e9654dc33d2da3afb5a74f5a4a67"
+      },
+      "cPK_10_005330_00_MENOKURAGE_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "ada5b5ffeb36fd788c8efaea1e911ef6929927eabf5313d7f367f1b1e5c17d35"
+      },
+      "cPK_10_006270_00_ASHIMARI_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "9140c69ce12fad6749d78ab70ea466b5b3d20eb1bbebfc739329e1565d8b3c2d"
+      },
+      "cPK_10_006280_00_OSYAMARI_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "8c1438cb334385baf8cf17f4426bd56895bc64a34fc3f97182a2f0509a5e73ab"
+      },
+      "cPK_10_016340_00_SLEEPER_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "c3b36ae1b64dd7b8ef3e627e760a63fb32262bc1c5228d102e9135d646de0a1c"
+      },
+      "cPK_10_017330_00_ODORIDORI_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "7ba651a852c6071aa9f3ac21235245e2cfe5d1ccf08c8ddcc1c29d377efea4e1"
+      },
+      "cPK_10_005550_00_GORIKY_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "4063cbfb6fca0803c94b4c2928162de911eb16ff17244011da974258d5c9d979"
+      },
+      "cPK_10_009500_00_GLIGER_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "3424e0291c6247b8c093ddb386f116966f6b87647f37b256d206311c85d6466b"
+      },
+      "cPK_10_006710_00_MAKUNOSHITA_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "18a5d103159bffaa69abff5c7bb7cb52d63e8c1d930742e2fea9ccf0b770db83"
+      },
+      "cPK_10_006720_00_HARITEYAMA_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "eb7b1872eb390e57387f699919c7330f56746bbe7971063fcc49ec62cd1e2fb7"
+      },
+      "cPK_90_004980_00_NOSEPASS_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "338ae27a943687628526a63272a16b2998add0d4ee44ab30f2834800794f6ba5"
+      },
+      "cPK_10_007690_00_IWANKO_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "a860bdab1f7d1c415ea61d35d14392b933e1a13304ae8896ff9ab2a05622967a"
+      },
+      "cPK_90_007380_00_NUIKOGUMA_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "f24ea7817ba958337e084176b9384f374c7bea04cc2536575cf8288ce76c07c5"
+      },
+      "cPK_10_009690_00_YAMIKARASU_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "86b3d35e4766305dcbc8290e1bc315961d8a5fcbdb91f6db660c8da7fecb77d9"
+      },
+      "cPK_10_003780_00_DONGKARASU_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "e08f6d834298947c2dd7ac113db622b2d628be3d8ae15a78031561d9542c1698"
+      },
+      "cPK_10_004350_00_DELVIL_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "ccf659909e9c03c64c7a3422d75303e47eb1b0782b6b8f5f5dee132b832eafce"
+      },
+      "cPK_10_009740_00_HELLGAR_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "74caaa0eda76362d8391d5653c1fc2f23f823bfbddc85ee72459141adfd15494"
+      },
+      "cPK_10_014690_00_MIKARUGE_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "a841e29e32e416c510c6ebddeba88e5702a0c224b15de31a6fcf6f8fbb313b88"
+      },
+      "cPK_10_014720_00_ZURUGGU_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "72f826699b4627e67b3d8b03d6f24ff5a58a02275039efe2844db9bc288ba9c0"
+      },
+      "cPK_10_004800_00_KUCHEAT_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "564887d476a1a140e5a35656114af9150465402293c25de702f7ab42f62e6b3a"
+      },
+      "cPK_10_009450_00_GRANBULU_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "b6874b9460c21c1508c18b2e3334a1d8a70fcaf2c636dae131de57eca4bdc12a"
+      },
+      "cPK_10_013410_00_XERNEAS_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "4fe7aeeb6627a2657649856f284b3d5efbccc9b2afbbe3a39de576a83c5664a8"
+      },
+      "cPK_10_007630_00_NEMASYU_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "fdf4006e90d5c2d0737d0f60bf30c7c924ebbe143cff3cf84fd1adf7e096533d"
+      },
+      "cPK_90_020850_00_JIJILONG_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "74716150511f2ecd5cbff74b5f3516e74b33b7af29eb6b7166f60eb852bbacc7"
+      },
+      "cPK_10_012770_00_PATCHEEL_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "7982852aa64d2e39a7de26a5e212017c05ad65d856e825b52bb787d210c1206d"
+      },
+      "cPK_90_010810_00_RAYQUAZA_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "a0aaee045ae53b61d4e5e80551e1a999789a33230416ebe4799720ae67e8b822"
+      },
+      "cPK_10_007940_00_TYPENULL_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "0262ad8fe05cb899282e9f396c11ae7454bdab9e0584a835740559e62ad8f581"
+      },
+      "cPK_10_016900_00_VICTINI_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "255a7d7f4caa6063ef3b40e3ea4cf7f082235eabb3836f8fb3bdb8a30b08752c"
+      },
+      "cPK_10_014380_00_PUMPJIN_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "797c1b7dd2caa11434bf08914c7f10afa7229a1ec4079f964b2c789e38ed1223"
+      },
+      "cPK_10_022410_00_COSMOG_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "204ddf1350ca52b8bf715d5c28bedab5480a879427790658c913f8d2254ae39c"
+      },
+      "cPK_10_007820_00_ALOLADIGDA_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "2c00d1293a8754588474f74ad44aec832a46f54c549a88594830c1e227428632"
+      },
+      "cPK_90_003920_00_AIRMD_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "5eda5b99de097df0316e34afcd772950ec4c35263b4366447595ca9e7bf1d818"
+      },
+      "cPK_10_007040_00_MAGEARNA_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "daa175b56bbfc7eb219fa68c45d2f9b70b927a89b0ef9b03bdf270e4f8fd7a15"
+      },
+      "cPK_10_004080_00_PORYGON_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "6c9bc281f73663bfe8bfe70e9be5ca8d2ca46f862e9a6c6c9b5f64bbdbeb0972"
+      },
+      "cPK_10_002830_00_KUSAIHANA_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "130b1cd0c8823cb4d18af5966db38d29cf4d052746d5c614d2c52af29d155e19"
+      },
+      "cPK_10_005950_00_KARIKIRI_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "8e0cb297e87bbd7c175cf998c2a64756e70ec155fec3483e025e5d18cf358732"
+      },
+      "cPK_10_005990_00_AMAKAJI_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "df6071752f141034d2de89935cdba42d7c6e757676d99f931c52e6dead2e5cb4"
+      },
+      "cPK_10_006000_00_AMAMAIKO_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "55c6e889c7d4e6779d24c8ef6239bd1ae36cff49c265a560446bf09242cd4829"
+      },
+      "cPK_10_006020_00_KOSOKUMUSHI_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "eb147fa8c4506a7862af5b95687c8ded74037ad089117bc7ced8edb04941276e"
+      },
+      "cPK_10_006030_00_GUSOKUMUSHA_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "5a55b6de894f147f67c6604de5aff3cf476e00143abb3384c0fb6fb3a6bdd50e"
+      },
+      "cPK_10_006450_00_DENDIMUSHI_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "8ca4cb2cff50c48b4a5dc982b774b16f6a67bb75ca187cedb3d44434eca0f4e8"
+      },
+      "cPK_10_006460_00_KUWAGANNON_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "4bcf08ea83211663529e3a21d71fffe41943d0ed62e405f054ccde09392bab87"
+      },
+      "cPK_10_006490_00_KAPU-KOKEKO_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "99f54470646b38d6081e53ea173d993bd61e248c3e3b56464e512d294b14056c"
+      },
+      "cPK_10_008390_00_LEPARDAS_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "ef9a121c9bf919fd61cb4215fa64f046535eebf856704f6d25562a6589e5c5d8"
+      },
+      "cPK_10_012380_00_DIHEAD_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "3d83e319c30e3d23bb0ebfcbacae5f8fe4b659eeb8013afd0a90f34a4172d0ce"
+      },
+      "cPK_10_008430_00_MINIRYU_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "1a9a3d55d679116aa3837f912bcb974167e3e33314490706538fdf19da803ff4"
+      },
+      "cPK_10_017980_00_POWALEN_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "0ded5a4ab7ccdd5bb893a3b1bea0031f008bfecbd7772069a281dabab2b50081"
+      },
+      "cPK_10_007220_00_NEKKOARA_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "e4e6d8ccb95ad8eaa020b36dc511f2f374a4eea7d2cec7b7dca19bf4518983db"
+      },
+      "cPK_10_006210_00_ALOLAROKON_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "4c5311729e9f3d9e56cde206202330700a15a14184c6bb85e46a3a96b730c3a1"
+      },
+      "cPK_10_008940_00_NYOROMO_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "242224dff438e6010fced25cbdd66367faa92c154a48a403dfbd7deca372607d"
+      },
+      "cPK_10_016990_00_NYOROZO_U": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "18abc1d886bc345cbb5bb9e9b332094a92cbbf31c93a18ad3a3952b14d06863c"
+      },
+      "cPK_10_006780_00_MAKENKANI_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "7f880808e572abeeb017bd0f8f70baa271bea3c04aedf87d89a5b59e0e7d25b8"
+      },
+      "cPK_10_007710_00_NAGETUKESARU_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "88d93be0e9bbe131ca11594feabe2b711d42626c5a7d18883a0b3488c17ffbb5"
+      },
+      "cPK_10_007640_00_MASHADE_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "e850d1aca80a3415b35936dddc759381161ec3a420a5d25f0927e8ecd3eebce4"
+      },
+      "cPK_10_006610_00_CUWAWA_R": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "d7bc65b38c3967542e14013df8d8bfb7d362bb10e59574b613214d0eb2ac7e5d"
+      },
+      "cPK_10_004070_00_EIEVUI_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "d8a22e173d8a29926f9557d77b09e256463a316379d28cf28706117f61588f21"
+      },
+      "cPK_10_007380_00_NUIKOGUMA_C": {
+        "source": "Project art team; confirmed by maintainer on 2026-11-30",
+        "sha256": "e4a6985ef1c793449a1d6128b862b1b6d3071b40e22a15f4aa2542b8812968f2"
       }
     }
   },

@@ -9,7 +9,7 @@
 | `PTCG-A-<版本>.apk` | Android 安装与覆盖升级 |
 | `update.json` | 更新器读取的版本、包名、APK 文件名、长度与 SHA-256 |
 | `game-assets-v<版本>.zip` | 从源码运行所需的公开资源 |
-| `asset-provenance.json` | 素材来源及程序生成资源的摘要 |
+| `asset-provenance.json` | 素材来源及运行资源的摘要 |
 | `SHA256SUMS` | 发行文件的校验值 |
 
 更新器直接读取 `releases/latest/download/update.json`，不依赖 GitHub 匿名 API 配额，也不需要玩家登录。清单使用 `schema: 1`，包含版本、包名、tag、APK 文件名、长度、SHA-256 与更新说明。APK 地址由配置仓库、清单中的版本 tag 和文件名构造；下载完成后验证本地文件长度与 SHA-256。发布端另外回读 GitHub 附件的长度和 digest，确认上传完整。
@@ -17,7 +17,7 @@
 ## 发布一个新版本
 
 1. 在 `game/app-release.json` 中递增 `version_code`，更新 `version_name`；同步 `game/export_presets.cfg` 中的版本。tag 采用 `v<version_name>`，不复用已发布版本号。
-2. 从当前版本资源包准备资源，在 Godot 中导入并验证。公开配置不得加入 Pocket 提取内容，素材来源清单必须与打包文件一致。
+2. 从当前版本资源包准备资源，在 Godot 中导入并验证。沿用经确认的美工资源与插画映射，素材来源清单必须与打包文件一致；不得因旧目录名或外观相似而自动替换。视觉资源更动必须核对与上一版的差异。
 3. 用原有签名密钥和包名 `org.yfptcg.amidgame` 导出 APK。密钥只保存在维护者机器或受控签名环境，不上传仓库、资源包或 Releases。
 4. 导出后确认 `application.debuggable=false`，FileProvider 与 AndroidX Startup 的 authority 各不相同。使用带旧配置的自定义模板时，运行 `tools/release/finalize_apk.py` 修正清单、16 KB 对齐并重新签名；签名密码由 `YF_PTCG_KEYSTORE_PASSWORD` 提供，别名使用 `--key-alias` 指定。随后执行规则、存档和更新流程测试；检查最终 APK 的版本码、签名、网络与安装权限、arm64 架构和 16 KB 对齐。
 5. 使用打包工具生成附件及源码快照：

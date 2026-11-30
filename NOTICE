@@ -9,5 +9,9 @@ EffectRareCandy include A-era type, bench-limit and evolution hooks.
 Noto Sans SC is distributed under SIL OFL-1.1 in the asset bundle.
 Pokémon card names, card imagery, symbols and the card back belong to their
 respective owners and are not licensed by the Apache code license.
-The public asset profile excludes extracted Pokémon TCG Pocket resources.
+The original coin, energy motifs, fire, element patterns and standalone
+illustrations were supplied by the project art team, as confirmed by the
+maintainer on 2026-11-30. Prior Pocket extraction attribution was incorrect.
+Procedural fire from 0.17.1 is retained as a disabled reserve effect.
+See docs/ASSET-PROVENANCE.md and game/asset-provenance.json.
 This is an unofficial, noncommercial fan project.

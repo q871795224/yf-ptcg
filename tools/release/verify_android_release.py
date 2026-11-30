@@ -32,7 +32,10 @@ def verify(apk,tools,jdk,expected_certificate=None):
         gallery=json.loads(z.read('assets/gallery.json'));data=json.loads(z.read('assets/data.json'));provenance=json.loads(z.read('assets/asset-provenance.json'))
         if len(gallery)!=604 or len(data['cards'])!=461 or not all(c['playable'] for c in gallery):raise ValueError('A pool coverage changed')
         if provenance.get('pocket_extracted_assets') is not False:raise ValueError('Private Pocket asset profile')
-        if not all(c['artwork']in provenance['card_images']['sources'] for c in gallery):raise ValueError('Private illustration override remains')
+        references={**provenance['card_images']['sources'],**provenance['card_images'].get('authored_illustrations',{})}
+        if not all(c['artwork']in references for c in gallery):raise ValueError('Untracked illustration remains')
+        for key,spec in provenance['card_images'].get('authored_illustrations',{}).items():
+            if hashlib.sha256(z.read('assets/print_art/'+key+'-art.bin')).hexdigest()!=spec['sha256']:raise ValueError('Authored illustration changed in APK: '+key)
         for script in ['AppUpdater','AndroidInstaller','UpdatePolicy']:
             if 'assets/'+script+'.gdc'not in z.namelist():raise ValueError('Missing updater component '+script)
     with Path(apk).open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()

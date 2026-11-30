@@ -28,10 +28,14 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
         raise ValueError('APK package/version does not match the source configuration')
     provenance=json.loads((project/'asset-provenance.json').read_text())
     if provenance.get('profile')!='public' or provenance.get('pocket_extracted_assets') is not False:raise ValueError('Only the public asset profile may be published')
-    for name,expected in provenance['generated_assets'].items():
-        if sha256(project/'assets'/name)!=expected:raise ValueError('Generated public asset changed: '+name)
+    for name,expected in {**provenance.get('generated_assets',{}),**provenance.get('authored_assets',{})}.items():
+        if sha256(project/'assets'/name)!=expected:raise ValueError('Tracked visual asset changed: '+name)
     gallery=json.loads((project/'gallery.json').read_text())
-    references=provenance['card_images']['sources']
+    references={**provenance['card_images']['sources'],**provenance['card_images'].get('authored_illustrations',{})}
+    for key,spec in provenance['card_images'].get('authored_illustrations',{}).items():
+        if sha256(project/'print_art'/(key+'-art.bin'))!=spec['sha256']:raise ValueError('Authored illustration changed: '+key)
+    for spec in provenance.get('reserve_effects',{}).values():
+        if sha256(project/spec['file'])!=spec['sha256']:raise ValueError('Reserve effect changed')
     if len(gallery)!=604 or any(c['artwork']not in references for c in gallery):raise ValueError('Public gallery contains an untracked illustration override')
     expected_art={c['reference']+'.bin' for c in gallery}|{c['artwork']+'-art.bin' for c in gallery if c['sub']!='基本能量'}
     if {p.name for p in (project/'print_art').iterdir() if p.is_file() and p.suffix=='.bin'}!=expected_art:raise ValueError('Unexpected card art files in public project')
@@ -91,8 +95,8 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
     tests=source_repo/'tools/pocket/tests';tests.mkdir(parents=True,exist_ok=True)
     for p in (ROOT/'tools/pocket/tests').glob('*.gd'):shutil.copyfile(p,tests/p.name)
     docs=source_repo/'docs';docs.mkdir(exist_ok=True)
-    for name in ['ROADMAP.md','RELEASING.md']:shutil.copyfile(ROOT/'docs'/name,docs/name)
-    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n后续产品路线见 [ROADMAP.md](ROADMAP.md)。验证记录见 Releases 的更新说明。\n')
+    for name in ['ROADMAP.md','RELEASING.md','ASSET-PROVENANCE.md']:shutil.copyfile(ROOT/'docs'/name,docs/name)
+    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n当前视觉恢复至 0.16，美工资源的来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)；程序火焰保留为未启用储备。\n\n后续产品路线见 [ROADMAP.md](ROADMAP.md)。验证记录见 Releases 的更新说明。\n')
     readme=ROOT/'README.md'
     if not readme.exists():readme=ROOT/'docs/README-public.md'
     text=readme.read_text()
@@ -113,8 +117,21 @@ EffectRareCandy include A-era type, bench-limit and evolution hooks.
 Noto Sans SC is distributed under SIL OFL-1.1 in the asset bundle.
 Pokémon card names, card imagery, symbols and the card back belong to their
 respective owners and are not licensed by the Apache code license.
-The public asset profile excludes extracted Pokémon TCG Pocket resources.
+The original coin, energy motifs, fire, element patterns and standalone
+illustrations were supplied by the project art team, as confirmed by the
+maintainer on 2026-11-30. Prior Pocket extraction attribution was incorrect.
+Procedural fire from 0.17.1 is retained as a disabled reserve effect.
+See docs/ASSET-PROVENANCE.md and game/asset-provenance.json.
 This is an unofficial, noncommercial fan project.
+''')
+    (source_repo/'AGENTS.md').write_text('''# yf-ptcg 工作约定
+
+- 游戏内原版硬币、能量动效、火焰、属性底纹及独立插画由项目美工提供，维护者于 2026-11-30 确认。此前 Pocket 提取来源记录有误，详见 docs/ASSET-PROVENANCE.md。
+- 0.17.2 的视觉基线为 0.16；0.17.1 程序火焰作为储备默认不启用。不得因历史路径、文件名或外观相似而替换视觉资源。
+- 素材通过同版本 Release 资源包获取，来源与校验值保存在 game/asset-provenance.json。Apache 代码许可不覆盖第三方宝可梦图像。
+- 保留既有规则、AI 和本地存档，修复与发布适配避免顺带改动样式。
+- 发版递增版本码，沿用包名及签名，检查最终 APK、存档恢复和首页更新流程；真机未测须明确写出。
+- 密钥、存档、Godot 缓存和临时产物不进入源码提交。
 ''')
     (source_repo/'.gitignore').write_text('''game/.godot/
 game/assets/
