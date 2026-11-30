@@ -52,6 +52,8 @@ func adventure() -> void:
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	check(lobby.packs.state.adventure.offers==offers and offers.size()==3,"three stable choices")
+	for offer: int in offers:
+		check_print(lobby.page,lobby.by_id[Starters.LEADS[offer]])
 	for i in 20:
 		for j in 20: check(lobby.deck_ready(Starters.deck(i,j)),"legal 60-card half pairing")
 	await tap(find(lobby.page,"查看牌组"))
@@ -102,6 +104,16 @@ func end_route_battle(winner: int) -> void:
 	lobby.leave()
 	await settle()
 
+func check_print(parent: Control,card: Dictionary) -> void:
+	var matched:=false
+	for child in parent.find_children("*","Control",true,false):
+		if child.get_script()!=preload("res://LayeredFace.gd"): continue
+		if child.card.get("uid")!=card.uid: continue
+		matched=true
+		check(child.art_plate.texture==load(card.full_print),"adventure uses the complete printed GX face")
+		check(is_equal_approx(child.scale.x,child.scale.y),"GX card keeps uniform scale")
+	check(matched,"expected GX visible")
+
 func finish_chapter(free_battle: Dictionary) -> void:
 	var first_three: Array=lobby.packs.state.adventure.enemies.duplicate(true)
 	var old_deck: Dictionary=lobby.packs.state.adventure.deck.duplicate()
@@ -131,6 +143,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 		await tap(find(lobby.page,"领取 3 枚代币"))
 		check(lobby.packs.state.adventure.step==step+1,"advance after victory")
 	check(lobby.deck_ready(Starters.GYM_DECK),"legal gym list")
+	check_print(lobby.page,lobby.by_id[Starters.GYM_LEAD])
 	var shop_price: int=lobby.packs.state.adventure.coins
 	var before_item:=int(lobby.packs.counts().get("1351",0))
 	await tap(find(lobby.page,"救援担架"))
@@ -154,6 +167,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	var stale: Dictionary=Store.read(Adventure.BATTLE)
 	stale.winner=0
 	await end_route_battle(0)
+	check_print(lobby.page,lobby.by_id[Starters.GYM_LEAD])
 	var completed: Dictionary=lobby.packs.state.adventure.duplicate(true)
 	check(completed.step==10 and completed.badges==["岩峰徽章"] and completed.coins==shop_price,"first badge and payout persist together")
 	check(Store.write(Adventure.BATTLE,stale),"simulate stale terminal checkpoint after an interrupted cleanup")

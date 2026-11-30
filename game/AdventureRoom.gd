@@ -53,7 +53,7 @@ func show_route() -> void:
 			var index:=int(run.offers[i])
 			var card: Dictionary=host.by_id[Starters.LEADS[index]]
 			var panel: Panel=host.collection_panel(self,25,223+i*270,490,241)
-			host.picture(panel,host.print_image(card.artwork+"-art",true),12,12,198,216,true)
+			display_card(panel,card,Rect2(12,12,198,216))
 			host.label(panel,card.name,223,21,252,66,23,host.NAVY,true)
 			host.label(panel,card.element+"属性　·　60 张",224,99,248,45,19)
 			host.button(panel,"查看牌组",224,166,242,52,preview.bind(index))
@@ -66,10 +66,7 @@ func show_route() -> void:
 	if step not in [4,8,9]:
 		lead_id=Starters.LEADS[enemy_pair(step)[0]]
 	var lead: Dictionary=host.by_id[lead_id]
-	banner(lead)
-	host.label(self,"第一章　·　第 %d 关"%step,27,426,350,45,22,host.TEAL)
-	host.label(self,STOPS[step-1],25,470,330,72,36,host.NAVY,true)
-	host.label(self,"代币　%d"%int(run.coins),373,476,160,49,20)
+	route_header(lead,"第一章　·　第 %d 关"%step,STOPS[step-1],"代币　%d"%int(run.coins))
 	if host.packs.pending().get("reward",false):
 		host.button(self,"继续查看首胜卡包",35,645,470,74,func(): host.pack_room(true),true)
 	elif run.get("reward_due",false):
@@ -94,13 +91,22 @@ func show_route() -> void:
 	if not run.has("battle_seed"):
 		host.button(self,"调整冒险牌组",36,927,468,65,host.edit_route_deck)
 
-func banner(card: Dictionary) -> void:
-	var art: Texture2D=host.print_image(card.artwork+"-art")
-	var height:=minf(art.get_height(),art.get_width()*304./540.)
-	var crop:=AtlasTexture.new()
-	crop.atlas=art
-	crop.region=Rect2(0,(art.get_height()-height)*.27,art.get_width(),height)
-	host.picture(self,crop,0,101,540,304,true)
+func display_card(parent: Control,card: Dictionary,rect: Rect2) -> void:
+	var face: Control=host.make_face(card)
+	parent.add_child(face)
+	face.size=face.FACE
+	var factor:=minf(rect.size.x/face.size.x,rect.size.y/face.size.y)
+	face.scale=Vector2.ONE*factor
+	face.position=rect.position+(rect.size-face.size*factor)*.5
+	face.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	face.bind(host.template_data(card),host.theme.default_font)
+
+func route_header(card: Dictionary,chapter: String,title: String,detail: String) -> void:
+	var panel: Panel=host.collection_panel(self,22,126,496,390)
+	display_card(panel,card,Rect2(15,23,246,344))
+	host.label(panel,chapter,278,74,208,50,19,host.TEAL)
+	host.label(panel,title,277,137,210,66,29,host.NAVY,true)
+	host.label(panel,detail,278,245,206,51,21,host.TEAL)
 
 func enemy_pair(step: int) -> Array:
 	if step==7: return run.enemies[0]
@@ -108,9 +114,8 @@ func enemy_pair(step: int) -> Array:
 
 func chapter_complete() -> void:
 	var lead: Dictionary=host.by_id[Starters.GYM_LEAD]
-	banner(lead)
-	host.label(self,"第一章　·　道馆获胜",32,423,476,50,23,host.TEAL)
-	var panel: Panel=host.collection_panel(self,26,504,488,308)
+	route_header(lead,"第一章　·　通关","岩峰道馆","馆主已击败")
+	var panel: Panel=host.collection_panel(self,26,550,488,280)
 	# An enamel mountain pin with a gold rim and two rock faces.
 	badge_shape(panel,[Vector2(95,36),Vector2(149,66),Vector2(144,142),Vector2(95,178),Vector2(46,142),Vector2(41,66)],Color("#bc934e"))
 	badge_shape(panel,[Vector2(95,44),Vector2(140,71),Vector2(135,138),Vector2(95,167),Vector2(55,138),Vector2(50,71)],Color("#2b5358"))

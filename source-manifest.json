@@ -1,6 +1,6 @@
 {
   "version": "0.19.6",
-  "apk_sha256": "59f9757fe59be64dbe00ebf083cf997850e12deff414279bcd1c3401fd04822e",
+  "apk_sha256": "dbadc1238d580a45522b92adadb15e0b05f9b6f3c2f9212a2a26333feb19b4f6",
   "asset_bundle": "game-assets-v0.19.6.zip",
   "asset_bundle_sha256": "85ff583274b4dd8ccd651ce7bed8406f68673026ee4a9d282954b6e6ba8bfdfc",
   "upstream": "https://github.com/beralee/PtcgDeckAgent",
@@ -73,8 +73,8 @@
     "AUtility.gd.uid": "86a7f6179019f33c8f0b0e613164f01cc085ef7a3e8144108f53a32c54bedc1d",
     "AZoneEffect.gd": "494645a9ee010999ba935df2165debf263c0caa5cae513ccb934926bbd70684e",
     "AZoneEffect.gd.uid": "04c425abd5cbcd050bd6c749e635df9937c911508dd91f09ea8fd305f9f9f728",
-    "AdventureRoom.gd": "9cfbadd5a9790c462dc15cd566a3b01cb12705562da2aeb74f06117677c0d9e3",
-    "AdventureRoom.gd.uid": "08875734346b36540dcb7e0505a95b622e8e1b13493230571087822bfd924e57",
+    "AdventureRoom.gd": "053e87fd6c9dfa328fc85a45d1e85f2362df4b92de2f90b04657738229f3a742",
+    "AdventureRoom.gd.uid": "b9a7d2a9d8e6e355d1477b8f7b50391e1cc4fc2821ea8f481782893002c32d14",
     "AdventureStarters.gd": "fcb58bdbaf1d8dd952d0392d29b742b60d9afe6d0fee77ead2e0535c253cb3aa",
     "AdventureStarters.gd.uid": "8dae26222478fbc3452a794addd3682738e297d4855b229faba39d52bf3c3666",
     "AndroidInstaller.gd": "ccc239afe4de85644d2efdeb31f22db73a1d945cafb6fc3c132e31ddb48ea5dd",

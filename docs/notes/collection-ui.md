@@ -15,3 +15,5 @@
 ### 反闪实卡排布
 
 简中首发 A 池的 11 种属性各取一张反闪印刷对照。皮皮、吉利蛋和走路草的招式区中央都有一枚大圆章，侧边按行重复小属性符号。中央用圆面衬出深色符号，侧边直接印浅色符号。开发版按这个结构排布，两侧镜像，依属性微调行距、错位和符号尺寸。参考图来自带反闪标记的简中印刷条目。[皮皮](https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/115.png) · [吉利蛋](https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/185.png) · [走路草](https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/1.png)
+
+0.19.6 的冒险选牌、对手预览与通关页调用图鉴的卡面渲染器，用相同比例缩放宽和高。全图 GX 有完整印刷资源时使用整张卡面。
