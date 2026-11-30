@@ -32,11 +32,13 @@ var energy_badge: Panel
 var attached: HBoxContainer
 var retreat_cost: HBoxContainer
 var unused_skill: Button
+var face_switch: Button
 var detail_attack: Button
 
 func _ready() -> void:
 	mouse_filter=MOUSE_FILTER_IGNORE
 	font=load("res://assets/font.ttf")
+	floating.battle_tilt=true
 	floating.layer=preload("res://PlainCardFace.gd").new()
 	build_detail()
 	for control in [detail_attack,unused_skill,gx_skill]:
@@ -83,6 +85,7 @@ func layout() -> void:
 	var k := size/Vector2(540,1200)
 	var fs := minf(k.x,k.y)
 	detail.size = size
+	place(face_switch,359,141,151,52)
 	if skill_mode:
 		place(floating,135,510,385,612)
 	else:
@@ -125,6 +128,9 @@ func build_detail() -> void:
 	add_child(detail)
 	detail.add_child(floating)
 	detail.gui_input.connect(focus_input)
+	face_switch=button("",Callable(),detail)
+	face_switch.toggle_mode=true
+	face_switch.toggled.connect(switch_face)
 	detail_attack = button("",choose.bind(0),detail)
 	var action_style := style(Color("ffd69e"))
 	action_style.border_color = Color("ffedd0")
@@ -295,11 +301,34 @@ func _input(event: InputEvent) -> void:
 		close_card()
 		get_viewport().set_input_as_handled()
 
+static func present_original(host: Control,card: Dictionary,switch: Button,display: Callable) -> void:
+	if card.has("full_print"):
+		display.call(load(card.full_print))
+		return
+	# The offline English reference stays available while the matching Chinese print loads.
+	display.call(preload("res://CardArt.gd").read(card.reference))
+	switch.text="载入中文…"
+	var uid: String=card.set_code+"_"+card.card_index
+	preload("res://OriginalPrint.gd").show_chinese(host,uid,func(tex):
+		if switch.button_pressed and switch.get_meta("uid","")==uid:
+			display.call(tex)
+			switch.text="渲染卡图",func():
+		if switch.button_pressed and switch.get_meta("uid","")==uid: switch.text="英文参考 · 返回")
+
+func switch_face(original: bool) -> void:
+	face_switch.text="渲染卡图" if original else "中文原卡"
+	if original: present_original(self,record,face_switch,floating.set_front)
+	else: floating.use_layered(record,font)
+
 func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 	record=value
+	face_switch.set_pressed_no_signal(false)
+	face_switch.set_meta("uid",str(value.get("set_code",""))+"_"+str(value.get("card_index","")))
+	face_switch.text="中文原卡"
+	face_switch.visible=value.has("reference") or value.has("full_print")
 	skill_mode=not allowed.is_empty()
 	var skill := skill_mode
-	dragging=not skill
+	dragging=false
 	detail.color = Color(.07,.12,.21,.45 if skill else .10)
 	floating.show()
 	var desired=preload("res://EnergyFace.gd") if record.card_type=="Basic Energy" else preload("res://PlainCardFace.gd")

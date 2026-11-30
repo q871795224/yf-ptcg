@@ -53,7 +53,7 @@ void fragment(){
 	float stamp=0.;
 	if (reverse_print) {
 		vec2 local=p-vec2(420.,855.);
-		float main_radius=184.;
+		float main_radius=150.;
 		// Fold at the vertical axis so the symbols on either side are balanced.
 		float row=floor(local.y/repeat_layout.y+.5);
 		float offset=mod(abs(row),2.)*repeat_layout.w;
@@ -65,7 +65,9 @@ void fragment(){
 		stamp=max(center,side*smoothstep(main_radius+4.,main_radius+12.,length(local)));
 		stamp*=smoothstep(625.,647.,p.y)*(1.-smoothstep(1064.,1085.,p.y));
 		vec3 foil_base=grass ? vec3(.15,.53,.30) : tint.rgb*.62;
-		pigment=mix(foil_base,light,.12+.22*wash+.43*stamp);
+		float grazed=exp(-pow((UV.x+.62*UV.y-.71-tilt.x*.63+tilt.y*.23)*4.3,2.));
+		pigment=mix(pigment,foil_base,.12);
+		pigment=mix(pigment,light,stamp*(.065+.25*grazed));
 	} else {
 		float motif=texture(TEXTURE,fract(UV*vec2(1.7,1.45))).g;
 		pigment*=1.-.055*shoulder*(1.-motif);

@@ -4,10 +4,13 @@ const Adventure=preload("res://AdventureRoom.gd")
 const Starters=preload("res://AdventureStarters.gd")
 
 func batch() -> void:
+	var slider: HSlider=room.stage.get_node("PackFormat")
+	await tap_at(slider.get_global_rect().end-Vector2(5,20))
+	check(room.pack_size==25,"select large packs before inspection")
+	await tap(find(room,"一次 1 包"))
 	await tap(find(room,"赫"))
 	await ready_for("inspect")
-	await tap(find(room,"5 张装"))
-	await tap(find(room,"一次 1 包"))
+	check(room.wrapper.pouch.get_child_count()==20,"ten printed fronts and backs rotate during inspection")
 	await tap_at(room.wrapper.get_global_rect().get_center())
 	await ready_for("cut")
 	check(room.wrapper.stack_size==10,"ten pouches share a cut")
@@ -35,6 +38,9 @@ func batch() -> void:
 	await enter()
 	check(room.cursor==126 and lobby.packs.pending().pulls==pending.pulls,"batch restores exact reveal")
 	await tap(find(room,"开封结果"))
+	for tile: Node in room.stage.get_children():
+		if str(tile.name).begins_with("Print"):
+			check(lobby.by_id[str(tile.name).trim_prefix("Print")].rarity in ["RR","S","SR","SSR","UR"],"first page contains only the five higher grades")
 	await tap(find(room,"下页"))
 	check(room.result_page==1,"results accessible beyond first nine")
 	await tap(find(room,"继续"))
@@ -48,6 +54,12 @@ func adventure() -> void:
 	lobby.home()
 	var old_battle:=Store.read(Store.BATTLE)
 	await tap(find(lobby.page,"训练家冒险"))
+	var name_field: LineEdit=lobby.page.find_children("*","LineEdit",true,false)[0]
+	var initial:=name_field.text
+	await tap(find(lobby.page,"随机取名"))
+	check(name_field.text!=initial,"random suggestion changes")
+	name_field.text="阿星"
+	await tap(find(lobby.page,"领取起始牌组"))
 	var offers: Array=lobby.packs.state.adventure.offers.duplicate()
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
@@ -65,6 +77,7 @@ func adventure() -> void:
 	for step in range(1,4):
 		await tap(find(lobby.page,"开始挑战"))
 		var seed_value: int=lobby.board.game.battle_seed
+		check(lobby.board.battle_names[0]=="阿星","saved player name reaches battle")
 		check(lobby.board.game.save_path==Adventure.BATTLE and lobby.board.game.restored,"battle launched with adventure decks")
 		lobby.leave()
 		await tap(find(lobby.page,"继续挑战"))

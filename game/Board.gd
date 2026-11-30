@@ -20,7 +20,6 @@ var pressed_card: CardInstance
 var dragged_card: CardInstance
 var drag_art: TextureRect
 var drop_polygons: Array[PackedVector2Array] = []
-var opening_selected: CardInstance
 var dealt:=false
 var coin_revealed:=false
 var pan_hand:=false
@@ -67,6 +66,8 @@ var busy := false
 var testing := false
 var ai_timer := Timer.new()
 var hand_scroll := 0
+
+var battle_names:=["玩家1","玩家2"]
 
 func _ready() -> void:
 	Engine.max_fps = 60
@@ -115,7 +116,6 @@ func new_match(staged := false) -> void:
 	game.save_path=save_path
 	game.persistent=local_game and not staged
 	game.checkpoint()
-	opening_selected=null
 	dealt=staged or game.gsm.game_state.phase!=GameState.GamePhase.SETUP or game.gsm.game_state.players[0].active_pokemon!=null
 	coin_revealed=game.coin_shown
 	busy=false
@@ -199,15 +199,19 @@ func prepare_faces() -> void:
 
 	var gallery: Array=JSON.parse_string(FileAccess.get_file_as_string("res://gallery.json"))
 	for card: Dictionary in gallery:
-		if not records.has(card.uid) or not card.has("full_print"): continue
+		if not records.has(card.uid): continue
 		var record: Dictionary=records[card.uid]
+		record.reference="res://print_art/"+str(card.reference)+".bin"
+		if not card.has("full_print"): continue
 		record.full_print=card.full_print
+		if card.has("battle_art_bottom"):
+			record.gx_art_bottom=card.battle_art_bottom
+			record.illustration="res://print_art/"+card.artwork+"-art.bin"
 		record.rarity=card.rarity
 		if card.has("foil"): record.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 
 func thumbnail(card: CardData) -> Texture2D:
 	var uid:=card.get_uid()
-	if records[uid].has("full_print"): return load(records[uid].full_print)
 	if fronts.has(uid): return fronts[uid]
 	if not thumbnails.has(uid): thumbnails[uid]=make_face(records[uid],false,true)
 	return thumbnails[uid]
@@ -256,7 +260,30 @@ func player_input() -> bool:
 	var state := game.gsm.game_state
 	return game.interaction==null and not busy and not focus.visible and not state.is_game_over() and state.phase==GameState.GamePhase.MAIN and state.current_player_index==0 and game.gsm.get_pending_decision_snapshot().is_empty()
 
+var draw_game: Practice
+var draw_cursor:=0
+var pending_draws: Array[Dictionary]=[]
+
 func refresh() -> void:
+	var log_: Array=game.gsm.action_log
+	if game!=draw_game:
+		draw_game=game
+		draw_cursor=log_.size()
+		pending_draws.clear()
+	for entry: GameAction in log_.slice(draw_cursor):
+		if entry.action_type==GameAction.ActionType.DRAW_CARD and entry.turn_number>0:
+			pending_draws.append({"side":entry.player_index,"ids":entry.data.get("card_instance_ids",[])})
+	draw_cursor=log_.size()
+	if not busy:
+		while not pending_draws.is_empty():
+			var batch: Dictionary=pending_draws.pop_front()
+			var drawn: Array=game.gsm.game_state.players[batch.side].hand.filter(func(c): return c.instance_id in batch.ids)
+			if not drawn.is_empty():
+				animate_draws(drawn,batch.side)
+				return
+	render_board()
+
+func render_board() -> void:
 	effect_choices.sync()
 	hand_buttons.clear()
 	board_buttons.clear()
@@ -293,6 +320,7 @@ func refresh() -> void:
 	for i in (mini(8,enemy.hand.size()) if dealt else 0):
 		var shift := i-(mini(8,enemy.hand.size())-1)*.5
 		var image := art(hud,back,Rect2(237+shift*26,56-shift*shift,65,90))
+		image.set_meta("enemy_hand_index",i)
 		image.pivot_offset = image.size*.5
 		image.rotation_degrees = -shift*5
 	var pending := game.gsm.get_pending_decision_snapshot()
@@ -365,15 +393,38 @@ func show_log() -> void:
 	lines.position=Vector2(43,418)
 	lines.size=Vector2(454,460)
 	lines.add_theme_font_size_override("normal_font_size",18)
-	var entries:=PackedStringArray()
-	for event in game.gsm.action_log:
+	lines.meta_clicked.connect(func(uid): preview_card(layer,CardData.from_dict(records[uid])))
+	var events:=game.gsm.action_log.duplicate()
+	events.reverse()
+	for event: GameAction in events:
 		if event.description.is_empty(): continue
 		var desc:=event.description
 		if event.player_index==1 and event.action_type in [GameAction.ActionType.DRAW_CARD,GameAction.ActionType.TAKE_PRIZE]:
-			desc="对手抽牌" if event.action_type==GameAction.ActionType.DRAW_CARD else "对手领取奖赏卡"
-		entries.append("第 %d 回合  ·  %s"%[event.turn_number,desc])
-	entries.reverse()
-	lines.text="\n\n".join(entries)
+			desc="玩家2抽牌" if event.action_type==GameAction.ActionType.DRAW_CARD else "玩家2领取奖赏卡"
+		lines.add_text("第 %d 回合  ·  "%event.turn_number)
+		var links: Dictionary=event.data.get("card_links",{})
+		var offset:=0
+		while offset<desc.length():
+			var pos:=desc.length()
+			var token:=""
+			var uid: String=""
+			for key: String in links.keys()+["玩家1","玩家2","玩家 1","玩家 2"]:
+				var found:=desc.find(key,offset)
+				if found>=0 and (found<pos or (found==pos and key.length()>token.length())):
+					pos=found
+					token=key
+					uid=links.get(key,"")
+			lines.add_text(desc.substr(offset,pos-offset))
+			if token.is_empty(): break
+			if not uid.is_empty():
+				lines.push_meta(uid)
+				lines.push_color(Color("#8fe3ff"))
+				lines.add_text(token)
+				lines.pop()
+				lines.pop()
+			else: lines.add_text(battle_names[0 if token.ends_with("1") else 1])
+			offset=pos+token.length()
+		lines.add_text("\n\n")
 	button(layer,"返回棋盘",Rect2(175,883,190,48),func(): log_open=false; refresh())
 
 func remaining_hp(slot: PokemonSlot) -> int:
@@ -472,7 +523,7 @@ func draw_hand(p: PlayerState) -> void:
 	for i in p.hand.size():
 		var card:=p.hand[i]
 		var bias:=clampf((i-(p.hand.size()-1)*.5)*.32,-1.,1.)
-		var pick:=button(fan,"",Rect2(maxf(0,(516.-span)*.5)+i*spacing,4.+8.*bias*bias,102,142),Callable(),true)
+		var pick:=button(fan,"",Rect2(maxf(0,(516.-span)*.5)+i*spacing,9.+5.*bias*bias,102,142),Callable(),true)
 		pick.pivot_offset=pick.size*.5
 		pick.rotation=bias*.115
 		if (selected_energy==card or field_choice.get("card")==card):
@@ -505,6 +556,10 @@ func draw_hand(p: PlayerState) -> void:
 				pick.button_down.connect(func(): held=false)
 				pick.pressed.connect(func(): if not held: effect_choices.pick(index))
 			continue
+		if player_input() and hand_playable(card) and not (selected_energy==card or field_choice.get("card")==card):
+			var glow:=Glow.new()
+			glow.attach(pick,1.,7)
+			pick.position.y-=4
 		var inspect:=open_focus.bind(card.card_data,null,true,false,card)
 		card_gesture(pick,inspect,select_hand.bind(card),card)
 	scroll.set_deferred("scroll_horizontal",hand_scroll)
@@ -521,8 +576,8 @@ func card_gesture(pick: Button,inspect: Callable,tap: Callable, card: CardInstan
 	pick.button_up.connect(hold.stop)
 	pick.pressed.connect(func():
 		if held: return
-		if opening_ready() and card: select_opening(card)
-		elif player_input(): tap.call()
+		if card: return
+		if player_input(): tap.call()
 	)
 
 func inspect_held() -> void:
@@ -582,6 +637,13 @@ func setup_zone() -> PackedVector2Array:
 		return projected_zone(Vector2(270,719),Vector2(167,217))
 	return projected_zone(Vector2(270,892),Vector2(462,115))
 
+func hand_playable(card: CardInstance) -> bool:
+	if card.is_energy(): return game.can_attach(0,card)
+	if card.is_basic_pokemon(): return game.can_bench(0,card)
+	if card.card_data.card_type=="Tool" or card.card_data.stage in ["Stage 1","Stage 2"]: return not game.field_targets(0,card).is_empty()
+	if card.card_data.card_type=="Stadium": return game.gsm.rule_validator.can_play_stadium(game.gsm.game_state,0,card,game.gsm.effect_processor)
+	return game.can_train(0,card)
+
 func start_drag(card: CardInstance,at: Vector2) -> void:
 	var p:=game.gsm.game_state.players[0]
 	if opening_ready() and not busy and card.is_basic_pokemon() and (not p.active_pokemon or p.bench.size()<5):
@@ -599,7 +661,7 @@ func start_drag(card: CardInstance,at: Vector2) -> void:
 	elif card.is_basic_pokemon() and game.can_bench(0,card):
 		drop_polygons.append(projected_zone(Vector2(270,892),Vector2(462,115)))
 		drop_slots.append(null)
-	elif game.can_train(0,card):
+	elif hand_playable(card):
 		drop_polygons.append(PackedVector2Array([Vector2(14,210),Vector2(526,210),Vector2(526,945),Vector2(14,945)]))
 		drop_slots.append(null)
 	else: return
@@ -837,7 +899,14 @@ func attack_visual(side: int,index: int,granted:=false) -> Dictionary:
 	var slot:=game.gsm.game_state.players[side].active_pokemon
 	var victim:=game.gsm.game_state.players[1-side].active_pokemon
 	var move: Dictionary=game.gsm.effect_processor.get_granted_attacks(slot,game.gsm.game_state)[index] if granted else slot.get_card_data().attacks[index]
-	return {"side":side,"index":index,"slot":slot,"victim":victim,"before_hp":remaining_hp(victim),"card":slot.get_card_data(),"move":move,"log_start":game.gsm.action_log.size(),"attacker_damage":slot.damage_counters,"was_confused":slot.status_conditions.confused}
+	var slots: Dictionary={}
+	for seat in 2:
+		for spot: PokemonSlot in game.gsm.game_state.players[seat].get_all_pokemon():
+			slots[slot_index(spot,seat)]={"slot":spot,"hp":remaining_hp(spot),"counters":spot.damage_counters}
+	var recipes: Array=spec.get("a_effects",{}).get(slot.get_card_data().effect_id,{}).get("attacks",[])
+	var formula: Dictionary=recipes[index].get("damage",{}) if not granted and index<recipes.size() else {}
+	var coin_start: int=game.gsm.coin_flipper.consumed.size() if "consumed" in game.gsm.coin_flipper else 0
+	return {"coin_start":coin_start,"slots":slots,"formula":formula,"side":side,"index":index,"slot":slot,"victim":victim,"before_hp":remaining_hp(victim),"card":slot.get_card_data(),"move":move,"log_start":game.gsm.action_log.size(),"attacker_damage":slot.damage_counters,"was_confused":slot.status_conditions.confused}
 
 func attack(side: int,index: int,granted:=false) -> void:
 	if busy or (side==0 and not player_input()): return
@@ -858,8 +927,6 @@ func animate_attack(visual: Dictionary) -> void:
 	var side: int=visual.side
 	var index: int=visual.index
 	var slot: PokemonSlot=visual.slot
-	var victim: PokemonSlot=visual.victim
-	var before_hp: int=visual.before_hp
 	var cd: CardData=visual.card
 	var name_of_move: String=visual.move.name if visual.has("move") else cd.attacks[index].name
 	var caster:=cd.name
@@ -868,13 +935,11 @@ func animate_attack(visual: Dictionary) -> void:
 	var attacker := planes[6*side]
 	var defender := planes[6*(1-side)]
 	var origin_rect:=table.bounds(attacker)
-	var hp: Health
 	var hidden: Array[Control]=[]
 	for child in hud.get_children():
 		if child.get_meta("slot_id",-1)==slot.get_instance_id():
 			hidden.append(child)
 			child.hide()
-		if child is Health and child.get_meta("slot_id",-1)==victim.get_instance_id(): hp=child
 	for child in hud.get_children():
 		if (child is Button and not child.text.is_empty()) or child.has_meta("turn_message"): child.hide()
 	var intro:=preload("res://AttackIntro.gd").new()
@@ -889,59 +954,121 @@ func animate_attack(visual: Dictionary) -> void:
 	await lift.finished
 	remove_child(intro)
 	intro.queue_free()
+	var outcomes: Array=[]
+	if "consumed" in game.gsm.coin_flipper:
+		var end: int=game.gsm.coin_flipper.consumed.size()
+		for entry: GameAction in game.gsm.action_log.slice(visual.log_start):
+			if entry.data.has("presentation_coin_end"): end=entry.data.presentation_coin_end; break
+		outcomes=game.gsm.coin_flipper.consumed.slice(visual.coin_start,end)
+	if not outcomes.is_empty(): await show_attack_coins(outcomes)
 	attacker.show()
 	for child in hidden: child.show()
-	var where := table.bounds(defender).get_center()
-	var flame := Sprite2D.new()
-	flame.texture = load("res://assets/effect.png")
-	flame.hframes = int(spec.effect.cols)
-	flame.vframes = int(spec.effect.rows)
-	flame.position=where
-	flame.scale = Vector2.ONE*190./(flame.texture.get_width()/float(flame.hframes))
-	var additive := CanvasItemMaterial.new()
-	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	flame.material=additive
-	hud.add_child(flame)
-	flame.hide()
-	var impact := Label.new()
-	hud.add_child(impact)
-	impact.position=where-Vector2(72,45)
-	impact.size=Vector2(144,60)
-	impact.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	impact.add_theme_font_size_override("font_size",44)
-	impact.add_theme_constant_override("outline_size",8)
-	impact.add_theme_color_override("font_outline_color",Color("#684427"))
-	impact.text="−%d" % game.last_damage
-	impact.hide()
-	var target := defender.position
-	var after_hp:=remaining_hp(victim) if game.gsm.game_state.players[1-side].active_pokemon==victim else 0
-	var countdown: Tween
-	if hp and after_hp<before_hp: countdown=hp.animate_loss(after_hp)
-	var tween := create_tween()
-	tween.tween_callback(impact.show)
-	tween.tween_callback(func():
-		flame.show()
-		var flash := flame.create_tween()
-		var frames := flame.hframes*flame.vframes
-		flash.tween_method(func(f: float): flame.frame=mini(int(f),frames-1),0.,float(frames),frames/float(spec.effect.fps))
-		flash.tween_callback(flame.hide)
-	)
-	tween.tween_property(defender,"position",target+Vector3(13,0,10),.06)
-	tween.tween_property(defender,"position",target-Vector3(8,0,0),.09)
-	tween.tween_property(defender,"position",target,.10)
-	tween.tween_interval(.30)
-	await tween.finished
-	if countdown and countdown.is_running(): await countdown.finished
-	var ko := game.gsm.game_state.players[1-side].active_pokemon==null
+	var hits:=attack_hits(visual,outcomes)
+	var total:=0
+	for hit: Dictionary in hits:
+		total+=int(hit.amount)
+		await play_impact(hit,visual.slots[hit.plane],str(cd.energy_type))
+	var ko:=game.gsm.game_state.players[1-side].active_pokemon==null
 	if ko:
-		tween=create_tween()
-		tween.tween_callback(func(): impact.text="击倒")
-		tween.tween_property(defender,"modulate:a",0.,.35)
-		await tween.finished
-	defender.modulate=Color.WHITE
-	message=("%s · 弃置对手牌库上方最多 10 张" % name_of_move) if cd.attacks[index].get("is_gx_attack",false) else ("%s 造成 %d 点伤害%s" % [name_of_move,game.last_damage,"，击倒对手" if ko else ""])
+		var fade:=create_tween()
+		fade.tween_property(defender,"modulate:a",0.,.30)
+		await fade.finished
+		defender.modulate=Color.WHITE
+	message=("%s 造成 %d 点伤害%s" % [name_of_move,total,"，击倒对手" if ko else ""]) if total>0 else ("%s · 招式结算完毕" % name_of_move)
 	busy=false
 	refresh()
+
+func attack_hits(visual: Dictionary,outcomes: Array) -> Array[Dictionary]:
+	var hits: Array[Dictionary]=[]
+	var totals: Dictionary={}
+	var end_counters: Dictionary={}
+	var active:=6*(1-int(visual.side))
+	for entry: GameAction in game.gsm.action_log.slice(visual.log_start):
+		if entry.action_type in [GameAction.ActionType.TURN_END,GameAction.ActionType.TURN_START]: break
+		if entry.action_type==GameAction.ActionType.ATTACK:
+			end_counters=entry.data.get("presentation_counters",{})
+			break
+		if entry.action_type!=GameAction.ActionType.DAMAGE_DEALT: continue
+		var plane:=active
+		var targets: Array=entry.data.get("targets",[])
+		if not targets.is_empty():
+			var target: Dictionary=targets[0]
+			plane=6*int(target.player_index)+(1+int(target.slot_index) if target.slot_kind=="bench" else 0)
+		if not visual.slots.has(plane): continue
+		var damage:=int(entry.data.damage)
+		var parts:=1
+		var formula: Dictionary=visual.formula
+		if plane==active and targets.is_empty() and formula.get("kind","") in ["coin","coin_until_tails","coin_energy"] and formula.get("base",0)==0:
+			var rolls:=outcomes.slice(0,int(formula.count)) if formula.has("count") else outcomes
+			parts=clampi(rolls.count(true),1,maxi(1,damage/10))
+		for i in parts:
+			var amount:=floori(float(damage/10)/parts)*10+(10 if i<damage/10%parts else 0)
+			if i==parts-1: amount+=damage%10
+			hits.append({"plane":plane,"amount":amount})
+		totals[plane]=int(totals.get(plane,0))+damage
+	for plane: int in visual.slots:
+		var saved: Dictionary=visual.slots[plane]
+		var extra:=int(end_counters.get(saved.slot.get_instance_id(),saved.counters))-int(saved.counters)-int(totals.get(plane,0))
+		if extra>0: hits.append({"plane":plane,"amount":extra})
+	return hits
+
+func play_impact(hit: Dictionary,saved: Dictionary,element: String) -> void:
+	var plane:=planes[int(hit.plane)]
+	var where:=table.bounds(plane).get_center()
+	var burst:=preload("res://AttackImpact.gd").new()
+	hud.add_child(burst)
+	burst.position=where
+	var effect:=burst.play(element,spec.effect)
+	var amount:=int(hit.amount)
+	var number:=caption(hud,"−%d"%amount,Rect2(where-Vector2(76,49),Vector2(152,65)),39)
+	number.set_meta("hit_plane",int(hit.plane))
+	number.add_theme_color_override("font_color",Color.WHITE)
+	number.add_theme_color_override("font_outline_color",Color("634a3a"))
+	number.add_theme_constant_override("outline_size",6)
+	var hp_bar: Health
+	for child in hud.get_children():
+		if child is Health and child.get_meta("slot_id",-1)==saved.slot.get_instance_id(): hp_bar=child
+	saved.hp=maxi(0,int(saved.hp)-amount)
+	var countdown: Tween
+	if hp_bar and saved.hp<hp_bar.current: countdown=hp_bar.animate_loss(saved.hp)
+	var start:=plane.position
+	var tween:=create_tween()
+	tween.tween_property(plane,"position",start+Vector3(7,0,5),.06)
+	tween.tween_property(plane,"position",start-Vector3(5,0,0),.09)
+	tween.tween_property(plane,"position",start,.10)
+	tween.parallel().tween_property(number,"position:y",number.position.y-14.,.20)
+	await effect.finished
+	if countdown and countdown.is_running(): await countdown.finished
+	number.queue_free()
+	burst.queue_free()
+
+func show_attack_coins(outcomes: Array) -> void:
+	var layer:=Control.new()
+	modal.add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var coin:=Coin.new()
+	coin.winner=0 if outcomes[0] else 1
+	layer.add_child(coin)
+	coin.position=Vector2(90,352)
+	coin.size=Vector2(360,352)
+	coin.toss(1.)
+	await coin.landed
+	var row:=caption(layer,"",Rect2(28,712,484,82),24)
+	row.name="CoinResults"
+	row.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	row.add_theme_stylebox_override("normal",box(Color("#17364cf2"),16))
+	var results:=PackedStringArray()
+	for i in outcomes.size():
+		if i>0:
+			await get_tree().create_timer(.42 if outcomes.size()<7 else .16).timeout
+			var target_angle:=PI*.5+(0. if outcomes[i] else PI)
+			var settle_coin:=coin.create_tween()
+			settle_coin.tween_property(coin.disk,"rotation:x",coin.disk.rotation.x+wrapf(target_angle-coin.disk.rotation.x,-PI,PI),.15)
+			await settle_coin.finished
+		results.append("%d · %s"%[i+1,"正面" if outcomes[i] else "反面"])
+		row.text="　".join(results)
+	await get_tree().create_timer(1.35).timeout
+	layer.queue_free()
 
 func opening_panel(pending: Dictionary) -> void:
 	if busy: return
@@ -990,14 +1117,6 @@ func opening_panel(pending: Dictionary) -> void:
 				region.polygon=zones[0]
 				region.color=Color(.1,.28,1.,.05)
 				hud.add_child(region)
-				var hit:=Control.new()
-				hud.add_child(hit)
-				hit.position=zones[0][0]-Vector2(16,4)
-				hit.size=zones[0][2]-zones[0][0]+Vector2(32,8)
-				hit.gui_input.connect(func(event: InputEvent):
-					if opening_selected and event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and Geometry2D.is_point_in_polygon(hit.position+event.position,zones[0]):
-						place_opening(opening_selected)
-				)
 			if active: button(hud,"开始对战",Rect2(383,627,137,48),finish_opening)
 
 func deal_opening() -> void:
@@ -1032,12 +1151,6 @@ func bonus_draw(side: int,count: int) -> void:
 func opening_ready() -> bool:
 	return game.gsm.game_state.phase==GameState.GamePhase.SETUP and game.gsm.get_pending_decision_snapshot().is_empty() and dealt and not busy
 
-func select_opening(card: CardInstance) -> void:
-	if not opening_ready() or not card.is_basic_pokemon(): return
-	opening_selected=card
-	refresh()
-	hand_buttons[card].position.y-=14
-
 func place_opening(card: CardInstance,source:=Rect2()) -> void:
 	if not opening_ready(): return
 	var p:=game.gsm.game_state.players[0]
@@ -1045,7 +1158,6 @@ func place_opening(card: CardInstance,source:=Rect2()) -> void:
 	var first:=not p.active_pokemon
 	var ok:=game.act("lead",0,card) if first else game.act("reserve",0,card)
 	if ok:
-		opening_selected=null
 		hand_origin=from
 		fly_to_slot(card,p.active_pokemon if first else p.bench.back(),0)
 
@@ -1083,7 +1195,7 @@ func replace_slot(slot: PokemonSlot) -> void:
 		refresh()
 
 func ai_step() -> void:
-	if busy: return
+	if busy or log_open: return
 	if game.gsm.game_state.phase==GameState.GamePhase.SETUP:
 		var prompt:=game.gsm.get_pending_decision_snapshot()
 		if prompt.get("owner_player_index")!=1: return
@@ -1099,7 +1211,8 @@ func ai_step() -> void:
 			if game.act("evolve",1,a.card,a.slot): fly_to_slot(a.card,a.slot,1)
 			return
 		"trainer":
-			if game.act("declare_trainer",1,a.card): message="对手使用了%s" % a.card.get_name()
+			if game.act("declare_trainer",1,a.card):
+				message="对手使用了%s" % a.card.get_name()
 		"declare":
 			game.act("declare_"+a.action,1,a.get("card",a.get("index",0)),a.get("slot"))
 		"effect_choice":
@@ -1417,8 +1530,34 @@ func play_trainer(card: CardInstance) -> void:
 	var kind: String={"Tool":"tool","Stadium":"play_stadium"}.get(card.card_data.card_type,"trainer")
 	if not game.act("declare_"+kind,0,card):
 		message="当前无法使用这张牌，请检查回合限制、费用和合法目标"
-	else: message="使用"+card.get_name()
+	else:
+		message="使用"+card.get_name()
 	refresh()
+
+func animate_draws(drawn: Array,side: int) -> void:
+	busy=true
+	render_board()
+	var flight:=create_tween()
+	var source:=table.bounds(piles[2 if side==0 else 0])
+	var hand: Array=game.gsm.game_state.players[side].hand
+	for card: CardInstance in drawn:
+		var landing: Control=hand_buttons.get(card) if side==0 else null
+		if side==1:
+			var index:=hand.find(card)
+			for node in hud.get_children():
+				if node.get_meta("enemy_hand_index",-1)==index: landing=node; break
+		var target:=landing.get_global_rect() if landing else Rect2(327,55,65,90)
+		target.position.x=clampf(target.position.x,12,430)
+		if landing: landing.modulate.a=0.
+		var sprite:=art(modal,texture(card.card_data) if side==0 else back,source)
+		sprite.set_meta("draw_side",side)
+		sprite.hide()
+		flight.tween_callback(sprite.show)
+		flight.tween_property(sprite,"position",target.position,.31).set_trans(Tween.TRANS_SINE)
+		flight.parallel().tween_property(sprite,"size",target.size,.31)
+		flight.tween_callback(sprite.hide)
+		if landing: flight.tween_callback(landing.set_modulate.bind(Color.WHITE))
+	flight.tween_callback(func(): busy=false; refresh())
 
 func begin_retreat() -> void:
 	if not player_input(): return
@@ -1469,6 +1608,26 @@ func focus_action(index: int) -> void:
 		game.act("declare_ability",0,action.index,action.slot)
 		refresh()
 
+func preview_card(parent: Control,cd: CardData,action:=Callable()) -> void:
+	var catcher:=Control.new()
+	parent.add_child(catcher)
+	catcher.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var image:=art(catcher,texture(cd),Rect2(48,247,444,621))
+	image.mouse_filter=Control.MOUSE_FILTER_STOP
+	var record: Dictionary=records[cd.get_uid()]
+	var switch:=button(catcher,"中文原卡",Rect2(349,179,143,52),Callable())
+	switch.toggle_mode=true
+	switch.set_meta("uid",cd.get_uid())
+	switch.toggled.connect(func(original: bool):
+		switch.text="渲染卡图" if original else "中文原卡"
+		if original: Focus.present_original(catcher,record,switch,func(tex): image.texture=tex)
+		else: image.texture=texture(cd))
+	catcher.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT and not e.pressed:
+			catcher.accept_event()
+			catcher.queue_free())
+	if action.is_valid(): button(catcher,"发动复原",Rect2(171,910,198,57),action)
+
 func card_sheet(title: String) -> Control:
 	clear(modal)
 	var sheet:=preload("res://CardSheet.gd").new()
@@ -1486,12 +1645,11 @@ func show_discard(side: int) -> void:
 		var effect:=game.gsm.effect_processor.get_effect(card.card_data.effect_id)
 		var usable: bool=side==0 and effect!=null and effect.has_method("can_use_from_discard") and effect.can_use_from_discard(card,game.gsm.game_state)
 		var label:=("复原 · " if usable else "")+card.get_name()
-		sheet.add_card(card.card_data,label,0,true,func():
-			if usable:
-				game.act("declare_discard_ability",0,i)
-				refresh()
-			else: sheet.inspect(card.card_data)
-		)
+		var revive:=func():
+			game.act("declare_discard_ability",0,i)
+			refresh()
+		sheet.add_card(card.card_data,label,0,true,sheet.inspect.bind(card.card_data,revive if usable else Callable()))
+
 	button(sheet,"返回牌桌",Rect2(170,1050,200,54),refresh)
 
 func show_granted_attacks(slot: PokemonSlot) -> void:

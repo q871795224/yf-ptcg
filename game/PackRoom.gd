@@ -100,22 +100,47 @@ func shop() -> void:
 	if not packs.readable:
 		text(stage,"收藏存档读取失败",20,480,500,50,25)
 		return
+	var fronts: Array[TextureRect]=[]
+	if not reward:
+		var picker:=HSlider.new()
+		host.place(stage,picker,103,117,334,65)
+		picker.max_value=1
+		picker.step=1
+		picker.value=int(pack_size==25)
+		picker.name="PackFormat"
+		picker.self_modulate.a=0.
+		var track:=Panel.new()
+		host.place(picker,track,0,0,334,65)
+		track.mouse_filter=MOUSE_FILTER_IGNORE
+		track.add_theme_stylebox_override("panel",host.skin(Color("#c2d4e2"),32))
+		var thumb:=Panel.new()
+		host.place(picker,thumb,4+int(picker.value)*163,4,163,57)
+		thumb.mouse_filter=MOUSE_FILTER_IGNORE
+		thumb.add_theme_stylebox_override("panel",host.skin(Color("#f6fbff"),29))
+		text(picker,"5 张装",4,4,163,57,21,host.NAVY)
+		text(picker,"25 张装",167,4,163,57,21,host.NAVY)
+		picker.value_changed.connect(func(value: float):
+			pack_size=25 if value>0 else 5
+			thumb.create_tween().tween_property(thumb,"position:x",4+int(value)*163,.13).set_trans(Tween.TRANS_SINE)
+			for i in fronts.size(): fronts[i].texture=cover(i,pack_size==25))
 	for i in Packs.SERIES.size():
 		var cfg: Dictionary=Packs.SERIES[i]
-		var y:=143+i*286
-		var tile: Button=host.button(stage,cfg.name,34,y,472,254,select_series.bind(i))
+		var y:=217+i*247
+		var tile: Button=host.button(stage,cfg.name,34,y,472,227,select_series.bind(i))
 		tile.add_theme_color_override("font_color",Color.TRANSPARENT)
 		tile.add_theme_color_override("font_hover_color",Color.TRANSPARENT)
 		tile.add_theme_color_override("font_pressed_color",Color.TRANSPARENT)
 		tile.add_theme_stylebox_override("normal",host.skin(Color("#f6fbffcb"),17))
-		var pic: TextureRect=host.picture(tile,cover(i),16,11,128,232)
+		var pic: TextureRect=host.picture(tile,cover(i,pack_size==25),16,9,125,208)
+		fronts.append(pic)
 		pic.rotation_degrees=-3
 		text(tile,"横空出世 · "+cfg.name,153,65,278,65,37,Color(cfg.ink),true)
 		var owned:=0
 		for c: Dictionary in packs.pools[i]:
 			if packs.counts().has(c.id): owned+=1
 		text(tile,"已收藏  %d / %d"%[owned,packs.pools[i].size()],150,143,280,34,17)
-	soft_button(stage,"商品与收录",163,1050,214,58,rates)
+	soft_button(stage,"商品与收录",52 if not reward else 163,1048,214,58,rates)
+	if not reward: soft_button(stage,"一次 %d 包　⌄"%quantity,294,1048,190,58,change_quantity)
 
 func select_series(index: int) -> void:
 	if busy: return
@@ -165,27 +190,17 @@ func inspection() -> void:
 	studio()
 	soft_button(stage,"‹ 返回",16,27,86,48,shop)
 	spawn_pouch(Rect2(0,231,540,689),false)
-	wrapper.yaw=-13.
-	wrapper.pitch=-4.
+	wrapper.yaw=-6. if quantity==10 else -13.
+	wrapper.pitch=5. if quantity==10 else -4.
 	wrapper.pose()
 	wrapper.inspect_tapped.connect(begin_cut)
-	text(stage,"拖动查看包装　·　双击回正",35,961,470,39,19)
-	text(stage,"轻点卡包准备拆封",35,1005,470,34,17)
-	if not reward:
-		var format_button:=soft_button(stage,"%d 张装　⌄"%pack_size,85,1070,173,56,change_format)
-		format_button.tooltip_text="切换 5 张装或 25 张装"
-		soft_button(stage,"一次 %d 包　⌄"%quantity,276,1070,179,56,change_quantity)
 	wrapper.modulate.a=0.
 	animation=create_tween()
 	animation.tween_property(wrapper,"modulate:a",1.,.18)
 
-func change_format() -> void:
-	pack_size=25 if pack_size==5 else 5
-	inspection()
-
 func change_quantity() -> void:
 	quantity=10 if quantity==1 else 1
-	inspection()
+	shop()
 
 func begin_cut() -> void:
 	if busy or mode!="inspect": return
@@ -323,20 +338,18 @@ func view_card(index: int,first:=false) -> void:
 		audio.cue("foil" if foil else "flip")
 		animation=create_tween()
 		if foil:
-			var original: Texture2D=load(card.full_print) if card.has("full_print") else host.print_image(card.reference)
-			var mask: TextureRect=host.picture(card_holder,original,0,0,390,546)
-			mask.name="FoilReveal"
-			mask.stretch_mode=TextureRect.STRETCH_SCALE
+			var light:=ColorRect.new()
+			light.name="FoilReveal"
+			host.place(card_holder,light,0,0,390,546)
+			light.mouse_filter=MOUSE_FILTER_IGNORE
 			var mat:=ShaderMaterial.new()
 			mat.shader=REVEAL
-			var metal:=Color("#9dbeda")
-			if card.rarity=="RR": metal=Color("#ac90d2")
-			if card.rarity in Packs.SPECIAL: metal=Color("#d3ae66")
-			mat.set_shader_parameter("metal",metal)
-			mask.material=mat
-			animation.tween_interval(.24)
-			animation.tween_method(func(v: float): mat.set_shader_parameter("reveal",v),0.,1.,.52)
-			animation.tween_callback(mask.queue_free)
+			mat.set_shader_parameter("metal",Color("#addccb") if card.reverse else Color("#b9c4ff") if card.rarity=="RR" else Color("#f2d493"))
+			light.material=mat
+			animation.set_parallel(true)
+			animation.tween_method(func(v: float): mat.set_shader_parameter("reveal",v),0.,1.,.95)
+			animation.tween_method(func(v: float): face.set_tilt(Vector2(v,v*.3)), -.55,.35,.95)
+			animation.chain().tween_callback(light.queue_free)
 		else:
 			card_holder.scale=Vector2(.06,.98)
 			animation.tween_property(card_holder,"scale",Vector2.ONE,.22).set_trans(Tween.TRANS_SINE)
@@ -391,12 +404,24 @@ func results() -> void:
 		groups[pull.id].count+=1
 		if int(pull.copies)==1: groups[pull.id].is_new=true
 	var ids:=groups.keys()
-	var pages:=ceili(ids.size()/9.0)
+	ids.sort_custom(func(a,b):
+		var ar:=rank_of(host.by_id[a])
+		var br:=rank_of(host.by_id[b])
+		return int(a)<int(b) if ar==br else ar>br)
+	var rare:=ids.filter(func(id): return rank_of(host.by_id[id])>=3)
+	var ordinary:=ids.slice(rare.size())
+	var rare_pages:=ceili(rare.size()/9.)
+	var pages:=rare_pages+ceili(ordinary.size()/9.)
 	result_page=clampi(result_page,0,pages-1)
-	var visible_count:=mini(9,ids.size()-9*result_page)
+	var high:=result_page<rare_pages
+	var section: Array=rare if high else ordinary
+	var start: int=(result_page if high else result_page-rare_pages)*9
+	var visible_count:=mini(9,section.size()-start)
+	text(stage,"高稀有度" if high else "普通与反闪",35,10,470,61,23,host.TEAL)
 	for i in visible_count:
-		var card: Dictionary=host.by_id[ids[i+result_page*9]]
-		var group: Dictionary=groups[ids[i+result_page*9]]
+		var id: String=section[start+i]
+		var card: Dictionary=host.by_id[id]
+		var group: Dictionary=groups[id]
 		var col:=i%3
 		var row_length:=mini(3,visible_count-i+col)
 		var x:=roundi((540-(row_length*166-22))*.5)+col*166

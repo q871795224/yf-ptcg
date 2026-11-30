@@ -24,3 +24,13 @@
 0.16 美工交付目录内有属性纹样、能量、硬币、火焰等素材；历史研究索引还记录了 RareMark 钻、星、冠模型及稀有度预制件。发行版的钻石与星章使用 Microsoft Fluent Emoji 的三维 PNG，按卡牌稀有度和反闪加工组合，原始像素和 MIT 许可随资源包提供。APK 内的许可位于 assets/pack-effects-license.txt。[Gem stone](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gem%20stone/3D) · [Star](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Star/3D)
 
 0.19.5 在原商品专题核对了三款 25 张装正面，分别采用 red、green、blue 的 card2 商品图，来源及文件摘要见 booster_fronts。揭卡标记改用本项目绘制的切面徽章、实际档位字母和反闪标识。历史索引中有 RareMark 模型名称，现有美工交付目录内未找到可直接使用的成品章。[包装来源](https://www.pokemon.cn/special-tcg-sun_moon)
+
+## 0.19.7 训练家与卡牌对照
+
+冒险采用 Pokémon Showdown 训练家图库中的大木博士、阿驯、瓢太、捕虫少年、登山男、遗迹调查员和精英训练家立绘。发行清单的 trainer_sprites 逐张记录地址和文件校验值。[训练家图库](https://play.pokemonshowdown.com/sprites/trainers/)
+
+111 张随包简中 GX 原图此前为 300 × 417 或 300 × 419。0.19.7 使用宝可梦中国首发专题的喷火龙 GX 004/151 RR、仙子伊布 GX 083/151 RR，裁去商品页外发光后分别为 407 × 569、406 × 567。对战中的其他卡可应玩家请求按卡号从 Cryst's Cards Database 取简中原图，在设备上缓存。沙奈朵 GX 076 的公开图片实测为 300 × 419。英文高清参考继续随包保留。[官方专题](https://www.pokemon.cn/special-tcg-sun_moon) · [简中公开卡图样本](https://tcg.mik.moe/static/img/CSM1cC/076.png)
+
+对战 GX 的底图使用对应的高清英文版，保留印刷构图，按每张卡登记的文字位置修补，再由游戏绘制中文规则、能量、卡框和闪面。修补区域为派生图像。对应英文源图地址和摘要见 print_art.json。[图片映射](../tools/card_pool/print_art.json)
+
+战斗火焰和八种属性纹样复用原有美工资源。揭卡的钻、星、冠标记由游戏绘制。

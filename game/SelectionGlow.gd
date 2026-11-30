@@ -3,16 +3,17 @@ extends ColorRect
 static var shader: Shader
 static var spatial_shader: Shader
 const PROFILE := """
-uniform vec4 ink : source_color = vec4(.10,.62,.95,1.);
+uniform vec4 ink : source_color = vec4(.055,.72,.99,1.);
 vec4 glow(vec2 p, vec2 halfsize, float r, float unit, float gain, float time){
 	vec2 q = abs(p)-halfsize+r;
-	float d = (length(max(q,vec2(0.)))+min(max(q.x,q.y),0.)-r)/unit - 2.65;
-	float t = fract(time/3.6);
+	float d = (length(max(q,vec2(0.)))+min(max(q.x,q.y),0.)-r)/unit - 1.65;
+	float t = fract(time/1.85);
 	float blue = smoothstep(.04,.48,t)*(1.-smoothstep(.54,.79,t));
 	float tail = smoothstep(.46,.57,t)*(1.-smoothstep(.63,.96,t));
-	float halo = exp(-abs(d)/1.75);
-	float rim = 1.-smoothstep(1.225,1.9,abs(d));
-	float a = gain*(.17*halo+(.42+.34*blue+.10*tail)*rim);
+	float halo = exp(-abs(d)/4.5);
+	float rim = 1.-smoothstep(2.3,3.4,abs(d));
+	float inner = (1.-smoothstep(1.,2.8,abs(d+4.8)));
+	float a = gain*(.31*halo+(.70+.22*blue+.08*tail)*rim+.35*inner);
 	return vec4(ink.rgb,clamp(a,0.,1.));
 }
 """

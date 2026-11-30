@@ -2140,8 +2140,8 @@
         "sha256": "450b2acea2cb51e51b9d2202016f36d6cbd4ff153fac842ccb7f260f7565ed94"
       },
       "104": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/6.png",
-        "sha256": "eb22d1e0703706b3b0c0af4382e74357d680ed9cfc2f5b11ce383b575726adce"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_red_card3.png",
+        "sha256": "acb05cd3c082ced6c5e733761ec258c4e5db73af1a0921bc20c36346ca88b5c0"
       },
       "113": {
         "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/22.png",
@@ -2448,8 +2448,8 @@
         "sha256": "a5b64b36bd20620f8fe7ef20c1d8275fa3978cd46e9ae11e42610c03c496eb11"
       },
       "838": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/146.png",
-        "sha256": "985212a96f3dd382594d90a59f00832ee417e5580e275de197574d45a1025fd7"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_blue_card3.png",
+        "sha256": "a768a49b27a5331af232258243c02f68189355c630028fbbb3d0ef8619630e3d"
       },
       "855": {
         "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/173.png",
@@ -2568,6 +2568,36 @@
       "product": "https://www.pokemon.cn/special-tcg-sun_moon",
       "usage": "Official 25-card product front, trimmed to pouch bounds",
       "sha256": "52cb9ebeec5edc8891314c4c3846fcc3a36fce6939bed6769a858ffc0f46529d"
+    }
+  },
+  "trainer_sprites": {
+    "trainers/acetrainer.png": {
+      "source": "https://play.pokemonshowdown.com/sprites/trainers/acetrainer.png",
+      "sha256": "918f551f12e3d8791064524df1051c2ee0b21085c240ca430cec5992e16b373f"
+    },
+    "trainers/barry.png": {
+      "source": "https://play.pokemonshowdown.com/sprites/trainers/barry.png",
+      "sha256": "9e577d33822b71654f9d566cc2850c506ff1745da064bd277fc1e70522e5ffbc"
+    },
+    "trainers/bugcatcher.png": {
+      "source": "https://play.pokemonshowdown.com/sprites/trainers/bugcatcher.png",
+      "sha256": "87a8f6be79f14010dbe3add103527c5ab19628ecfbb50f8fd37de0ea98379c24"
+    },
+    "trainers/hiker.png": {
+      "source": "https://play.pokemonshowdown.com/sprites/trainers/hiker.png",
+      "sha256": "81c95e53f09c2bcb47170cf793befaf070dcb904750c457fab1654d8be0d7fcf"
+    },
+    "trainers/oak.png": {
+      "source": "https://play.pokemonshowdown.com/sprites/trainers/oak.png",
+      "sha256": "c4aebf9e7da628c4a7174d3c31ae393179f423f52c288858ce0709a656a5c2d3"
+    },
+    "trainers/roark.png": {
+      "source": "https://play.pokemonshowdown.com/sprites/trainers/roark.png",
+      "sha256": "e55baafe5960cc72f7ef1ee37b8c1ae6ef2338c7914a7640582fe62a36ff7902"
+    },
+    "trainers/ruinmaniac.png": {
+      "source": "https://play.pokemonshowdown.com/sprites/trainers/ruinmaniac.png",
+      "sha256": "777dd15226c88aeff1c7ba565188c9b90bc46d3785777f0b2f423a0347ebcb1c"
     }
   }
 }

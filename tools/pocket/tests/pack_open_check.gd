@@ -204,7 +204,7 @@ func run() -> void:
 		var labels:=tile.find_children("*","Label",false,false).map(func(l: Label): return l.text)
 		check(("×3" if id=="636" else "×2") in labels,"per-pack quantity by printing")
 		check(("NEW" in labels)==(id=="636"),"NEW distinguishes first acquisition from owned copies")
-	check(room.stage.get_node("Print636").position.x<room.stage.get_node("Print432").position.x,"results preserve first-seen order")
+	check(room.stage.get_node("Print432").position.x<room.stage.get_node("Print636").position.x,"same-rank print order is stable")
 	await tap(find(room,"继续"))
 	check_guarantees()
 	if not failed: print("PACK_OPEN_PASS checks=",checks)

@@ -64,6 +64,8 @@ def write_provenance(project: Path, authored: dict, gallery: list, art_index: di
             'provenance_correction':{'confirmed_by':'Project maintainer','date':'2026-11-30',
                 'statement':'Original coin, energy motifs, fire, element patterns and standalone illustrations were supplied by the project art team. Prior Pocket extraction attribution was incorrect; legacy filenames and index keys are retained for compatibility.'},
             'booster_fronts':booster_fronts(project/'assets'),
+            'trainer_sprites':{f'trainers/{p.name}':{'source':f'https://play.pokemonshowdown.com/sprites/trainers/{p.name}',
+                'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted((project/'assets/trainers').glob('*.png'))},
             'visual_baseline':'0.16', 'authored_assets':authored, 'generated_assets':{},
             'reserve_effects':{'yf_fire_v1':{'file':'assets/reserve/yf-fire-v1.png','enabled':False,
                 'cols':2,'rows':8,'fps':30,'source':'Project procedural fire from 0.17.1',

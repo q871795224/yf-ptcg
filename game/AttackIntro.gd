@@ -38,12 +38,12 @@ func play(front: Texture2D, origin: Rect2, _side: int, move: String, caster: Str
 		line.position=Vector2(18,67 if i==1 else -3)
 		line.size=Vector2(490,29 if i==1 else 72)
 		line.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		line.add_theme_font_size_override("font_size",18 if i==1 else 51)
+		line.add_theme_font_size_override("font_size",18 if i==1 else 45)
 		var font:=FontVariation.new()
 		font.base_font=get_theme_default_font()
-		font.variation_embolden=.85 if i==1 else 1.55
+		font.variation_embolden=.04 if i==1 else .12
 		line.add_theme_font_override("font",font)
-		line.add_theme_constant_override("shadow_offset_y",3)
+		line.add_theme_constant_override("shadow_offset_y",1)
 		line.add_theme_color_override("font_shadow_color",Color("#24302d80"))
 		line.add_theme_color_override("font_outline_color",tint.darkened(.6))
 		stripe.add_child(line)

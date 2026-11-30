@@ -44,7 +44,7 @@ func run() -> void:
 	await settle()
 	check(board.effect_choices.selected.is_empty(),"long press preserves selection")
 	await snap("shared-01-detail")
-	await tap(find(board.modal,"收起详情"))
+	await tap_at(Vector2(18,160))
 	check(board.modal.get_child(0).preview.get_child_count()==0,"detail closes to collection")
 	await snap("shared-01-return")
 	await tap(pick)

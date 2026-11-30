@@ -21,7 +21,7 @@ const INK := Color("#211d30")
 const PEARL := Color("#fff9ee")
 const MoveRow := preload("res://MoveRow.gd")
 enum Finish { MATTE, REVERSE, HOLO, ETCHED, SHINY, GOLD, SATIN }
-const PRINT_FINISH := {"R":Finish.HOLO, "RR":Finish.HOLO, "SR":Finish.ETCHED,
+const PRINT_FINISH := {"RR":Finish.HOLO, "SR":Finish.ETCHED,
 	"S":Finish.SHINY, "SSR":Finish.SHINY, "UR":Finish.GOLD}
 var move_rows: Array[Control] = []
 var battle_focus := false
@@ -36,22 +36,23 @@ var surface := ShaderMaterial.new()
 static func effect_text(value: String, category: String) -> String:
 	if category in ["支援者","Supporter"]:
 		return value.replace("在自己的回合只可以使用1张支援者卡。","").replace("在自己的回合只可以使用 1 张支援者卡。","").strip_edges()
-	if category in ["物品","Item"]:
-		return value.replace("在自己的回合可以使用任意张物品卡。","").strip_edges()
+	if category in ["物品","Item","宝可梦道具","道具","Tool"]:
+		return value.replace("在自己的回合可以使用任意张物品卡。","").replace("在本回合可以使用任意一张物品卡。","").strip_edges()
 	return value
 
 static func display_record(value: Dictionary) -> Dictionary:
 	var result:=value.duplicate(true)
 	var category:=str(result.get("tag",result.get("card_type","")))
-	if category in ["物品","Item","支援者","Supporter"] or result.get("card_type","") in ["Item","Supporter"]:
+	if category in ["宝可梦道具","Tool","道具"]: result.tag="道具"
+	if category in ["物品","Item","支援者","Supporter","宝可梦道具","Tool","道具"] or result.get("card_type","") in ["Item","Supporter"]:
 		for move: Dictionary in result.get("attacks",[]):
 			move.text=effect_text(str(move.get("text","")),category)
-			if str(move.get("name","")) in ["规则","支援者","物品"]: move.name=""
+			if str(move.get("name","")) in ["规则","支援者","物品","宝可梦道具","Tool","道具"]: move.name=""
 	return result
 
 static func print_finish(record: Dictionary) -> int:
 	if record.get("reverse",false): return Finish.REVERSE
-	return PRINT_FINISH.get(record.get("rarity",""),Finish.SATIN)
+	return PRINT_FINISH.get(record.get("rarity",""),Finish.MATTE)
 
 func _init() -> void:
 	if ResourceLoader.exists("res://assets/e-fairy.png"):
@@ -68,6 +69,8 @@ uniform bool battle_focus;
 uniform float rules_top;
 uniform bool engraved = false;
 uniform bool printed = false;
+uniform float art_bottom = 0.;
+
 // Sample as linear data. RG is the engraved slope, B selects the foil, A its colour travel.
 uniform sampler2D foil_relief : filter_linear, repeat_disable;
 
@@ -103,7 +106,19 @@ void fragment() {
 	float prism = smoothstep(.78,1.,sweep)*min(1.,abs(sin(angle))*2.);
 	metal += prism*(vec3(.08)+.10*cos(UV.y*12.+angle*3.+vec3(0.,2.1,4.2)));
 	metal += .12*smoothstep(.72,1.,sin(edge*.72));
-	if (printed) {
+	if (art_bottom > 0.) {
+		float sheen=.5+.5*cos(UV.x*6.-UV.y*4.+angle);
+		float ribbon=exp(-pow((UV.x-.42*UV.y-.42+.24*sin(TIME*.75)+tilt.x*.31)*6.,2.));
+		vec3 backing=mix(vec3(.57,.64,.69),mix(affinity.rgb,vec3(.94,.96,.97),.78),.34+.45*sheen);
+		backing+=ribbon*vec3(.055,.055,.09);
+		float page=smoothstep(.02,.043,UV.x)*(1.-smoothstep(.958,.98,UV.x));
+		float top=smoothstep(.115,.143,UV.y);
+		float foot=1.-smoothstep(.844,.878,UV.y);
+		float veil=smoothstep(art_bottom-.03,art_bottom+.08,UV.y);
+		vec3 foil=engraved ? engraved_print(art,UV,.72) : print_reflection(art,UV,.84);
+		vec3 glazed=mix(foil,backing,.19*veil)+ribbon*vec3(.025,.025,.04);
+		COLOR=vec4(mix(metal,mix(backing,glazed,page*top*foot),smoothstep(10.,15.,edge)),1.-smoothstep(-1.,0.,d));
+	} else if (printed) {
 		vec3 printed_ink= engraved ? engraved_print(art,UV,.55) : print_reflection(art,UV,.30);
 		COLOR=vec4(printed_ink,1.-smoothstep(-1.,0.,d));
 	} else {
@@ -141,10 +156,12 @@ func bind(value: Dictionary, typeface: Font) -> void:
 	var relief: Texture2D = card.get("foil_relief")
 	surface.set_shader_parameter("engraved",relief != null)
 	surface.set_shader_parameter("foil_relief",relief)
-	var printed:=not str(card.get("full_print","")).is_empty()
+	var rebuilt: bool=card.get("gx_art_bottom",0.)>0.
+	var printed:=not rebuilt and not str(card.get("full_print","")).is_empty()
+	surface.set_shader_parameter("art_bottom",card.get("gx_art_bottom",0.))
 	surface.set_shader_parameter("printed",printed)
 	art_plate.texture = load(card.full_print) if printed else card.get("artwork_texture")
-	if not art_plate.texture: art_plate.texture = load(card.illustration)
+	if not art_plate.texture: art_plate.texture = preload("res://CardArt.gd").read(card.illustration)
 	portrait = load(card.portrait) if card.has("portrait") else null
 	for row in move_rows:
 		remove_child(row)
@@ -158,7 +175,7 @@ func bind(value: Dictionary, typeface: Font) -> void:
 			row.bind(entries[i],i<card.abilities.size(),font,symbols)
 			add_child(row)
 			move_rows.append(row)
-		top -= fit_rows(550.)
+		top -= fit_rows(minf(550.,1084.-FACE.y*float(card.get("gx_art_bottom",0.))-8.))
 		var y := top
 		for row in move_rows:
 			row.position = Vector2(47,y)
@@ -188,7 +205,7 @@ func ink(type: Font, at: Vector2, value: String, px: int, color := INK, outline 
 	draw_string(type,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
 
 func _draw() -> void:
-	if card.is_empty() or not str(card.get("full_print","")).is_empty(): return
+	if card.is_empty() or (not str(card.get("full_print","")).is_empty() and not card.has("gx_art_bottom")): return
 	var tint := Color(str(TINT.get(card.energy_type,"beb9b3")))
 	# Sloped nameplate and a thin ember-coloured lip echo the printed ex frame.
 	var plate := PackedVector2Array([Vector2(30,43),Vector2(56,26),Vector2(790,26),Vector2(810,48),Vector2(799,102),Vector2(482,102),Vector2(450,119),Vector2(29,119)])
@@ -196,10 +213,11 @@ func _draw() -> void:
 	draw_polygon(plate,PackedColorArray([pale,tint.lightened(.25),pale,pale,tint.lightened(.16),tint,pale,pale]))
 	draw_polyline(PackedVector2Array([Vector2(29,119),Vector2(450,119),Vector2(482,102),Vector2(799,102)]),tint.darkened(.32),4,true)
 	var evolved: bool = card.stage in ["Stage 1","Stage 2"]
-	var left := 141 if evolved else 54
+	var tool: bool=card.get("tag","")=="道具"
+	var left := 141 if evolved or tool else 54
 	if evolved and portrait:
 		draw_evolution(tint)
-	elif evolved:
+	elif evolved or tool:
 		ink(display_font,Vector2(46,80),str(card.get("tag","进化")),23)
 	var px := fit_size(display_font,str(card.name),56,570-left)
 	ink(display_font,Vector2(left,96),str(card.name),px,INK,1)

@@ -84,9 +84,10 @@ func run() -> void:
 	await create_timer(.6).timeout
 	board.pointer(revival.get_global_rect().get_center(),false)
 	await settle()
-	await tap(find(board.modal,"收起详情"))
+	await tap_at(Vector2(18,160))
 	check(darkrai in state.players[0].discard_pile,"inspecting the discard pile preserves the ability")
 	await tap(revival)
+	await tap(find(board.modal,"发动复原"))
 	await snap("advanced-05-discard-revival")
 	await tap(find(board.modal,"基本恶能量"))
 	check(state.players[0].bench.back().get_top_card()==darkrai and state.players[0].bench.back().attached_energy.size()==1,"discard pile normal touch restores Darkrai with Energy")
@@ -108,7 +109,7 @@ func run() -> void:
 	check(state.shared_turn_flags.get("a_victory_star_used_0")==5,"reroll touch consumes Victory Star once per turn")
 	fixture(); state=board.game.gsm.game_state
 	var stadium:=add_card("CSM1DC_319")
-	board.refresh(); await settle(); await tap(board.hand_buttons[stadium])
+	board.refresh(); await settle(); await board.test_drag(stadium,Vector2(250,690),output)
 	await tap(find(board.hud,"潺潺之丘"))
 	check(board.game.interaction!=null and board.game.interaction.kind=="stadium","stadium board button opens deck search")
 	await snap("advanced-09-stadium-search")
@@ -127,5 +128,63 @@ func run() -> void:
 	await snap("advanced-10-energy-distribution")
 	await tap(find(board.hud,"确认"))
 	check(state.players[0].active_pokemon.attached_energy.size()==1 and source.attached_energy.size()==1,"normal Energy distribution assigns each card to selected field target")
+	fixture()
+	state=board.game.gsm.game_state
+	own=state.players[0].active_pokemon
+	replace(own,"CSM1DC_122")
+	attach(own,"CSM1DC_FIG")
+	attach(own,"CSM1DC_FIG")
+	board.game.gsm.coin_flipper.install([true,false])
+	board.refresh()
+	await settle()
+	await tap(find(board.hud,"攻击"))
+	await tap(board.focus.detail_attack)
+	var result: Label=null
+	for frame in 85:
+		result=board.modal.find_child("CoinResults",true,false)
+		if result!=null and "2 · 反面" in result.text: break
+		await create_timer(.08).timeout
+	check(result!=null and result.text=="1 · 正面　2 · 反面" and board.busy,"Double Chop presents both actual rolls in order before impact")
+	await create_timer(.65).timeout
+	check(is_instance_valid(result) and result.is_visible_in_tree(),"both results remain readable")
+	await snap("advanced-11-double-chop")
+	await wait_idle()
+	check(board.game.last_damage==30 and board.game.gsm.coin_flipper.consumed==[true,false],"one heads deals thirty with no presentation reroll")
+	fixture()
+	own=board.game.gsm.game_state.players[0].active_pokemon
+	replace(own,"CSM1cC_178")
+	board.refresh()
+	board.open_focus(own.get_card_data(),own,false,false)
+	check(board.focus.floating.layer.card.has("gx_art_bottom") and board.focus.floating.front.texture is ViewportTexture,"battle SR GX starts with live Chinese face")
+	await tap(board.focus.face_switch)
+	check(board.focus.floating.front.texture==load(board.records["CSM1cC_178"].full_print),"switch opens exact Chinese SR print")
+	await tap(board.focus.face_switch)
+	check(board.focus.floating.front.texture is ViewportTexture,"switch returns to live template")
+	board.focus.floating.turn(Vector2(9999,9999))
+	check(is_equal_approx(board.focus.floating.yaw,.21) and is_equal_approx(board.focus.floating.pitch,.14),"battle positive tilt bounds")
+	board.focus.floating.turn(Vector2(-9999,-9999))
+	check(is_equal_approx(board.focus.floating.yaw,-.21) and is_equal_approx(board.focus.floating.pitch,-.14),"battle negative tilt bounds")
+	board.focus.close_card()
+	board.end_player_turn()
+	var enemy_back:=false
+	for sprite in board.modal.get_children():
+		if sprite is TextureRect and sprite.get_meta("draw_side",-1)==1 and sprite.texture==board.back: enemy_back=true
+	check(board.busy and enemy_back,"opponent turn starts with a face-down draw from the deck")
+	await wait_idle()
+	fixture()
+	own=board.game.gsm.game_state.players[0].active_pokemon
+	replace(own,"CSM1bC_069")
+	attach(own,"CSM1DC_FIG"); attach(own,"CSM1DC_FIG")
+	var shot: Dictionary=board.attack_visual(0,0)
+	check(board.game.act("declare_attack",0,0),"Flying Flip enters through actual rules")
+	check(board.attack_hits(shot,[])==[{"plane":6,"amount":20},{"plane":7,"amount":20}],"spread hits land separately on active and bench")
+	fixture()
+	own=board.game.gsm.game_state.players[0].active_pokemon
+	replace(own,"CSM1DC_122")
+	attach(own,"CSM1DC_FIG"); attach(own,"CSM1DC_FIG")
+	board.game.gsm.coin_flipper.install([true,true])
+	shot=board.attack_visual(0,0)
+	check(board.game.act("declare_attack",0,0),"two-heads Double Chop resolves")
+	check(board.attack_hits(shot,[true,true])==[{"plane":6,"amount":30},{"plane":6,"amount":30}],"two hits retain the engine's sixty damage")
 	if not failed: print("A_ADVANCED_TOUCH_PASS checks=",checks)
 	lobby.queue_free(); await settle(); quit(1 if failed else 0)

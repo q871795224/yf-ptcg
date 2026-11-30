@@ -13,6 +13,7 @@ var rounded_back := ShaderMaterial.new()
 var pose_tween: Tween
 var orbit_time := 0.0
 var lighting_time := 0.0
+var battle_tilt:=false
 var yaw := 0.0
 var pitch := 0.0
 
@@ -93,10 +94,10 @@ func present(texture: Texture2D, skill: bool) -> void:
 	set_front(texture)
 	for face in [front,back]:
 		face.scale = Vector3(2.65/face.texture.get_width(),3.70/face.texture.get_height(),1)
-	yaw = -0.23 if skill else 0.08
-	pitch = -0.13 if skill else -0.04
+	yaw = -0.16 if skill else 0.08
+	pitch = -0.09 if skill else -0.04
 	if pose_tween: pose_tween.kill()
-	pivot.rotation = Vector3(pitch-.18,yaw+.18,.04)
+	pivot.rotation = Vector3(pitch-.04,yaw+.06,.018)
 	pivot.scale = Vector3.ONE*.82
 	pose_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	pose_tween.tween_property(pivot,"rotation",Vector3(pitch,yaw,0),.18)
@@ -124,8 +125,12 @@ func update_foil() -> void:
 func turn(delta: Vector2) -> void:
 	if pose_tween: pose_tween.kill()
 	pivot.scale = Vector3.ONE
-	yaw += delta.x*.009
-	pitch = clampf(pitch+delta.y*.006,-1.0,1.0)
+	if battle_tilt:
+		yaw=clampf(yaw+delta.x*.0035,-.21,.21)
+		pitch=clampf(pitch+delta.y*.0027,-.14,.14)
+	else:
+		yaw+=delta.x*.009
+		pitch=clampf(pitch+delta.y*.006,-1.,1.)
 	pivot.rotation = Vector3(pitch,yaw,0)
 	update_foil()
 

@@ -21,9 +21,12 @@ func run() -> void:
 			lobby.open_detail(card)
 			await settle()
 			await snap("face-"+uid)
-			if card.name=="沙奈朵GX":
+			if card.name=="沙奈朵GX" and card.rarity!="RR":
 				var face: Control=lobby.inspector.layer
 				check(face.art_plate.texture.resource_path==card.full_print and face.move_rows.is_empty(),"complete uncropped Chinese Gardevoir print")
+			if card.rarity=="RR":
+				var live: Control=lobby.inspector.layer
+				check(live.move_rows.size()>0 and live.surface.get_shader_parameter("art_bottom")>0.,"RR has live rules and foil window")
 			if card.name=="高级球":
 				var face: Control=lobby.inspector.layer
 				check(face.move_rows[0].body_only() and not str(face.card.attacks[0].text).contains("任意张物品卡"),"Ultra Ball shows the effect without generic item copy")
@@ -36,6 +39,10 @@ func run() -> void:
 			await settle()
 			await snap("reference-"+uid)
 			break
+	for c: Dictionary in lobby.catalog:
+		if c.sub!="宝可梦道具": continue
+		var record:=preload("res://LayeredFace.gd").display_record(lobby.template_data(c))
+		check(record.tag=="道具" and "任意张物品卡" not in str(record.attacks),"tool tag and shared reminder for every print")
 	var reverse_types: Dictionary={}
 	for card: Dictionary in lobby.catalog:
 		if not card.reverse or card.kind!="宝可梦" or reverse_types.has(card.element): continue

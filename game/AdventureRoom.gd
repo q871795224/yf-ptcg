@@ -8,6 +8,9 @@ const GOODS:=["1334","1356","1340"]
 const SUMMIT_GOODS:=["1344","1351","1367"]
 const PRIZES:={2:"1334",3:"1356",5:"1336",6:"1344",7:"1367"}
 const BADGE:="岩峰徽章"
+const TRAINERS:=["barry","bugcatcher","acetrainer","","hiker","ruinmaniac","barry","","roark"]
+const NAMES:=["阿驯","捕虫少年","精英训练家","","登山客","遗迹调查员","阿驯","","瓢太"]
+const GIVEN_NAMES:=["晴川","小枫","千夏","小遥","阿澈","朝阳","小葵","星野"]
 var host: Control
 var run: Dictionary
 
@@ -47,6 +50,9 @@ func has_current_battle(saved: Dictionary) -> bool:
 func show_route() -> void:
 	host.reset(self)
 	host.collection_background(self,"训练家冒险",host.home)
+	if not run.has("player_name"):
+		welcome()
+		return
 	if not run.has("deck"):
 		host.label(self,"选择起始牌组",31,120,470,62,36,host.NAVY,true)
 		for i in 3:
@@ -80,16 +86,44 @@ func show_route() -> void:
 		shop()
 		return
 	else:
-		var caption: String="对手主力　"+str(lead.name)
-		if step==7: caption="劲敌主力　"+str(lead.name)
-		if step==9: caption="馆主主力　"+str(lead.name)
-		host.label(self,caption,33,575,474,52,22)
+		portrait(self,TRAINERS[step-1],Rect2(30,520,108,125))
+		var caption: String=NAMES[step-1]+"　·　"+str(lead.name)
+
+
+		host.label(self,caption,143,564,379,62,21,host.NAVY,true)
 		if step==9:
 			host.label(self,"胜利奖励　"+BADGE,33,628,474,43,20,host.TEAL)
 		var action: String="继续挑战" if run.has("battle_seed") else "开始挑战"
 		host.button(self,action,36,681,468,74,battle,true)
 	if not run.has("battle_seed"):
 		host.button(self,"调整冒险牌组",36,927,468,65,host.edit_route_deck)
+
+func portrait(parent: Control,key: String,rect: Rect2) -> void:
+	var sprite: TextureRect=host.picture(parent,load("res://assets/trainers/"+key+".png"),rect.position.x,rect.position.y,rect.size.x,rect.size.y)
+	sprite.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+
+func welcome() -> void:
+	portrait(self,"oak",Rect2(103,112,334,334))
+	var panel: Panel=host.collection_panel(self,27,463,486,278)
+	host.label(panel,"大木博士",25,18,430,52,27,host.TEAL,true)
+	var speech: Label=host.label(panel,"山路尽头就是岩峰道馆。阿驯已经领到了牌组，正等着和你交手呢。出发前，先告诉我你的名字吧！",25,70,436,177,24)
+	if run.has("deck"): speech.text="欢迎回来！我在整理这次道馆挑战的对战记录。你的训练家名该怎么写？"
+	speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var field:=LineEdit.new()
+	host.place(self,field,32,786,315,67)
+	host.style_input(field)
+	field.max_length=12
+	field.placeholder_text="训练家名"
+	field.text=GIVEN_NAMES.pick_random()
+	host.button(self,"随机取名",357,786,151,67,func(): field.text=GIVEN_NAMES.filter(func(n): return n!=field.text).pick_random())
+	var submit: Button=host.button(self,"继续冒险" if run.has("deck") else "领取起始牌组",32,895,476,70,func():
+		var chosen:=field.text.strip_edges()
+		if chosen.is_empty(): return
+		var next: Dictionary=host.packs.state.duplicate(true)
+		next.adventure.player_name=chosen
+		if save(next): show_route()
+	,true)
+	field.text_changed.connect(func(value: String): submit.disabled=value.strip_edges().is_empty())
 
 func display_card(parent: Control,card: Dictionary,rect: Rect2) -> void:
 	var face: Control=host.make_face(card)

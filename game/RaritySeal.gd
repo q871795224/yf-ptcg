@@ -9,26 +9,15 @@ var reverse: bool
 func _draw() -> void:
 	var rank:=maxi(0,RANKS.find(grade))
 	var ink:=Color(COLORS[rank])
-	var plate:=StyleBoxFlat.new()
-	plate.bg_color=Color("#263345")
-	plate.border_color=ink
-	plate.set_border_width_all(1)
-	plate.set_corner_radius_all(7)
-	draw_style_box(plate,Rect2(Vector2.ZERO,size))
-	if rank==7:
-		var crown:=PackedVector2Array([Vector2(8,14),Vector2(18,20),Vector2(24,8),Vector2(30,20),Vector2(40,14),Vector2(35,31),Vector2(13,31)])
-		draw_colored_polygon(crown,ink)
-		draw_line(Vector2(14,34),Vector2(34,34),ink.lightened(.6),2,true)
-		facet(Vector2(24,23),6.,4,.60,ink.lightened(.4))
-	elif rank in [1,3,6]:
-		facet(Vector2(18,24),10.,POINTS[rank],.53,ink.darkened(.08))
-		facet(Vector2(31,17),12.,POINTS[rank],.48,ink)
-	else:
-		facet(Vector2(24,21),15.,POINTS[rank],.62 if rank<4 else .43,ink)
-	var font:=get_theme_default_font()
-	draw_string(font,Vector2(49,29),grade,HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color("#f6f6fa"))
+	var count: int=[1,2,3,4,1,2,3,1][rank]
+	for i in count:
+		var center:=Vector2(14+i*19,21)
+		if rank==7:
+			draw_colored_polygon(PackedVector2Array([center+Vector2(-11,-6),center+Vector2(-5,-2),center+Vector2(0,-11),center+Vector2(5,-2),center+Vector2(11,-6),center+Vector2(8,8),center+Vector2(-8,8)]),ink)
+		else:
+			facet(center,10.,4 if rank<4 else 5, .78 if rank<4 else .45,ink)
 	if reverse:
-		draw_string(font,Vector2(112,28),"反闪",HORIZONTAL_ALIGNMENT_LEFT,-1,15,ink.lightened(.45))
+		facet(Vector2(19*count+15,16),5.,4,.36,Color("#5d989f"))
 
 func facet(center: Vector2,radius_px: float,points: int,indent: float,ink: Color) -> void:
 	var rim:=PackedVector2Array()

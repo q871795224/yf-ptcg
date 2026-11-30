@@ -57,28 +57,7 @@ func add_card(cd: CardData,label: String,ordinal: int,legal: bool,action: Callab
 	tile.inspect.connect(inspect.bind(cd))
 	if legal: tile.choose.connect(action)
 
-func inspect(cd: CardData) -> void:
+func inspect(cd: CardData,action:=Callable()) -> void:
 	board.clear(preview)
 	move_child(preview,-1)
-	var shade:=ColorRect.new()
-	preview.add_child(shade)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.color=Color("#112533f4")
-	board.art(shade,board.texture(cd),Rect2(60,95,420,586))
-	board.caption(shade,cd.name,Rect2(24,705,492,52),27)
-	var details:=ScrollContainer.new()
-	shade.add_child(details)
-	details.position=Vector2(42,773)
-	details.size=Vector2(456,250)
-	details.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-	var label:=Label.new()
-	details.add_child(label)
-	label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size",19)
-	var lines:=PackedStringArray()
-	var record: Dictionary=preload("res://LayeredFace.gd").display_record(board.records[cd.get_uid()])
-	for entry: Dictionary in record.get("abilities",[])+record.get("attacks",[]):
-		lines.append((str(entry.get("name",""))+"  "+str(entry.get("damage",""))+"  "+str(entry.get("text",""))).strip_edges())
-	label.text="\n\n".join(lines)
-	board.button(shade,"收起详情",Rect2(173,1052,194,58),func(): board.clear.call_deferred(preview))
+	board.preview_card(preview,cd,action)

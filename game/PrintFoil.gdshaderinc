@@ -15,7 +15,7 @@ vec3 print_reflection(vec3 ink, vec2 uv, float mask) {
 	vec2 delta = (uv - lamp) * vec2(1., 1.398);
 	float radius = length(delta);
 	float hotspot = 1.0 - smoothstep(.04, .78, radius);
-	float diagonal = delta.x + .73 * delta.y;
+	float diagonal = delta.x + .73 * delta.y + .17*sin(TIME*.92);
 	float band = exp(-diagonal * diagonal * 14.);
 	vec3 reflected;
 	float glare;
@@ -30,7 +30,7 @@ vec3 print_reflection(vec3 ink, vec2 uv, float mask) {
 		float ring = smoothstep(.18,.66,radius);
 		float field = abs(band - .52*ring);
 		float soft = mix(field*field, sqrt(field), hotspot);
-		reflected = mix(vec3(.78), ink, .18) * (.12 + .57*soft);
+		reflected = mix(vec3(.68,.85,.94), vec3(.95,.81,.69),soft) * (.035 + .33*soft);
 		glare = .10 * hotspot * hotspot;
 	} else {
 		float phase = uv.y*1.25 + uv.x*.38 - tilt.y*1.45 + tilt.x*.82;
@@ -38,7 +38,7 @@ vec3 print_reflection(vec3 ink, vec2 uv, float mask) {
 		float pillars = .5 + .5*cos(28.*(uv.x - tilt.x*.63) + 4.*tilt.y);
 		float groove = .5 + .5*cos(128.*(uv.x+.44*uv.y) + 3.*sin(uv.y*27.));
 		if (finish == HOLO) {
-			reflected = spectrum*(.14+.61*pillars*pillars)*(.24+.76*band);
+			reflected = spectrum*(.20+.68*pillars*pillars)*(.24+.76*band);
 		} else if (finish == GOLD) {
 			reflected = mix(vec3(.95,.50,.10),vec3(1.,.90,.59),groove) * (.15+.71*band);
 		} else {

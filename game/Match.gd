@@ -1,6 +1,7 @@
 extends RefCounted
 ## A mirrored 60-card practice deck. Every zone holds real engine instances.
 var gsm := preload("res://ARules.gd").new()
+var log_source: CardInstance
 var last_damage := 0
 var redraws := [0,0]
 
@@ -94,6 +95,7 @@ func apply(step: Array) -> bool:
 		for target: PokemonSlot in player.get_all_pokemon(): previous[target.get_top_card().instance_id]=true
 		for card: CardInstance in player.hand: hands[card.instance_id]=true
 	var accepted:=apply_command(step)
+	log_source=null
 	if not accepted: return false
 	var state:=gsm.game_state
 	for player: PlayerState in state.players:
@@ -119,7 +121,10 @@ func apply_command(step: Array) -> bool:
 	if spot<0 or spot>p.bench.size(): return false
 	var slot:=p.active_pokemon if spot==0 else p.bench[spot-1]
 	var card: CardInstance=p.hand[index] if index>=0 and index<p.hand.size() else null
+	if step[0] in ["lead","reserve","bench","evolve","attach","trainer","declare_trainer","declare_tool","declare_play_stadium"]:
+		log_source=card
 	if interaction!=null:
+		log_source=interaction.card
 		if step[0]=="cancel_effect":
 			if index!=interaction.token or side!=interaction.chooser() or not interaction.can_cancel(): return false
 			interaction=null
@@ -215,10 +220,37 @@ func make_slot(cd: CardData, side: int) -> PokemonSlot:
 	return slot
 
 func record_action(action: GameAction) -> void:
+	if action.action_type==GameAction.ActionType.ATTACK:
+		# Capture attack consequences before poison, burn and the next turn's checks.
+		var counters: Dictionary={}
+		for player: PlayerState in gsm.game_state.players:
+			for slot: PokemonSlot in player.get_all_pokemon(): counters[slot.get_instance_id()]=slot.damage_counters
+		action.data.presentation_counters=counters
+		if "consumed" in gsm.coin_flipper: action.data.presentation_coin_end=gsm.coin_flipper.consumed.size()
 	if action.action_type == GameAction.ActionType.MULLIGAN:
 		redraws[action.player_index]+=1
 	if action.action_type == GameAction.ActionType.DAMAGE_DEALT:
 		last_damage = int(action.data.damage)
+	# Keep the identity alongside visible narration. Replay rebuilds these links.
+	var links: Dictionary={}
+	var state:=gsm.game_state
+	if state==null or state.players.size()<2: return
+	for side in [action.player_index,1-action.player_index]:
+		if side not in [0,1]: continue
+		var p: PlayerState=state.players[side]
+		var visible: Array=[]
+		if state.stadium_card!=null: visible.append(state.stadium_card)
+		for spot: PokemonSlot in p.get_all_pokemon():
+			visible.append_array(spot.pokemon_stack)
+			visible.append_array(spot.attached_energy)
+			if spot.attached_tool: visible.append(spot.attached_tool)
+		if not p.discard_pile.is_empty(): visible.append(p.discard_pile.back())
+		for instance: CardInstance in visible:
+			var title:=instance.get_name()
+			if not links.has(title) and title in action.description: links[title]=instance.card_data.get_uid()
+	if log_source!=null and log_source.get_name() in action.description:
+		links[log_source.get_name()]=log_source.card_data.get_uid()
+	if not links.is_empty(): action.data.card_links=links
 
 func record_choice(kind: String,data: Dictionary) -> void:
 	if kind!="bench_limit_cleanup": return
@@ -421,6 +453,7 @@ func declare(kind: String,side: int,card: CardInstance,slot: PokemonSlot,index: 
 			if card==null or card.card_data.card_type!="Tool" or card not in state.players[side].hand: return false
 		_:
 			return false
+	log_source=card
 	var session:=Interaction.new()
 	if not session.begin(gsm,kind,side,card,slot,index): return false
 	if not session.finished:

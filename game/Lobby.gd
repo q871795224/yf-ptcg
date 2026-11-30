@@ -261,6 +261,9 @@ func launch(saved: Dictionary,persist: bool,save_path:=Store.BATTLE) -> void:
 	scene_name="battle"
 	board=Board.new()
 	board.save_path=save_path
+	if save_path==Adventure.BATTLE:
+		var run: Dictionary=packs.state.adventure
+		board.battle_names=[run.player_name,Adventure.NAMES[int(run.step)-1]]
 	board.local_game=persist
 	board.resume_data=saved
 	if library.lists.has(library.active): board.chosen_deck=counts_by_uid(library.lists[library.active])
@@ -544,7 +547,8 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.tag=card.sub
 	data.card_type="Pokemon" if card.kind=="宝可梦" else ("Basic Energy" if card.sub=="基本能量" else card.kind)
 	data.energy_provides=data.energy_type
-	if data.full_print=="" and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
+	if card.has("gx_art_bottom"): data.gx_art_bottom=card.gx_art_bottom
+	if (data.full_print=="" or card.has("gx_art_bottom")) and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
 	if card.has("foil"):
 		data.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 	var gx:bool=card.kind=="宝可梦" and str(card.name).ends_with("GX")
@@ -569,7 +573,7 @@ func card_detail(card: Dictionary) -> void:
 	view.fit_inspector(Vector2(512,727))
 	inspector=view
 	if original:
-		view.present(print_image(card.reference),false)
+		view.present(load(card.full_print) if card.has("full_print") else print_image(card.reference),false)
 	else:
 		view.present(preload("res://assets/back.jpg"),false)
 		view.use_layered(template_data(card),theme.default_font)
@@ -579,14 +583,14 @@ func card_detail(card: Dictionary) -> void:
 		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 			view.turn(event.relative)
 	)
-	button(body,"查看模板" if original else "高清参考",342,18,158,54,func(): original=not original; card_detail(card))
+	button(body,"渲染卡图" if original else ("中文原卡" if card.has("full_print") else "英文原卡"),342,18,158,54,func(): original=not original; card_detail(card))
 	var prev:=button(body,"‹",24,799,69,54,card_detail.bind(prints[posmod(idx-1,prints.size())]))
 	var next:=button(body,"›",431,799,69,54,card_detail.bind(prints[(idx+1)%prints.size()]))
 	prev.disabled=prints.size()==1
 	next.disabled=prev.disabled
 	var indicator:=label(body,"版本 %d / %d"%[idx+1,prints.size()],99,799,326,54,21)
 	indicator.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	label(body,str(card.rarity)+("　·　同插画英文版" if original else ""),25,860,480,40,17,TEAL)
+	label(body,str(card.rarity)+(("　·　简中印刷" if card.has("full_print") else "　·　同插画英文版") if original else ""),25,860,480,40,17,TEAL)
 	var count:=int(working.get(card.id,0))
 	if adventure_edit:
 		label(body,"牌组 %d 张   ·   "%count+("基本能量自由添加" if card.sub=="基本能量" else "收藏 %d 张"%available_copies(card)),25,910,480,42,20)

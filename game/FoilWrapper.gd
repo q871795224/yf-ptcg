@@ -65,18 +65,19 @@ func _ready() -> void:
 		var material:=ShaderMaterial.new()
 		material.shader=SHADER
 		material.set_shader_parameter("reverse_side",side==1)
+		material.set_shader_parameter("inspecting",not cutting)
 		material.set_shader_parameter("print_map",print_texture)
 		material.set_shader_parameter("ink",ink)
 		face.material_override=material
 		materials.append(material)
 		pouch.add_child(face)
-		if cutting:
+		if stack_size>1:
 			for layer in range(1,stack_size):
 				var copy:=MeshInstance3D.new()
 				copy.mesh=face.mesh
 				copy.material_override=material
-				# Stagger the top crimps toward the upper right of the front pouch.
-				copy.position=Vector3(layer*.020,layer*.046,-layer*.30)
+				# Aligned printed faces with a small exposed lip on each crimp.
+				copy.position=Vector3(0.,layer*.012,-layer*.084)
 				pouch.add_child(copy)
 	var image:=TextureRect.new()
 	image.texture=view.get_texture()
@@ -107,7 +108,7 @@ func make_mesh(side: int) -> ArrayMesh:
 				var u:=float(col)/COLS
 				var breadth:=sin(PI*u)
 				var length:=sin(PI*v)
-				var depth:=.145*breadth*length
+				var depth:=(.038 if stack_size>1 else .145)*breadth*length
 				var crimp:=(1.-smoothstep(0.,.075,minf(v,1.-v)))*sin(col*PI*.5)*.012
 				vertices.append(Vector3((u-.5)*(2.-.044*length),(0.5-v)*HEIGHT,sign_z*(depth+crimp)))
 				normals.append(Vector3(-.145*PI*.5*cos(PI*u)*length,.145*PI/HEIGHT*breadth*cos(PI*v),sign_z).normalized())
@@ -134,7 +135,8 @@ func make_mesh(side: int) -> ArrayMesh:
 
 func pose() -> void:
 	pouch.rotation_degrees=Vector3(pitch,yaw,0.)
-	view.render_target_update_mode=SubViewport.UPDATE_ONCE
+	pouch.position=pouch.transform.basis*Vector3(0.,0.,(stack_size-1)*.042)
+	view.render_target_update_mode=SubViewport.UPDATE_ONCE if cutting else SubViewport.UPDATE_ALWAYS
 
 func recenter() -> void:
 	yaw=wrapf(yaw,-180.,180.)
@@ -156,7 +158,7 @@ func seal_line() -> Rect2:
 
 func set_cut(value: float) -> void:
 	progress=clampf(value,0.,1.)
-	for material in materials: material.set_shader_parameter("cut",progress)
+
 	view.render_target_update_mode=SubViewport.UPDATE_ONCE
 	cut_changed.emit(progress)
 
