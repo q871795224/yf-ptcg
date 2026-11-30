@@ -47,6 +47,33 @@ func swipe_seal() -> void:
 	pointer(seam.end,false)
 	await ready_for("cards")
 
+func check_guarantees() -> void:
+	var packs: Packs=lobby.packs
+	var limits:={"RR":5,"S":10,"SR":15,"SSR":20,"UR":25}
+	var fixture:=packs.state.duplicate(true)
+	fixture.misses={"RR":4,"S":9,"SR":14,"SSR":19,"UR":24}
+	check(packs.commit(fixture) and packs.open(0),"all five deadlines open one pack")
+	var ranks: Array=packs.pending().pulls.map(func(p: Dictionary): return lobby.by_id[p.id].rarity)
+	for rank: String in limits:
+		check(ranks.count(rank)==1,"all due rarities awarded together")
+	check(packs.finish(),"close all-foil pack")
+
+	var last: Dictionary={"RR":0,"S":0,"SR":0,"SSR":0,"UR":0}
+	var early:=false
+	packs.rng.seed=194
+	for number in range(1,81):
+		var series:=number%3
+		check(packs.open(series),"alternating series share progress")
+		ranks=packs.pending().pulls.map(func(p: Dictionary): return lobby.by_id[p.id].rarity)
+		for rank: String in limits:
+			if rank in ranks:
+				if number-int(last[rank])<int(limits[rank]): early=true
+				last[rank]=number
+			var gap:=number-int(last[rank])
+			check(gap<int(limits[rank]) and packs.state.misses[rank]==gap,"independent gaps match actual awards")
+		check(packs.finish(),"close pack once")
+	check(early and not packs.state.misses.has("R"),"early hits reset and plain R has no timer")
+
 func run() -> void:
 	if not OS.get_user_data_dir().contains("yf-ptcg-a-theme-test"):
 		check(false,"isolated collection save required")
@@ -108,7 +135,8 @@ func run() -> void:
 	check(opened.size()==5,"one tear persists five printings")
 	for pull: Dictionary in opened:
 		check(str(lobby.by_id[pull.id].uid).begins_with("CSM1cC_"),"selected series alone supplies pack")
-	check(opened.filter(func(p: Dictionary): return lobby.packs.is_foil(lobby.by_id[p.id])).size()==1,"four plains and one foil")
+	check(opened.filter(func(p: Dictionary): return lobby.packs.is_foil(lobby.by_id[p.id])).size()>=1,"at least one foil in five cards")
+	var initial_misses: Dictionary=lobby.packs.state.misses.duplicate()
 	await snap("pack-02-card")
 	at=room.card_holder.get_global_rect().get_center()
 	pointer(at,true)
@@ -122,6 +150,7 @@ func run() -> void:
 	await settle()
 	await enter()
 	check(lobby.packs.pending().pulls==opened and room.cursor==0,"relaunch restores current card without reroll")
+	check(lobby.packs.state.misses==initial_misses,"timers survive relaunch and browsing")
 	for i in range(1,5): await tap(find(room,"›"))
 	await create_timer(.85).timeout
 	await snap("pack-04-foil")
@@ -177,5 +206,6 @@ func run() -> void:
 		check(("NEW" in labels)==(id=="636"),"NEW distinguishes first acquisition from owned copies")
 	check(room.stage.get_node("Print636").position.x<room.stage.get_node("Print432").position.x,"results preserve first-seen order")
 	await tap(find(room,"继续"))
+	check_guarantees()
 	if not failed: print("PACK_OPEN_PASS checks=",checks)
 	quit(1 if failed else 0)

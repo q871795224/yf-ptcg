@@ -8,7 +8,8 @@ const SERIES:=[
 	{"name":"泽","set":"CSM1cC","ink":"405d91","light":"a1d7e9","featured":["760","838","831"]}
 ]
 const SPECIAL:=["S","SR","SSR","UR"]
-const HIGH_ONE_IN:=30
+const NATURAL_HIGH_ONE_IN:=30
+const GUARANTEE:={"RR":5,"S":10,"SR":15,"SSR":20,"UR":25}
 var rng:=RandomNumberGenerator.new()
 var pools: Array=[]
 var state: Dictionary
@@ -46,14 +47,35 @@ func open(series: int) -> bool:
 	var regular_foil:=pool.filter(func(c: Dictionary): return is_foil(c) and c.rarity not in SPECIAL)
 	var high:=pool.filter(func(c: Dictionary): return c.rarity in SPECIAL)
 	if plain.is_empty() or regular_foil.is_empty() or high.is_empty(): return false
-	# Four plain prints and one foil, with a random reveal position.
-	var foil_pool:=high if rng.randi_range(1,HIGH_ONE_IN)==1 else regular_foil
-	var foil_slot:=rng.randi_range(0,4)
-	var sampled: Array[Dictionary]=[]
-	for slot in 5:
-		var candidates:=foil_pool if slot==foil_slot else plain
-		sampled.append(candidates[rng.randi_range(0,candidates.size()-1)])
 	var next:=state.duplicate(true)
+	var misses: Dictionary=next.get("misses",{})
+	var sampled: Array[Dictionary]=[]
+	var drawn_ranks: Dictionary={}
+	for rank: String in GUARANTEE:
+		if int(misses.get(rank,0))+1<GUARANTEE[rank]: continue
+		var eligible:=pool.filter(func(c: Dictionary): return c.rarity==rank)
+		if eligible.is_empty(): return false
+		sampled.append(eligible[rng.randi_range(0,eligible.size()-1)])
+		drawn_ranks[rank]=true
+
+	# Keep the existing natural foil draw when there is room around the guarantees.
+	if sampled.size()<5:
+		var candidates:=high if rng.randi_range(1,NATURAL_HIGH_ONE_IN)==1 else regular_foil
+		var foil: Dictionary=candidates[rng.randi_range(0,candidates.size()-1)]
+		if not drawn_ranks.has(foil.rarity):
+			sampled.append(foil)
+			drawn_ranks[foil.rarity]=true
+	while sampled.size()<5:
+		sampled.append(plain[rng.randi_range(0,plain.size()-1)])
+	for i in range(sampled.size()-1,0,-1):
+		var j:=rng.randi_range(0,i)
+		var swap:=sampled[i]
+		sampled[i]=sampled[j]
+		sampled[j]=swap
+
+	for rank: String in GUARANTEE:
+		misses[rank]=0 if drawn_ranks.has(rank) else int(misses.get(rank,0))+1
+	next.misses=misses
 	var pulls: Array=[]
 	for card in sampled:
 		var id: String=card.id

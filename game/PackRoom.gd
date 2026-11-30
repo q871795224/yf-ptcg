@@ -119,7 +119,7 @@ func select_series(index: int) -> void:
 
 func rates() -> void:
 	var body: Panel=host.dialog("横空出世 · 5 张装",629)
-	var message:="赫 · 喷火龙GX　　苍 · 烈空坐GX\n泽 · 仙子伊布GX\n\n简中首发补充包，5 张装每包必有闪卡。这里保留所选商品中本项目收录的 A 标印刷。\n\n模拟配率参考后续实体包：每包 4 张平卡、1 张闪卡，顺序随机。编外卡按玩家经验取每包 1/30，其余闪卡从反闪和 RR 中抽取。首发五张装的逐档官方百分比尚未查到。"
+	var message:="每包 5 张，至少一闪，可同时开出多闪。C、U、R 为普通档；带 ★ 的反闪版也算一闪。\n\n各档最长间隔\nRR  5 包　　 S  10 包　　 SR  15 包\nSSR  20 包　　 UR  25 包\n\n赫、苍、泽共用进度。抽中哪一档就重置哪一档，同时到期的档位都在这包出现。"
 	var info: Label=host.label(body,message,27,78,396,337,20)
 	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	for i in 3:
