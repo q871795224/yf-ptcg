@@ -92,8 +92,8 @@ func present(texture: Texture2D, skill: bool) -> void:
 	pivot.position = Vector3.ZERO
 	set_process(skill)
 	set_front(texture)
-	for face in [front,back]:
-		face.scale = Vector3(2.65/face.texture.get_width(),3.70/face.texture.get_height(),1)
+	var back_scale:=minf(2.65/back.texture.get_width(),3.70/back.texture.get_height())
+	back.scale=Vector3(back_scale,back_scale,1.)
 	yaw = -0.16 if skill else 0.08
 	pitch = -0.09 if skill else -0.04
 	if pose_tween: pose_tween.kill()
@@ -106,7 +106,8 @@ func present(texture: Texture2D, skill: bool) -> void:
 func set_front(texture: Texture2D) -> void:
 	back.material_override = rounded_back if texture == face_view.get_texture() else null
 	front.texture = texture
-	front.scale = Vector3(2.65/texture.get_width(),3.70/texture.get_height(),1)
+	var factor:=minf(2.65/texture.get_width(),3.70/texture.get_height())
+	front.scale=Vector3(factor,factor,1.)
 
 func use_layered(card: Dictionary,font: Font) -> void:
 	layer.bind(card,font)

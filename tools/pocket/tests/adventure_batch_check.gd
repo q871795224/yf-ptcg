@@ -54,6 +54,9 @@ func adventure() -> void:
 	lobby.home()
 	var old_battle:=Store.read(Store.BATTLE)
 	await tap(find(lobby.page,"训练家冒险"))
+	await tap(find(lobby.page,"‹ 返回"))
+	check(lobby.scene_name=="home","can leave adventure before naming")
+	await tap(find(lobby.page,"训练家冒险"))
 	var name_field: LineEdit=lobby.page.find_children("*","LineEdit",true,false)[0]
 	var initial:=name_field.text
 	await tap(find(lobby.page,"随机取名"))
@@ -61,6 +64,9 @@ func adventure() -> void:
 	name_field.text="阿星"
 	await tap(find(lobby.page,"领取起始牌组"))
 	var offers: Array=lobby.packs.state.adventure.offers.duplicate()
+	await tap(find(lobby.page,"‹ 返回"))
+	check(lobby.page.find_children("*","LineEdit",true,false)[0].text=="阿星","return to entered name before picking starter")
+	await tap(find(lobby.page,"领取起始牌组"))
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	check(lobby.packs.state.adventure.offers==offers and offers.size()==3,"three stable choices")
@@ -106,6 +112,7 @@ func adventure() -> void:
 	check(lobby.packs.state.adventure.coins==coins-2 and lobby.packs.counts()["1334"]==copies+1,"shop charges and grants together")
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
+	await tap(find(lobby.page,"继续冒险"))
 	check(find(lobby.page,"巢穴球").disabled and old_battle==Store.read(Store.BATTLE),"shop saved independently from free battle")
 
 	await finish_chapter(old_battle)
@@ -192,7 +199,71 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	await tap(find(lobby.page,"训练家冒险"))
 	check(lobby.packs.state.adventure==completed and lobby.packs.state.adventure.enemies==enemies,"relaunch preserves the first badge without repeating rewards")
 	check(Store.read(Store.BATTLE)==free_battle,"chapter never changes free battle")
-	DirAccess.remove_absolute(Adventure.BATTLE)
+	await restart_checks(completed,free_battle)
+
+func restart_checks(completed: Dictionary,free_battle: Dictionary) -> void:
+	# A pre-naming save may have both a full deck and an unfinished battle.
+	var next: Dictionary=lobby.packs.state.duplicate(true)
+	next.adventure.erase("player_name")
+	next.adventure.erase("badges")
+	next.adventure.step=7
+	next.adventure.battle_seed=7676
+	check(lobby.packs.commit(next),"legacy route fixture")
+	var checkpoint:={"seed":7676,"deck":lobby.counts_by_uid(completed.deck),"actions":[]}
+	check(Store.write(Adventure.BATTLE,checkpoint),"separate in-progress checkpoint")
+	lobby.home()
+	await tap(find(lobby.page,"训练家冒险"))
+	await tap(find(lobby.page,"查看出战牌组"))
+	var grid: ScrollContainer=lobby.overlay.find_children("*","ScrollContainer",true,false)[0]
+	check(grid.get_child(0).get_child_count()>0,"actual saved deck can be inspected before continuing")
+	await tap(find(lobby.overlay,"返回"))
+	await tap(find(lobby.page,"继续冒险"))
+	var field: LineEdit=lobby.page.find_children("*","LineEdit",true,false)[0]
+	field.text="旧训练家"
+	await tap(find(lobby.page,"继续冒险"))
+	check(find(lobby.page,"继续挑战")!=null and lobby.packs.state.adventure.deck==completed.deck,"continuing legacy save retains its deck and battle")
+	await tap(find(lobby.page,"‹ 返回"))
+	var old: Dictionary=lobby.packs.state.duplicate(true)
+	await tap(find(lobby.page,"重新开始冒险"))
+	field=lobby.page.find_children("*","LineEdit",true,false)[0]
+	field.text="新训练家"
+	await tap(find(lobby.page,"领取起始牌组"))
+	var room_ui: Control=lobby.page.get_child(0)
+	var offers: Array=room_ui.run.offers.duplicate()
+	check(offers.size()==3 and not room_ui.run.has("deck"),"restart requires one of three offered decks")
+	await tap(find(lobby.page,"查看牌组"))
+	await tap(find(lobby.overlay,"选择这副"))
+	await tap(find(lobby.overlay,"返回选牌"))
+	await tap(find(lobby.overlay,"返回"))
+	await tap(find(lobby.page,"‹ 返回"))
+	check(lobby.page.find_children("*","LineEdit",true,false)[0].text=="新训练家","back from restart selection keeps the draft name")
+	lobby.get_window().go_back_requested.emit()
+	await settle()
+	check(find(lobby.page,"重新开始冒险")!=null,"system back returns to the saved adventure summary")
+	check(lobby.packs.state==old and Store.read(Adventure.BATTLE)==checkpoint,"abandoned restart preserves old adventure, collection and battle")
+	await tap(find(lobby.page,"重新开始冒险"))
+	field=lobby.page.find_children("*","LineEdit",true,false)[0]
+	field.text="晴空"
+	await tap(find(lobby.page,"领取起始牌组"))
+	offers=room_ui.run.offers.duplicate()
+	var index:=int(offers[0])
+	var expected:=Starters.deck(index,Starters.PARTNERS[index])
+	await tap(find(lobby.page,"查看牌组"))
+	await tap(find(lobby.overlay,"选择这副"))
+	check(Store.read(Packs.PATH)==old,"no replacement before confirmation")
+	await tap(find(lobby.overlay,"确认重新开始"))
+	var fresh: Dictionary=lobby.packs.state.adventure
+	check(fresh.step==1 and fresh.starter==index and fresh.deck==expected and fresh.player_name=="晴空","new name and exact selected deck start at first rival")
+	check(fresh.coins==0 and fresh.sold.is_empty() and not fresh.has("battle_seed") and not fresh.has("badges") and not FileAccess.file_exists(Adventure.BATTLE),"old route and unfinished battle removed after commit")
+	var expected_counts: Dictionary=old.counts.duplicate()
+	for id: String in expected: expected_counts[id]=maxi(expected_counts.get(id,0),expected[id])
+	check(lobby.packs.counts()==expected_counts and old.misses==lobby.packs.state.misses and Store.read(Store.BATTLE)==free_battle,"collection, pack guarantees and free battle survive")
+	lobby.home()
+	await tap(find(lobby.page,"训练家冒险"))
+	await tap(find(lobby.page,"继续冒险"))
+	await tap(find(lobby.page,"开始挑战"))
+	check(lobby.board.game.chosen==lobby.counts_by_uid(expected) and lobby.board.battle_names[0]=="晴空","normal battle uses the newly chosen deck")
+	lobby.leave()
 
 func run() -> void:
 	if not OS.get_user_data_dir().contains("yf-ptcg-a-theme-test"): quit(1); return

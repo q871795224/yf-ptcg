@@ -14,26 +14,92 @@ const GIVEN_NAMES:=["晴川","小枫","千夏","小遥","阿澈","朝阳","小�
 var host: Control
 var run: Dictionary
 
-func setup(lobby: Control) -> void:
+var restarting:=false
+var page_back: Callable
+var modal_back: Callable
+var previous_quit_on_back:=true
+
+func setup(lobby: Control,from_home:=false) -> void:
 	host=lobby
+	previous_quit_on_back=get_tree().quit_on_go_back
+	get_tree().quit_on_go_back=false
+	get_window().go_back_requested.connect(system_back,CONNECT_DEFERRED)
 	run=host.packs.state.get("adventure",{})
 	if run.is_empty():
-		var offers: Array=[]
-		var leads: Array=[]
-		var indices:=range(Starters.FRONTS.size())
-		indices.shuffle()
-		for index: int in indices:
-			var lead: String=Starters.LEADS[index]
-			if lead in leads: continue
-			leads.append(lead)
-			offers.append(index)
-			if offers.size()==3: break
 		var next: Dictionary=host.packs.state.duplicate(true)
-		next.adventure={"offers":offers,"step":0,"coins":0,"sold":[]}
+		next.adventure=fresh_run()
 		if not save(next): return
+	if from_home and run.has("deck"): menu()
+	else: continue_run()
+
+func _exit_tree() -> void:
+	get_tree().quit_on_go_back=previous_quit_on_back
+	if get_window().go_back_requested.is_connected(system_back):
+		get_window().go_back_requested.disconnect(system_back)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		system_back()
+
+func system_back() -> void:
+	if not is_inside_tree(): return
+	if host.route_edit:
+		host.leave_deck()
+	elif host.overlay.get_child_count()>0:
+		if modal_back.is_valid(): modal_back.call()
+		else: host.reset(host.overlay)
+	elif page_back.is_valid(): page_back.call()
+
+func frame(back: Callable) -> void:
+	host.reset(self)
+	host.reset(host.overlay)
+	modal_back=Callable()
+	page_back=back
+	host.collection_background(self,"训练家冒险",back)
+
+func fresh_run() -> Dictionary:
+	var offers: Array=[]
+	var leads: Array=[]
+	var indices:=range(Starters.FRONTS.size())
+	indices.shuffle()
+	for index: int in indices:
+		var lead: String=Starters.LEADS[index]
+		if lead in leads: continue
+		leads.append(lead)
+		offers.append(index)
+		if offers.size()==3: break
+	return {"offers":offers,"step":0,"coins":0,"sold":[]}
+
+func menu() -> void:
+	restarting=false
+	run=host.packs.state.adventure
+	frame(host.home)
+	var step:=int(run.step)
+	var progress: String="第一章　·　已通关"
+	if step<=STOPS.size(): progress="第 %d 关　·　%s"%[step,STOPS[step-1]]
+	var lead: Dictionary=host.by_id[Starters.LEADS[run.starter]]
+	var panel: Panel=host.collection_panel(self,24,156,492,426)
+	display_card(panel,lead,Rect2(16,37,203,315))
+	host.label(panel,str(run.get("player_name","训练家")),239,49,233,56,27,host.NAVY,true)
+	host.label(panel,progress,239,123,243,52,20,host.TEAL)
+	host.label(panel,"起始牌组",239,201,235,40,18,host.TEAL)
+	host.label(panel,lead.name,239,239,238,55,23,host.NAVY,true)
+	host.button(panel,"查看出战牌组",233,321,229,57,current_deck)
+	host.button(self,"继续冒险",32,639,476,73,continue_run,true)
+	host.button(self,"重新开始冒险",32,747,476,63,begin_restart)
+
+func begin_restart() -> void:
+	restarting=true
+	run=fresh_run()
+	welcome()
+
+func continue_run() -> void:
+	if not run.has("player_name"):
+		welcome()
+		return
 	var saved:=Store.read(BATTLE)
-	if has_current_battle(saved) and saved.has("winner"):
-		resolve(int(saved.winner))
+	if has_current_battle(saved) and saved.has("winner"): resolve(int(saved.winner))
 	else: show_route()
 
 func save(next: Dictionary) -> bool:
@@ -48,12 +114,11 @@ func has_current_battle(saved: Dictionary) -> bool:
 	return run.has("battle_seed") and saved.get("seed",-1)==run.battle_seed
 
 func show_route() -> void:
-	host.reset(self)
-	host.collection_background(self,"训练家冒险",host.home)
 	if not run.has("player_name"):
 		welcome()
 		return
 	if not run.has("deck"):
+		frame(welcome)
 		host.label(self,"选择起始牌组",31,120,470,62,36,host.NAVY,true)
 		for i in 3:
 			var index:=int(run.offers[i])
@@ -64,6 +129,8 @@ func show_route() -> void:
 			host.label(panel,card.element+"属性　·　60 张",224,99,248,45,19)
 			host.button(panel,"查看牌组",224,166,242,52,preview.bind(index))
 		return
+	frame(menu)
+	host.label(self,"起始牌组　"+str(host.by_id[Starters.LEADS[run.starter]].name),35,1120,470,46,19,host.TEAL)
 	var step:=int(run.step)
 	if step>STOPS.size():
 		chapter_complete()
@@ -103,6 +170,7 @@ func portrait(parent: Control,key: String,rect: Rect2) -> void:
 	sprite.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 
 func welcome() -> void:
+	frame(menu if restarting or run.has("deck") else host.home)
 	portrait(self,"oak",Rect2(103,112,334,334))
 	var panel: Panel=host.collection_panel(self,27,463,486,278)
 	host.label(panel,"大木博士",25,18,430,52,27,host.TEAL,true)
@@ -114,14 +182,18 @@ func welcome() -> void:
 	host.style_input(field)
 	field.max_length=12
 	field.placeholder_text="训练家名"
-	field.text=GIVEN_NAMES.pick_random()
+	field.text=run.get("player_name",GIVEN_NAMES.pick_random())
 	host.button(self,"随机取名",357,786,151,67,func(): field.text=GIVEN_NAMES.filter(func(n): return n!=field.text).pick_random())
 	var submit: Button=host.button(self,"继续冒险" if run.has("deck") else "领取起始牌组",32,895,476,70,func():
 		var chosen:=field.text.strip_edges()
 		if chosen.is_empty(): return
-		var next: Dictionary=host.packs.state.duplicate(true)
-		next.adventure.player_name=chosen
-		if save(next): show_route()
+		if restarting:
+			run.player_name=chosen
+			show_route()
+		else:
+			var next: Dictionary=host.packs.state.duplicate(true)
+			next.adventure.player_name=chosen
+			if save(next): continue_run()
 	,true)
 	field.text_changed.connect(func(value: String): submit.disabled=value.strip_edges().is_empty())
 
@@ -166,14 +238,29 @@ func badge_shape(panel: Panel,points: PackedVector2Array,tint: Color) -> void:
 	shape.color=tint
 	panel.add_child(shape)
 
-func preview(index: int) -> void:
-	var cards:=Starters.deck(index,Starters.PARTNERS[index])
-	var panel: Panel=host.dialog(host.by_id[Starters.LEADS[index]].name,960,536)
+func deck_panel(title: String,cards: Dictionary) -> Panel:
+	var panel: Panel=host.dialog(title,960,536)
 	var values: Array=[]
 	for id: String in cards: values.append(host.by_id[id])
 	host.card_grid(panel,values,Rect2(12,91,512,709),func(_card): pass,cards)
-	host.button(panel,"返回",18,849,108,65,host.reset.bind(host.overlay))
-	host.button(panel,"选择这副",148,849,368,65,choose.bind(index),true)
+	modal_back=host.reset.bind(host.overlay)
+	host.button(panel,"返回",18,849,108,65,modal_back)
+	return panel
+
+func current_deck() -> void:
+	deck_panel("当前出战牌组",run.deck)
+
+func preview(index: int) -> void:
+	var panel:=deck_panel(host.by_id[Starters.LEADS[index]].name,Starters.deck(index,Starters.PARTNERS[index]))
+	host.button(panel,"选择这副",148,849,368,65,confirm_restart.bind(index) if restarting else choose.bind(index),true)
+
+func confirm_restart(index: int) -> void:
+	var panel: Panel=host.dialog("替换上次冒险？",348)
+	var detail: Label=host.label(panel,"使用%s从第 1 关重新开始。上次的关卡、代币、徽章和未完成对战将被替换。已收藏的卡牌会保留。"%host.by_id[Starters.LEADS[index]].name,26,91,400,153,21)
+	detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	modal_back=preview.bind(index)
+	host.button(panel,"返回选牌",23,252,182,59,modal_back)
+	host.button(panel,"确认重新开始",220,252,209,59,choose.bind(index),true)
 
 func choose(index: int) -> void:
 	if run.has("deck") or index not in run.offers: return
@@ -185,9 +272,15 @@ func choose(index: int) -> void:
 		if i==0: candidates=candidates.filter(func(n: int): return Starters.LEADS[n]!=Starters.LEADS[index])
 		var front: int=candidates.pick_random()
 		enemies.append([front,Starters.PARTNERS[front] if i==0 else randi_range(0,19)])
+	next.adventure=run.duplicate(true)
 	next.adventure.merge({"starter":index,"step":1,"deck":deck,"enemies":enemies},true)
-	for id: String in deck: next.counts[id]=int(next.counts.get(id,0))+int(deck[id])
+	for id: String in deck:
+		var owned:=int(next.counts.get(id,0))
+		next.counts[id]=maxi(owned,int(deck[id])) if restarting else owned+int(deck[id])
+	if restarting: next.pending.erase("reward")
 	if save(next):
+		if restarting and FileAccess.file_exists(BATTLE): DirAccess.remove_absolute(BATTLE)
+		restarting=false
 		host.reset(host.overlay)
 		show_route()
 

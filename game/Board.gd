@@ -201,12 +201,14 @@ func prepare_faces() -> void:
 	for card: Dictionary in gallery:
 		if not records.has(card.uid): continue
 		var record: Dictionary=records[card.uid]
+		# The engine stores a card number. Use its regular printing when variants share it.
+		if card.reverse and record.has("cn_url"): continue
+		record.id=card.id
+		record.cn_url=card.cn_url
+		if card.has("cn_original"): record.cn_original=card.cn_original
 		record.reference="res://print_art/"+str(card.reference)+".bin"
 		if not card.has("full_print"): continue
 		record.full_print=card.full_print
-		if card.has("battle_art_bottom"):
-			record.gx_art_bottom=card.battle_art_bottom
-			record.illustration="res://print_art/"+card.artwork+"-art.bin"
 		record.rarity=card.rarity
 		if card.has("foil"): record.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 
@@ -1615,12 +1617,12 @@ func preview_card(parent: Control,cd: CardData,action:=Callable()) -> void:
 	var image:=art(catcher,texture(cd),Rect2(48,247,444,621))
 	image.mouse_filter=Control.MOUSE_FILTER_STOP
 	var record: Dictionary=records[cd.get_uid()]
-	var switch:=button(catcher,"中文原卡",Rect2(349,179,143,52),Callable())
+	var switch:=button(catcher,preload("res://OriginalPrint.gd").switch_label(record,false),Rect2(349,179,143,52),Callable())
 	switch.toggle_mode=true
 	switch.set_meta("uid",cd.get_uid())
 	switch.toggled.connect(func(original: bool):
-		switch.text="渲染卡图" if original else "中文原卡"
-		if original: Focus.present_original(catcher,record,switch,func(tex): image.texture=tex)
+		switch.text=preload("res://OriginalPrint.gd").switch_label(record,original)
+		if original: Focus.present_alternate(catcher,record,switch,func(tex): image.texture=tex)
 		else: image.texture=texture(cd))
 	catcher.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT and not e.pressed:

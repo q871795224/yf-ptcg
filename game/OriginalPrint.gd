@@ -1,11 +1,18 @@
 extends RefCounted
 ## Fetch only when the player requests a Chinese print that isn't bundled.
-static func show_chinese(host: Control,uid: String,display: Callable,failed: Callable) -> void:
-	var parts:=uid.rsplit("_",true,1)
-	if parts.size()!=2: failed.call(); return
+static func switch_label(card: Dictionary, alternate: bool) -> String:
+	if card.has("full_print"): return "简中原版" if alternate else "英文参考"
+	return "模板" if alternate else "简中原版"
+
+static func show_chinese(host: Control,card: Dictionary,display: Callable,failed: Callable) -> void:
+	if card.has("cn_original"):
+		display.call(load(card.cn_original))
+		return
+	var url:=str(card.get("cn_url",""))
+	if url.is_empty(): failed.call(); return
 	var dir: String=OS.get_cache_dir().path_join("yf-ptcg-originals")
 	DirAccess.make_dir_recursive_absolute(dir)
-	var path:=dir.path_join(uid+".png")
+	var path:=dir.path_join(url.sha256_text()+".png")
 	var image:=Image.new()
 	if FileAccess.file_exists(path) and image.load_png_from_buffer(FileAccess.get_file_as_bytes(path))==OK:
 		display.call(ImageTexture.create_from_image(image))
@@ -14,7 +21,6 @@ static func show_chinese(host: Control,uid: String,display: Callable,failed: Cal
 	request.timeout=7.
 	request.body_size_limit=2097152
 	host.add_child(request)
-	var url:="https://tcg.mik.moe/static/img/%s/%s.png"%[parts[0].uri_encode(),parts[1].uri_encode()]
 	if request.request(url)!=OK:
 		request.queue_free()
 		failed.call()

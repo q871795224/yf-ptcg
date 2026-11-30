@@ -301,30 +301,30 @@ func _input(event: InputEvent) -> void:
 		close_card()
 		get_viewport().set_input_as_handled()
 
-static func present_original(host: Control,card: Dictionary,switch: Button,display: Callable) -> void:
+static func present_alternate(host: Control,card: Dictionary,switch: Button,display: Callable) -> void:
 	if card.has("full_print"):
-		display.call(load(card.full_print))
+		display.call(preload("res://CardArt.gd").read(card.reference))
 		return
-	# The offline English reference stays available while the matching Chinese print loads.
-	display.call(preload("res://CardArt.gd").read(card.reference))
 	switch.text="载入中文…"
 	var uid: String=card.set_code+"_"+card.card_index
-	preload("res://OriginalPrint.gd").show_chinese(host,uid,func(tex):
+	preload("res://OriginalPrint.gd").show_chinese(host,card,func(tex):
 		if switch.button_pressed and switch.get_meta("uid","")==uid:
 			display.call(tex)
-			switch.text="渲染卡图",func():
-		if switch.button_pressed and switch.get_meta("uid","")==uid: switch.text="英文参考 · 返回")
+			switch.text="模板",func():
+		if switch.button_pressed and switch.get_meta("uid","")==uid:
+			display.call(preload("res://CardArt.gd").read(card.reference))
+			switch.text="英文参考 · 返回")
 
 func switch_face(original: bool) -> void:
-	face_switch.text="渲染卡图" if original else "中文原卡"
-	if original: present_original(self,record,face_switch,floating.set_front)
+	face_switch.text=preload("res://OriginalPrint.gd").switch_label(record,original)
+	if original: present_alternate(self,record,face_switch,floating.set_front)
 	else: floating.use_layered(record,font)
 
 func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 	record=value
 	face_switch.set_pressed_no_signal(false)
 	face_switch.set_meta("uid",str(value.get("set_code",""))+"_"+str(value.get("card_index","")))
-	face_switch.text="中文原卡"
+	face_switch.text=preload("res://OriginalPrint.gd").switch_label(value,false)
 	face_switch.visible=value.has("reference") or value.has("full_print")
 	skill_mode=not allowed.is_empty()
 	var skill := skill_mode

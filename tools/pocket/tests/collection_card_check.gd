@@ -14,31 +14,38 @@ func run() -> void:
 	lobby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	lobby.gallery()
 	await settle()
-	var samples:=["CSM1cC_076","CSM1cC_178","CSM1cC_199","CSM1DC_249","CSM1cC_139","CSM1cC_184","CSM1bC_181","CSM1aC_004","CSM1aC_168","CSM1aC_190","CSM1bC_189"]
+	var samples:=["CSM1cC_012","CSM1bC_143","CSM1cC_076","CSM1cC_178","CSM1cC_199","CSM1DC_249","CSM1cC_139","CSM1cC_184","CSM1bC_181","CSM1aC_004","CSM1aC_168","CSM1aC_190","CSM1bC_189","CSM1cC_212"]
 	for uid: String in samples:
 		for card: Dictionary in lobby.catalog:
 			if card.uid!=uid: continue
 			lobby.open_detail(card)
 			await settle()
 			await snap("face-"+uid)
-			if card.name=="沙奈朵GX" and card.rarity!="RR":
+			if card.full_art:
 				var face: Control=lobby.inspector.layer
-				check(face.art_plate.texture.resource_path==card.full_print and face.move_rows.is_empty(),"complete uncropped Chinese Gardevoir print")
-			if card.rarity=="RR":
-				var live: Control=lobby.inspector.layer
-				check(live.move_rows.size()>0 and live.surface.get_shader_parameter("art_bottom")>0.,"RR has live rules and foil window")
-			if card.name=="高级球":
+				check(face.art_plate.texture==load(card.full_print),"full face uses the exact Chinese print")
+				check(face.move_rows.is_empty() and face.art_plate.stretch_mode==TextureRect.STRETCH_KEEP_ASPECT_CENTERED,"no replacement text or stretched illustration")
+			if card.name=="高级球" and not card.full_art:
 				var face: Control=lobby.inspector.layer
 				check(face.move_rows[0].body_only() and not str(face.card.attacks[0].text).contains("任意张物品卡"),"Ultra Ball shows the effect without generic item copy")
-			if card.sub=="支援者":
+			if card.sub=="支援者" and not card.full_art:
 				var face: Control=lobby.inspector.layer
 				check(face.move_rows.size()==1 and face.move_rows[0].body_only(),"supporter has a single body-only effect")
 				check(not str(face.card.attacks[0].text).contains("只可以使用1张"),"rendered supporter hides shared reminder")
 			lobby.original=true
 			lobby.card_detail(card)
 			await settle()
+			if card.has("full_print"):
+				check(lobby.inspector.front.texture==lobby.print_image(card.reference),"explicit English reference uses the full HD print")
+			elif card.has("cn_original"):
+				check(lobby.inspector.front.texture==load(card.cn_original),"ordinary template switches to bundled matching Chinese print")
 			await snap("reference-"+uid)
 			break
+	# Lillie's ordinary reverse and full-art SR share rules but have different available views.
+	lobby.open_detail(lobby.by_id["750"])
+	await tap(find(lobby.overlay,"简中原版"))
+	await tap(find(lobby.overlay,"›"))
+	check(lobby.inspector.layer.art_plate.texture==load(lobby.by_id["612"].full_print),"changing from a Chinese original to the SR keeps the Chinese face")
 	for c: Dictionary in lobby.catalog:
 		if c.sub!="宝可梦道具": continue
 		var record:=preload("res://LayeredFace.gd").display_record(lobby.template_data(c))

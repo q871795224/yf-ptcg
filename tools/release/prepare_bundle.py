@@ -34,11 +34,11 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
         if sha256(project/'assets'/name)!=record['sha256']:raise ValueError('Published artwork changed: '+name)
     gallery=json.loads((project/'gallery.json').read_text())
     prints=provenance['card_images'].get('complete_chinese_prints',{})
-    complete={c['id']:c for c in gallery if c.get('full_print')}
+    complete={c['id']:c for c in gallery if c.get('cn_original',c.get('full_print'))}
     if set(prints)!=set(complete) or {p.stem for p in (project/'assets/prints').glob('*.png')}!=set(prints):
         raise ValueError('Complete print inventory differs from gallery')
     for key,card in complete.items():
-        if card['full_print']!='res://assets/prints/'+key+'.png' or sha256(project/'assets/prints'/(key+'.png'))!=prints[key]['sha256']:
+        if card.get('cn_original',card.get('full_print'))!='res://assets/prints/'+key+'.png' or sha256(project/'assets/prints'/(key+'.png'))!=prints[key]['sha256']:
             raise ValueError('Complete print source mismatch: '+key)
     references={**provenance['card_images']['sources'],**provenance['card_images'].get('authored_illustrations',{})}
     for key,spec in provenance['card_images'].get('authored_illustrations',{}).items():
@@ -46,7 +46,7 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
     for spec in provenance.get('reserve_effects',{}).values():
         if sha256(project/spec['file'])!=spec['sha256']:raise ValueError('Reserve effect changed')
     if len(gallery)!=604 or any(c['artwork']not in references for c in gallery):raise ValueError('Public gallery contains an untracked illustration override')
-    expected_art={c['reference']+'.bin' for c in gallery}|{c['artwork']+'-art.bin' for c in gallery if c['sub']!='基本能量'}
+    expected_art={c['reference']+'.bin' for c in gallery}|{c['artwork']+'-art.bin' for c in gallery if c['sub']!='基本能量' and not c.get('full_print')}
     if {p.name for p in (project/'print_art').iterdir() if p.is_file() and p.suffix=='.bin'}!=expected_art:raise ValueError('Unexpected card art files in public project')
     out.mkdir(parents=True,exist_ok=True);source_repo.mkdir(parents=True,exist_ok=True)
     target=out/f'PTCG-A-{config["version_name"]}.apk';shutil.copyfile(apk,target)
@@ -115,7 +115,11 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
     if pack_notes.exists():
         (docs/'research').mkdir(exist_ok=True)
         shutil.copyfile(pack_notes,docs/'research/pack-opening.md')
-    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n0.18 重做牌组列表、总览和编辑，支持卡牌区域滑动，并修正支援者排版和全图卡构图。继续保留经确认的美工资源；来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)。设计见 [手机图鉴与牌组](notes/collection-ui.md)。\n\n0.19 加入开包、收藏与按持有量组牌。0.19.5 开放训练家冒险前四关。0.19.6 接续到首座道馆，开放劲敌再战、山麓补给站和岩峰徽章。0.19.7 增加训练家开场、对战属性特效、逐段命中和简中原卡对照。Android 实机验收随版本试玩继续。产品路线见 [ROADMAP.md](ROADMAP.md)，验证记录见 Releases 的更新说明。\n')
+    art_notes=ROOT/'docs/research/a-pool-artwork.md'
+    if art_notes.exists():
+        (docs/'research').mkdir(exist_ok=True)
+        shutil.copyfile(art_notes,docs/'research/a-pool-artwork.md')
+    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n0.18 重做牌组列表、总览和编辑，支持卡牌区域滑动，并修正支援者排版和全图卡构图。继续保留经确认的美工资源；来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)。设计见 [手机图鉴与牌组](notes/collection-ui.md)。\n\n0.19 加入开包、收藏与按持有量组牌。0.19.5 开放训练家冒险前四关。0.19.6 接续到首座道馆，开放劲敌再战、山麓补给站和岩峰徽章。0.19.7 增加训练家开场、对战属性特效、逐段命中和简中原卡对照。0.19.8 支持冒险重开，全图采用简中原版，完整素材统计见[图源盘点](research/a-pool-artwork.md)。Android 实机验收随版本试玩继续。产品路线见 [ROADMAP.md](ROADMAP.md)，验证记录见 Releases 的更新说明。\n')
     readme=ROOT/'README.md'
     if not readme.exists():readme=ROOT/'docs/README-public.md'
     text=readme.read_text()

@@ -71,7 +71,7 @@ def write_provenance(project: Path, authored: dict, gallery: list, art_index: di
                 'cols':2,'rows':8,'fps':30,'source':'Project procedural fire from 0.17.1',
                 'sha256':hashlib.sha256((project/'assets/reserve/yf-fire-v1.png').read_bytes()).hexdigest()}},
             'card_images':{'source':'Printed card references plus standalone illustrations supplied by the project art team.',
-                           'derived_layout':'Full-art Pokémon use complete Chinese print images. Other template art and engravings follow their registered windows.',
+                           'derived_layout':'Full-art prints without matching standalone artwork use the complete Simplified Chinese original with live foil. English prints are separately labeled references.',
                            'complete_chinese_prints':prints, 'sources':art_index['sources'], 'authored_illustrations':illustrations},
             'other_assets':{'font':'Upstream Noto Sans SC, SIL OFL-1.1; see assets/font-license.txt',
                             'rarity_icons':'Microsoft Fluent Emoji 3D Gem stone and Star (MIT), see assets/pack-effects-license.txt',

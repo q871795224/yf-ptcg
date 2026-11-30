@@ -2077,451 +2077,639 @@
         "sha256": "e4a6985ef1c793449a1d6128b862b1b6d3071b40e22a15f4aa2542b8812968f2"
       }
     },
-    "derived_layout": "Full-art Pokémon use complete Chinese print images. Other template art and engravings follow their registered windows.",
+    "derived_layout": "Full-art prints without matching standalone artwork use the complete Simplified Chinese original with live foil. English prints are separately labeled references.",
     "complete_chinese_prints": {
       "1112": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/24.png",
-        "sha256": "3e24e465b52a53d022b822ef78e5922fcec2ef585c619bab18cb629a536ea2a3"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/025.png",
+        "sha256": "7397f5eaad321f01c52a97577e62198333c52ff03f110d069a35b4d8f94035ad"
       },
       "1133": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/45.png",
-        "sha256": "8aba6b1f9c636809bfc2d43e3fa525d7ab4b6b6983c7d3c49dc79eca5a400a58"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/046.png",
+        "sha256": "624d88960f0172bfd7ed0b0f1bef9841e02d1d402d6ebc3d3c79f942562525ce"
       },
       "1136": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/48.png",
-        "sha256": "4a1cec62419f4c14cf359109007d8af908dce9614a70b0b4cb3f744c8f61a6fc"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/049.png",
+        "sha256": "69134008ea072a667d6f9508c43987c7a6432295418029de4669e30423770f29"
       },
       "1164": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/76.png",
-        "sha256": "15e50620b684f9711cbec6be0c4041e5fc7a3153e103b12e07ae6bfba39ad6a8"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/077.png",
+        "sha256": "b1e34505bfa0bee36772de49e6e438141ea3cf38d1d60eaedfb8371a631364f5"
       },
       "1166": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/78.png",
-        "sha256": "be79fc80f3009ea2be3e756618f128a132a62c94c8a93b030d9160b3b1e89098"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/079.png",
+        "sha256": "c38006293ff4cbbdd377807522a75f43da6e768156178c6d33e8c98c9620c4e8"
       },
       "1205": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/117.png",
-        "sha256": "1cff2aff5b13f0cc7de1c1b9182785d5786aa51770d0073180371d7c99500bbc"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/118.png",
+        "sha256": "17c6ce5fe02de11e87f7dc9aca38b31bd52154c92259d65d9d304d289d2208b8"
       },
       "1208": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/120.png",
-        "sha256": "506f6516a6f233fa3c67d1c8bcfdeff366760376311b8f3fd6dc646844271be4"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/121.png",
+        "sha256": "11b8eebc1c83141bc1754b043169038fa525a03a012384edaf3ea4736274b7d6"
       },
       "1212": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/124.png",
-        "sha256": "da8e81431d2cf18feb77ff310c03366698df42cbc86fc26dff66d9e5695fa050"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/125.png",
+        "sha256": "b8e5b7b6932a8ff522be36d3b0a6935bc6b4d207e5a98141dbe093ec168d7299"
       },
       "1230": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/142.png",
-        "sha256": "d38b12e4cfa8b1f614a7d6fd672a5d1443dfdabf7ff3cf17cf506de9df207236"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/143.png",
+        "sha256": "afc933423db22bdd155fec892f350eab53dc38c168755185dea4634e491d3fc5"
       },
       "1245": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/157.png",
-        "sha256": "b9e27fa3b52bad7f39f6dfd8b04feebd0f5a1be936fff170c8586fd015e54ef2"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/158.png",
+        "sha256": "f4191591b1c09f6718e709dd0e5392b918c16d4967092c89ea30b925b9fa1019"
       },
       "1266": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/178.png",
-        "sha256": "71e2c98ae358e010df6c29fab988e44f7c2b0eb3005137b78ac98005d6b7ce12"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/179.png",
+        "sha256": "50554844d0044e669070cbccee2e96965e1c68029a7b6eb7d9d034f7536a7520"
       },
       "1287": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/199.png",
-        "sha256": "7bcfdf1ff5778cadb06f5d1b359cbe509fcf52306fdddc28059739c796fd77ce"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/200.png",
+        "sha256": "71862ed6b53eb503318af26b99b54c08f32e66ccb656da9e065134358dc1530d"
       },
       "1307": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/219.png",
-        "sha256": "33ace1f37f5b568cb8c74cb22bd69e2e155bc143ea2e77ac7d56487701f883a3"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/220.png",
+        "sha256": "ba821e1ecaaacea5c779c363dbfffb8c1dcafbd314ad127ac2c6b38e947a7b29"
       },
       "1412": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/324.png",
-        "sha256": "92ce0c023937fb8872abea1dfaccc48730d52650e3eec032891819b8a0984cf7"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/325.png",
+        "sha256": "27ae0c4a267bcba34d96f93f6bbac7f41caffbb991c05a8a150b611c779e5bc8"
+      },
+      "1416": {
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/329.png",
+        "sha256": "b68e18301ff1ab69c6675963ebca82684147a557fb4d496134a467c6adb5a0c0"
       },
       "1418": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/330.png",
-        "sha256": "450b2acea2cb51e51b9d2202016f36d6cbd4ff153fac842ccb7f260f7565ed94"
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/331.png",
+        "sha256": "5617e2569af170cb2ba9f84714903debdf05615882d51e50044c691e298fe146"
+      },
+      "1421": {
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/334.png",
+        "sha256": "ade58bf6693f55652cfaf80cfe70c8cd42a25780b15e0c2b465613cba20a537e"
+      },
+      "1422": {
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/335.png",
+        "sha256": "a0e2f3a26d7decfe6da4a6d3f0506386c3568bf2d28dc80765a07402d748b81b"
+      },
+      "1423": {
+        "url": "https://tcg.mik.moe/static/img/CSM1DC/336.png",
+        "sha256": "c28b54a2d28fdd27a86a54f99cc3d7a3b2490c941431e17aaaf79cfa558547f6"
       },
       "104": {
         "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_red_card3.png",
         "sha256": "acb05cd3c082ced6c5e733761ec258c4e5db73af1a0921bc20c36346ca88b5c0"
       },
       "113": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/22.png",
-        "sha256": "a830e6262b100a7cb396c366da064b6491fe62e69e6b5838e1e9098269c3a63b"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/013.png",
+        "sha256": "41b515395d24add5595fab09c4f85f0336c3747c81c3f9332464d901f9f4348c"
       },
       "114": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/23.png",
-        "sha256": "0b1dde327509f586e8e8f7cde726c8f7c9616c744c476a8a644051642f9836c9"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/014.png",
+        "sha256": "6330c5fd033daf8a36f02c1626852ba6c872b4ac98c140dbdceb1a91e578b506"
       },
       "130": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/51.png",
-        "sha256": "ddb2949032b6d982b105f563dd1baaee8f042c3bcbaac437c21dcdee2d0ac4bf"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/030.png",
+        "sha256": "6154782b1a3b00323bd8d609acce3908953ccaeffb40e92e144e49a62d2eb229"
       },
       "131": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/52.png",
-        "sha256": "c1fe2b0e674fff29cbf7b9ea2d96a3f3968040ced4c1496a3cae97507970d573"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/031.png",
+        "sha256": "a188a46c1c85a488a854261e63e0fff99a8a02f4da57a66f831679d7b30f7617"
       },
       "134": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/57.png",
-        "sha256": "2f47f4597266bc0c16ba5f031ab571d66fe95fa2c8738db2e10e20ab44ccdcd5"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/034.png",
+        "sha256": "a7887457880e378782cf33604b580c67265c8bd818a821eaa31f8ee3a12d11b3"
       },
       "154": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/94.png",
-        "sha256": "f9c7b019bc1098b3610bd0d78b2e9fd52a1058e96a9e846856e09c09d4bfef42"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/054.png",
+        "sha256": "48aac8c511f1446d8712cddfb2b9d30fde0e010691fa0b9c9fc74af654186f41"
+      },
+      "155": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/19cff0bbf08e50da7f5eabe0798363c3fd942fde.png",
+        "sha256": "8fc3aa69091f4e76cce33d71449ac2f018ef5513c9e4d85bed3f2981c92ad556"
       },
       "157": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/99.png",
-        "sha256": "1ef322573eaccf173b028c6bcacab761a801f76d698bd18188dd238e8d73a4d3"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/19dcce6b7a39519ed13c58fba7bc4e0b3e741100.png",
+        "sha256": "6929fb0d3674f76ba06cbb8a8a61ffdeb48f1b7bd2a087874b1da90e658bb47c"
       },
       "158": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/100.png",
-        "sha256": "ca19aaebe9b6ef415fc464cf700c9988910e3a5e4c09df9f5e1171090cb2d129"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/058.png",
+        "sha256": "b9eecdf428e37d476580952403b9b20ce97c80318f68ec246e605389de78c081"
       },
       "159": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/101.png",
-        "sha256": "99cd81f015057e0533bbd8f11bd9b9f49680966ac658a24faef249be3ce85c2a"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/059.png",
+        "sha256": "15a35c93b20e604a3df276855a91722ca08f453774616ef4c4bfbf989c697723"
       },
       "176": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/132.png",
-        "sha256": "b0d406612d8e35273485f46f5f6db6976423a2175025a837bb0b73a78670716c"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/076.png",
+        "sha256": "dfc1c711a40b4eb2caeb1969cf49390d9131aa6019f7cec25186fdb27b4eb0cb"
       },
       "190": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/155.png",
-        "sha256": "4ff38f31b6a721a9cf4ac4316582fb4b6f827cfaf66673578a003d56eead877d"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/74e92883cee2a3c412a28385f023cf567c0dc5e9.png",
+        "sha256": "f3932bd1024d4a82366560cd24771a5c10f661f09b00ac02ddeea20c2ddb8a5b"
       },
       "193": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/160.png",
-        "sha256": "40bbf1ba8c1edd2e562b27ba70340f62808ec082a304f16ede5cc36876c48ede"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/093.png",
+        "sha256": "c7fc11ac7ae1d3cab0ff275784e4b195d0d5a971cfab0c0b1bbeefdf8218d641"
+      },
+      "228": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/1eadb06f80008d5532ce058a18f51fd90927e0b0.png",
+        "sha256": "0013893da9317d2006c79a3e705b31476b516097ded0a3a2752bd6437938f936"
+      },
+      "237": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/4ab0448ebf81e641e2a99378608a26fef471fbbf.png",
+        "sha256": "50f9845fb7a82022e7dd73d708060b8b1b79522db371b54bb2313da4d2cc6ca2"
       },
       "268": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/287.png",
-        "sha256": "739644311bcde48d4239348a5ea9a5b3a79c2566b0354f5c1a199492d06c9226"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/168.png",
+        "sha256": "8b35951febea71366c9ab5c3563b96f66288b69ca837cf1c8844e1a34a5986d6"
       },
       "269": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/288.png",
-        "sha256": "cc20b4b84f240fa4578ad0e03c3ff9910a149a4b282ff50454778f25bc477731"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/169.png",
+        "sha256": "345026034d856f5c86389d6f78329b9cf8eae414e587f12b6a6397d3ea099bc1"
       },
       "271": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/290.png",
-        "sha256": "026d3f13a8a40a206d0d726f74bc0e051f3931915752f335441af873a61c9360"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/171.png",
+        "sha256": "ccaa44b3581d3e976c1a45db8a0d1c376297d4d95b37e51f378af50c3ad55bc9"
       },
       "272": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/291.png",
-        "sha256": "a0f1b5988b95c623a1485ff0777e9358934d6e70ff22f6fcd0f2aafb4fb2861f"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/172.png",
+        "sha256": "b88c00202f99007f2042613396d2af6b61679fec26ccc920ff295b71211639eb"
       },
       "274": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/293.png",
-        "sha256": "d0aac7699924acf52e2c718fcde64fd087aae664a7a5bccf88bb7066b9eb931f"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/174.png",
+        "sha256": "b1b9420fa34c4710d17549c3f38163d6b1e2deb9d674f32c25ed2722bca21a99"
       },
       "275": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/294.png",
-        "sha256": "cd48876a30405ff2853494d7204c81ad2ef901031ea798fe9134d67edfb37a6d"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/175.png",
+        "sha256": "c171ed92070e0f3ee08cba0b8a05c36aaf4bae5406f791976b98882a90226997"
       },
       "277": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/296.png",
-        "sha256": "64e0cd227b5e9c3f1949fa132e190f0b3286a82a14e097b211ba374ebe3e8a81"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/177.png",
+        "sha256": "8a06040255564afcb38482c56a531b2228d6e95cbfc5d47f693169daa66cc8f6"
       },
       "278": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/297.png",
-        "sha256": "8f1afba1d2e54a5b62ed965c30bbce88f8842498c5672cab50ec402da8bd5235"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/178.png",
+        "sha256": "862cc2be6a8e8a955eaa9aab915fb673f5dd8f6765b01eae388dd6fd32d492a0"
       },
       "279": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/298.png",
-        "sha256": "4bde9e0f253afed55a9d2e78bbfbb823ee9b11203ac85e5959980215e6e21869"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/179.png",
+        "sha256": "49cf6f0edf642d0cd451b2ced50d7b4e590c9ed3cd0feb5cb1990803e34a29d0"
+      },
+      "283": {
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/183.png",
+        "sha256": "ae5cc8418b4bebd6be0cd1f0a02d0fa746b7eb320e5fd795085f40f66b33a3d9"
+      },
+      "284": {
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/184.png",
+        "sha256": "b7ef826bf5c485dd072a3f6752d49d24a9644e5722a3421d71d4ea673dd51ac9"
+      },
+      "288": {
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/188.png",
+        "sha256": "e54dd80d5b22babf3c8b10cacdf08944a0be96db18b4da4c7b0eeb2f6d680fbe"
       },
       "290": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/309.png",
-        "sha256": "0785d9a91109c2027a064243df8f02578f23b3b626a6fb363b16364228d15a56"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/697d57d0df1f67fb53ef6e708c0fb4eee97b49cc.png",
+        "sha256": "e5ffea4ccc3dcf67800657c1e42c0db535f1d98223849ad8177d61e741ad54b1"
       },
       "291": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/310.png",
-        "sha256": "e015bd0a6acad5b839d39a5c60284a4b458a5865a7f0ba746c2031740f144435"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/191.png",
+        "sha256": "4fea8875925cbe3012275ac85d64d410eef450ac0f2da8a9c8d749f13a5add91"
       },
       "293": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/312.png",
-        "sha256": "6fda27f876a1704aedc027ed8f12d9aecd7b8e13fadae24d39d6ac23b9bd6d57"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/193.png",
+        "sha256": "a06604afc41ab90aa0095c734ba0e512cb726244dc039286b7842f30ef5b3609"
       },
       "294": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/313.png",
-        "sha256": "67f31ac3b014942015f480430263bc6862449e9eb47c9b5e4a466d24e5dbdf3c"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/194.png",
+        "sha256": "4c7dfa8dd08cd003df4c638d7cb6dfbeb5c0486ac9886cf9b69872c7e46f385d"
       },
       "295": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/314.png",
-        "sha256": "848b6b6d405279cbd5d9e559acf7a7a6793813eecf41755d12fb077da382a6d4"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/195.png",
+        "sha256": "89a1b115b9dadfd0291bc7993c1790135fb8b87522b1859cd3d364a4a4ed702d"
       },
       "299": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/318.png",
-        "sha256": "e25f6563019a2b4e0821a8b78f18a2fc44d8f883fd1499b44cccf7704bb8b7e9"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/199.png",
+        "sha256": "941c78151f0fe06393127f201321d7a92f24785e33af27866785cfb96fbff4ad"
       },
       "300": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/319.png",
-        "sha256": "45bd8ca5886c6ee61e32bc0c4ba1b99423127ae58fa0b1939b99082a632287a2"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/200.png",
+        "sha256": "9d4db3f38ffb015458962d4dd4caf4fca6b0f42b6548f17a4aa0d525d5eb7914"
       },
       "302": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/321.png",
-        "sha256": "a6d4cd010aebd84d6bb5a5d91b826ce3fb172dd2d946473f436f16af8a5f9a99"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/202.png",
+        "sha256": "81d59b493ddfc57d38a1951b15bb3c809abfc4f008e8253398b7224343906994"
       },
       "303": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/322.png",
-        "sha256": "1bc7115e56028d25a090a1260f129253501e68b7c93d4394b291fd3c67ea77b0"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/203.png",
+        "sha256": "422a8e6aa111a65a91943e151a7bc208a15538e5d58e60d016e584293e8865e3"
       },
       "304": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/323.png",
-        "sha256": "c8f2b80acd54040d665e9d2eecae0087780cc80bf9c3bd101933ece3ee0dbb74"
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/204.png",
+        "sha256": "41f40e322e7877f2b6152a44be955bdfaed062198624faf25fcee3304b8ad4dc"
+      },
+      "306": {
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/206.png",
+        "sha256": "d3ab19a4ba4365976e781be155d19425533442794de734c23adbcaa532346273"
+      },
+      "307": {
+        "url": "https://tcg.mik.moe/static/img/CSM1aC/207.png",
+        "sha256": "60adcbf9dccd2c9296902d122c39f5d433db663e02d07fd36026366bd1e65bf6"
+      },
+      "311": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/bac6a623eb0d5833a78552359847a77e702cfc4e.png",
+        "sha256": "b468668e4b70417bbf5ad31bed7ba50553625b87c5cd3bf206f90fe58f642338"
       },
       "461": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/54.png",
-        "sha256": "124f909cd500c019d8d603ee618b300f8c3bbe0e877dd3f4d31814f370ca2b6e"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/3a3093b13ed1ea8b5becf2834c326b6c7318711d.png",
+        "sha256": "8b2d8a41f251bc38948f355647bbfb68fdc3ee54ef7bcaba4c485c9fb3b99e2a"
       },
       "465": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/61.png",
-        "sha256": "c202e9fbc2b25fda76a2f165087942ec34b81612be003a63317b10537381e301"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/034.png",
+        "sha256": "44bf4b40d4425f8b0bd89c5949d954ab3e55754217edb52e0089dad49ae53d92"
       },
       "471": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/72.png",
-        "sha256": "3dfd30f8f173b868b647fc0e0e63da392974dd0aac8aad2e7de28dd983c011d8"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/040.png",
+        "sha256": "41a7a211daa68ffdb6c83b89ca2caf535671ee9cc15418128bf566c30006be5d"
       },
       "472": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/73.png",
-        "sha256": "1e1d05b6b6db0efe2005e5555a5092ceff1b9026ac608052dd9a7c5e2107e8d7"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/041.png",
+        "sha256": "3ff5740806ced44ae765f4d28ffd6438b6a998323766133df1589690890ce40f"
       },
       "474": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/76.png",
-        "sha256": "6524b68d674db3cfb66c19dc43dc85ac9bb7003bcdf837fa4009c81b1dac545c"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/043.png",
+        "sha256": "d1f312a14937adff723402c6a1134010066489e763e67a8bf93a43d4cccac4b8"
+      },
+      "670": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/211f0dafc95410b08712217074fe96c5f5d684d1.png",
+        "sha256": "09a5f1ad23bb2cedbf00cee72480d7fca69c57d937c9063c8cfd4ed1ee69886a"
       },
       "497": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/118.png",
-        "sha256": "0b957c5e985b0352578f37bb4f058a0b37684c468b15573dd78daf7637a7f3c6"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/066.png",
+        "sha256": "7a13356f10806f1715c7e6a96f1e4f9ea2bcb919c0d4da0775d5c318f055e437"
       },
       "501": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/125.png",
-        "sha256": "c0f819872569d5239542ab2cbd38909c0d098e3a310ac6f5a607c557944e1314"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/070.png",
+        "sha256": "cc98f6e230cd6365494c7167dd97c5d827a1352f6c420a066064772d3e912917"
       },
       "503": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/128.png",
-        "sha256": "c39e17bcb1d0cd425f6e8db2327fa98fbeb4f1fb39aeb0db657acb22f9de2856"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/072.png",
+        "sha256": "a27201c25e4f93bfa2f3cc808a24f07fd6688d00bddbf17a01340945196735aa"
       },
       "512": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/144.png",
-        "sha256": "d21862a3f842462a12ad6426d6f6242de5dc6a7512f836c0516904689caac2cd"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/081.png",
+        "sha256": "35001ec10986b4b76790c2c7c1d974302065f4c4c74186ec1607a8e3a782edaf"
       },
       "514": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/147.png",
-        "sha256": "cd0366e0ee11c4b08d92e9cffa543e710b83324076654641c7a68b9f762a7c40"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/083.png",
+        "sha256": "122df0b4183e3a0487e3a5af06ca43c4614973745d630d1137eb8f8fc1a881f9"
       },
       "517": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/152.png",
-        "sha256": "8c50349cc2b254f2c4e3d1d50c9d3094cec6dfda6297e358668f354897af4317"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/086.png",
+        "sha256": "30da6f7a6522cc281aedc3cf4a424bc865e7a67fef05a5d0476c4a0f90b05325"
       },
       "522": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/160.png",
-        "sha256": "92492a3db68263f7ce330d147509fbca3a77a8ed00bf441e80def19feb3b9b39"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/b260d46482d8e7f23ca27b1e1148ed7d9749cf6c.png",
+        "sha256": "1fddd1c3a76bcfd25f68923054f14ddf7a0e1497881628fb8f0db37306fd21de"
       },
       "531": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/176.png",
-        "sha256": "f0e7674d9f2c2f40c3a70921b87bf7b93210b8294acda7abc82df59fa5fda58a"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/100.png",
+        "sha256": "806df7dc41528bbf48ca47eadac9bd858bd4b28891fd8ebb8566448578b5af42"
+      },
+      "533": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_card4.png",
+        "sha256": "f8989e7dc842de1a29f0695b892597959bb02f5789dea12179a8b7f3ce036718"
       },
       "536": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/183.png",
-        "sha256": "8123ea14cca367dd024cb856b76fff9052dd50d6aa5b00cb4f709d76f7178a49"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/105.png",
+        "sha256": "d8946033079d28a6cf84aa4fdb972fd6cd1ecacbcd1444413530830b4dc43e64"
       },
       "548": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/205.png",
-        "sha256": "019de40873893eaf37496bce43dbf23f91e8ad60e7a87b0413e7546498f16ed5"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/117.png",
+        "sha256": "3170ec485feed576fbae56729663820d01c5c1e6dab817708bcc3e9078d20899"
+      },
+      "563": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/1a966e1ae113908bba635c60757d096a4d56ae31.png",
+        "sha256": "e3b03ff8a9869706741549d34a71608d43bd165f0c6e5bf9e153c5c4a4d3aa0f"
+      },
+      "569": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/b651c22d7b739a988d1ef7b493e4550f3030d61c.png",
+        "sha256": "fa5bd70a39646216dcff054b638b8f1b68e586de73ee07a6abe6e3587b8033c7"
+      },
+      "574": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/7abe849ace1b89a2304b79b7bf47a816355e2177.png",
+        "sha256": "7227e00b20d03954377891d044d7af434a4ac406881062ca8627988aaa887c1a"
       },
       "593": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/281.png",
-        "sha256": "f8f7d1a2aa045856a66ee43777e0bfcece6b0495958d016c050d6fc2ac34b3bc"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/162.png",
+        "sha256": "a33a7b404d13f9e5c4670b92092c10ea3b595c7fe1ac4c39edbaf31bedad2ed9"
       },
       "594": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/282.png",
-        "sha256": "594495e97c57be2d2a8c5e16ef7f1f3f09a8cb0d64d8f989118ed55ede9c743d"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/163.png",
+        "sha256": "2a1ecced51432e78446dd051a6975ce77d908d446042b0be0e620b595501ca11"
       },
       "595": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/283.png",
-        "sha256": "ad52cd4113ddb4c3731d5e6bab29e4f6d4d09278529069780e3ba8b8d9269880"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/164.png",
+        "sha256": "6a8330cd716d69a8aee0cf4bb16294855060f7c0d564d9a7b2e79bb9716accbb"
       },
       "597": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/285.png",
-        "sha256": "1eadb0e05d5932e3549f6039715cceb1864480d390b715df7ba4398ab40f5b98"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/166.png",
+        "sha256": "f0c350b367509de4d723461972701a916f108b7f3d5ed27bd3eccafe1b4f27be"
       },
       "598": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/286.png",
-        "sha256": "1f522da05eae04b29b29f9a5a5e7e7829ab7aa7a7280006b777a613ad98e1f62"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/167.png",
+        "sha256": "cf0055ce906ac6869520bff9a11f638ea571cacbc36d8d22e7e1fa8b7c8dccbd"
       },
       "599": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/287.png",
-        "sha256": "d0817c0fa35c1115e068fd70207f421afca8b518d0e89ce2c5925eda560fa182"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/168.png",
+        "sha256": "e8a9f448ad543740c7abb3618ee4641594a441251387c4e4c5061e551fc9b8bc"
       },
       "600": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/288.png",
-        "sha256": "844ff295f734187da57822aa53952fd30269a06143504ab4c2537c38719e12f0"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/169.png",
+        "sha256": "365f9196c868bcf237b3250380aa1167204ea1b61303ec1bd21824ffeaf37e78"
       },
       "601": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/289.png",
-        "sha256": "55bab820bf90848ed96103d6684baf3268550fb4467dc28062aee8374adb1cc0"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/170.png",
+        "sha256": "ad8cd4eea99b58568165c185d16c3fa38936cf545b676716775c910f24e08ac3"
       },
       "602": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/290.png",
-        "sha256": "aec3c87c741e0050ef1a0da89f86a813cdaa7c437aaafa1deafc780eccdbe3ce"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/171.png",
+        "sha256": "bfc73f590d28b33bae31ab63eb436f5378419697bd115c8cfb7f047a567996e2"
       },
       "604": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/292.png",
-        "sha256": "a299f3564a2f8cb7ce6ec62e0497aad9444310bea71d384928b3d15ea3f4595d"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/173.png",
+        "sha256": "633919d9806f7b0f7423438817874beef05078cd77cd062d80789f979c2e1cbc"
       },
       "605": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/293.png",
-        "sha256": "b9be9d5f224a9c1d17807a451395b0840b5f4b5090e30f8700c5baaec208accb"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/174.png",
+        "sha256": "3161b6b655c35ac9382fcb28ec947d0b2c951019b683f1184368b5b4d049c3a0"
+      },
+      "608": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/5e40c4e05a0e41206c732d004585c7875cd8c8cc.png",
+        "sha256": "248c5700c4010b16e66870506387aa5036494ed1a97d1c533241cdf0092f181c"
+      },
+      "609": {
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/178.png",
+        "sha256": "9399754917565f4911a716a51409215ab75eef905471a70ff65df159192dfbef"
+      },
+      "612": {
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/181.png",
+        "sha256": "2e462f10e54ff64d0586a60849acb278fd617b68e43e0acff7aa85e7d551a489"
+      },
+      "613": {
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/182.png",
+        "sha256": "e8bdb620e992ec993f446dadc1501933ae03112a488d9bd1a0fef48ce36e2467"
       },
       "615": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/303.png",
-        "sha256": "b3da62b0e9a54329c9d0c37e8dace21be53932e7e2024b034e16565803739892"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/184.png",
+        "sha256": "37a560cd5a1c127febbdf9b21175cca214a866c2fffcab664afbf317278670f7"
       },
       "616": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/304.png",
-        "sha256": "88b3b3aa6a4b9e502398e3408df6f8c6122b8ff37888e24b9319e62f20031106"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/185.png",
+        "sha256": "0791eb89030f08f7f7720dc3e31476cf08e1457ceee8e051c6a4c1cc0bc16eaa"
       },
       "618": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/306.png",
-        "sha256": "8226b0105d859587ba8c498d2c47bda9a10b44fecbc954caf113457ac76a3cc0"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/187.png",
+        "sha256": "fabdc841bf9bbdc0614d9bcd71f460162d669817d366cf39b74f5282d3794d46"
       },
       "619": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/307.png",
-        "sha256": "4664002854a9ffeb6c95bbbb0583eedb26a06984c3641ceecde1ea0509f0bab5"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/188.png",
+        "sha256": "fa4dedfd9a7a2efd02d942f863b8dd47b03b419a244c24e96b996adf18d5e16b"
       },
       "620": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/308.png",
-        "sha256": "db469dba2d3bcfe94853f57ff6f9ebbbc79850ae429d8338d3221af8296644ce"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/189.png",
+        "sha256": "66d0616c7d7fb3e9453757fb124d7406c4c9be443989a026cddba04f9b7dcd95"
       },
       "621": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/309.png",
-        "sha256": "3716744ff67bcd685890ab299ca881bfc27d80479e0d59b0a9f0c3aa81412d0c"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/190.png",
+        "sha256": "67abefb1e6cae6137c05cab73e57a1e35b64908675e1ae5b81c5f30fb433c434"
       },
       "622": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/310.png",
-        "sha256": "a89d88d57193d619e11b2b5a9aec3e77d89c7ca81c7f8ec1b660fec01b5301e9"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/191.png",
+        "sha256": "a510fbb95199e07efb6df360bfb8fc0034fd34057ab18f382d9b3e36c278fdfc"
       },
       "624": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/312.png",
-        "sha256": "33fe4b8c6af08e2dc97e1bd6b3d714c9b08d0712f8ca449ba2172dfd3c10cc46"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/193.png",
+        "sha256": "32ee3d45f9ff52002fb6b6fc1540ef044f772f14cc1cebe889901f180217f997"
       },
       "625": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/313.png",
-        "sha256": "a4e280c81b0070692fe9d1fa1171bce2b9ba2818f312b2263e58013bdb9b420c"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/194.png",
+        "sha256": "7b2f5fb087070f59bb97f09f12aa3285d7bae83d971099c9e9bb375dd55166df"
       },
       "626": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/314.png",
-        "sha256": "5a884c669fa9cf599e7a2123d425abcdcfb3facf9909c935e0f8ca58d2474171"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/195.png",
+        "sha256": "e7db97d795e8e83f426262dbdf1762f2914ece782a307c9322e9d21c05c5ab58"
       },
       "627": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/315.png",
-        "sha256": "548e45e76576bb58a69cd32f597da5cb1df34a649282324d418adde5d4584b2c"
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/196.png",
+        "sha256": "40aa211164960622d89d34399839539b2466597f3cfbbd9ed36f95f53b0c3c4d"
+      },
+      "629": {
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/198.png",
+        "sha256": "008a13e732722475cf610b68181e012114d065f1377dcafef25183e039c94a3d"
+      },
+      "631": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/9e3f34b3a399c2812e7dc856201bb5cbd3a5f1be.png",
+        "sha256": "f3d01e5607161861a12973d5ea8e65217d962793007b28ac8db3d12eab180641"
+      },
+      "632": {
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/201.png",
+        "sha256": "08b660e3e4a65dfdb4106e3cdb90e47e42e3b34eed72ae382296fc7e72498d94"
+      },
+      "633": {
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/202.png",
+        "sha256": "8376c1505815811c5b766b6b1e0a5aa2264a9d1506e88e45b117b24108e8ae37"
+      },
+      "634": {
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/203.png",
+        "sha256": "93763c41084aee1501f61cfa352aec9b7ca2566df1db9ca0ce349c6bab2d8afb"
+      },
+      "635": {
+        "url": "https://tcg.mik.moe/static/img/CSM1bC/204.png",
+        "sha256": "7ee98294e8b3cf13ee1a6441814ee5afda964cf8c8c9468c145bf6cb2dfb635c"
       },
       "760": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/8.png",
-        "sha256": "89e4c713a61e8b8a86fa515487801b0f240233c974e2e93a96efb3037782373e"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/005.png",
+        "sha256": "0859e11cf73d212004e73f49a64309871ce4aedbe504ef7219f9b387af5a6eab"
+      },
+      "767": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_card2.png",
+        "sha256": "5616ce2bd3ecad4f9af8a0ca00002688fdbc315c9bf8c377b316e3d48a8110f8"
+      },
+      "978": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/176d5747ca17e3d3582869962f584242689df8e2-scaled.png",
+        "sha256": "0c4a84fa4278f7476c31293b98285ae00e4b1a07de85627d818ede3304a6d81b"
       },
       "770": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/27.png",
-        "sha256": "af0ce4e342d178e7c575cff76d206865783273a97c075570fee2e34d10f609c2"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/015.png",
+        "sha256": "b98204974025393bcb4fe20c24bef4fee3689c2509dd9a7fea332b240c8fe317"
       },
       "790": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/60.png",
-        "sha256": "c71e1f5049a843e2f2afd36552f4d45634d1853364c8c27e580b84a107cf3728"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/035.png",
+        "sha256": "b866e13ad3a230497d8b1b7477bf94d16af4e81ec02fa5e09eafb93eb45ca03d"
       },
       "791": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/61.png",
-        "sha256": "b0c136f9bce72cda1071c94021837cd8a629f9f09fd6b85a24518243a2a499a2"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/036.png",
+        "sha256": "0b35a81ab4bc2af363ddc94003a56a27cfd4c45c68f1c6657fb8ffc620c8af98"
       },
       "815": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/105.png",
-        "sha256": "4638801153a16448d3b2b12d36a017bb83e4e181793cbe630648d785a265c6c0"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/060.png",
+        "sha256": "5c8245109de0787222aa5eee0f7e2ef5df582421b3998e076e69992a1cb670e4"
       },
       "819": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/112.png",
-        "sha256": "cfa23f16867095b00551b5df078f3eb5f10a991579b9add7655d7e3a4eccd484"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/33ce88e0f5410583bdf468e86be0908acf90c992.png",
+        "sha256": "1356378dadb2c24989222e4ec3e1350515d62d0d77b375a075b98492ab5cbea4"
       },
       "820": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/113.png",
-        "sha256": "16a59c593995cdcea1296d2ef92632f815363bb992397646ca7dd25aea7940f7"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/065.png",
+        "sha256": "e7fddb979cde65a0e3605fcc55c452ef0b0ae9ba125242f2a5584dffce396e92"
       },
       "831": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/133.png",
-        "sha256": "a5b64b36bd20620f8fe7ef20c1d8275fa3978cd46e9ae11e42610c03c496eb11"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/076.png",
+        "sha256": "9ad42a9b3e0024e42d3c875ea937ab175d55c8a7a60678b9272784bd0eadbba0"
       },
       "838": {
-        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_blue_card3.png",
-        "sha256": "a768a49b27a5331af232258243c02f68189355c630028fbbb3d0ef8619630e3d"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/275dc095b50e6db32fd6431879947a3bac35a5c1.png",
+        "sha256": "405b927702e3f4ceef19a05eaa90fbc8b982b1a3ef34ae5fe1723269bc0aa3d4"
       },
       "855": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/173.png",
-        "sha256": "3899543d696fcede05dc3032ac503e4ccdb90d31eae27461b3116564bd94ae8f"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/100.png",
+        "sha256": "2ed648738f58c3b95f308c9f7306b4addfb81c9413bad11ef79aa1cb37dcfb68"
+      },
+      "856": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/d7f043b6e1d2a48a1b18dc21efd06c9f5adba9ba.png",
+        "sha256": "6ec3385a6f32682f4896c395992f520a07319dddf7c95f2457505d0367d6cdc8"
       },
       "857": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/176.png",
-        "sha256": "a37b79f94ae0b4269504f0746a249034d9b853742c2b9d6fb4aa7cb6d2fd1a89"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/102.png",
+        "sha256": "f5980a1a55e5bcc77005a9c79759a04a9a351135f05c9c826e366c622f3e2976"
       },
       "870": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/201.png",
-        "sha256": "b0130bb44942fb40e43231cb3a027c583442898e0f8aeb30d6940b0831871784"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/115.png",
+        "sha256": "27d9f45027bb8da3af1e0419056ed94ad6fde5e2381f1493f764430a0de19788"
       },
       "872": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/204.png",
-        "sha256": "39e6c753109cd5a806b18a632fa28a9c4b0ca6623d25a243aaa7be84820bd391"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/117.png",
+        "sha256": "e6120772f1102af2d0b6531c513985d087f9682141942f8191e5a0bdf55664d9"
+      },
+      "875": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/0ad65e8fb7886e8e57dbaa45bab378e3e1abebb5.png",
+        "sha256": "3ad11576a547d8d263c2765a26bde7a9b01c616da87b0a6f392dadf3965c3fb6"
+      },
+      "892": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/92c1a1a6ed998b24f4d51d869a3a206fe25dfb53.png",
+        "sha256": "934ea42cc7d8e80559db0ae35eed6a60345fdb39ed06188653ea755928387c87"
+      },
+      "895": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_blue_card4.png",
+        "sha256": "54bcc0385889ed17a79edcd5b4fb5cd2f035ff0b551670795283560f618924a1"
+      },
+      "901": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/62c1493ab14cf7b1729441280887149f0d0c582b.png",
+        "sha256": "78eee9af2211ea0cb4df1215f985db03e1fbd06ec00d41c5015ed7dcd796e135"
       },
       "924": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/288.png",
-        "sha256": "1c9aba55f5da71f5c9a88111fe7bda0ffeea34b69de6c1eb4d03b2c531b198c0"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/169.png",
+        "sha256": "c8c0375c5b6c9b6b5935d22a0cf892083f210aa81fc6f030df5527cb527692ca"
       },
       "928": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/292.png",
-        "sha256": "fc23e8cbf021161d5c437c467002c99002f7fd0260fbd6d79e3948b337e1c7b7"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/173.png",
+        "sha256": "53fbb4281922d0ac00f5d98df2e53d11e4d0f84efc4c5e3426cc4ae5d64f9354"
       },
       "931": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/295.png",
-        "sha256": "4317b78e2cd9a93fb64aaf6383b5cd1e36a30f1346365887f93ee2642782b061"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/176.png",
+        "sha256": "94ba2c753c76bb12142b25bac565bc49d7cd16e5c46760d0212839bb7f9cd701"
       },
       "932": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/296.png",
-        "sha256": "6e3f207f582e7adfb7cf2aa64aedbb470992898be6b06205e70189bf980c0565"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/177.png",
+        "sha256": "23953aa2dae7294087bca338b23606acf86a8810601cbccc4174f9d9877f6c50"
       },
       "933": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/297.png",
-        "sha256": "0b3450a544be71278c7b4b3d0c7ecedf498cc432ca201a4f7589b41b2a75a2b2"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/178.png",
+        "sha256": "1057b1134a453c2f302b983069df88aac18c843f6b994ef9ddacf26beed0808b"
       },
       "934": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/298.png",
-        "sha256": "8884bd0d11acc66b8806185e08bff51be6b8d5665c21b7a809ba88bc37bdfe36"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/179.png",
+        "sha256": "8f88f6303a234786642f8e8ab3431026af4532849595a8199e3b9a72dd828f1d"
       },
       "936": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/300.png",
-        "sha256": "eb67d4016b2fe2660891da4ce912c7a2c24676c385aebcd5ba3c6d02847569f8"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/181.png",
+        "sha256": "ea1bb87eff4b3a44f302d15e3add85e0ae8bf1d99a1ed8c240f862127ed828b4"
+      },
+      "937": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/182.png",
+        "sha256": "1e8622172ae43f5ca123028c911f8820205bfb93d24e493b993877b3915295fc"
+      },
+      "939": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/184.png",
+        "sha256": "4583a13f05a40f14481eaf86075a528d21c44876c116802b4f97829b27cf7787"
+      },
+      "940": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/185.png",
+        "sha256": "6d136506f3fb6569dc2c22d49552a61ff42ec13f62235f38709556aad18b192e"
+      },
+      "942": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/187.png",
+        "sha256": "8b09515e5e115f7a131f66cf295579c8d1e97c5e292cc1312fcbff4620d2d308"
       },
       "946": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/310.png",
-        "sha256": "94fa6553b9b7e866d028c2b7d04229c414f268ff31b0157a0230986a0ebbe5e0"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/191.png",
+        "sha256": "cbec1e21706bdd60a3b9ff358f996bd0cfef205af049e164f67f44da941b5522"
       },
       "952": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/316.png",
-        "sha256": "08a86efc7557d2447986c451160e433157db82a879417391be34cf9611c0daba"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/197.png",
+        "sha256": "4a90ccbffc66bef2b90a03a3f70bbb21771c284812661622f7c9bf2b679c5731"
       },
       "953": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/317.png",
-        "sha256": "3569f6755f25e28687b6ed9697c587aed49ddf42d099973f2ba7f69dc36edf28"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/198.png",
+        "sha256": "9a2a55cab6302141ead157f79ce38ecffd875607dabd68a126e734b89137f111"
       },
       "954": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/318.png",
-        "sha256": "7b9f28a1aeda9d16aaab845b9bb545bd7159bf7c2bc12d8d896ec096a1e46c30"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/199.png",
+        "sha256": "e342ca74ac3e7c1cf9d037d12ca55858c3755c792fea106bd0bfbf096e826741"
       },
       "955": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/319.png",
-        "sha256": "77e20ca1675f38e40427a246a4e0a4b7d71aeacf7d3ed0fb652e989057db7eed"
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/d1e377534775d84a38eede74c894897cf304360a.png",
+        "sha256": "3945a7f0e36c523b902e8018b9d51945c959e4aab72b657a1e6178798a32089f"
       },
       "957": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/321.png",
-        "sha256": "75067fe3c0d2c59cc030defc53b167a42d034b58bda5ed1185cff42fe3aa18e5"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/202.png",
+        "sha256": "ef77cfddc0a322b15e88c0d7123b7e5d2f26cd71260562dfe4d3dc5b45e7725b"
       },
       "958": {
-        "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/322.png",
-        "sha256": "4acf9d24691409047770181475387de217a5165e7894b169e30672775f6e0e96"
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/203.png",
+        "sha256": "24e2245e192b582c9a5498ed4e937d98c2349e9e894808a3b92a977320d8e5e3"
+      },
+      "959": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/204.png",
+        "sha256": "6b64ffaf77479618dd3a0c7d5d5bcc900509a5b4ed324aae6d5a965589a32e05"
+      },
+      "960": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/205.png",
+        "sha256": "4d53701f62dd010415c1aa75c48bdca7f2d479feca6480617ff55c36a3839993"
+      },
+      "961": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/206.png",
+        "sha256": "f3cd39c298ce213ca05ce37359d03a7221648e91cbbe5fc0552a433bd94ad500"
+      },
+      "962": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/207.png",
+        "sha256": "a5e26b4e2fcb267b793e19e3cef8f381041d404cda66656e39a64839cc733f59"
+      },
+      "964": {
+        "url": "https://image.pokemon.com.cn/wp-content/uploads/2025/09/dd31b9af7f14ac924098579b8680e8e32f35f06d.png",
+        "sha256": "a7035d55f979b5c8490fc514745e0102349c5f8110d3401a32ae00d6c6dd1655"
+      },
+      "965": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/210.png",
+        "sha256": "3e62af139516263676a1414804e7ef4f8b7c7466f2d197286218ae0de72430fc"
+      },
+      "966": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/211.png",
+        "sha256": "16f9c621e2940c57fadb10150160621b3f10b74d5a6623556827eb915b1bb6d3"
+      },
+      "967": {
+        "url": "https://tcg.mik.moe/static/img/CSM1cC/212.png",
+        "sha256": "42bf272bb72abbc4af6cb23917ff1b8ab04c99a8120647cac90da3eb0d897356"
       }
     }
   },

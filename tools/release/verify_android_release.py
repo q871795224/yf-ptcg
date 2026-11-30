@@ -35,8 +35,9 @@ def verify(apk,tools,jdk,expected_certificate=None):
         prints=provenance['card_images'].get('complete_chinese_prints',{})
         names=set(z.namelist())
         for card in gallery:
-            if card.get('full_print'):
-                asset='assets/'+card['full_print'].removeprefix('res://')
+            original=card.get('cn_original',card.get('full_print'))
+            if original:
+                asset='assets/'+original.removeprefix('res://')
                 if card['id'] not in prints or asset+'.import' not in names:
                     raise ValueError('Missing full print in APK: '+card['id'])
         references={**provenance['card_images']['sources'],**provenance['card_images'].get('authored_illustrations',{})}

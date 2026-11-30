@@ -176,7 +176,7 @@ func home() -> void:
 	label(page,"宝可梦卡牌对战",34,558,480,79,47,NAVY,true)
 	label(page,"简体中文首发  /  A 标卡池",38,644,465,40,20,TEAL)
 	button(page,"开始对战",36,742,224,74,begin)
-	button(page,"训练家冒险",280,742,224,74,adventure_room,true)
+	button(page,"训练家冒险",280,742,224,74,adventure_room.bind(true),true)
 	var last:=button(page,"继续对战",36,830,468,69,resume_match)
 	last.disabled=not FileAccess.file_exists(Store.BATTLE)
 	button(page,"卡牌图鉴",36,918,224,69,gallery)
@@ -191,7 +191,7 @@ func home() -> void:
 	var active:=str(library.active)
 	label(page,"当前牌组　"+("火草练习牌组" if active.is_empty() else active),38,694,462,34,17,TEAL)
 
-func adventure_room() -> void:
+func adventure_room(from_home:=false) -> void:
 	reset(page)
 	reset(overlay)
 	scene_name="adventure"
@@ -200,7 +200,7 @@ func adventure_room() -> void:
 	gallery_editing=false
 	var room:=Adventure.new()
 	place(page,room,0,0,540,1200)
-	room.setup(self)
+	room.setup(self,from_home)
 
 func edit_route_deck() -> void:
 	route_edit=true
@@ -450,11 +450,11 @@ func print_image(key: String,small: bool=false) -> Texture2D:
 	return texture
 
 func make_face(card: Dictionary) -> Face:
-	if card.kind=="能量": return preload("res://EnergyFace.gd").new()
 	if card.full_art: return preload("res://LayeredFace.gd").new()
+	if card.kind=="能量": return preload("res://EnergyFace.gd").new()
 	return preload("res://PlainCardFace.gd").new()
 
-func thumbnail(item: Button,card: Dictionary) -> void:
+func thumbnail(item: Button,card: Dictionary,rect:=Rect2(4,3,156,211)) -> void:
 	var viewport:=SubViewport.new()
 	viewport.disable_3d=true
 	viewport.transparent_bg=true
@@ -467,7 +467,7 @@ func thumbnail(item: Button,card: Dictionary) -> void:
 	viewport.add_child(face)
 	face.size=face.FACE
 	face.bind(template_data(card,true),theme.default_font)
-	picture(item,viewport.get_texture(),4,3,156,211)
+	picture(item,viewport.get_texture(),rect.position.x,rect.position.y,rect.size.x,rect.size.y)
 
 func filter_cards() -> void:
 	reset(entries)
@@ -547,8 +547,8 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.tag=card.sub
 	data.card_type="Pokemon" if card.kind=="宝可梦" else ("Basic Energy" if card.sub=="基本能量" else card.kind)
 	data.energy_provides=data.energy_type
-	if card.has("gx_art_bottom"): data.gx_art_bottom=card.gx_art_bottom
-	if (data.full_print=="" or card.has("gx_art_bottom")) and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
+	data.reference="res://print_art/"+str(card.reference)+".bin"
+	if data.full_print=="" and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
 	if card.has("foil"):
 		data.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 	var gx:bool=card.kind=="宝可梦" and str(card.name).ends_with("GX")
@@ -561,6 +561,10 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 		data.attacks.append({"name":"" if card.kind=="训练家" else "规则","cost":"","damage":"","text":data.rule})
 	return data
 
+func detail_version(next: Dictionary,previous: Dictionary) -> void:
+	if next.has("full_print")!=previous.has("full_print"): original=false
+	card_detail(next)
+
 func card_detail(card: Dictionary) -> void:
 	var body:=dialog(card.name,1054,524)
 	var prints: Array=versions[card.group]
@@ -572,8 +576,11 @@ func card_detail(card: Dictionary) -> void:
 	place(body,view,6,70,512,727)
 	view.fit_inspector(Vector2(512,727))
 	inspector=view
-	if original:
-		view.present(load(card.full_print) if card.has("full_print") else print_image(card.reference),false)
+	var print_only:=card.has("full_print")
+	if original and print_only:
+		view.present(print_image(card.reference),false)
+	elif original:
+		view.present(preload("res://assets/back.jpg"),false)
 	else:
 		view.present(preload("res://assets/back.jpg"),false)
 		view.use_layered(template_data(card),theme.default_font)
@@ -583,14 +590,24 @@ func card_detail(card: Dictionary) -> void:
 		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 			view.turn(event.relative)
 	)
-	button(body,"渲染卡图" if original else ("中文原卡" if card.has("full_print") else "英文原卡"),342,18,158,54,func(): original=not original; card_detail(card))
-	var prev:=button(body,"‹",24,799,69,54,card_detail.bind(prints[posmod(idx-1,prints.size())]))
-	var next:=button(body,"›",431,799,69,54,card_detail.bind(prints[(idx+1)%prints.size()]))
+	button(body,preload("res://OriginalPrint.gd").switch_label(card,original),342,18,158,54,func(): original=not original; card_detail(card))
+	var prev:=button(body,"‹",24,799,69,54,detail_version.bind(prints[posmod(idx-1,prints.size())],card))
+	var next:=button(body,"›",431,799,69,54,detail_version.bind(prints[(idx+1)%prints.size()],card))
 	prev.disabled=prints.size()==1
 	next.disabled=prev.disabled
 	var indicator:=label(body,"版本 %d / %d"%[idx+1,prints.size()],99,799,326,54,21)
 	indicator.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	label(body,str(card.rarity)+(("　·　简中印刷" if card.has("full_print") else "　·　同插画英文版") if original else ""),25,860,480,40,17,TEAL)
+	var caption:=label(body,str(card.rarity),25,860,480,40,17,TEAL)
+	if print_only:
+		caption.text+="　·　"+("高清英文参考" if original else "简中原版")+"　·　暂无同版无字原画"
+	elif original:
+		caption.text+="　·　载入简中原版…"
+		preload("res://OriginalPrint.gd").show_chinese(body,card,func(tex):
+			view.set_front(tex)
+			caption.text=str(card.rarity)+"　·　简中原版",func():
+			view.set_front(print_image(card.reference))
+			caption.text=str(card.rarity)+"　·　简中暂未载入，显示英文参考")
+	else: caption.text+="　·　模板"
 	var count:=int(working.get(card.id,0))
 	if adventure_edit:
 		label(body,"牌组 %d 张   ·   "%count+("基本能量自由添加" if card.sub=="基本能量" else "收藏 %d 张"%available_copies(card)),25,910,480,42,20)
@@ -639,7 +656,7 @@ func deck_panel() -> void:
 		var ids:=deck.keys()
 		for i in mini(2,ids.size()):
 			var c: Dictionary=by_id[ids[i]]
-			picture(row,print_image(c.reference,true),16+i*35,18+i*5,87,122)
+			thumbnail(row,c,Rect2(16+i*35,18+i*5,87,122))
 		label(row,key,163,25,322,43,23,NAVY,true).mouse_filter=MOUSE_FILTER_IGNORE
 		var n:=0
 		for count: int in deck.values(): n+=count

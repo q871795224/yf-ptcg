@@ -69,7 +69,6 @@ uniform bool battle_focus;
 uniform float rules_top;
 uniform bool engraved = false;
 uniform bool printed = false;
-uniform float art_bottom = 0.;
 
 // Sample as linear data. RG is the engraved slope, B selects the foil, A its colour travel.
 uniform sampler2D foil_relief : filter_linear, repeat_disable;
@@ -106,21 +105,9 @@ void fragment() {
 	float prism = smoothstep(.78,1.,sweep)*min(1.,abs(sin(angle))*2.);
 	metal += prism*(vec3(.08)+.10*cos(UV.y*12.+angle*3.+vec3(0.,2.1,4.2)));
 	metal += .12*smoothstep(.72,1.,sin(edge*.72));
-	if (art_bottom > 0.) {
-		float sheen=.5+.5*cos(UV.x*6.-UV.y*4.+angle);
-		float ribbon=exp(-pow((UV.x-.42*UV.y-.42+.24*sin(TIME*.75)+tilt.x*.31)*6.,2.));
-		vec3 backing=mix(vec3(.57,.64,.69),mix(affinity.rgb,vec3(.94,.96,.97),.78),.34+.45*sheen);
-		backing+=ribbon*vec3(.055,.055,.09);
-		float page=smoothstep(.02,.043,UV.x)*(1.-smoothstep(.958,.98,UV.x));
-		float top=smoothstep(.115,.143,UV.y);
-		float foot=1.-smoothstep(.844,.878,UV.y);
-		float veil=smoothstep(art_bottom-.03,art_bottom+.08,UV.y);
-		vec3 foil=engraved ? engraved_print(art,UV,.72) : print_reflection(art,UV,.84);
-		vec3 glazed=mix(foil,backing,.19*veil)+ribbon*vec3(.025,.025,.04);
-		COLOR=vec4(mix(metal,mix(backing,glazed,page*top*foot),smoothstep(10.,15.,edge)),1.-smoothstep(-1.,0.,d));
-	} else if (printed) {
+	if (printed) {
 		vec3 printed_ink= engraved ? engraved_print(art,UV,.55) : print_reflection(art,UV,.30);
-		COLOR=vec4(printed_ink,1.-smoothstep(-1.,0.,d));
+		COLOR=vec4(printed_ink,texture(TEXTURE,UV).a);
 	} else {
 	float bottom = smoothstep(rules_top-.14,rules_top+.02,UV.y)*(battle_focus ? .08 : .22);
 	vec3 face = mix(art,mix(vec3(.96,.94,.97),affinity.rgb,.32),bottom);
@@ -156,11 +143,10 @@ func bind(value: Dictionary, typeface: Font) -> void:
 	var relief: Texture2D = card.get("foil_relief")
 	surface.set_shader_parameter("engraved",relief != null)
 	surface.set_shader_parameter("foil_relief",relief)
-	var rebuilt: bool=card.get("gx_art_bottom",0.)>0.
-	var printed:=not rebuilt and not str(card.get("full_print","")).is_empty()
-	surface.set_shader_parameter("art_bottom",card.get("gx_art_bottom",0.))
+	var printed:=not str(card.get("full_print","")).is_empty()
 	surface.set_shader_parameter("printed",printed)
-	art_plate.texture = load(card.full_print) if printed else card.get("artwork_texture")
+	art_plate.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED if printed else TextureRect.STRETCH_SCALE
+	art_plate.texture=load(card.full_print) if printed else card.get("artwork_texture")
 	if not art_plate.texture: art_plate.texture = preload("res://CardArt.gd").read(card.illustration)
 	portrait = load(card.portrait) if card.has("portrait") else null
 	for row in move_rows:
@@ -175,7 +161,7 @@ func bind(value: Dictionary, typeface: Font) -> void:
 			row.bind(entries[i],i<card.abilities.size(),font,symbols)
 			add_child(row)
 			move_rows.append(row)
-		top -= fit_rows(minf(550.,1084.-FACE.y*float(card.get("gx_art_bottom",0.))-8.))
+		top -= fit_rows(550.)
 		var y := top
 		for row in move_rows:
 			row.position = Vector2(47,y)
@@ -205,7 +191,7 @@ func ink(type: Font, at: Vector2, value: String, px: int, color := INK, outline 
 	draw_string(type,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
 
 func _draw() -> void:
-	if card.is_empty() or (not str(card.get("full_print","")).is_empty() and not card.has("gx_art_bottom")): return
+	if card.is_empty() or not str(card.get("full_print","")).is_empty(): return
 	var tint := Color(str(TINT.get(card.energy_type,"beb9b3")))
 	# Sloped nameplate and a thin ember-coloured lip echo the printed ex frame.
 	var plate := PackedVector2Array([Vector2(30,43),Vector2(56,26),Vector2(790,26),Vector2(810,48),Vector2(799,102),Vector2(482,102),Vector2(450,119),Vector2(29,119)])
