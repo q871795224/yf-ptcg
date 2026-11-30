@@ -4,7 +4,7 @@ const Store=preload("res://LocalStore.gd")
 class FixtureUpdater extends Updater:
 	var endpoint: String
 	var mode:="normal"
-	func latest_url() -> String: return endpoint+"/"+mode+"/release"
+	func latest_url() -> String: return endpoint+"/"+mode+"/update.json"
 	func transport_url(url: String) -> String:
 		return url if url.begins_with(endpoint) else endpoint+"/"+mode+"/"+url.get_file()
 class FakeInstaller extends RefCounted:

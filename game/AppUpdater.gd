@@ -8,12 +8,11 @@ var config: Dictionary={}
 var state:="idle"
 var message:="点击检查，获取最新正式版。"
 var info: Dictionary={}
-var release: Dictionary={}
 var request_node: HTTPRequest
 var generation:=0
 var installer: RefCounted=Installer.new()
 # Tests replace transport endpoints in a subclass; the packaged app always uses HTTPS GitHub.
-func latest_url() -> String: return "https://api.github.com/repos/"+str(config.github_repository)+"/releases/latest"
+func latest_url() -> String: return "https://github.com/"+str(config.github_repository)+"/releases/latest/download/update.json"
 func transport_url(url: String) -> String: return url
 
 func _ready() -> void:
@@ -21,16 +20,16 @@ func _ready() -> void:
 		var value: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://app-release.json"))
 		if value is Dictionary: config=value
 
-func busy() -> bool: return state in ["checking","manifest","downloading","verifying"]
+func busy() -> bool: return state in ["checking","downloading","verifying"]
 func status(next: String,text: String) -> void:
 	state=next; message=text; changed.emit()
 
 func check_update() -> void:
 	if busy(): return
 	if not Policy.repository_valid(str(config.get("github_repository",""))): status("error","尚未配置更新仓库"); return
-	info.clear(); release.clear()
+	info.clear()
 	status("checking","正在检查新版本…")
-	start_request(latest_url(),"release")
+	start_request(latest_url(),"manifest")
 
 func start_request(url: String,kind: String,file:="") -> void:
 	generation+=1
@@ -42,7 +41,7 @@ func start_request(url: String,kind: String,file:="") -> void:
 	request_node.body_size_limit=int(info.get("size",Policy.MAX_APK_BYTES)) if kind=="apk" else (65536 if kind=="manifest" else 2*1024*1024)
 	request_node.download_file=file
 	request_node.request_completed.connect(completed.bind(generation,kind,request_node),CONNECT_ONE_SHOT)
-	var err:=request_node.request(transport_url(url),PackedStringArray(["User-Agent: yf-ptcg-updater","Accept: application/vnd.github+json" if kind=="release" else "Accept: application/octet-stream"]))
+	var err:=request_node.request(transport_url(url),PackedStringArray(["User-Agent: yf-ptcg-updater","Accept: application/octet-stream"]))
 	if err!=OK:
 		request_node.queue_free(); request_node=null
 		status("error","无法发起更新请求，请检查网络后重试")
@@ -70,19 +69,12 @@ func completed(result: int,code: int,_headers: PackedStringArray,body: PackedByt
 	var parser:=JSON.new()
 	if parser.parse(body.get_string_from_utf8())!=OK or not parser.data is Dictionary: status("error","更新信息无法读取，请稍后重试"); return
 	var parsed: Dictionary=parser.data
-	if kind=="release":
-		release=parsed
-		var chosen:=Policy.manifest_asset(release,str(config.github_repository))
-		if not chosen.ok: status("error",chosen.error); return
-		status("manifest","正在读取版本说明…")
-		start_request(chosen.asset.browser_download_url,"manifest")
-	else:
-		var checked:=Policy.validate(parsed,release,config)
-		if not checked.ok: status("error",checked.error); return
-		info=checked
-		if info.version_code<=int(config.get("version_code",0)): status("current","当前已是最新版本。")
-		elif file_matches(APK): status("ready","新版本已下载并校验，可以安装。")
-		else: status("available","发现新版本 "+str(info.version_name))
+	var checked:=Policy.validate(parsed,config)
+	if not checked.ok: status("error",checked.error); return
+	info=checked
+	if info.version_code<=int(config.get("version_code",0)): status("current","当前已是最新版本。")
+	elif file_matches(APK): status("ready","新版本已下载并校验，可以安装。")
+	else: status("available","发现新版本 "+str(info.version_name))
 
 func file_matches(path: String) -> bool:
 	if info.is_empty() or not FileAccess.file_exists(path): return false

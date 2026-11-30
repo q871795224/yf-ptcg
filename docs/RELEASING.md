@@ -12,7 +12,7 @@
 | `asset-provenance.json` | 素材来源及程序生成资源的摘要 |
 | `SHA256SUMS` | 发行文件的校验值 |
 
-更新清单使用 `schema: 1`。清单的 tag、APK 名称和长度必须与 GitHub 发行附件一致；若 GitHub 返回附件 digest，还会核对它与清单中的 SHA-256。下载完成后，再验证本地文件长度与 SHA-256。
+更新器直接读取 `releases/latest/download/update.json`，不依赖 GitHub 匿名 API 配额，也不需要玩家登录。清单使用 `schema: 1`，包含版本、包名、tag、APK 文件名、长度、SHA-256 与更新说明。APK 地址由配置仓库、清单中的版本 tag 和文件名构造；下载完成后验证本地文件长度与 SHA-256。发布端另外回读 GitHub 附件的长度和 digest，确认上传完整。
 
 ## 发布一个新版本
 
@@ -27,6 +27,7 @@ python3 tools/release/prepare_bundle.py \
   --project game \
   --apk build/PTCG-A.apk \
   --aapt aapt \
+  --notes-file build/release-notes.md \
   --out build/release \
   --source-repo .local/release-source
 ```

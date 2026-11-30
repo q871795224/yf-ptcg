@@ -549,7 +549,9 @@ func close_update() -> void:
 func show_update() -> void:
 	var body:=dialog("游戏更新",710)
 	label(body,"当前版本  "+str(updater.config.get("version_name","")),26,85,402,35,18,TEAL)
-	if not updater.info.is_empty(): label(body,"最新版本  "+str(updater.info.version_name),26,122,402,35,20,NAVY,true)
+	if not updater.info.is_empty():
+		label(body,"最新版本  "+str(updater.info.version_name),26,122,240,35,20,NAVY,true)
+		button(body,"发行说明",292,122,132,38,func(): OS.shell_open(str(updater.info.release_page)))
 	var text:=label(body,updater.message,26,174,402,85,20)
 	text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	text.clip_text=false

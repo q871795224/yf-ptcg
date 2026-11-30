@@ -12,6 +12,7 @@ func run() -> void:
 	output=OS.get_cmdline_user_args()[1]
 	var updater:=Flow.FixtureUpdater.new()
 	updater.endpoint=OS.get_cmdline_user_args()[0]
+	updater.config={"github_repository":"q871795224/yf-ptcg","package_name":"org.yfptcg.amidgame","version_code":17}
 	updater.installer=Flow.FakeInstaller.new()
 	if FileAccess.file_exists(updater.APK): DirAccess.remove_absolute(updater.APK)
 	lobby=Lobby.new();lobby.updater.free();lobby.updater=updater

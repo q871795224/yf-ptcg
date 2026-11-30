@@ -20,7 +20,7 @@ def create_manifest(apk,config,tag):
     return dict(schema=1,package_name=config['package_name'],version_name=config['version_name'],version_code=config['version_code'],
                 tag_name=tag,apk_name=apk.name,size=apk.stat().st_size,sha256=sha256(apk))
 
-def prepare(project,apk,out,source_repo,aapt="aapt"):
+def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
     config=json.loads((project/'app-release.json').read_text())
     badging=subprocess.check_output([str(aapt),'dump','badging',str(apk)],text=True)
     actual=re.search(r"package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'",badging)
@@ -45,6 +45,8 @@ def prepare(project,apk,out,source_repo,aapt="aapt"):
                     if p.is_symlink():raise ValueError('Asset symlink is not allowed')
                     archive.write(p,p.relative_to(project))
     manifest=create_manifest(target,config,'v'+config['version_name'])
+    if notes_file:manifest['notes']=Path(notes_file).read_text()
+    if len(json.dumps(manifest,ensure_ascii=False).encode())>65536:raise ValueError('Update manifest too large')
     (out/'update.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     shutil.copyfile(project/'asset-provenance.json',out/'asset-provenance.json')
     files=[target,bundle,out/'update.json',out/'asset-provenance.json']
@@ -93,7 +95,10 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
     (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n后续产品路线见 [ROADMAP.md](ROADMAP.md)。验证记录见 Releases 的更新说明。\n')
     readme=ROOT/'README.md'
     if not readme.exists():readme=ROOT/'docs/README-public.md'
-    shutil.copyfile(readme,source_repo/'README.md')
+    text=readme.read_text()
+    text=re.sub(r'当前版本：\*\*[^*]+\*\*', '当前版本：**'+config['version_name']+'**',text)
+    text=re.sub(r'PTCG-A-[0-9]+\.[0-9]+\.[0-9]+\.apk',target.name,text)
+    (source_repo/'README.md').write_text(text)
     license_path=ROOT/'LICENSE'
     if not license_path.exists():license_path=ROOT/'PtcgDeckAgent-Windows/source/LICENSE'
     shutil.copyfile(license_path,source_repo/'LICENSE')
@@ -131,5 +136,5 @@ __pycache__/
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project',type=Path,required=True);parser.add_argument('--apk',type=Path,required=True)
-    parser.add_argument('--aapt',default='aapt');parser.add_argument('--out',type=Path,required=True);parser.add_argument('--source-repo',type=Path,required=True)
-    a=parser.parse_args();print(json.dumps(prepare(a.project,a.apk,a.out,a.source_repo,a.aapt),indent=2))
+    parser.add_argument('--aapt',default='aapt');parser.add_argument('--notes-file',type=Path);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--source-repo',type=Path,required=True)
+    a=parser.parse_args();print(json.dumps(prepare(a.project,a.apk,a.out,a.source_repo,a.aapt,a.notes_file),indent=2))
