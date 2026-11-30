@@ -45,7 +45,7 @@ func run() -> void:
 	scroll.ensure_control_visible(preset); await settle(); await tap(preset)
 	check(lobby.total()==60 and lobby.deck_ready(lobby.working),"historical Fairy preset is battle-ready")
 	lobby.named.text="A461自存妖系"
-	await tap(find(lobby.overlay,"保存牌组")); await tap(find(lobby.overlay,"设为出战"))
+	await tap(find(lobby.overlay,"保存")); await tap(find(lobby.overlay,"设为出战"))
 	var expected: Dictionary=lobby.counts_by_uid(lobby.working)
 	check(Store.read(Store.DECKS).active=="A461自存妖系","custom deck persists activation")
 	lobby.queue_free(); await settle()

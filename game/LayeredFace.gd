@@ -33,6 +33,14 @@ var symbols := ENERGY.duplicate()
 var portrait: Texture2D
 var surface := ShaderMaterial.new()
 
+static func display_record(value: Dictionary) -> Dictionary:
+	var result:=value.duplicate(true)
+	if result.get("card_type","")=="Supporter" or result.get("tag","")=="支援者":
+		for move: Dictionary in result.get("attacks",[]):
+			move.text=str(move.get("text","")).replace("在自己的回合只可以使用1张支援者卡。","").replace("在自己的回合只可以使用 1 张支援者卡。","").strip_edges()
+			if str(move.get("name","")) in ["规则","支援者"]: move.name=""
+	return result
+
 static func print_finish(record: Dictionary) -> int:
 	if record.get("reverse",false): return Finish.REVERSE
 	return PRINT_FINISH.get(record.get("rarity",""),Finish.SATIN)
@@ -110,7 +118,7 @@ void fragment() {
 	add_child(art_plate)
 
 func bind(value: Dictionary, typeface: Font) -> void:
-	card = value
+	card = display_record(value)
 	font = typeface
 	display_font.base_font = font
 	surface.set_shader_parameter("affinity",Color(str(TINT.get(card.energy_type,"beb9b3"))))
@@ -181,7 +189,6 @@ func _draw() -> void:
 	ink(display_font,Vector2(left,96),str(card.name),px,INK,1)
 	if battle_focus: return
 	if card.get("card_type","Pokemon") != "Pokemon":
-		ink(font,Vector2(52,1130),str(card.get("uid","")),25)
 		return
 	var hp_text := str(int(card.get("remaining",card.hp)))
 	var hp_width := display_font.get_string_size(hp_text,HORIZONTAL_ALIGNMENT_LEFT,-1,62).x

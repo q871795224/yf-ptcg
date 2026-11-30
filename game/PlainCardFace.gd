@@ -108,7 +108,7 @@ func set_tilt(value: Vector2) -> void:
 	if foil_window and foil_window.visible: foil_window.material.set_shader_parameter("tilt",value)
 
 func bind(value: Dictionary,typeface: Font) -> void:
-	card=value
+	card=display_record(value)
 	font=typeface
 	display_font.base_font=font
 	code=card.energy_type
@@ -170,6 +170,6 @@ func _draw() -> void:
 		var y: float=(previous.position.y+previous.size.y*previous.scale.y+move_rows[i].position.y)*.5
 		draw_line(Vector2(51,y),Vector2(789,y),Color(dark,.37),2,true)
 		draw_line(Vector2(51,y+3),Vector2(789,y+3),Color(PEARL,.6),2,true)
-	draw_rect(Rect2(36,1091,768,56),Color(affinity.lightened(.68),.78))
-	if card.card_type=="Pokemon": draw_footer()
-	else: draw_string(font,Vector2(51,1130),str(card.get("uid","")),HORIZONTAL_ALIGNMENT_LEFT,-1,26,INK)
+	if card.card_type=="Pokemon":
+		draw_rect(Rect2(36,1091,768,56),Color(affinity.lightened(.68),.78))
+		draw_footer()

@@ -98,7 +98,11 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
     for p in (ROOT/'tools/pocket/tests').glob('*.gd'):shutil.copyfile(p,tests/p.name)
     docs=source_repo/'docs';docs.mkdir(exist_ok=True)
     for name in ['ROADMAP.md','RELEASING.md','ASSET-PROVENANCE.md']:shutil.copyfile(ROOT/'docs'/name,docs/name)
-    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n当前视觉恢复至 0.16，美工资源的来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)；程序火焰保留为未启用储备。\n\n后续产品路线见 [ROADMAP.md](ROADMAP.md)。验证记录见 Releases 的更新说明。\n')
+    collection_notes=ROOT/'docs/notes/collection-ui.md'
+    if collection_notes.exists():
+        (docs/'notes').mkdir(exist_ok=True)
+        shutil.copyfile(collection_notes,docs/'notes/collection-ui.md')
+    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n0.18 重做牌组列表、总览和编辑，支持卡牌区域滑动，并修正支援者排版和全图卡构图。继续保留经确认的美工资源；来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)。设计见 [手机图鉴与牌组](notes/collection-ui.md)。\n\n当前推进构筑工作台，后续补充能量需求、进化链缺口和起手模拟。Android 实机验收随版本试玩继续。产品路线见 [ROADMAP.md](ROADMAP.md)，验证记录见 Releases 的更新说明。\n')
     readme=ROOT/'README.md'
     if not readme.exists():readme=ROOT/'docs/README-public.md'
     text=readme.read_text()

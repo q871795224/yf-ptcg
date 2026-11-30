@@ -100,6 +100,12 @@ def test(job,state):
     checks=job/'inputs/tools/pocket/tests'
     checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'standard_a_theme_check.gd'],job/'rules.log')
     if Path(cfg['legacy_save']).is_file():checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'legacy_resume_check.gd','--','read',cfg['legacy_save']],job/'legacy-save.log')
+    # Verify the shipped collection UI using its normal buttons and drag input.
+    for name in ['collection_touch_check','collection_card_check']:
+        args=[cfg['godot']]
+        if not cfg['gui']:args.append('--headless')
+        args+=['--path',exported,'--script',checks/(name+'.gd'),'--',job/'collection-screenshots']
+        checked_run(args,job/(name+'.log'))
 
 def source_hashes(repo):
     names=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=repo).decode().split('\0')

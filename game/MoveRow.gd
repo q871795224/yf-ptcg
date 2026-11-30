@@ -11,6 +11,9 @@ var heading := FontVariation.new()
 var icons: Dictionary
 var ruled := true
 var density := 1.0
+func body_only() -> bool:
+	return not ability and str(move.get("name","")).is_empty() and str(move.get("cost","")).is_empty() and str(move.get("damage","")).is_empty()
+
 const WRAP := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
 
 func body_width() -> float:
@@ -28,6 +31,8 @@ func bind(value: Dictionary,is_ability: bool,font: Font,symbols: Dictionary) -> 
 
 func content_height() -> float:
 	if move.is_empty(): return 0
+	if body_only():
+		return density*(24+body_font.get_multiline_string_size(move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,WRAP).y)
 	if str(move.text).strip_edges().is_empty(): return density * (72 + body_font.get_height(BODY))
 	return density * (74 + body_font.get_multiline_string_size(move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,WRAP).y)
 
@@ -40,6 +45,11 @@ func _draw() -> void:
 	var k := size.x/WIDTH * density
 	var width := WIDTH / density
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE*k)
+	if body_only():
+		var at:=Vector2(14,12+body_font.get_ascent(BODY))
+		draw_multiline_string_outline(body_font,at,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,1,PAPER,WRAP)
+		draw_multiline_string(body_font,at,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,INK,WRAP)
+		return
 	if ruled:
 		draw_polyline(PackedVector2Array([Vector2(0,4),Vector2(18,0),Vector2(width,3)]),Color(.27,.22,.34,.54),3,true)
 	var x := 8

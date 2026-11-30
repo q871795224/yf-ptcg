@@ -3,10 +3,11 @@ extends Control
 const Face=preload("res://LayeredFace.gd")
 const Board=preload("res://Board.gd")
 const Store=preload("res://LocalStore.gd")
-const NAVY:=Color("#172c40")
-const PAPER:=Color("#f3f4ee")
-const TEAL:=Color("#185e62")
-const PER_PAGE:=9
+const NAVY:=Color("#344759")
+const PAPER:=Color("#e8f2f6")
+const TEAL:=Color("#477998")
+const CollectionScroll=preload("res://CollectionScroll.gd")
+const CollectionGrid=preload("res://CollectionGrid.gd")
 const GX_PRIZE_RULE := "当宝可梦GX【昏厥】时，对手可拿取2张奖赏卡。"
 const GX_ATTACK_REMINDER := "[对战中，己方的GX招式只能使用1次。]"
 var page:=Control.new()
@@ -23,7 +24,6 @@ var library: Dictionary
 var working: Dictionary={}
 var editing:=""
 var dirty:=false
-var page_index:=0
 var term:=""
 var kind:="全部类别"
 var element:="全部属性"
@@ -31,7 +31,6 @@ var subset:="全部卡牌"
 var matches_list: Array=[]
 var entries: Control
 var status: Label
-var pagination: Label
 var deck_button: Button
 var panel_title: FontVariation
 var scene_name:="home"
@@ -40,6 +39,16 @@ var updater:=preload("res://AppUpdater.gd").new()
 var update_visible:=false
 var update_progress: Label
 var update_tick:=0.0
+var gallery_editing := false
+var deck_mode := "library"
+var detail_editable := false
+var detail_in_deck := false
+var detail_return: Callable
+var gallery_scroll: ScrollContainer
+var deck_scroll := 0
+var draft_name := ""
+var image_cache: Dictionary = {}
+const SUPPORTER_REMINDER := "在自己的回合只可以使用1张支援者卡。"
 
 func _ready() -> void:
 	var theme_local:=Theme.new()
@@ -105,9 +114,9 @@ func skin(fill: Color,rad:=12) -> StyleBoxFlat:
 
 func style_button(item: Button,primary:=false) -> void:
 	for state in ["normal","hover","pressed","disabled"]:
-		var color:=TEAL if primary else Color("#dfe6e2")
+		var color:=TEAL if primary else Color("#ffffffd9")
 		if state=="pressed" or state=="hover": color=color.darkened(.1)
-		if state=="disabled": color=Color("#dee1da")
+		if state=="disabled": color=Color("#d9e4eb")
 		item.add_theme_stylebox_override(state,skin(color))
 		item.add_theme_color_override("font_color" if state=="normal" else "font_"+state+"_color",Color("#8d9999") if state=="disabled" else (Color.WHITE if primary else NAVY))
 	item.add_theme_font_size_override("font_size",19)
@@ -131,7 +140,7 @@ func picture(parent: Control,tex: Texture2D,x: int,y: int,w: int,h: int,cover:=f
 	return item
 
 func style_input(field: LineEdit) -> void:
-	var background:=skin(Color("#e3eae6"),10)
+	var background:=skin(Color("#ffffffd9"),16)
 	background.content_margin_left=12
 	field.add_theme_stylebox_override("normal",background)
 	field.add_theme_color_override("font_color",NAVY)
@@ -217,55 +226,144 @@ func dialog(title: String,height: int,width:=452) -> Panel:
 	label(body,title,27,20,398,58,29,NAVY,true)
 	return body
 
+func collection_background(parent: Control, title: String, back: Callable, action: String="", act: Callable=Callable()) -> void:
+	var wash := TextureRect.new()
+	var gradient := Gradient.new()
+	gradient.set_color(0,Color("#edf6f8"))
+	gradient.set_color(1,Color("#dbe8f2"))
+	var texture := GradientTexture2D.new()
+	texture.gradient=gradient
+	texture.fill_from=Vector2.ZERO
+	texture.fill_to=Vector2.ONE
+	wash.texture=texture
+	wash.mouse_filter=MOUSE_FILTER_IGNORE
+	place(parent,wash,0,0,540,1200)
+	button(parent,"‹ 返回",16,27,85,48,back)
+	var heading:=label(parent,title,111,28,318 if action.is_empty() else 304,50,29,NAVY,true)
+	heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	if not action.is_empty(): button(parent,action,434,27,90,48,act,true)
+	var line:=TextureRect.new()
+	var spectrum:=Gradient.new()
+	spectrum.colors=PackedColorArray([Color("#5ec9c0"),Color("#b7d9d8"),Color("#e4dfad"),Color("#e6b9a9")])
+	var strip:=GradientTexture2D.new()
+	strip.gradient=spectrum
+	line.texture=strip
+	line.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	line.mouse_filter=MOUSE_FILTER_IGNORE
+	place(parent,line,0,93,540,3)
+
+func collection_panel(parent: Control,x: int,y: int,w: int,h: int) -> Panel:
+	var panel:=Panel.new()
+	var style:=skin(Color("#ffffff94"),22)
+	style.set_border_width_all(1)
+	style.border_color=Color("#ffffffb8")
+	style.shadow_color=Color("#607a9226")
+	style.shadow_size=9
+	style.shadow_offset=Vector2(0,5)
+	panel.add_theme_stylebox_override("panel",style)
+	place(parent,panel,x,y,w,h)
+	return panel
+
+func collection_tabs(parent: Control, decks: bool) -> void:
+	var tabs:=collection_panel(parent,14,114,512,76)
+	var album:=button(tabs,"卡牌图鉴",10,10,240,56,gallery,not decks)
+	album.icon=collection_icon(false)
+	var saved:=button(tabs,"我的牌组",261,10,240,56,deck_panel,decks)
+	saved.icon=collection_icon(true)
+	if not decks: deck_button=saved
+
+func collection_icon(deck: bool) -> Texture2D:
+	var paths:='<rect x="5" y="2" width="15" height="20" rx="2"/><rect x="8" y="6" width="9" height="12" rx="1"/><path d="M2 6v16q0 2 2 2h13"/>'
+	if deck: paths='<path d="M3 6l10-4 9 5v15l-10 4-9-5zM3 6l9 5 10-4M12 11v15"/><circle cx="12" cy="17" r="3"/>'
+	var image:=Image.new()
+	image.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="28" viewBox="0 0 26 28"><g fill="none" stroke="#91adbf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+paths+'</g></svg>')
+	return ImageTexture.create_from_image(image)
+
 func choose(parent: Control,values: Array,selected: String,x: int,w: int,act: Callable) -> void:
-	button(parent,selected,x,180,w,52,func():
+	var trigger:=button(parent,selected+"  ⌄",x,280,w,44,func():
 		var rows:=ceili(values.size()/3.)
 		var body:=dialog(str(values[0]),210+rows*72)
 		for i in values.size():
 			var value: String=values[i]
 			button(body,value,21+(i%3)*139,98+floori(i/3.)*72,131,58,func():
 				act.call(value)
-				page_index=0
 				gallery()
 			,value==selected)
 		button(body,"关闭",135,105+rows*72,180,52,func(): reset(overlay))
 	)
+	trigger.add_theme_font_size_override("font_size",16)
 
 func gallery() -> void:
 	scene_name="gallery"
 	reset(overlay)
 	reset(page)
-	surface(page,PAPER,0,0,540,1200)
-	label(page,"卡牌图鉴",18,26,220,63,36,NAVY,true)
-	button(page,"主菜单",408,35,112,47,home)
+	collection_background(page,"添加卡牌" if gallery_editing else "自己的卡牌",edit_deck if gallery_editing else home,"完成" if gallery_editing else "",edit_deck)
+	if gallery_editing:
+		var summary:=collection_panel(page,14,114,512,76)
+		label(summary,editing if not editing.is_empty() else "新牌组",17,9,331,27,20,NAVY,true)
+		label(summary,"%d / 60"%total(),17,39,235,27,17,TEAL)
+		button(summary,"查看牌组",356,13,142,49,edit_deck)
+	else: collection_tabs(page,false)
 	var search:=LineEdit.new()
 	style_input(search)
-	search.placeholder_text="搜索卡名或商品卡号"
+	search.placeholder_text="搜索卡牌"
 	search.text=term
 	search.clear_button_enabled=true
-	search.add_theme_font_size_override("font_size",21)
-	place(page,search,18,109,504,55)
-	search.text_changed.connect(func(value: String): term=value.strip_edges(); page_index=0; filter_cards())
+	place(page,search,18,211,504,53)
+	search.text_changed.connect(func(value: String): term=value.strip_edges(); filter_cards())
 	choose(page,["全部类别","宝可梦","训练家","能量"],kind,18,155,func(v): kind=v)
 	choose(page,["全部属性","草","火","水","雷","超","斗","恶","钢","妖","龙","无"],element,182,148,func(v): element=v)
 	choose(page,["全部卡牌","已接入对战","牌组内"],subset,339,183,func(v): subset=v)
-	status=label(page,"",20,242,510,37,17,TEAL)
+	status=label(page,"",22,330,496,31,17,TEAL)
 	entries=Control.new()
-	place(page,entries,14,293,512,695)
-	button(page,"上一页",18,1000,132,50,func(): page_index=maxi(0,page_index-1); filter_cards())
-	pagination=label(page,"",158,1000,224,50,18)
-	pagination.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	button(page,"下一页",389,1000,133,50,func(): page_index+=1; filter_cards())
-	deck_button=button(page,"",18,1081,504,72,deck_panel,true)
+	place(page,entries,14,373,512,792)
 	filter_cards()
 
-func print_image(key: String) -> Texture2D:
+func card_grid(parent: Control, values: Array, area: Rect2, pick: Callable, counts: Dictionary={}) -> ScrollContainer:
+	var scroll:=CollectionScroll.new()
+	place(parent,scroll,area.position.x,area.position.y,area.size.x,area.size.y)
+	var content:=CollectionGrid.new()
+	scroll.add_child(content)
+	content.configure(scroll,values,func(c: Dictionary):
+		var item:=Button.new()
+		item.custom_minimum_size=Vector2(164,217)
+		item.size=Vector2(164,217)
+		item.mouse_filter=MOUSE_FILTER_PASS
+		item.set_meta("card_id",str(c.id))
+		item.tooltip_text=c.name
+		item.add_theme_stylebox_override("normal",skin(Color("#ffffff80"),9))
+		item.add_theme_stylebox_override("pressed",skin(Color("#bdd4e6"),9))
+		item.add_theme_stylebox_override("hover",skin(Color("#ffffffc0"),9))
+		item.pressed.connect(pick.bind(c))
+		item.ready.connect(thumbnail.bind(item,c))
+		var count:=int(counts.get(c.id,0))
+		if count>0:
+			var badge:=Panel.new()
+			badge.mouse_filter=MOUSE_FILTER_IGNORE
+			badge.z_index=2
+			badge.add_theme_stylebox_override("panel",skin(Color("#3e638f"),11))
+			place(item,badge,108,178,52,32)
+			label(badge,"×%d"%count,4,0,45,31,18,Color.WHITE,true).mouse_filter=MOUSE_FILTER_IGNORE
+		return item
+	)
+	return scroll
+
+func print_image(key: String,small: bool=false) -> Texture2D:
+	var cache_key:=key+("#small" if small else "")
+	if image_cache.has(cache_key): return image_cache[cache_key]
 	var bytes:=FileAccess.get_file_as_bytes("res://print_art/"+key+".bin")
 	var img:=Image.new()
 	if img.load_webp_from_buffer(bytes)!=OK:
 		push_error("Missing print artwork "+key)
 		return null
-	return ImageTexture.create_from_image(img)
+	if small:
+		var ratio:=minf(1.,minf(320./img.get_width(),448./img.get_height()))
+		img.resize(maxi(1,roundi(img.get_width()*ratio)),maxi(1,roundi(img.get_height()*ratio)),Image.INTERPOLATE_LANCZOS)
+	var texture:=ImageTexture.create_from_image(img)
+	# Keep the mobile texture cache bounded while browsing the entire catalog.
+	if image_cache.size()>=24: image_cache.erase(image_cache.keys()[0])
+	image_cache[cache_key]=texture
+	return texture
 
 func make_face(card: Dictionary) -> Face:
 	if card.kind=="能量": return preload("res://EnergyFace.gd").new()
@@ -284,7 +382,7 @@ func thumbnail(item: Button,card: Dictionary) -> void:
 	var face:=make_face(card)
 	viewport.add_child(face)
 	face.size=face.FACE
-	face.bind(template_data(card),theme.default_font)
+	face.bind(template_data(card,true),theme.default_font)
 	picture(item,viewport.get_texture(),4,3,156,211)
 
 func filter_cards() -> void:
@@ -300,23 +398,15 @@ func filter_cards() -> void:
 		if seen.has(c.group): continue
 		seen[c.group]=true
 		matches_list.append(c)
-	var pages:=maxi(1,ceili(matches_list.size()/float(PER_PAGE)))
-	page_index=clampi(page_index,0,pages-1)
-	status.text="%d 种卡"%matches_list.size()
-	pagination.text="%d  /  %d"%[page_index+1,pages]
-	deck_button.text=("我的牌组" if editing.is_empty() else editing)+"　 %d / 60"%total()
-	for i in mini(PER_PAGE,matches_list.size()-PER_PAGE*page_index):
-		var c: Dictionary=matches_list[page_index*PER_PAGE+i]
-		var item:=button(entries,"",i%3*172,floori(i/3.)*230,164,217,open_detail.bind(c))
-		thumbnail(item,c)
-		var count:=0
-		for v: Dictionary in versions[c.group]: count+=int(working.get(v.id,0))
-		if versions[c.group].size()>1:
-			var badge:=surface(item,NAVY,4,3,69,27)
-			label(badge,"%d 版本"%versions[c.group].size(),5,0,64,27,14,Color.WHITE)
-		if count>0:
-			var tag:=surface(item,TEAL,104,177,54,32)
-			label(tag,"×%d"%count,6,0,46,30,17,Color.WHITE,true)
+	status.text="%d 种卡牌"%matches_list.size()
+	var counts: Dictionary={}
+	if gallery_editing:
+		for c: Dictionary in matches_list:
+			var count:=0
+			for version: Dictionary in versions[c.group]: count+=int(working.get(version.id,0))
+			counts[c.id]=count
+	gallery_scroll=card_grid(entries,matches_list,Rect2(0,0,512,792),open_detail,counts)
+	gallery_scroll.blocked_by_overlay=overlay
 	if matches_list.is_empty(): label(entries,"没有符合条件的卡",106,247,320,80,23)
 
 func total() -> int:
@@ -339,9 +429,24 @@ func name_count(card: Dictionary) -> int:
 
 func open_detail(card: Dictionary) -> void:
 	original=false
+	detail_editable=gallery_editing
+	detail_in_deck=false
+	var previous_scroll:=gallery_scroll.scroll_vertical
+	detail_return=func():
+		reset(overlay)
+		filter_cards()
+		gallery_scroll.set_deferred("scroll_vertical",previous_scroll)
 	card_detail(card)
 
-func template_data(card: Dictionary) -> Dictionary:
+func open_deck_card(card: Dictionary) -> void:
+	if is_instance_valid(gallery_scroll): deck_scroll=gallery_scroll.scroll_vertical
+	original=false
+	detail_editable=deck_mode=="edit"
+	detail_in_deck=true
+	detail_return=func(): deck_contents(detail_editable)
+	card_detail(card)
+
+func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	var data: Dictionary=card.rules.duplicate(true)
 	data.name=card.name
 	data.reverse=card.reverse
@@ -352,7 +457,7 @@ func template_data(card: Dictionary) -> Dictionary:
 	data.tag=card.sub
 	data.card_type="Pokemon" if card.kind=="宝可梦" else ("Basic Energy" if card.sub=="基本能量" else card.kind)
 	data.energy_provides=data.energy_type
-	if card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art")
+	if card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
 	if card.has("foil"):
 		data.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 	var gx:bool=card.kind=="宝可梦" and str(card.name).ends_with("GX")
@@ -360,8 +465,10 @@ func template_data(card: Dictionary) -> Dictionary:
 		for move: Dictionary in data.attacks:
 			if str(move.name).ends_with("GX"):
 				move.text=str(move.text).trim_suffix(GX_ATTACK_REMINDER).strip_edges()
+	if card.sub=="支援者":
+		data.rule=str(data.rule).replace(SUPPORTER_REMINDER,"").replace("在自己的回合只可以使用 1 张支援者卡。","").strip_edges()
 	if data.rule!="" and card.kind!="能量" and not (gx and data.rule==GX_PRIZE_RULE):
-		data.attacks.append({"name":"规则","cost":"","damage":"","text":data.rule})
+		data.attacks.append({"name":"" if card.kind=="训练家" else "规则","cost":"","damage":"","text":data.rule})
 	return data
 
 func card_detail(card: Dictionary) -> void:
@@ -391,12 +498,14 @@ func card_detail(card: Dictionary) -> void:
 	next.disabled=prev.disabled
 	var indicator:=label(body,"版本 %d / %d"%[idx+1,prints.size()],99,799,326,54,21)
 	indicator.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	label(body,"%s　%s　·　%s"%[card.uid,card.rarity,"同插画英文版" if original else ("收录 "+card.id)],25,860,480,40,17,TEAL)
+	label(body,str(card.rarity)+("　·　同插画英文版" if original else ""),25,860,480,40,17,TEAL)
 	var count:=int(working.get(card.id,0))
-	label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,910,480,42,20)
-	button(body,"−",26,971,75,58,change.bind(card,-1)).disabled=count==0
-	button(body,"＋",112,971,75,58,change.bind(card,1),true).disabled=total()>=60 or (card.sub!="基本能量" and name_count(card)>=4)
-	button(body,"完成",330,971,170,58,func(): reset(overlay); filter_cards())
+	if detail_editable or detail_in_deck:
+		label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,910,480,42,20)
+	if detail_editable:
+		button(body,"−",26,971,75,58,change.bind(card,-1)).disabled=count==0
+		button(body,"＋",112,971,75,58,change.bind(card,1),true).disabled=total()>=60 or (card.sub!="基本能量" and name_count(card)>=4)
+	button(body,"完成",330,971,170,58,func(): detail_return.call())
 
 func change(card: Dictionary,delta: int) -> void:
 	var count:=int(working.get(card.id,0))+delta
@@ -407,45 +516,117 @@ func change(card: Dictionary,delta: int) -> void:
 	card_detail(card)
 
 func deck_panel() -> void:
-	var body:=dialog("我的牌组",970)
-	var picker:=OptionButton.new()
-	style_button(picker)
-	picker.add_item("切换已存牌组…")
-	for key: String in library.lists: picker.add_item(key)
-	place(body,picker,24,91,400,54)
-	picker.item_selected.connect(func(i: int):
-		if i>0: switch_deck(picker.get_item_text(i))
+	gallery_editing=false
+	deck_mode="library"
+	reset(overlay)
+	collection_background(overlay,"我的牌组",gallery,"新建",func(): switch_deck(""))
+	collection_tabs(overlay,true)
+	label(overlay,"%d 套牌组"%library.lists.size(),24,214,310,43,19,TEAL)
+	button(overlay,"预组库",389,213,130,46,preset_panel)
+	var scroll:=CollectionScroll.new()
+	place(overlay,scroll,18,282,504,876)
+	var stack:=VBoxContainer.new()
+	stack.add_theme_constant_override("separation",14)
+	stack.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	scroll.add_child(stack)
+	for key: String in library.lists:
+		var deck: Dictionary=library.lists[key]
+		var row:=Button.new()
+		style_button(row)
+		row.custom_minimum_size=Vector2(500,166)
+		row.mouse_filter=MOUSE_FILTER_PASS
+		row.set_meta("deck_name",key)
+		stack.add_child(row)
+		row.pressed.connect(switch_deck.bind(key))
+		var ids:=deck.keys()
+		for i in mini(2,ids.size()):
+			var c: Dictionary=by_id[ids[i]]
+			picture(row,print_image(c.reference,true),16+i*35,18+i*5,87,122)
+		label(row,key,163,25,322,43,23,NAVY,true).mouse_filter=MOUSE_FILTER_IGNORE
+		var n:=0
+		for count: int in deck.values(): n+=count
+		label(row,"%d / 60"%n,164,78,158,34,18,TEAL).mouse_filter=MOUSE_FILTER_IGNORE
+		if library.active==key:
+			label(row,"当前出战",163,115,286,30,16,TEAL,true).mouse_filter=MOUSE_FILTER_IGNORE
+	if library.lists.is_empty():
+		label(stack,"还没有保存的牌组",0,0,500,150,24).custom_minimum_size=Vector2(500,150)
+		var start:=Button.new()
+		start.text="从预组开始"
+		style_button(start,true)
+		start.custom_minimum_size=Vector2(500,64)
+		stack.add_child(start)
+		start.pressed.connect(preset_panel)
+
+func deck_breakdown() -> String:
+	var counts:={"宝可梦":0,"训练家":0,"能量":0}
+	for id: String in working:
+		var c: Dictionary=by_id[id]
+		counts[c.kind]+=int(working[id])
+	return "宝可梦 %d     训练家 %d     能量 %d"%[counts["宝可梦"],counts["训练家"],counts["能量"]]
+
+func edit_deck() -> void:
+	gallery_editing=false
+	deck_contents(true)
+
+func deck_contents(edit: bool=false) -> void:
+	deck_mode="edit" if edit else "overview"
+	gallery_editing=false
+	reset(overlay)
+	collection_background(overlay,"编辑牌组" if edit else "牌组总览",leave_deck,"保存" if edit else "编辑",func():
+		if edit: save_list(false)
+		else: edit_deck()
 	)
 	named=LineEdit.new()
 	style_input(named)
-	named.placeholder_text="给牌组命名"
-	named.text=editing
-	place(body,named,24,159,400,54)
-	var listing:=ScrollContainer.new()
-	place(body,listing,24,226,403,443)
-	var stack:=VBoxContainer.new()
-	stack.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	listing.add_child(stack)
-	var basics:=0
-	var pending:=0
-	for id: String in working:
-		var c: Dictionary=by_id[id]
-		if c.sub=="基础" and c.kind=="宝可梦": basics+=working[id]
-		if not c.playable: pending+=working[id]
-		var row:=Button.new()
-		row.text="%s　%s　×%d"%[c.name,c.uid,working[id]]
-		row.custom_minimum_size.y=46
-		style_button(row)
-		stack.add_child(row)
-		row.pressed.connect(open_detail.bind(c))
-	var ready:=deck_ready(working)
-	label(body,"%d / 60 张　·　%d 张基础宝可梦"%[total(),basics],24,676,405,45,20,NAVY,true)
-	var note:=label(body,"可用于对战" if ready else ("含 %d 张待接入对战的牌"%pending if pending else "可保存草稿，满 60 张并含基础宝可梦可出战"),24,722,410,45,16,TEAL)
-	button(body,"保存牌组",24,784,190,57,func(): save_list(false,note))
-	button(body,"设为出战",230,784,194,57,func(): save_list(true,note),true).disabled=not ready
-	button(body,"新建",24,864,112,54,switch_deck.bind(""))
-	button(body,"预组库",145,864,130,54,preset_panel)
-	button(body,"回图鉴",284,864,140,54,func(): reset(overlay); filter_cards())
+	named.placeholder_text="牌组名称"
+	named.text=draft_name
+	place(overlay,named,20,116,412,55)
+	if edit:
+		named.text_changed.connect(func(value): draft_name=value; dirty=true)
+	else:
+		named.hide()
+		label(overlay,editing,22,113,420,58,27,NAVY,true)
+		button(overlay,"•••",445,118,73,47,deck_actions)
+	label(overlay,"%d / 60"%total(),437,181,84,34,19,TEAL,true)
+	label(overlay,deck_breakdown(),23,181,407,34,18,TEAL)
+	var values: Array=[]
+	for category in ["宝可梦","训练家","能量"]:
+		for id: String in working:
+			if by_id[id].kind==category: values.append(by_id[id])
+	gallery_scroll=card_grid(overlay,values,Rect2(14,242,512,817),open_deck_card,working)
+	gallery_scroll.set_deferred("scroll_vertical",deck_scroll)
+	if values.is_empty(): label(overlay,"从卡池中添加卡牌",126,484,312,60,24,TEAL)
+	if edit:
+		button(overlay,"添加卡牌",20,1094,500,65,func():
+			gallery_editing=true
+			term="";kind="全部类别";element="全部属性";subset="全部卡牌"
+			gallery()
+		,true)
+	else:
+		var active: bool=library.active==editing
+		var activate:=button(overlay,"当前出战牌组" if active else "设为出战",20,1094,500,65,func(): save_list(true),true)
+		activate.disabled=active or not deck_ready(working)
+
+func leave_deck() -> void:
+	if dirty:
+		if is_instance_valid(named): draft_name=named.text
+		var body:=dialog("保存牌组修改？",330)
+		button(body,"继续编辑",24,106,403,52,edit_deck)
+		button(body,"不保存",24,183,190,55,func(): dirty=false; deck_panel())
+		button(body,"保存",230,183,197,55,func(): save_list(false),true)
+	else: deck_panel()
+
+func deck_actions() -> void:
+	var body:=dialog("牌组操作",360)
+	button(body,"复制牌组",24,105,403,56,func():
+		editing+=" 副本"
+		while library.lists.has(editing): editing+=" 副本"
+		draft_name=editing
+		dirty=true
+		edit_deck()
+	)
+	button(body,"重命名",24,179,403,56,edit_deck)
+	button(body,"返回",24,253,403,56,func(): deck_contents())
 
 func preset_panel() -> void:
 	var body:=dialog("预组库",997)
@@ -474,7 +655,7 @@ func preset_panel() -> void:
 func switch_deck(key: String) -> void:
 	if dirty:
 		var body:=dialog("放弃当前未保存的编辑？",310)
-		button(body,"继续编辑",26,148,184,58,deck_panel)
+		button(body,"继续编辑",26,148,184,58,edit_deck)
 		button(body,"切换",236,148,184,58,load_list.bind(key),true)
 	else: load_list(key)
 
@@ -500,30 +681,41 @@ func load_list(key: String) -> void:
 		working=library.lists[key].duplicate()
 		dirty=false
 	else: dirty=false
-	deck_panel()
+	draft_name=editing
+	deck_scroll=0
+	deck_contents(key.is_empty() or key.begins_with("@"))
 
-func save_list(activate: bool,note: Label) -> void:
-	var key:=named.text.strip_edges()
+func deck_notice(message: String) -> void:
+	var body:=dialog(message,250)
+	button(body,"返回牌组",24,132,403,56,func(): deck_contents(deck_mode=="edit"))
+
+func save_list(activate: bool) -> void:
+	var key: String=(named.text if is_instance_valid(named) else draft_name).strip_edges()
+	draft_name=key
 	if key.is_empty() or key=="@starter":
-		note.text="请填写牌组名称"
+		deck_notice("请填写牌组名称")
 		return
 	if library.lists.has(key) and editing!=key:
-		note.text="已有同名牌组，请换个名称"
+		deck_notice("已有同名牌组，请换个名称")
 		return
 	if activate and not deck_ready(working):
-		note.text="牌组需满 60 张、符合张数限制并使用已接入的牌"
+		deck_notice("牌组需满 60 张并符合出战规则")
 		return
 	var next:=library.duplicate(true)
 	next.lists[key]=working.duplicate()
+	if not editing.is_empty() and editing!=key and next.lists.has(editing):
+		next.lists.erase(editing)
+		if next.active==editing: next.active=key
 	if activate: next.active=key
 	elif next.active==key and not deck_ready(working): next.active=""
 	if not Store.write(Store.DECKS,next):
-		note.text="保存失败，请检查存储空间"
+		deck_notice("保存失败，请检查存储空间")
 		return
 	library=next
 	editing=key
+	draft_name=key
 	dirty=false
-	note.text="已设为出战，回主菜单开始新局" if activate else ("已保存，仍为当前出战牌组" if next.active==key else "已保存，点击「设为出战」可用于新局")
+	deck_contents(false)
 
 func deck_ready(deck: Dictionary) -> bool:
 	var count := 0
