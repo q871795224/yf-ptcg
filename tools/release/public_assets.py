@@ -71,6 +71,7 @@ def write_provenance(project: Path, authored: dict, gallery: list, art_index: di
                            'derived_layout':'Full-art Pokémon use complete Chinese print images. Other template art and engravings follow their registered windows.',
                            'complete_chinese_prints':prints, 'sources':art_index['sources'], 'authored_illustrations':illustrations},
             'other_assets':{'font':'Upstream Noto Sans SC, SIL OFL-1.1; see assets/font-license.txt',
+                            'rarity_icons':'Microsoft Fluent Emoji 3D Gem stone and Star (MIT), see assets/pack-effects-license.txt',
                             'pack_effects':'gl-transitions: Hewlett-Packard InvertedPageCurl (BSD-3-Clause), hjm1fb GlowDissolve (MIT); see assets/pack-effects-license.txt',
                             'symbols_and_card_back':'PtcgDeckAgent upstream card UI assets; third-party Pokémon imagery is not covered by the code license.'},
             'printing_records':len(gallery)}

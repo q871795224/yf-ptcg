@@ -8,6 +8,7 @@ const SERIES:=[
 	{"name":"泽","set":"CSM1cC","ink":"405d91","light":"a1d7e9","featured":["760","838","831"]}
 ]
 const SPECIAL:=["S","SR","SSR","UR"]
+const HIGH_ONE_IN:=30
 var rng:=RandomNumberGenerator.new()
 var pools: Array=[]
 var state: Dictionary
@@ -41,19 +42,17 @@ func commit(next: Dictionary) -> bool:
 func open(series: int) -> bool:
 	if not readable or not pending().is_empty() or series<0 or series>=pools.size(): return false
 	var pool: Array=pools[series]
-	if not pool.any(func(c: Dictionary): return is_foil(c)): return false
-	# Condition the draw on the official foil guarantee. Multiple foils are possible.
-	# Each local printing is equally likely before conditioning; retail weights are unpublished.
+	var plain:=pool.filter(func(c: Dictionary): return not is_foil(c))
+	var regular_foil:=pool.filter(func(c: Dictionary): return is_foil(c) and c.rarity not in SPECIAL)
+	var high:=pool.filter(func(c: Dictionary): return c.rarity in SPECIAL)
+	if plain.is_empty() or regular_foil.is_empty() or high.is_empty(): return false
+	# Four plain prints and one foil, with a random reveal position.
+	var foil_pool:=high if rng.randi_range(1,HIGH_ONE_IN)==1 else regular_foil
+	var foil_slot:=rng.randi_range(0,4)
 	var sampled: Array[Dictionary]=[]
-	var foil_index:=-1
-	while foil_index<0:
-		sampled.clear()
-		for slot in 5:
-			var card: Dictionary=pool[rng.randi_range(0,pool.size()-1)]
-			sampled.append(card)
-			if is_foil(card): foil_index=slot
-	var finale: Dictionary=sampled.pop_at(foil_index)
-	sampled.append(finale)
+	for slot in 5:
+		var candidates:=foil_pool if slot==foil_slot else plain
+		sampled.append(candidates[rng.randi_range(0,candidates.size()-1)])
 	var next:=state.duplicate(true)
 	var pulls: Array=[]
 	for card in sampled:

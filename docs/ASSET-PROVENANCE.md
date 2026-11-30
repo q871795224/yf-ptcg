@@ -18,3 +18,7 @@
 ## 横空出世包装
 
 0.19.2 的三张袋面取自宝可梦中国简中首发专题的 5 张装商品图。项目裁掉商品图外缘，用于三维包装正面；背面为银箔材质示意。来源地址和裁切后 SHA-256 记录于 `asset-provenance.json` 的 `booster_fronts`。[官方商品页](https://www.pokemon.cn/special-tcg-sun_moon)
+
+## 开包稀有度图标
+
+0.16 美工交付目录内有属性纹样、能量、硬币、火焰等素材；历史研究索引还记录了 RareMark 钻、星、冠模型及稀有度预制件。发行版的钻石与星章使用 Microsoft Fluent Emoji 的三维 PNG，按卡牌稀有度和反闪加工组合，原始像素和 MIT 许可随资源包提供。APK 内的许可位于 assets/pack-effects-license.txt。[Gem stone](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gem%20stone/3D) · [Star](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Star/3D)

@@ -119,7 +119,7 @@ func select_series(index: int) -> void:
 
 func rates() -> void:
 	var body: Panel=host.dialog("横空出世 · 5 张装",629)
-	var message:="赫 · 喷火龙GX　　苍 · 烈空坐GX\n泽 · 仙子伊布GX\n\n简中首发补充包，5 张装每包必有闪卡。这里保留所选商品中本项目收录的 A 标印刷。\n\n官方资料未公布各稀有度的概率。游戏从对应印刷中随机抽出满足保底的 5 张，最后展示其中一张闪卡。"
+	var message:="赫 · 喷火龙GX　　苍 · 烈空坐GX\n泽 · 仙子伊布GX\n\n简中首发补充包，5 张装每包必有闪卡。这里保留所选商品中本项目收录的 A 标印刷。\n\n模拟配率参考后续实体包：每包 4 张平卡、1 张闪卡，顺序随机。编外卡按玩家经验取每包 1/30，其余闪卡从反闪和 RR 中抽取。首发五张装的逐档官方百分比尚未查到。"
 	var info: Label=host.label(body,message,27,78,396,337,20)
 	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	for i in 3:
@@ -153,7 +153,7 @@ func inspection() -> void:
 	clear_stage("inspect")
 	studio()
 	soft_button(stage,"‹ 返回",16,27,86,48,shop)
-	spawn_pouch(Rect2(92,231,356,689),false)
+	spawn_pouch(Rect2(0,231,540,689),false)
 	wrapper.yaw=-13.
 	wrapper.pitch=-4.
 	wrapper.pose()
@@ -173,7 +173,7 @@ func begin_cut() -> void:
 	studio()
 	cut_back=soft_button(stage,"‹ 返回",16,27,86,48,func(): if not busy: inspection())
 	cut_prompt=text(stage,"沿封线从左向右滑动",35,347,470,65,25)
-	var target:=Rect2(54,544,432,836)
+	var target:=Rect2(-57.5,544,655,836)
 	spawn_pouch(target,true)
 	wrapper.torn.connect(open_pack)
 	wrapper.cut_changed.connect(update_cut)
@@ -243,11 +243,17 @@ func badge(parent: Control,x: int,y: int,small:=false) -> void:
 	var label:=text(parent,"NEW",x,y,52 if small else 70,23 if small else 32,14 if small else 19,Color.WHITE,true)
 	label.add_theme_stylebox_override("normal",host.skin(Color("#ef5687"),16))
 
-func rarity_marks(card: Dictionary) -> String:
-	var rarity:=str(card.rarity)
-	var basic:={"C":"◇","U":"◇ ◇","R":"◇ ◇ ◇","RR":"◇ ◇ ◇ ◇"}
-	if rarity.ends_with("★"): return str(basic.get(rarity.trim_suffix("★"),"◇"))+"  ✦"
-	return str(basic.get(rarity,"★" if rarity=="S" else ("★ ★ ★" if rarity=="UR" else "★ ★")))
+func rarity_marks(card: Dictionary) -> void:
+	var rank:=str(card.rarity).trim_suffix("★")
+	var special:=rank in Packs.SPECIAL
+	var tiers:={"C":1,"U":2,"R":3,"RR":4,"S":1,"SR":2,"SSR":2,"UR":3}
+	var count:=int(tiers.get(rank,1))
+	var gem:=preload("res://assets/packs/gem_stone_3d.png")
+	var star:=preload("res://assets/packs/star_3d.png")
+	for i in count:
+		host.picture(stage,star if special else gem,76+i*33,900,36,36)
+	if card.reverse:
+		host.picture(stage,star,77+count*33,905,25,25)
 
 func view_card(index: int,first:=false) -> void:
 	var seen:=int(packs.pending().seen)
@@ -265,9 +271,7 @@ func view_card(index: int,first:=false) -> void:
 	face=print_on(card_holder,card,390,546)
 	card_holder.gui_input.connect(card_input)
 	if int(pull.copies)==1: badge(stage,CARD_POS.x-4,CARD_POS.y-37)
-	var marks:=rarity_marks(card)
-	var mark_label:=text(stage,marks,78,886,324,60,36,Color("#26384d"),true)
-	mark_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	rarity_marks(card)
 	var name_label:=text(stage,str(card.rarity),380,892,80,47,19,Color("#4c6078"),true)
 	name_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	arrow("‹",1,-1)
@@ -275,15 +279,20 @@ func view_card(index: int,first:=false) -> void:
 	text(stage,"%d  /  %d"%[cursor+1,packs.pending().pulls.size()],178,1001,184,40,18)
 	soft_button(stage,"开封结果　»",330,1094,175,63,skip)
 	if first or index>=seen:
-		audio.cue("foil" if index==4 else "flip")
+		var foil:=packs.is_foil(card)
+		audio.cue("foil" if foil else "flip")
 		animation=create_tween()
-		if index==4:
+		if foil:
 			var original: Texture2D=load(card.full_print) if card.has("full_print") else host.print_image(card.reference)
 			var mask: TextureRect=host.picture(card_holder,original,0,0,390,546)
+			mask.name="FoilReveal"
 			mask.stretch_mode=TextureRect.STRETCH_SCALE
 			var mat:=ShaderMaterial.new()
 			mat.shader=REVEAL
-			mat.set_shader_parameter("metal",Color("#d3ae66") if card.rarity in Packs.SPECIAL else Color("#9dbeda"))
+			var metal:=Color("#9dbeda")
+			if card.rarity=="RR": metal=Color("#ac90d2")
+			if card.rarity in Packs.SPECIAL: metal=Color("#d3ae66")
+			mat.set_shader_parameter("metal",metal)
 			mask.material=mat
 			animation.tween_interval(.24)
 			animation.tween_method(func(v: float): mat.set_shader_parameter("reveal",v),0.,1.,.52)
@@ -336,15 +345,24 @@ func results() -> void:
 	var mat:=ShaderMaterial.new()
 	mat.shader=GUIDE
 	stripe.material=mat
-	for i in 5:
-		var pull: Dictionary=packs.pending().pulls[i]
-		var card: Dictionary=host.by_id[pull.id]
-		var x:=29+(i%3)*166+(78 if i>=3 else 0)
-		var y:=392+floori(i/3.)*231
+	var groups: Dictionary={}
+	for pull: Dictionary in packs.pending().pulls:
+		if not groups.has(pull.id): groups[pull.id]={"count":0,"is_new":false}
+		groups[pull.id].count+=1
+		if int(pull.copies)==1: groups[pull.id].is_new=true
+	var ids:=groups.keys()
+	for i in ids.size():
+		var card: Dictionary=host.by_id[ids[i]]
+		var group: Dictionary=groups[ids[i]]
+		var col:=i%3
+		var row_length:=mini(3,ids.size()-i+col)
+		var x:=roundi((540-(row_length*166-22))*.5)+col*166
+		var y:=(488 if ids.size()<=3 else 392)+floori(i/3.)*231
 		var tile: Button=host.button(stage,"",x,y,144,203,inspect.bind(card))
+		tile.name="Print"+str(card.id)
 		print_on(tile,card,144,203)
-		if int(pull.copies)==1: badge(tile,-3,-16,true)
-		var count:=text(tile,str(pull.copies),0,182,60,24,16,Color.WHITE,true)
+		if group.is_new: badge(tile,-3,-16,true)
+		var count:=text(tile,"×%d"%group.count,0,182,60,24,16,Color.WHITE,true)
 		count.add_theme_stylebox_override("normal",host.skin(Color("#41536de8"),4))
 	soft_button(stage,"查看收藏",44,1090,165,65,finish.bind(true))
 	soft_button(stage,"继续",239,1090,257,65,finish.bind(false))

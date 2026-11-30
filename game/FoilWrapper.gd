@@ -23,6 +23,7 @@ var pouch:=Node3D.new()
 var materials: Array[ShaderMaterial]=[]
 var held:=false
 var moved:=false
+var tapped_pouch:=false
 var down_at:=Vector2.ZERO
 var last_at:=Vector2.ZERO
 var tap_timer:=Timer.new()
@@ -30,7 +31,7 @@ var reset_pose: Tween
 var returning:=false
 
 func _ready() -> void:
-	view.size=Vector2i(488,944)
+	view.size=Vector2i(740,944)
 	view.transparent_bg=true
 	view.own_world_3d=true
 	view.msaa_3d=Viewport.MSAA_2X
@@ -45,6 +46,7 @@ func _ready() -> void:
 	view.add_child(world)
 	var camera:=Camera3D.new()
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.keep_aspect=Camera3D.KEEP_HEIGHT
 	camera.size=CAMERA_HEIGHT
 	camera.position.z=6.
 	view.add_child(camera)
@@ -161,8 +163,11 @@ func _gui_input(event: InputEvent) -> void:
 					returning=false
 					set_cut(0.)
 			else:
-				var extent:=Vector2(size.x*.49*maxf(.12,absf(cos(deg_to_rad(yaw)))),size.y*.475)
-				if not Rect2(size*.5-extent,extent*2.).has_point(down_at): return
+				# The inspection surface accepts drags even with the pouch turned edge-on.
+				var half_width:=seal_line().size.x*.5
+				var projected:=half_width*(absf(cos(deg_to_rad(yaw)))+.145*absf(sin(deg_to_rad(yaw))))
+				var extent:=Vector2(maxf(16.,projected),size.y*.5*HEIGHT/CAMERA_HEIGHT)
+				tapped_pouch=Rect2(size*.5-extent,extent*2.).has_point(down_at)
 				held=true
 				if reset_pose: reset_pose.kill()
 				if not tap_timer.is_stopped() or event.double_click:
@@ -170,7 +175,7 @@ func _gui_input(event: InputEvent) -> void:
 					moved=true
 					recenter()
 		else:
-			if held and not cutting and not moved and not event.canceled: tap_timer.start()
+			if held and not cutting and not moved and tapped_pouch and not event.canceled: tap_timer.start()
 			held=false
 			if cutting: returning=progress>0. and not locked
 		accept_event()

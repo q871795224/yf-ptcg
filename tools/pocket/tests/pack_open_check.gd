@@ -64,6 +64,17 @@ func run() -> void:
 	await tap(find(room,"泽"))
 	await ready_for("inspect")
 	var at: Vector2=room.wrapper.get_global_rect().get_center()
+	var edge:=Vector2(8,at.y)
+	room.wrapper.yaw=90.
+	room.wrapper.pose()
+	await tap_at(edge)
+	await create_timer(.44).timeout
+	check(room.mode=="inspect","empty margin tap does not open")
+	pointer(edge,true)
+	move_pointer(edge+Vector2(80,0))
+	pointer(edge+Vector2(80,0),false)
+	check(room.wrapper.yaw>145.,"edge-on pack rotates from the outside margin")
+	room.wrapper.yaw=-13.
 	pointer(at,true)
 	move_pointer(at+Vector2(222,270))
 	pointer(at+Vector2(222,270),false)
@@ -97,8 +108,7 @@ func run() -> void:
 	check(opened.size()==5,"one tear persists five printings")
 	for pull: Dictionary in opened:
 		check(str(lobby.by_id[pull.id].uid).begins_with("CSM1cC_"),"selected series alone supplies pack")
-	var last_print: Dictionary=lobby.by_id[opened[4].id]
-	check(last_print.reverse or last_print.rarity in ["RR","S","SR","SSR","UR"],"five-card booster guaranteed foil")
+	check(opened.filter(func(p: Dictionary): return lobby.packs.is_foil(lobby.by_id[p.id])).size()==1,"four plains and one foil")
 	await snap("pack-02-card")
 	at=room.card_holder.get_global_rect().get_center()
 	pointer(at,true)
@@ -149,5 +159,23 @@ func run() -> void:
 	check(room.mode=="results" and lobby.packs.pending().seen==5,"overview opens even on first card")
 	await tap(find(room,"继续"))
 	check(lobby.packs.pending().is_empty() and room.mode=="shop","continue returns to picker")
+	# Resume an older pending pack with duplicates and different finishes of one card.
+	var fixture: Dictionary=lobby.packs.state.duplicate(true)
+	fixture.counts["432"]=10
+	fixture.counts["636"]=3
+	fixture.pending={"series":1,"seen":0,"pulls":[{"id":"636","copies":1},{"id":"432","copies":9},{"id":"636","copies":2},{"id":"636","copies":3},{"id":"432","copies":10}]}
+	check(lobby.packs.commit(fixture),"persist mixed pending pack")
+	room.view_card(0)
+	check(room.card_holder.has_node("FoilReveal"),"reverse foil reveals in first position")
+	room.view_card(4)
+	check(not room.card_holder.has_node("FoilReveal"),"plain final card flips normally")
+	room.skip()
+	for id: String in ["636","432"]:
+		var tile: Button=room.stage.get_node("Print"+id)
+		var labels:=tile.find_children("*","Label",false,false).map(func(l: Label): return l.text)
+		check(("×3" if id=="636" else "×2") in labels,"per-pack quantity by printing")
+		check(("NEW" in labels)==(id=="636"),"NEW distinguishes first acquisition from owned copies")
+	check(room.stage.get_node("Print636").position.x<room.stage.get_node("Print432").position.x,"results preserve first-seen order")
+	await tap(find(room,"继续"))
 	if not failed: print("PACK_OPEN_PASS checks=",checks)
 	quit(1 if failed else 0)
