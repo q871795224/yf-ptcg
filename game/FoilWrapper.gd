@@ -1,126 +1,202 @@
 extends Control
-## The player peels the metallic seal away from the stack inside the sleeve.
+## A two-sided, air-filled pouch, split along the seal so the peeled foil can lift independently.
+signal inspect_tapped
+signal cut_changed(value: float)
 signal torn
 
-const SEAL_SHADER=preload("res://PackSeal.gdshader")
-const BACK=preload("res://assets/back.jpg")
-var portrait: Texture2D
-var title: String
-var tint:=Color.WHITE
-var gold:=Color.WHITE
-var typeface: Font
-var tracking:=false
-var opened:=false
-var lip:=0.
-var charge:=0.
-var tear:=0.
-var start_x:=0.
-var drag_amount:=0.
-var forward:=true
-var lamp:=.42
-var clock:=0.
-var seal:=ColorRect.new()
-var metal:=ShaderMaterial.new()
+const SHADER=preload("res://PackPouch.gdshader")
+const HEIGHT:=3.85
+const CAMERA_HEIGHT:=4.10
+const CUT_V:=.126
+const COLS:=48
+const ROWS:=24
+const TAP_DELAY:=.37
+var print_texture: Texture2D
+var ink:=Color.WHITE
+var cutting:=false
+var locked:=false
+var progress:=0.
+var yaw:=0.
+var pitch:=0.
+var view:=SubViewport.new()
+var pouch:=Node3D.new()
+var materials: Array[ShaderMaterial]=[]
+var held:=false
+var moved:=false
+var down_at:=Vector2.ZERO
+var last_at:=Vector2.ZERO
+var tap_timer:=Timer.new()
+var reset_pose: Tween
+var returning:=false
 
 func _ready() -> void:
-	metal.shader=SEAL_SHADER
-	seal.material=metal
-	seal.mouse_filter=MOUSE_FILTER_IGNORE
-	add_child(seal)
+	view.size=Vector2i(488,944)
+	view.transparent_bg=true
+	view.own_world_3d=true
+	view.msaa_3d=Viewport.MSAA_2X
+	view.render_target_update_mode=SubViewport.UPDATE_ONCE
+	add_child(view)
+	var world:=WorldEnvironment.new()
+	world.environment=Environment.new()
+	world.environment.background_mode=Environment.BG_COLOR
+	world.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+	world.environment.ambient_light_color=Color("#fbfdff")
+	world.environment.ambient_light_energy=.92
+	view.add_child(world)
+	var camera:=Camera3D.new()
+	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.size=CAMERA_HEIGHT
+	camera.position.z=6.
+	view.add_child(camera)
+	for angles: Vector3 in [Vector3(-16,-28,0),Vector3(20,144,0)]:
+		var light:=DirectionalLight3D.new()
+		light.rotation_degrees=angles
+		light.light_color=Color("#fff9ef") if angles.y<0 else Color("#bfdfff")
+		light.light_energy=.54 if angles.y<0 else .72
+		view.add_child(light)
+	view.add_child(pouch)
+	for side in 2:
+		var face:=MeshInstance3D.new()
+		face.mesh=make_mesh(side)
+		var material:=ShaderMaterial.new()
+		material.shader=SHADER
+		material.set_shader_parameter("reverse_side",side==1)
+		material.set_shader_parameter("print_map",print_texture)
+		material.set_shader_parameter("ink",ink)
+		face.material_override=material
+		materials.append(material)
+		pouch.add_child(face)
+	var image:=TextureRect.new()
+	image.texture=view.get_texture()
+	image.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	image.mouse_filter=MOUSE_FILTER_IGNORE
+	add_child(image)
+	image.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	tap_timer.one_shot=true
+	tap_timer.wait_time=TAP_DELAY
+	add_child(tap_timer)
+	tap_timer.timeout.connect(func(): if not cutting and not locked and not held: inspect_tapped.emit())
+	pose()
+
+func make_mesh(side: int) -> ArrayMesh:
+	var vertices:=PackedVector3Array()
+	var normals:=PackedVector3Array()
+	var uvs:=PackedVector2Array()
+	var physical_uv:=PackedVector2Array()
+	var colors:=PackedColorArray()
+	var indices:=PackedInt32Array()
+	var sign_z:=1. if side==0 else -1.
+	for section in 2:
+		var start:=vertices.size()
+		var rows:=6 if section==0 else ROWS
+		for row in rows+1:
+			var v:=lerpf(0.,CUT_V,float(row)/rows) if section==0 else lerpf(CUT_V,1.,float(row)/rows)
+			for col in COLS+1:
+				var u:=float(col)/COLS
+				var breadth:=sin(PI*u)
+				var length:=sin(PI*v)
+				var depth:=.145*breadth*length
+				var crimp:=(1.-smoothstep(0.,.075,minf(v,1.-v)))*sin(col*PI*.5)*.012
+				vertices.append(Vector3((u-.5)*(2.-.044*length),(0.5-v)*HEIGHT,sign_z*(depth+crimp)))
+				normals.append(Vector3(-.145*PI*.5*cos(PI*u)*length,.145*PI/HEIGHT*breadth*cos(PI*v),sign_z).normalized())
+				uvs.append(Vector2(u if side==0 else 1.-u,v))
+				physical_uv.append(Vector2(u,v))
+				colors.append(Color(1. if section==0 else 0.,0,0))
+		for row in rows:
+			for col in COLS:
+				var a:=start+row*(COLS+1)+col
+				var b:=a+COLS+1
+				if side==0: indices.append_array([a,a+1,b,a+1,b+1,b])
+				else: indices.append_array([a,b,a+1,a+1,b,b+1])
+	var arrays: Array=[]
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=vertices
+	arrays[Mesh.ARRAY_NORMAL]=normals
+	arrays[Mesh.ARRAY_TEX_UV]=uvs
+	arrays[Mesh.ARRAY_TEX_UV2]=physical_uv
+	arrays[Mesh.ARRAY_COLOR]=colors
+	arrays[Mesh.ARRAY_INDEX]=indices
+	var mesh:=ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+func pose() -> void:
+	pouch.rotation_degrees=Vector3(pitch,yaw,0.)
+	view.render_target_update_mode=SubViewport.UPDATE_ONCE
+
+func recenter() -> void:
+	yaw=wrapf(yaw,-180.,180.)
+	if reset_pose: reset_pose.kill()
+	reset_pose=create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	reset_pose.tween_method(func(v: float): yaw=v; pose(),yaw,0.,.25)
+	reset_pose.tween_method(func(v: float): pitch=v; pose(),pitch,0.,.25)
+
+func seal_line() -> Rect2:
+	var width_px:=size.x*2./(CAMERA_HEIGHT*view.size.x/view.size.y)
+	var y:=size.y*(.5+(CUT_V-.5)*HEIGHT/CAMERA_HEIGHT)
+	return Rect2((size.x-width_px)*.5,y,width_px,0.)
+
+func set_cut(value: float) -> void:
+	progress=clampf(value,0.,1.)
+	for material in materials: material.set_shader_parameter("cut",progress)
+	view.render_target_update_mode=SubViewport.UPDATE_ONCE
+	cut_changed.emit(progress)
 
 func _process(delta: float) -> void:
-	clock+=delta
-	if tracking:
-		charge=minf(1.,charge+delta/.62)
-		tear=maxf(drag_amount,charge*.52)
-	elif not opened:
-		tear=move_toward(tear,0.,delta*3.)
-		lamp=lerpf(lamp,.49+.24*sin(clock*1.4),minf(1.,delta*4.))
-	queue_redraw()
+	if returning:
+		set_cut(move_toward(progress,0.,delta*3.8))
+		returning=progress>0.
 
 func _gui_input(event: InputEvent) -> void:
-	if opened: return
+	if locked: return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			tracking=true
-			charge=0.
-			drag_amount=0.
-			start_x=event.position.x
-			forward=start_x<size.x*.5
-			lamp=clampf(start_x/size.x,0.,1.)
+			down_at=event.position
+			last_at=down_at
+			moved=false
+			if cutting:
+				var seam:=seal_line()
+				held=absf(down_at.x-seam.position.x)<=24. and absf(down_at.y-seam.position.y)<=29.
+				if held:
+					returning=false
+					set_cut(0.)
+			else:
+				var extent:=Vector2(size.x*.49*maxf(.12,absf(cos(deg_to_rad(yaw)))),size.y*.475)
+				if not Rect2(size*.5-extent,extent*2.).has_point(down_at): return
+				held=true
+				if reset_pose: reset_pose.kill()
+				if not tap_timer.is_stopped() or event.double_click:
+					tap_timer.stop()
+					moved=true
+					recenter()
 		else:
-			var ready:=tracking and charge>=.98
-			tracking=false
-			charge=0.
-			if ready: torn.emit()
+			if held and not cutting and not moved and not event.canceled: tap_timer.start()
+			held=false
+			if cutting: returning=progress>0. and not locked
 		accept_event()
-	elif tracking and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
-		var distance: float=event.position.x-start_x
-		if absf(distance)>4.: forward=distance>0.
-		lamp=clampf(event.position.x/size.x,0.,1.)
-		drag_amount=clampf(absf(distance)/(size.x*.60),0.,1.)
-		tear=maxf(tear,drag_amount)
-		if drag_amount>=1.:
-			tracking=false
-			torn.emit()
+	elif held and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		if cutting:
+			var seam:=seal_line()
+			if absf(event.position.y-seam.position.y)>36.:
+				held=false
+				returning=true
+			else:
+				set_cut((event.position.x-seam.position.x)/seam.size.x)
+				if progress>=1.:
+					held=false
+					locked=true
+					torn.emit()
+		else:
+			if down_at.distance_to(event.position)>7.: moved=true
+			if moved and (not reset_pose or not reset_pose.is_running()):
+				yaw=wrapf(yaw+(event.position.x-last_at.x)*.78,-180.,180.)
+				pitch=clampf(pitch+(event.position.y-last_at.y)*.27,-24.,24.)
+				pose()
+		last_at=event.position
 		accept_event()
-
-func _draw() -> void:
-	var w:=size.x
-	var h:=size.y
-	if not portrait or not typeface or w<=0 or h<=0: return
-	var peel:=lerpf(tear,1.,lip) if opened else tear
-	var seal_h:=h*.11
-	var fall:=lip*lip*h*.41
-	var tilt:=sin(clock*3.)*.009*charge
-	var pos:=Vector2(0,fall)
-	draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
-	if peel>0.:
-		# The stack rises behind the sleeve. Draw overlapping paper edges before the printed back.
-		var top:=seal_h-6.-peel*seal_h-lip*h*.29
-		var rect:=Rect2(w*.055,top,w*.89,h*.85)
-		for i in range(3,0,-1):
-			draw_rect(Rect2(rect.position+Vector2(i*1.4,-i*1.8),rect.size),Color("#dce7ed") if i%2 else Color("#425367"))
-		draw_texture_rect(BACK,rect,false)
-	draw_set_transform(pos,tilt,Vector2.ONE)
-	var body:=Rect2(0,seal_h-1,w,h-seal_h+1)
-	draw_rect(body,tint)
-	var area:=Rect2(0,seal_h-1,w,h*.79)
-	var source:=Rect2(Vector2.ZERO,portrait.get_size())
-	var crop:=Vector2(minf(source.size.x,source.size.y*area.size.aspect()),0)
-	crop.y=crop.x/area.size.aspect()
-	source=Rect2((source.size-crop)*Vector2(.5,.42),crop)
-	draw_texture_rect_region(portrait,area,source)
-	# Printed ink fades into the illustration; foil ridges follow the long sides of the pouch.
-	draw_polygon(PackedVector2Array([Vector2(0,h*.52),Vector2(w,h*.58),Vector2(w,area.end.y),Vector2(0,area.end.y)]),PackedColorArray([Color(tint,0),Color(tint,0),tint,tint]))
-	for i in 12:
-		var y0:=seal_h-1
-		var x:=i*1.5
-		var alpha:=.34*exp(-i*.24)
-		draw_line(Vector2(x,y0),Vector2(x+1.,h),Color(1,1,1,alpha),1.6)
-		draw_line(Vector2(w-x,y0),Vector2(w-x-1.,h),Color(.02,.04,.09,alpha*1.8),1.6)
-	var band:=w*(lamp*1.5-.04)
-	for i in 3:
-		var x:=band+i*12.
-		draw_polygon(PackedVector2Array([Vector2(x,seal_h),Vector2(x+22,seal_h),Vector2(x-w*.64,h),Vector2(x-w*.72,h)]),PackedColorArray([Color(gold,0),Color(1,1,1,.10/(i+1)),Color(gold,.08/(i+1)),Color(gold,0)]))
-	draw_string(typeface,Vector2(19,h*.805),title,HORIZONTAL_ALIGNMENT_LEFT,-1,56,Color("#fff9ed"))
-	draw_string(typeface,Vector2(22,h*.89),"强化包   /   5 张",HORIZONTAL_ALIGNMENT_LEFT,-1,18,gold.lightened(.32))
-	draw_rect(Rect2(0,h*.939,w,h*.061),tint.darkened(.18))
-	for x in range(1,int(w),5):
-		draw_line(Vector2(x,h*.949),Vector2(x+2,h-2),Color(gold,.52),1.2)
-	draw_line(Vector2(0,seal_h),Vector2(w,seal_h),Color(gold,.83),1.8)
-	draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
-	seal.position=pos
-	seal.rotation=tilt
-	seal.size=Vector2(w,seal_h)
-	metal.set_shader_parameter("seal_ink",tint)
-	metal.set_shader_parameter("seal_light",gold)
-	metal.set_shader_parameter("lamp",1.-lamp if forward else lamp)
-	metal.set_shader_parameter("flip_x",forward)
-	metal.set_shader_parameter("progress",peel)
 
 func _notification(what: int) -> void:
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
-		tracking=false
-		charge=0.
-		if not opened: tear=0.
+		held=false
+		if is_instance_valid(tap_timer): tap_timer.stop()
+		returning=cutting and not locked

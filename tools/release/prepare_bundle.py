@@ -30,6 +30,8 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
     if provenance.get('profile')!='public' or provenance.get('pocket_extracted_assets') is not False:raise ValueError('Only the public asset profile may be published')
     for name,expected in {**provenance.get('generated_assets',{}),**provenance.get('authored_assets',{})}.items():
         if sha256(project/'assets'/name)!=expected:raise ValueError('Tracked visual asset changed: '+name)
+    for name,record in provenance.get('booster_fronts',{}).items():
+        if sha256(project/'assets'/name)!=record['sha256']:raise ValueError('Booster front changed: '+name)
     gallery=json.loads((project/'gallery.json').read_text())
     prints=provenance['card_images'].get('complete_chinese_prints',{})
     complete={c['id']:c for c in gallery if c.get('full_print')}

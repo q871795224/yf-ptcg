@@ -26,6 +26,27 @@ func pointer(at: Vector2,down: bool) -> void:
 	event.pressed=down
 	root.push_input(event,true)
 
+func move_pointer(at: Vector2,delta:=Vector2.ZERO) -> void:
+	var event:=InputEventMouseMotion.new()
+	event.position=at
+	event.global_position=at
+	event.relative=delta
+	event.button_mask=MOUSE_BUTTON_MASK_LEFT
+	root.push_input(event,true)
+
+func get_seam() -> Rect2:
+	var rect: Rect2=room.wrapper.seal_line()
+	rect.position+=room.wrapper.global_position
+	return rect
+
+func swipe_seal() -> void:
+	var seam:=get_seam()
+	pointer(seam.position,true)
+	move_pointer(seam.position+Vector2(seam.size.x*.52,0))
+	move_pointer(seam.end+Vector2(1.,0))
+	pointer(seam.end,false)
+	await ready_for("cards")
+
 func run() -> void:
 	if not OS.get_user_data_dir().contains("yf-ptcg-a-theme-test"):
 		check(false,"isolated collection save required")
@@ -37,47 +58,64 @@ func run() -> void:
 	DirAccess.remove_absolute(Lobby.ADVENTURE_DECK)
 	var before:=Store.read(Store.DECKS)
 	await enter()
-	await tap(find(room,"查看配率"))
+	await tap(find(room,"商品与收录"))
 	await tap(find(lobby.overlay,"关闭"))
-	await tap(find(room,"潮歌"))
 	await snap("pack-01-shop")
+	await tap(find(room,"泽"))
+	await ready_for("inspect")
 	var at: Vector2=room.wrapper.get_global_rect().get_center()
 	pointer(at,true)
-	await create_timer(.17).timeout
-	pointer(at,false)
-	check(lobby.packs.counts().is_empty(),"short released press cancels without drawing")
-	# Pick a seed producing a top-tier final slot, without altering the release odds.
-	var seeded:=RandomNumberGenerator.new()
-	for i in 1000:
-		seeded.seed=i
-		if seeded.randi_range(0,99)>=93:
-			lobby.packs.rng.seed=i
-			break
-	pointer(at,true)
-	await create_timer(.75).timeout
-	check(room.wrapper.charge>=.98,"hold charges the foil seal")
-	pointer(at,false)
-	await ready_for("stack")
+	move_pointer(at+Vector2(222,270))
+	pointer(at+Vector2(222,270),false)
+	check(absf(room.wrapper.yaw)>120. and room.wrapper.pitch==24.,"full yaw and capped pitch")
+	await tap_at(at)
+	await tap_at(at)
+	await create_timer(.46).timeout
+	check(room.mode=="inspect" and absf(room.wrapper.yaw)<.1 and absf(room.wrapper.pitch)<.1,"double tap recenters without arming")
+	await tap_at(at)
+	await ready_for("cut")
+	var seam:=get_seam()
+	pointer(seam.end,true)
+	move_pointer(seam.position)
+	pointer(seam.position,false)
+	check(lobby.packs.pending().is_empty() and room.wrapper.progress==0.,"right-to-left cannot open")
+	pointer(seam.position,true)
+	move_pointer(seam.position+Vector2(seam.size.x*.72,0))
+	var shade: float=room.dim.color.a
+	move_pointer(seam.position+Vector2(seam.size.x*.24,0))
+	check(room.wrapper.progress<.26 and room.dim.color.a<shade,"retreat unpeels the same seam and restores light")
+	move_pointer(seam.end+Vector2(0.,100.))
+	pointer(seam.end,false)
+	await create_timer(.35).timeout
+	check(room.wrapper.progress==0. and lobby.packs.counts().is_empty(),"leaving band cancels without awarding")
+	pointer(seam.position,true)
+	await create_timer(.73).timeout
+	pointer(seam.position,false)
+	check(lobby.packs.pending().is_empty(),"holding alone does not open")
+	await swipe_seal()
 	var opened: Array=lobby.packs.pending().pulls.duplicate(true)
 	check(opened.size()==5,"one tear persists five printings")
 	for pull: Dictionary in opened:
 		check(str(lobby.by_id[pull.id].uid).begins_with("CSM1cC_"),"selected series alone supplies pack")
-	check(lobby.by_id[opened[4].id].rarity in Packs.SPECIAL,"special final slot uses declared pool")
-	await tap(find(room,"翻开第一张"))
-	await ready_for("stack")
+	var last_print: Dictionary=lobby.by_id[opened[4].id]
+	check(last_print.reverse or last_print.rarity in ["RR","S","SR","SSR","UR"],"five-card booster guaranteed foil")
 	await snap("pack-02-card")
+	at=room.card_holder.get_global_rect().get_center()
+	pointer(at,true)
+	move_pointer(at-Vector2(90,0))
+	pointer(at-Vector2(90,0),false)
+	await settle()
+	check(room.cursor==1,"horizontal swipe browses pack")
+	await tap(find(room,"‹"))
+	check(room.cursor==0 and lobby.packs.pending().seen==2,"backward arrow preserves reveals")
 	lobby.queue_free()
 	await settle()
 	await enter()
-	check(lobby.packs.pending().pulls==opened and int(lobby.packs.pending().seen)==1,"restart retains the same pack and reveal position")
-	for i in range(1,5):
-		await tap(find(room,"翻开下一张"))
-		if i==4:
-			await create_timer(.35).timeout
-			await snap("pack-03-silhouette")
-		await ready_for("stack")
+	check(lobby.packs.pending().pulls==opened and room.cursor==0,"relaunch restores current card without reroll")
+	for i in range(1,5): await tap(find(room,"›"))
+	await create_timer(.85).timeout
 	await snap("pack-04-foil")
-	await tap(find(room,"查看本包收获"))
+	await tap(find(room,"开封结果"))
 	await snap("pack-05-results")
 	await tap(find(room,"查看收藏"))
 	check(lobby.subset=="已收藏","result opens owned printings")
@@ -101,20 +139,15 @@ func run() -> void:
 	lobby.queue_free()
 	await settle()
 	await enter()
-	await tap(find(room,"林影"))
-	at=room.wrapper.get_global_rect().get_center()-Vector2(100,0)
-	pointer(at,true)
-	var motion:=InputEventMouseMotion.new()
-	motion.position=at+Vector2(220,0)
-	motion.relative=Vector2(220,0)
-	motion.button_mask=MOUSE_BUTTON_MASK_LEFT
-	root.push_input(motion,true)
-	pointer(motion.position,false)
-	await ready_for("stack")
-	await tap(find(room,"翻开第一张"))
-	await tap(find(room,"速览"))
-	check(room.mode=="results" and lobby.packs.pending().seen==5,"skip during flip cancels animation and shows all cards")
-	await tap(find(room,"再开一包"))
-	check(lobby.packs.pending().is_empty() and room.mode=="shop","next pack is an explicit new opening")
+	await tap(find(room,"苍"))
+	await ready_for("inspect")
+	at=room.wrapper.get_global_rect().get_center()
+	await tap_at(at)
+	await ready_for("cut")
+	await swipe_seal()
+	await tap(find(room,"开封结果"))
+	check(room.mode=="results" and lobby.packs.pending().seen==5,"overview opens even on first card")
+	await tap(find(room,"继续"))
+	check(lobby.packs.pending().is_empty() and room.mode=="shop","continue returns to picker")
 	if not failed: print("PACK_OPEN_PASS checks=",checks)
 	quit(1 if failed else 0)

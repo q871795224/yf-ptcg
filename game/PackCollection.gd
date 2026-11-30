@@ -3,13 +3,10 @@ extends RefCounted
 const Store=preload("res://LocalStore.gd")
 const PATH:="user://a-pack-collection-v1.save"
 const SERIES:=[
-	{"name":"日耀","set":"CSM1aC","cover":"122","featured":["104","114","190"],"ink":"723a38","light":"f2bf79"},
-	{"name":"林影","set":"CSM1bC","cover":"459","featured":["461","514","522"],"ink":"24564f","light":"a2d9a6"},
-	{"name":"潮歌","set":"CSM1cC","cover":"758","featured":["760","770","831"],"ink":"344d70","light":"c4c7f0"}
+	{"name":"赫","set":"CSM1aC","ink":"943d42","light":"f1c16b","featured":["104","114","190"]},
+	{"name":"苍","set":"CSM1bC","ink":"276354","light":"97d3a2","featured":["461","514","522"]},
+	{"name":"泽","set":"CSM1cC","ink":"405d91","light":"a1d7e9","featured":["760","838","831"]}
 ]
-const ORDINARY:=["C","U"]
-const FOURTH:=["U","R"]
-const REVERSE:=["C★","U★","R★"]
 const SPECIAL:=["S","SR","SSR","UR"]
 var rng:=RandomNumberGenerator.new()
 var pools: Array=[]
@@ -27,6 +24,9 @@ func _init(cards: Array) -> void:
 			if str(c.uid).begins_with(series.set+"_"): pool.append(c)
 		pools.append(pool)
 
+func is_foil(card: Dictionary) -> bool:
+	return card.reverse or card.rarity=="RR" or card.rarity in SPECIAL
+
 func counts() -> Dictionary:
 	return state.get("counts",{})
 
@@ -40,26 +40,43 @@ func commit(next: Dictionary) -> bool:
 
 func open(series: int) -> bool:
 	if not readable or not pending().is_empty() or series<0 or series>=pools.size(): return false
-	var roll:=rng.randi_range(0,99)
-	var last:=REVERSE if roll<75 else (["RR"] if roll<93 else SPECIAL)
+	var pool: Array=pools[series]
+	if not pool.any(func(c: Dictionary): return is_foil(c)): return false
+	# Condition the draw on the official foil guarantee. Multiple foils are possible.
+	# Each local printing is equally likely before conditioning; retail weights are unpublished.
+	var sampled: Array[Dictionary]=[]
+	var foil_index:=-1
+	while foil_index<0:
+		sampled.clear()
+		for slot in 5:
+			var card: Dictionary=pool[rng.randi_range(0,pool.size()-1)]
+			sampled.append(card)
+			if is_foil(card): foil_index=slot
+	var finale: Dictionary=sampled.pop_at(foil_index)
+	sampled.append(finale)
 	var next:=state.duplicate(true)
 	var pulls: Array=[]
-	for rarities: Array in [ORDINARY,ORDINARY,ORDINARY,FOURTH,last]:
-		var eligible: Array=[]
-		for c: Dictionary in pools[series]:
-			if c.rarity in rarities: eligible.append(c.id)
-		if eligible.is_empty(): return false
-		var id: String=eligible[rng.randi_range(0,eligible.size()-1)]
+	for card in sampled:
+		var id: String=card.id
 		var copies:=int(next.counts.get(id,0))+1
 		next.counts[id]=copies
 		pulls.append({"id":id,"copies":copies})
 	next.pending={"series":series,"pulls":pulls,"seen":0}
 	return commit(next)
 
+func view_card(index: int) -> bool:
+	if pending().is_empty() or index<0 or index>=pending().pulls.size(): return false
+	if int(pending().get("cursor",-1))==index: return true
+	var next:=state.duplicate(true)
+	next.pending.seen=maxi(int(next.pending.seen),index+1)
+	next.pending.cursor=index
+	return commit(next)
+
 func reveal(count: int) -> bool:
 	if pending().is_empty() or count<int(pending().seen) or count>pending().pulls.size(): return false
 	var next:=state.duplicate(true)
 	next.pending.seen=count
+	next.pending.erase("cursor")
 	return commit(next)
 
 func finish() -> bool:

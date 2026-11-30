@@ -41,6 +41,17 @@ def restore_authored(assets: Path, source: Path):
     return {name:hashlib.sha256((assets/name).read_bytes()).hexdigest() for name in names}
 
 
+def booster_fronts(assets: Path):
+    result={}
+    for code,color in [('CSM1aC','red'),('CSM1bC','green'),('CSM1cC','blue')]:
+        name=f'packs/{code}.png'
+        result[name]=dict(source=f'https://image.pokemon.com.cn/wp-content/uploads/2025/11/special-tcg-Sun_Moon-img-img_{color}_card1.png',
+                          product='https://www.pokemon.cn/special-tcg-sun_moon',
+                          usage='Official 5-card product front, trimmed to pouch bounds',
+                          sha256=hashlib.sha256((assets/name).read_bytes()).hexdigest())
+    return result
+
+
 def write_provenance(project: Path, authored: dict, gallery: list, art_index: dict, prints: dict):
     illustrations={}
     for card in gallery:
@@ -51,6 +62,7 @@ def write_provenance(project: Path, authored: dict, gallery: list, art_index: di
     record={'profile':'public','pocket_extracted_assets':False,
             'provenance_correction':{'confirmed_by':'Project maintainer','date':'2026-11-30',
                 'statement':'Original coin, energy motifs, fire, element patterns and standalone illustrations were supplied by the project art team. Prior Pocket extraction attribution was incorrect; legacy filenames and index keys are retained for compatibility.'},
+            'booster_fronts':booster_fronts(project/'assets'),
             'visual_baseline':'0.16', 'authored_assets':authored, 'generated_assets':{},
             'reserve_effects':{'yf_fire_v1':{'file':'assets/reserve/yf-fire-v1.png','enabled':False,
                 'cols':2,'rows':8,'fps':30,'source':'Project procedural fire from 0.17.1',
