@@ -2,7 +2,7 @@
 
 基于 [PtcgDeckAgent](https://github.com/beralee/PtcgDeckAgent) 的宝可梦卡牌单机项目，面向本地个人游玩，逐步建设收集、构筑与冒险体验。
 
-当前版本：**0.19.8**。
+当前版本：**0.19.9**。
 
 - 固定简中首发 A 池 461 个卡号，图鉴 604 条印刷记录。
 - 22 套预组、自定义牌组、离线 AI 对战和本地存档恢复。
@@ -11,7 +11,7 @@
 
 ## 下载和升级
 
-从 [GitHub Releases](https://github.com/q871795224/yf-ptcg/releases/latest) 下载 `PTCG-A-0.19.8.apk`，在 Android 手机上安装。支持 Android 7.0 及以上、arm64 设备。
+从 [GitHub Releases](https://github.com/q871795224/yf-ptcg/releases/latest) 下载 `PTCG-A-0.19.9.apk`，在 Android 手机上安装。支持 Android 7.0 及以上、arm64 设备。
 
 0.16 及更早版本没有更新按钮，首次需手动下载覆盖安装；0.17 起可在首页点击“检查更新”。0.17.1 已改用静态清单，避免 GitHub 匿名 API 限流；若 0.17 检查失败，可直接覆盖安装最新版。系统可能要求允许本游戏安装应用，授权后返回游戏点击“继续安装”。安装仍需 Android 系统确认。
 

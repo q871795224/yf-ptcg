@@ -119,7 +119,7 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
     if art_notes.exists():
         (docs/'research').mkdir(exist_ok=True)
         shutil.copyfile(art_notes,docs/'research/a-pool-artwork.md')
-    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n0.18 重做牌组列表、总览和编辑，支持卡牌区域滑动，并修正支援者排版和全图卡构图。继续保留经确认的美工资源；来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)。设计见 [手机图鉴与牌组](notes/collection-ui.md)。\n\n0.19 加入开包、收藏与按持有量组牌。0.19.5 开放训练家冒险前四关。0.19.6 接续到首座道馆，开放劲敌再战、山麓补给站和岩峰徽章。0.19.7 增加训练家开场、对战属性特效、逐段命中和简中原卡对照。0.19.8 支持冒险重开，全图采用简中原版，完整素材统计见[图源盘点](research/a-pool-artwork.md)。Android 实机验收随版本试玩继续。产品路线见 [ROADMAP.md](ROADMAP.md)，验证记录见 Releases 的更新说明。\n')
+    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n0.18 重做牌组列表、总览和编辑，支持卡牌区域滑动，并修正支援者排版和全图卡构图。继续保留经确认的美工资源；来源更正见 [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md)。设计见 [手机图鉴与牌组](notes/collection-ui.md)。\n\n0.19 加入开包、收藏与按持有量组牌。0.19.5 开放训练家冒险前四关。0.19.6 接续到首座道馆，开放劲敌再战、山麓补给站和岩峰徽章。0.19.7 增加训练家开场、对战属性特效、逐段命中和简中原卡对照。0.19.8 支持冒险重开，全图采用简中原版，完整素材统计见[图源盘点](research/a-pool-artwork.md)。0.19.9 将冒险持有卡牌与个人收藏分开，每局独立组牌和领奖。Android 实机验收随版本试玩继续。产品路线见 [ROADMAP.md](ROADMAP.md)，验证记录见 Releases 的更新说明。\n')
     readme=ROOT/'README.md'
     if not readme.exists():readme=ROOT/'docs/README-public.md'
     text=readme.read_text()

@@ -24,6 +24,12 @@ func setup(lobby: Control,from_home:=false) -> void:
 	previous_quit_on_back=get_tree().quit_on_go_back
 	get_tree().quit_on_go_back=false
 	get_window().go_back_requested.connect(system_back,CONNECT_DEFERRED)
+	if not host.packs.readable:
+		var panel: Panel=host.dialog("冒险存档暂时无法读取或保存",245)
+		host.button(panel,"返回",32,135,385,54,host.home)
+		page_back=host.home
+		modal_back=host.home
+		return
 	run=host.packs.state.get("adventure",{})
 	if run.is_empty():
 		var next: Dictionary=host.packs.state.duplicate(true)
@@ -140,7 +146,7 @@ func show_route() -> void:
 		lead_id=Starters.LEADS[enemy_pair(step)[0]]
 	var lead: Dictionary=host.by_id[lead_id]
 	route_header(lead,"第一章　·　第 %d 关"%step,STOPS[step-1],"代币　%d"%int(run.coins))
-	if host.packs.pending().get("reward",false):
+	if not host.packs.pending(true).is_empty():
 		host.button(self,"继续查看首胜卡包",35,645,470,74,func(): host.pack_room(true),true)
 	elif run.get("reward_due",false):
 		host.button(self,"领取首胜补充包",35,645,470,74,func(): host.pack_room(true),true)
@@ -256,7 +262,7 @@ func preview(index: int) -> void:
 
 func confirm_restart(index: int) -> void:
 	var panel: Panel=host.dialog("替换上次冒险？",348)
-	var detail: Label=host.label(panel,"使用%s从第 1 关重新开始。上次的关卡、代币、徽章和未完成对战将被替换。已收藏的卡牌会保留。"%host.by_id[Starters.LEADS[index]].name,26,91,400,153,21)
+	var detail: Label=host.label(panel,"使用%s从第 1 关重新开始。上次冒险的持有卡牌、关卡、代币和徽章将一起重置。个人收藏会保留。"%host.by_id[Starters.LEADS[index]].name,26,91,400,153,21)
 	detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	modal_back=preview.bind(index)
 	host.button(panel,"返回选牌",23,252,182,59,modal_back)
@@ -273,11 +279,7 @@ func choose(index: int) -> void:
 		var front: int=candidates.pick_random()
 		enemies.append([front,Starters.PARTNERS[front] if i==0 else randi_range(0,19)])
 	next.adventure=run.duplicate(true)
-	next.adventure.merge({"starter":index,"step":1,"deck":deck,"enemies":enemies},true)
-	for id: String in deck:
-		var owned:=int(next.counts.get(id,0))
-		next.counts[id]=maxi(owned,int(deck[id])) if restarting else owned+int(deck[id])
-	if restarting: next.pending.erase("reward")
+	next.adventure.merge({"starter":index,"step":1,"deck":deck,"counts":deck.duplicate(),"enemies":enemies},true)
 	if save(next):
 		if restarting and FileAccess.file_exists(BATTLE): DirAccess.remove_absolute(BATTLE)
 		restarting=false
@@ -285,8 +287,8 @@ func choose(index: int) -> void:
 		show_route()
 
 func battle() -> void:
-	if run.step not in [1,2,3,5,6,7,9] or run.get("reward_due",false) or run.has("prize") or host.packs.pending().get("reward",false): return
-	if not host.deck_ready(run.deck):
+	if run.step not in [1,2,3,5,6,7,9] or run.get("reward_due",false) or run.has("prize") or not host.packs.pending(true).is_empty(): return
+	if not host.deck_ready(run.deck) or not host.owns_route_deck(run.deck):
 		host.deck_notice("冒险牌组需满 60 张")
 		return
 	if not run.has("battle_seed"):
@@ -320,7 +322,7 @@ func resolve(winner: int) -> void:
 func claim(card: bool) -> void:
 	if not run.has("prize"): return
 	var next: Dictionary=host.packs.state.duplicate(true)
-	if card: next.counts[run.prize]=int(next.counts.get(run.prize,0))+1
+	if card: next.adventure.counts[run.prize]=int(run.counts.get(run.prize,0))+1
 	else: next.adventure.coins+=3
 	next.adventure.erase("prize")
 	if save(next): show_route()
@@ -359,5 +361,5 @@ func buy(id: String) -> void:
 	var next: Dictionary=host.packs.state.duplicate(true)
 	next.adventure.sold.append(id)
 	next.adventure.coins-=2
-	next.counts[id]=int(next.counts.get(id,0))+1
+	next.adventure.counts[id]=int(run.counts.get(id,0))+1
 	if save(next): show_route()

@@ -53,6 +53,10 @@ func batch() -> void:
 func adventure() -> void:
 	lobby.home()
 	var old_battle:=Store.read(Store.BATTLE)
+	var personal: Dictionary=lobby.packs.state.duplicate(true)
+	personal.counts["964"]=4
+	check(lobby.packs.commit(personal) and lobby.packs.open(1),"personal pack queued before entering adventure")
+	personal=lobby.packs.state.duplicate(true)
 	await tap(find(lobby.page,"训练家冒险"))
 	await tap(find(lobby.page,"‹ 返回"))
 	check(lobby.scene_name=="home","can leave adventure before naming")
@@ -78,7 +82,21 @@ func adventure() -> void:
 	await tap(find(lobby.overlay,"选择这副"))
 	var route: Dictionary=lobby.packs.state.adventure
 	check(route.step==1 and lobby.deck_ready(route.deck),"starter ready for rival")
+	check(route.counts==route.deck and lobby.packs.counts()==personal.counts,"starter belongs only to this run")
 	await tap(find(lobby.page,"调整冒险牌组"))
+	await tap(find(lobby.overlay,"添加卡牌"))
+	check(lobby.matches_list.size()==route.counts.size(),"picker lists every owned printing")
+	for c: Dictionary in lobby.matches_list: check(route.counts.has(c.id),"no unowned print or free basic energy")
+	check(lobby.available_copies(lobby.by_id["964"])==0,"personal gold Ultra Ball cannot enter the route")
+	var energy_id: String=route.deck.keys().filter(func(id): return lobby.by_id[id].sub=="基本能量")[0]
+	check(lobby.available_copies(lobby.by_id[energy_id])==route.deck[energy_id],"route basic energy capped at owned copies")
+	await tap(find(lobby.page,"查看牌组"))
+	lobby.working[energy_id]-=1
+	lobby.working["964"]=1
+	await tap(find(lobby.overlay,"保存"))
+	check(not lobby.packs.state.adventure.deck.has("964"),"save rejects a personal-only card")
+	await tap(find(lobby.overlay,"返回牌组"))
+	lobby.working=route.deck.duplicate()
 	await tap(find(lobby.overlay,"保存"))
 	for step in range(1,4):
 		await tap(find(lobby.page,"开始挑战"))
@@ -102,14 +120,32 @@ func adventure() -> void:
 			await tap_at(room.wrapper.get_global_rect().get_center())
 			await ready_for("cut")
 			await swipe_seal()
-			check(not lobby.packs.state.adventure.reward_due and lobby.packs.pending().pulls.size()==5,"one real reward pack")
+			check(not lobby.packs.state.adventure.reward_due and lobby.packs.pending(true).pulls.size()==5,"one real reward pack")
+			var expected: Dictionary=route.deck.duplicate()
+			var reward: Dictionary=lobby.packs.pending(true).duplicate(true)
+			for pull: Dictionary in reward.pulls:
+				expected[pull.id]=int(expected.get(pull.id,0))+1
+				check(expected[pull.id]==pull.copies,"reward NEW and copy snapshots use only route inventory")
+			check(lobby.packs.counts(true)==expected and lobby.packs.state.counts==personal.counts and lobby.packs.state.misses==personal.misses,"reward grants and guarantee counters stay apart")
+			check(lobby.packs.pending()==personal.pending,"pending personal pack can coexist with a reward")
+			lobby.home()
+			await tap(find(lobby.page,"训练家冒险"))
+			await tap(find(lobby.page,"继续冒险"))
+			await tap(find(lobby.page,"继续查看首胜卡包"))
+			room=lobby.page.get_child(0)
+			check(lobby.packs.pending(true).pulls==reward.pulls,"same unopened reward after leaving")
 			await tap(find(room,"开封结果"))
-			await tap(find(room,"继续"))
+			await tap(find(room,"返回冒险"))
+			check(lobby.packs.counts(true)==expected and lobby.packs.pending()==personal.pending,"finishing reward cannot clear personal reveal")
+		elif step==2:
+			var before:=int(lobby.packs.counts(true).get("1334",0))
+			await tap(find(lobby.page,"领取 巢穴球"))
+			check(lobby.packs.counts(true)["1334"]==before+1 and lobby.packs.counts()==personal.counts,"card prize credited only once to current adventure")
 		else: await tap(find(lobby.page,"领取 3 枚代币"))
 	var coins: int=lobby.packs.state.adventure.coins
-	var copies:=int(lobby.packs.counts().get("1334",0))
+	var copies:=int(lobby.packs.counts(true).get("1334",0))
 	await tap(find(lobby.page,"巢穴球"))
-	check(lobby.packs.state.adventure.coins==coins-2 and lobby.packs.counts()["1334"]==copies+1,"shop charges and grants together")
+	check(lobby.packs.state.adventure.coins==coins-2 and lobby.packs.counts(true)["1334"]==copies+1,"shop charges and grants together")
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	await tap(find(lobby.page,"继续冒险"))
@@ -165,11 +201,11 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	check(lobby.deck_ready(Starters.GYM_DECK),"legal gym list")
 	check_print(lobby.page,lobby.by_id[Starters.GYM_LEAD])
 	var shop_price: int=lobby.packs.state.adventure.coins
-	var before_item:=int(lobby.packs.counts().get("1351",0))
+	var before_item:=int(lobby.packs.counts(true).get("1351",0))
 	await tap(find(lobby.page,"救援担架"))
 	await tap(find(lobby.page,"调整冒险牌组"))
 	await tap(find(lobby.overlay,"保存"))
-	check(find(lobby.page,"救援担架").disabled and lobby.packs.state.adventure.coins==shop_price-2 and lobby.packs.counts()["1351"]==before_item+1,"summit shop saves stock, coins and grants while editing")
+	check(find(lobby.page,"救援担架").disabled and lobby.packs.state.adventure.coins==shop_price-2 and lobby.packs.counts(true)["1351"]==before_item+1,"summit shop saves stock, coins and grants while editing")
 	await tap(find(lobby.page,"前往岩峰道馆"))
 	await tap(find(lobby.page,"开始挑战"))
 	var gym: Dictionary=lobby.board.game.opponent_deck.duplicate()
@@ -255,15 +291,33 @@ func restart_checks(completed: Dictionary,free_battle: Dictionary) -> void:
 	var fresh: Dictionary=lobby.packs.state.adventure
 	check(fresh.step==1 and fresh.starter==index and fresh.deck==expected and fresh.player_name=="晴空","new name and exact selected deck start at first rival")
 	check(fresh.coins==0 and fresh.sold.is_empty() and not fresh.has("battle_seed") and not fresh.has("badges") and not FileAccess.file_exists(Adventure.BATTLE),"old route and unfinished battle removed after commit")
-	var expected_counts: Dictionary=old.counts.duplicate()
-	for id: String in expected: expected_counts[id]=maxi(expected_counts.get(id,0),expected[id])
-	check(lobby.packs.counts()==expected_counts and old.misses==lobby.packs.state.misses and Store.read(Store.BATTLE)==free_battle,"collection, pack guarantees and free battle survive")
+	check(fresh.counts==expected and not fresh.has("misses") and lobby.packs.pending(true).is_empty(),"restarting carries only the new sixty cards")
+	check(lobby.packs.counts()==old.counts and lobby.packs.pending()==old.pending and old.misses==lobby.packs.state.misses and Store.read(Store.BATTLE)==free_battle,"collection, pack guarantees and free battle survive")
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	await tap(find(lobby.page,"继续冒险"))
 	await tap(find(lobby.page,"开始挑战"))
 	check(lobby.board.game.chosen==lobby.counts_by_uid(expected) and lobby.board.battle_names[0]=="晴空","normal battle uses the newly chosen deck")
 	lobby.leave()
+
+func legacy_inventory() -> void:
+	var old: Dictionary=lobby.packs.state.duplicate(true)
+	var deck:=Starters.deck(0,Starters.PARTNERS[0])
+	var edited:=deck.duplicate()
+	edited["1"]-=1
+	edited["964"]=1
+	old.counts={"964":4,"533":1}
+	old.adventure={"deck":edited,"starter":0,"sold":["1334"],"step":4}
+	old.pending={"series":1,"seen":1,"cursor":0,"reward":true,"pulls":[{"id":"533","copies":9},{"id":"533","copies":10}]}
+	check(Store.write(Packs.PATH,old),"old shared-inventory fixture")
+	var migrated:=Packs.new(lobby.catalog)
+	var owned:=deck.duplicate()
+	owned["533"]=2
+	owned["964"]=1
+	owned["1334"]=int(owned.get("1334",0))+1
+	check(migrated.counts(true)==owned and migrated.counts()==old.counts and migrated.state.adventure.deck==edited,"reconstruct starter, bought cards, active deck and pending pulls")
+	check(migrated.pending().is_empty() and migrated.pending(true).cursor==0 and migrated.pending(true).pulls[1].copies==2,"legacy pending is moved once and uses adventure copy numbers")
+	check(Packs.new(lobby.catalog).state==migrated.state,"migration is persistent and idempotent")
 
 func run() -> void:
 	if not OS.get_user_data_dir().contains("yf-ptcg-a-theme-test"): quit(1); return
@@ -273,5 +327,6 @@ func run() -> void:
 	await enter()
 	await batch()
 	await adventure()
+	legacy_inventory()
 	if not failed: print("ADVENTURE_BATCH_PASS checks=",checks)
 	quit(1 if failed else 0)

@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Store=preload("res://LocalStore.gd")
+const Starters=preload("res://AdventureStarters.gd")
 const PATH:="user://a-pack-collection-v1.save"
 const SERIES:=[
 	{"name":"赫","set":"CSM1aC","ink":"943d42","light":"f1c16b","featured":["104","114","190"]},
@@ -20,20 +21,40 @@ func _init(cards: Array) -> void:
 	if not FileAccess.file_exists(PATH):
 		state={"counts":{},"pending":{}}
 	readable=state.get("counts") is Dictionary and state.get("pending") is Dictionary
+	if readable: migrate_adventure()
 	for series: Dictionary in SERIES:
 		var pool: Array=[]
 		for c: Dictionary in cards:
 			if str(c.uid).begins_with(series.set+"_"): pool.append(c)
 		pools.append(pool)
 
+func migrate_adventure() -> void:
+	var old: Dictionary=state.get("adventure",{})
+	if not old.has("deck") or old.has("counts"): return
+	var next:=state.duplicate(true)
+	var run: Dictionary=next.adventure
+	var index:=int(run.starter)
+	var owned:=Starters.deck(index,Starters.PARTNERS[index])
+	for id: String in run.sold: owned[id]=int(owned.get(id,0))+1
+	if next.pending.get("reward",false):
+		run.pending=next.pending
+		next.pending={}
+		for pull: Dictionary in run.pending.pulls:
+			owned[pull.id]=int(owned.get(pull.id,0))+1
+			pull.copies=owned[pull.id]
+	# Older saves recorded the active deck, but not the source of every unused card.
+	for id: String in run.deck: owned[id]=maxi(owned.get(id,0),run.deck[id])
+	run.counts=owned
+	readable=commit(next)
+
 func is_foil(card: Dictionary) -> bool:
 	return card.reverse or card.rarity=="RR" or card.rarity in SPECIAL
 
-func counts() -> Dictionary:
-	return state.get("counts",{})
+func counts(adventure:=false) -> Dictionary:
+	return state.get("adventure",{}).get("counts",{}) if adventure else state.get("counts",{})
 
-func pending() -> Dictionary:
-	return state.get("pending",{})
+func pending(adventure:=false) -> Dictionary:
+	return state.get("adventure",{}).get("pending",{}) if adventure else state.get("pending",{})
 
 func commit(next: Dictionary) -> bool:
 	if not readable or not Store.write(PATH,next): return false
@@ -41,22 +62,22 @@ func commit(next: Dictionary) -> bool:
 	return true
 
 func open(series: int, pack_size:=5, quantity:=1, reward:=false) -> bool:
-	if not readable or not pending().is_empty() or series<0 or series>=pools.size(): return false
+	if not readable or not pending(reward).is_empty() or series<0 or series>=pools.size(): return false
 	if pack_size not in [5,25] or quantity not in [1,10]: return false
+	if reward and (not state.get("adventure",{}).get("reward_due",false) or quantity!=1 or pack_size!=5): return false
 	var pool: Array=pools[series]
 	var plain:=pool.filter(func(c: Dictionary): return not is_foil(c))
 	var regular_foil:=pool.filter(func(c: Dictionary): return is_foil(c) and c.rarity not in SPECIAL)
 	var high:=pool.filter(func(c: Dictionary): return c.rarity in SPECIAL)
 	if plain.is_empty() or regular_foil.is_empty() or high.is_empty(): return false
 	var next:=state.duplicate(true)
+	var inventory: Dictionary=next.adventure if reward else next
 	var pulls: Array=[]
 	for i in quantity:
-		if not draw_one(next,pulls,pool,plain,regular_foil,high,pack_size): return false
-	next.pending={"series":series,"pulls":pulls,"seen":0,"pack_size":pack_size,"quantity":quantity}
+		if not draw_one(inventory,pulls,pool,plain,regular_foil,high,pack_size): return false
+	inventory.pending={"series":series,"pulls":pulls,"seen":0,"pack_size":pack_size,"quantity":quantity}
 	if reward:
-		if not next.get("adventure",{}).get("reward_due",false) or quantity!=1 or pack_size!=5: return false
 		next.adventure.reward_due=false
-		next.pending.reward=true
 	return commit(next)
 
 func draw_one(next: Dictionary,pulls: Array,pool: Array,plain: Array,regular_foil: Array,high: Array,pack_size: int) -> bool:
@@ -100,23 +121,26 @@ func draw_one(next: Dictionary,pulls: Array,pool: Array,plain: Array,regular_foi
 		pulls.append({"id":id,"copies":copies})
 	return true
 
-func view_card(index: int) -> bool:
-	if pending().is_empty() or index<0 or index>=pending().pulls.size(): return false
-	if int(pending().get("cursor",-1))==index: return true
+func view_card(index: int,adventure:=false) -> bool:
+	if pending(adventure).is_empty() or index<0 or index>=pending(adventure).pulls.size(): return false
+	if int(pending(adventure).get("cursor",-1))==index: return true
 	var next:=state.duplicate(true)
-	next.pending.seen=maxi(int(next.pending.seen),index+1)
-	next.pending.cursor=index
+	var inventory: Dictionary=next.adventure if adventure else next
+	inventory.pending.seen=maxi(int(inventory.pending.seen),index+1)
+	inventory.pending.cursor=index
 	return commit(next)
 
-func reveal(count: int) -> bool:
-	if pending().is_empty() or count<int(pending().seen) or count>pending().pulls.size(): return false
+func reveal(count: int,adventure:=false) -> bool:
+	if pending(adventure).is_empty() or count<int(pending(adventure).seen) or count>pending(adventure).pulls.size(): return false
 	var next:=state.duplicate(true)
-	next.pending.seen=count
-	next.pending.erase("cursor")
+	var inventory: Dictionary=next.adventure if adventure else next
+	inventory.pending.seen=count
+	inventory.pending.erase("cursor")
 	return commit(next)
 
-func finish() -> bool:
-	if pending().is_empty(): return true
+func finish(adventure:=false) -> bool:
+	if pending(adventure).is_empty(): return true
 	var next:=state.duplicate(true)
-	next.pending={}
+	var inventory: Dictionary=next.adventure if adventure else next
+	inventory.pending={}
 	return commit(next)

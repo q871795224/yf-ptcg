@@ -232,13 +232,20 @@ func open_owned_gallery() -> void:
 func edit_adventure_deck() -> void:
 	adventure_edit=true
 	working=Store.read(ADVENTURE_DECK).get("cards",{}).duplicate()
-	editing="冒险牌组"
+	editing="收藏牌组"
 	draft_name=editing
 	dirty=false
 	deck_scroll=0
 	edit_deck()
 
+func owns_route_deck(deck: Dictionary) -> bool:
+	var owned:=packs.counts(true)
+	for id: String in deck:
+		if deck[id]>int(owned.get(id,0)): return false
+	return true
+
 func available_copies(card: Dictionary) -> int:
+	if route_edit: return int(packs.counts(true).get(card.id,0))
 	if card.sub=="基本能量": return 60
 	return int(packs.counts().get(card.id,0))
 
@@ -481,12 +488,15 @@ func filter_cards() -> void:
 		if not term.is_empty() and not term.to_lower() in (str(c.name)+" "+str(c.uid)).to_lower(): continue
 		if subset=="已收藏" and not packs.counts().has(c.id): continue
 		if adventure_edit and available_copies(c)==0: continue
-		if subset!="已收藏" and seen.has(c.group): continue
+		if not route_edit and subset!="已收藏" and seen.has(c.group): continue
 		seen[c.group]=true
 		matches_list.append(c)
 	status.text=("%d 个已收藏版本" if subset=="已收藏" else "%d 种卡牌")%matches_list.size()
 	var counts: Dictionary={}
-	if gallery_editing:
+	if route_edit:
+		status.text="本次持有　%d 个版本"%matches_list.size() if subset!="牌组内" else "出战牌组　%d 个版本"%matches_list.size()
+		counts=working if subset=="牌组内" else packs.counts(true)
+	elif gallery_editing:
 		for c: Dictionary in matches_list:
 			var count:=0
 			for version: Dictionary in versions[c.group]: count+=int(working.get(version.id,0))
@@ -561,11 +571,11 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 		data.attacks.append({"name":"" if card.kind=="训练家" else "规则","cost":"","damage":"","text":data.rule})
 	return data
 
-func detail_version(next: Dictionary,previous: Dictionary) -> void:
+func detail_version(next: Dictionary,previous: Dictionary,reward_view: bool) -> void:
 	if next.has("full_print")!=previous.has("full_print"): original=false
-	card_detail(next)
+	card_detail(next,reward_view)
 
-func card_detail(card: Dictionary) -> void:
+func card_detail(card: Dictionary,reward_view:=false) -> void:
 	var body:=dialog(card.name,1054,524)
 	var prints: Array=versions[card.group]
 	if adventure_edit or (scene_name=="gallery" and subset=="已收藏"):
@@ -590,9 +600,9 @@ func card_detail(card: Dictionary) -> void:
 		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 			view.turn(event.relative)
 	)
-	button(body,preload("res://OriginalPrint.gd").switch_label(card,original),342,18,158,54,func(): original=not original; card_detail(card))
-	var prev:=button(body,"‹",24,799,69,54,detail_version.bind(prints[posmod(idx-1,prints.size())],card))
-	var next:=button(body,"›",431,799,69,54,detail_version.bind(prints[(idx+1)%prints.size()],card))
+	button(body,preload("res://OriginalPrint.gd").switch_label(card,original),342,18,158,54,func(): original=not original; card_detail(card,reward_view))
+	var prev:=button(body,"‹",24,799,69,54,detail_version.bind(prints[posmod(idx-1,prints.size())],card,reward_view))
+	var next:=button(body,"›",431,799,69,54,detail_version.bind(prints[(idx+1)%prints.size()],card,reward_view))
 	prev.disabled=prints.size()==1
 	next.disabled=prev.disabled
 	var indicator:=label(body,"版本 %d / %d"%[idx+1,prints.size()],99,799,326,54,21)
@@ -609,7 +619,11 @@ func card_detail(card: Dictionary) -> void:
 			caption.text=str(card.rarity)+"　·　简中暂未载入，显示英文参考")
 	else: caption.text+="　·　模板"
 	var count:=int(working.get(card.id,0))
-	if adventure_edit:
+	if reward_view:
+		label(body,"本次冒险持有 %d 张"%packs.counts(true).get(card.id,0),25,910,480,42,20)
+	elif route_edit:
+		label(body,"牌组 %d 张　·　本次冒险持有 %d 张"%[count,available_copies(card)],25,910,480,42,20)
+	elif adventure_edit:
 		label(body,"牌组 %d 张   ·   "%count+("基本能量自由添加" if card.sub=="基本能量" else "收藏 %d 张"%available_copies(card)),25,910,480,42,20)
 	elif detail_editable or detail_in_deck:
 		label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,910,480,42,20)
@@ -814,6 +828,9 @@ func deck_notice(message: String) -> void:
 
 func save_list(activate: bool) -> void:
 	if route_edit:
+		if not owns_route_deck(working):
+			deck_notice("卡牌数量超过本次冒险持有量")
+			return
 		if not deck_ready(working):
 			deck_notice("出战牌组需满 60 张并符合规则")
 			return

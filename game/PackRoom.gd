@@ -38,10 +38,9 @@ func setup(lobby: Control,collection: Packs, adventure_reward:=false) -> void:
 	add_child(audio)
 	add_child(stage)
 	stage.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	if packs.pending().is_empty(): shop()
+	if packs.pending(reward).is_empty(): shop()
 	else:
-		var saved:=packs.pending()
-		reward=reward or saved.get("reward",false)
+		var saved:=packs.pending(reward)
 		series=int(saved.series)
 		pack_size=int(saved.get("pack_size",5))
 		quantity=int(saved.get("quantity",1))
@@ -96,7 +95,7 @@ func shop() -> void:
 	studio()
 	soft_button(stage,"‹ 返回",16,27,86,48,host.adventure_room if reward else host.home)
 	text(stage,"首胜奖励" if reward else "补充包",138,21,264,62,30,host.NAVY,true)
-	soft_button(stage,"收藏",435,27,86,48,host.open_owned_gallery)
+	if not reward: soft_button(stage,"收藏",435,27,86,48,host.open_owned_gallery)
 	if not packs.readable:
 		text(stage,"收藏存档读取失败",20,480,500,50,25)
 		return
@@ -137,8 +136,8 @@ func shop() -> void:
 		text(tile,"横空出世 · "+cfg.name,153,65,278,65,37,Color(cfg.ink),true)
 		var owned:=0
 		for c: Dictionary in packs.pools[i]:
-			if packs.counts().has(c.id): owned+=1
-		text(tile,"已收藏  %d / %d"%[owned,packs.pools[i].size()],150,143,280,34,17)
+			if packs.counts(reward).has(c.id): owned+=1
+		text(tile,("本次持有  %d / %d" if reward else "已收藏  %d / %d")%[owned,packs.pools[i].size()],150,143,280,34,17)
 	soft_button(stage,"商品与收录",52 if not reward else 163,1048,214,58,rates)
 	if not reward: soft_button(stage,"一次 %d 包　⌄"%quantity,294,1048,190,58,change_quantity)
 
@@ -175,7 +174,7 @@ func inspect(card: Dictionary) -> void:
 	host.detail_editable=false
 	host.detail_in_deck=false
 	host.detail_return=host.reset.bind(host.overlay)
-	host.card_detail(card)
+	host.card_detail(card,reward)
 
 func spawn_pouch(rect: Rect2,cutting: bool) -> void:
 	wrapper=Wrapper.new()
@@ -255,7 +254,7 @@ func open_pack() -> void:
 	busy=true
 	audio.cue("tear")
 	batch_rank=0
-	for pull: Dictionary in packs.pending().pulls:
+	for pull: Dictionary in packs.pending(reward).pulls:
 		batch_rank=maxi(batch_rank,rank_of(host.by_id[pull.id]))
 	show_aura(batch_rank,false)
 	var back: TextureRect=host.picture(stage,preload("res://assets/back.jpg"),94,662,352,493)
@@ -309,14 +308,14 @@ func rarity_marks(card: Dictionary) -> void:
 	host.place(stage,emblem,76,899,161 if card.reverse else 109,42)
 
 func view_card(index: int,first:=false) -> void:
-	var seen:=int(packs.pending().seen)
-	if not packs.view_card(index):
+	var seen:=int(packs.pending(reward).seen)
+	if not packs.view_card(index,reward):
 		error_note()
 		return
 	clear_stage("cards")
 	cursor=index
 	studio(true)
-	var pull: Dictionary=packs.pending().pulls[index]
+	var pull: Dictionary=packs.pending(reward).pulls[index]
 	var card: Dictionary=host.by_id[pull.id]
 	if first: show_aura(batch_rank,true)
 	elif index>=seen: show_aura(rank_of(card),true)
@@ -331,7 +330,7 @@ func view_card(index: int,first:=false) -> void:
 		text(stage,"第 %d / %d 包"%[floori(float(cursor)/pack_size)+1,quantity],324,898,150,42,18)
 	arrow("‹",1,-1)
 	arrow("›",473,1)
-	text(stage,"%d  /  %d"%[cursor+1,packs.pending().pulls.size()],178,1001,184,40,18)
+	text(stage,"%d  /  %d"%[cursor+1,packs.pending(reward).pulls.size()],178,1001,184,40,18)
 	soft_button(stage,"开封结果　»",330,1094,175,63,skip)
 	if first or index>=seen:
 		var foil:=packs.is_foil(card)
@@ -381,11 +380,11 @@ func card_input(event: InputEvent) -> void:
 func navigate(direction: int) -> void:
 	if mode!="cards": return
 	var next:=cursor+direction
-	if next>=packs.pending().pulls.size(): skip()
+	if next>=packs.pending(reward).pulls.size(): skip()
 	elif next>=0: view_card(next)
 
 func skip() -> void:
-	if not packs.reveal(packs.pending().pulls.size()):
+	if not packs.reveal(packs.pending(reward).pulls.size(),reward):
 		error_note()
 		return
 	results()
@@ -393,13 +392,13 @@ func skip() -> void:
 func results() -> void:
 	clear_stage("results")
 	studio()
-	text(stage,"开封结果 · %d 张"%packs.pending().pulls.size(),40,81,460,71,30,host.NAVY,true)
+	text(stage,"开封结果 · %d 张"%packs.pending(reward).pulls.size(),40,81,460,71,30,host.NAVY,true)
 	var stripe: ColorRect=host.surface(stage,Color.WHITE,0,157,540,5)
 	var mat:=ShaderMaterial.new()
 	mat.shader=GUIDE
 	stripe.material=mat
 	var groups: Dictionary={}
-	for pull: Dictionary in packs.pending().pulls:
+	for pull: Dictionary in packs.pending(reward).pulls:
 		if not groups.has(pull.id): groups[pull.id]={"count":0,"is_new":false}
 		groups[pull.id].count+=1
 		if int(pull.copies)==1: groups[pull.id].is_new=true
@@ -436,6 +435,9 @@ func results() -> void:
 		soft_button(stage,"‹ 上页",60,965,115,52,turn_page.bind(-1)).disabled=result_page==0
 		text(stage,"%d / %d"%[result_page+1,pages],185,965,170,52,20)
 		soft_button(stage,"下页 ›",365,965,115,52,turn_page.bind(1)).disabled=result_page+1==pages
+	if reward:
+		soft_button(stage,"返回冒险",44,1090,452,65,finish.bind(false))
+		return
 	soft_button(stage,"查看收藏",44,1090,165,65,finish.bind(true))
 	soft_button(stage,"继续",239,1090,257,65,finish.bind(false))
 
@@ -444,7 +446,7 @@ func turn_page(delta: int) -> void:
 	results()
 
 func finish(collection: bool) -> void:
-	if not packs.finish():
+	if not packs.finish(reward):
 		error_note()
 		return
 	result_page=0
