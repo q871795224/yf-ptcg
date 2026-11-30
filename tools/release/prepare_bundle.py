@@ -54,7 +54,7 @@ def prepare(project,apk,out,source_repo,aapt="aapt"):
     for p in sorted(project.rglob('*')):
         relative=p.relative_to(project)
         if not p.is_file() or p.is_symlink() or relative.parts[0] in ['assets','print_art','.godot']:continue
-        if p.suffix not in ['.gd','.tscn','.gdshaderinc','.json'] and p.name!='project.godot':continue
+        if p.suffix not in ['.gd','.tscn','.gdshaderinc','.json','.uid'] and p.name!='project.godot':continue
         if p.name=='export_presets.cfg':continue
         destination=game/relative;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,destination)
         copied[str(relative)]=sha256(destination)
@@ -64,6 +64,7 @@ platform="Android"
 runnable=true
 export_filter="all_resources"
 include_filter="*.json,print_art/*.bin,assets/font-license.txt,contracts/ptcgdap/*.json"
+exclude_filter=""
 export_path="../build/PTCG-A.apk"
 [preset.0.options]
 architectures/armeabi-v7a=false
