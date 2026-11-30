@@ -1,0 +1,27 @@
+config_version=5
+[application]
+config/name="PTCG A卡池对战"
+config/icon="res://assets/back.jpg"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+[autoload]
+CardDatabase="*res://PracticeCatalog.gd"
+[display]
+window/size/viewport_width=540
+window/size/viewport_height=1200
+window/size/window_width_override=432
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/vram_compression/import_etc2_astc=true
+[input_devices]
+sensors/enable_accelerometer=true
+pointing/emulate_mouse_from_touch=true
+[physics]
+common/physics_ticks_per_second=30
+[network]
+limits/debugger/max_chars_per_second=1024

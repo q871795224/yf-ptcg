@@ -1,0 +1,13 @@
+yf-ptcg
+Based on PtcgDeckAgent by beralee and contributors:
+https://github.com/beralee/PtcgDeckAgent
+Upstream code: Apache License 2.0; see LICENSE.
+The bundled Godot rules dependency closure retains the upstream implementation.
+Local additions cover the A-era effects, mobile board, deck library and updater.
+Generated copies of GameStateMachine, PokemonSlot, BenchLimitHelper and
+EffectRareCandy include A-era type, bench-limit and evolution hooks.
+Noto Sans SC is distributed under SIL OFL-1.1 in the asset bundle.
+Pokémon card names, card imagery, symbols and the card back belong to their
+respective owners and are not licensed by the Apache code license.
+The public asset profile excludes extracted Pokémon TCG Pocket resources.
+This is an unofficial, noncommercial fan project.

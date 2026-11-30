@@ -1,0 +1,174 @@
+extends RefCounted
+## Present the current upstream selection step on the mobile board.
+var board: Control
+var token:=-1
+var session_id:=-1
+var selected: Array=[]
+var source_index:=-1
+var scroll_offset:=0
+
+func _init(owner: Control) -> void:
+	board=owner
+
+func step() -> Dictionary:
+	return board.game.interaction.current_step() if board.game.interaction!=null else {}
+
+func field_targets() -> Array:
+	var current:=step()
+	if board.game.interaction==null or board.game.interaction.chooser()!=0: return []
+	if current.get("ui_mode","") in ["card_assignment","counter_distribution"]:
+		return current.get("target_items",[])
+	var items: Array=current.get("items",[])
+	for item: Variant in items:
+		if not item is PokemonSlot: return []
+	return items
+
+func show() -> void:
+	var session: RefCounted=board.game.interaction
+	if session==null or session.chooser()!=0: return
+	if token!=session.token or session_id!=session.get_instance_id():
+		token=session.token
+		session_id=session.get_instance_id()
+		selected.clear()
+		source_index=-1
+		scroll_offset=0
+	var current:=step()
+	var targets:=field_targets()
+	var on_field:=not targets.is_empty()
+	var parent: Control=board.hud
+	var mode: String=current.get("ui_mode","")
+	if on_field:
+		board.caption(parent,str(current.get("title","选择目标")),Rect2(15,184,510,52),21,true)
+		if mode=="card_assignment":
+			show_items(parent,current.get("source_items",[]),current.get("source_labels",[]),Rect2(12,968,516,160),true)
+		elif mode=="counter_distribution":
+			board.caption(parent,"点击目标"+str(current.get("counter_verb","放置"))+" 1 个伤害指示物",Rect2(20,1020,500,45),21,true)
+	else:
+		parent=board.board_ribbon(str(current.get("title","选择卡牌")),580,true)
+		show_items(parent,current.get("items",[]),current.get("labels",[]),Rect2(25,642,490,355),false)
+	var amount:=selected.size()
+	if mode=="counter_distribution":
+		amount=0
+		for pair: Array in selected: amount+=pair[1]
+	var minimum:=int(current.get("min_select",current.get("total_counters",1)))
+	var maximum:=int(current.get("max_select",current.get("total_counters",1)))
+	var y:=1140 if on_field else 1075
+	var counter:="已选 %d" % amount
+	if maximum>=0: counter+=" / %d" % maximum
+	board.caption(parent,counter,Rect2(20,y-52,500,40),20,not (parent==board.modal or not on_field))
+	var confirm_button: Button=board.button(parent,"继续" if current.get("readonly",false) else ("确认" if amount>0 or minimum>0 else "不选并继续"),Rect2(278,y,230,48),confirm)
+	confirm_button.disabled=amount<minimum or (maximum>=0 and amount>maximum)
+	board.button(parent,"重选",Rect2(146,y,116,48),func(): selected.clear(); source_index=-1; board.refresh())
+	if session.can_cancel(): board.button(parent,"取消",Rect2(20,y,110,48),cancel)
+
+func show_items(parent: Control,items: Array,labels: Array,rect: Rect2,assignment: bool) -> void:
+	var mapping: Array=[]
+	if not assignment and step().has("card_items"):
+		items=step().card_items
+		labels=step().get("choice_labels",[])
+		mapping=step().get("card_indices",[])
+	var scroll:=ScrollContainer.new()
+	parent.add_child(scroll)
+	scroll.position=rect.position
+	scroll.size=rect.size
+	scroll.set_deferred("scroll_vertical",scroll_offset)
+	scroll.get_v_scroll_bar().value_changed.connect(func(value: float): scroll_offset=int(value))
+	var list:=VBoxContainer.new()
+	scroll.add_child(list)
+	list.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var order: Array=range(items.size())
+	if str(step().get("visible_scope",""))==BaseEffect.VISIBLE_SCOPE_OWN_FULL_DECK:
+		order.sort_custom(func(a: int,b: int): return label_for(items[a],labels,a)<label_for(items[b],labels,b))
+	for raw_index: int in order:
+		var item: Variant=items[raw_index]
+		var choice:=Button.new()
+		var option_index: int=mapping[raw_index] if raw_index<mapping.size() else raw_index
+		choice.disabled=option_index<0
+		var selected_position:=selected.find(option_index)
+		var mark:="%d · " % (selected_position+1) if selected_position>=0 else ""
+		if assignment and source_index==raw_index: mark="✓ "
+		if not assignment and current_name_count(item)>=int(step().get("max_per_name",999)) and selected_position<0: choice.disabled=true
+		choice.text=mark+label_for(item,labels,raw_index)
+		choice.custom_minimum_size=Vector2(rect.size.x-20,62)
+		choice.add_theme_font_size_override("font_size",19)
+		list.add_child(choice)
+		choice.pressed.connect(func():
+			if assignment:
+				source_index=raw_index
+				board.refresh()
+			else: pick(option_index)
+		)
+	if items.is_empty() and not step().get("readonly",false): board.caption(parent,"没有可选卡牌",Rect2(rect.position+Vector2(10,15),Vector2(rect.size.x-20,60)),21, false)
+
+func current_name_count(item: Variant) -> int:
+	if not item is CardInstance: return 0
+	var count:=0
+	var items: Array=step().get("items",[])
+	for index: Variant in selected:
+		if index is int and index>=0 and index<items.size() and items[index] is CardInstance and items[index].card_data.name==item.card_data.name: count+=1
+	return count
+
+func label_for(item: Variant,labels: Array,index: int) -> String:
+	if index<labels.size() and not str(labels[index]).is_empty(): return str(labels[index])
+	if item is CardInstance: return item.get_name()
+	if item is CardData: return item.name
+	if item is PokemonSlot: return item.get_pokemon_name()
+	if item is bool: return "继续" if item else "返回"
+	return str(item)
+
+func pick(index: int) -> void:
+	var current:=step()
+	var maximum:=int(current.get("max_select",1))
+	if index in selected: selected.erase(index)
+	elif maximum<0 or selected.size()<maximum: selected.append(index)
+	if maximum==1 and int(current.get("min_select",1))==1 and not current.get("force_confirm",false):
+		confirm()
+	else: board.refresh()
+
+func pick_slot(slot: PokemonSlot) -> void:
+	var current:=step()
+	var targets:=field_targets()
+	var index:=targets.find(slot)
+	if index<0: return
+	match str(current.get("ui_mode","")):
+		"counter_distribution":
+			var assigned:=0
+			for pair: Array in selected: assigned+=pair[1]
+			var to_target:=0
+			for pair: Array in selected:
+				if pair[0]==index: to_target+=pair[1]
+			var limit:=int(current.get("max_counters_by_target",{}).get(index,9999))
+			if assigned<int(current.get("total_counters",0)) and to_target<limit: selected.append([index,1])
+			board.refresh()
+		"card_assignment":
+			if source_index<0: return
+			for pair: Array in selected:
+				if pair[0]==source_index: return
+			selected.append([source_index,index])
+			source_index=-1
+			board.refresh()
+		_:
+			pick(index)
+
+func confirm() -> void:
+	if board.game.interaction==null or token!=board.game.interaction.token: return
+	board.finish_effect_choice(token,selected.duplicate(true))
+
+func cancel() -> void:
+	board.game.act("cancel_effect",0,token)
+	board.pending_attack_visual.clear()
+	board.refresh()
+
+func assignment_label(slot: PokemonSlot) -> String:
+	var current:=step()
+	if board.game.interaction==null or token!=board.game.interaction.token or session_id!=board.game.interaction.get_instance_id(): return ""
+	var index:=field_targets().find(slot)
+	if index<0: return ""
+	var mode: String=current.get("ui_mode","")
+	var count:=0
+	for pair: Variant in selected:
+		if not pair is Array or pair.size()!=2: continue
+		if mode=="counter_distribution" and pair[0]==index: count+=int(pair[1])
+		elif mode=="card_assignment" and pair[1]==index: count+=1
+	if count==0: return ""
+	return str(current.get("counter_verb","放置"))+" %d 个"%count if mode=="counter_distribution" else "附着 %d 张"%count

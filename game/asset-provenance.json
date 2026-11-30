@@ -1,0 +1,1806 @@
+{
+  "profile": "public",
+  "pocket_extracted_assets": false,
+  "generated_assets": {
+    "effect.png": "84e1c956dc1ab87343a1e02ea342d88dbb302cafcd817bc5b2854163470f08b4",
+    "energy-motifs.png": "30e509b326631041688c8f54f98b20d37610295f808c015f1f41e8432ec706a6",
+    "coin-heads.png": "7a3e837ef6258c2ea688d8f10acb8158c8991284763d3e83259fd46c6b4e6f01",
+    "coin-tails.png": "703a13bf701de7a738e86d58441ae460753189f310206e89abfe2cfea5ba8041",
+    "coin.obj": "94d375afd5d1ff794eb68b7ad580ca6cab9c3742c94fff0c67298591adaeb1f2",
+    "pattern_G.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
+    "pattern_R.png": "ac9a88cba267adcb999cefa253f2b9ae4275fdb1ee8e96945a59d9e92ad5a687",
+    "pattern_W.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
+    "pattern_L.png": "80a252b241b41a1b768cf660fae3674198b8a2a2f8817657eb991b8ceb2cf5e4",
+    "pattern_P.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
+    "pattern_F.png": "75bac7f7be6bf2cd650b478282b88a00b6760038c9ee40faa833458b31bc8d87",
+    "pattern_D.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
+    "pattern_M.png": "ac9a88cba267adcb999cefa253f2b9ae4275fdb1ee8e96945a59d9e92ad5a687",
+    "pattern_N.png": "bef3b81aab558b59c2d6dec98f2033e83da964813e5a68a6fdf872cc4c878fb3",
+    "pattern_C.png": "80a252b241b41a1b768cf660fae3674198b8a2a2f8817657eb991b8ceb2cf5e4"
+  },
+  "card_images": {
+    "source": "Existing print scan reference index; artwork cropped from printed cards, no Pocket illustration overrides.",
+    "sources": {
+      "sm1-10": {
+        "url": "https://images.pokemontcg.io/sm1/10_hires.png",
+        "sha256": "24327833236608d0fe0a99bfb2785ce7ef50dce678a05b004a6f82b130f291e4"
+      },
+      "sm1-100": {
+        "url": "https://images.pokemontcg.io/sm1/100_hires.png",
+        "sha256": "8358f2ee0db99650d7cf08825597569eed48138b38de9f53542590d549b5c81d",
+        "art_bottom": 0.505
+      },
+      "sm1-101": {
+        "url": "https://images.pokemontcg.io/sm1/101_hires.png",
+        "sha256": "8175d57fd77b2f65cee206122e4da1d846554d35169109591a1aa30d17888f79"
+      },
+      "sm1-102": {
+        "url": "https://images.pokemontcg.io/sm1/102_hires.png",
+        "sha256": "a3f99339f280f8a0c930df1b101fcb4ab1b550b5a1fe5729894f8b29618c3c95"
+      },
+      "sm1-109": {
+        "url": "https://images.pokemontcg.io/sm1/109_hires.png",
+        "sha256": "3e77c87c8d975b1db3a8a96adb993e920ce9c739658a6e414fe22acb01f19825"
+      },
+      "sm1-110": {
+        "url": "https://images.pokemontcg.io/sm1/110_hires.png",
+        "sha256": "bdfb4de39a471173b06414407b4ef9d957feea3a04ae4dc63532ddf663c913e7",
+        "art_bottom": 0.514
+      },
+      "sm1-113": {
+        "url": "https://images.pokemontcg.io/sm1/113_hires.png",
+        "sha256": "c6689b217c7d04be0d90241eda5dde298807a6b4fee6f1940ffc0189acca7738"
+      },
+      "sm1-114": {
+        "url": "https://images.pokemontcg.io/sm1/114_hires.png",
+        "sha256": "cb6e41a4409797c8ca595fd0f4fed6149f57d223f23264c9e1c705ae46df30b2"
+      },
+      "sm1-115": {
+        "url": "https://images.pokemontcg.io/sm1/115_hires.png",
+        "sha256": "d2898c641b473a17ea08d395023e891441c54764e338cc2289f86dd7dcb815ac"
+      },
+      "sm1-118": {
+        "url": "https://images.pokemontcg.io/sm1/118_hires.png",
+        "sha256": "b681bf3d1e4d342d5927c219e2c1073c855b7edea5ea41ab108dc0d8910c3895"
+      },
+      "sm1-12": {
+        "url": "https://images.pokemontcg.io/sm1/12_hires.png",
+        "sha256": "598f11876794dedf3c2007115733f298994a319b853c94b4c49bb690ef9d3335",
+        "art_bottom": 0.518
+      },
+      "sm1-121": {
+        "url": "https://images.pokemontcg.io/sm1/121_hires.png",
+        "sha256": "a2e44937db4c424a5f0e572b12402400a963f2667d945f1c1aa80dd47a928ae5"
+      },
+      "sm1-123": {
+        "url": "https://images.pokemontcg.io/sm1/123_hires.png",
+        "sha256": "628b666cb2fcd5ecfcf5cc4614a0ee38826d8f24fba692130a8cf72e3bb35f6a"
+      },
+      "sm1-124": {
+        "url": "https://images.pokemontcg.io/sm1/124_hires.png",
+        "sha256": "eabfa3e27fc45757d027b2279241ef1f26af8df927df0499fa638f7e92f22a21"
+      },
+      "sm1-125": {
+        "url": "https://images.pokemontcg.io/sm1/125_hires.png",
+        "sha256": "1673b92b75a6b14d2622f6bb97f57814ca07d5800189aa88a38d695891c8299c"
+      },
+      "sm1-127": {
+        "url": "https://images.pokemontcg.io/sm1/127_hires.png",
+        "sha256": "0b33a8b50f3f863416b49cd0ecd28ec70a362730c46a2ab45266b3a4c17f58a6"
+      },
+      "sm1-128": {
+        "url": "https://images.pokemontcg.io/sm1/128_hires.png",
+        "sha256": "d84e64df071d2792c1415218a5d9822a4615e1f32b12bdd956b4010b33b867ce"
+      },
+      "sm1-129": {
+        "url": "https://images.pokemontcg.io/sm1/129_hires.png",
+        "sha256": "d7a3c70f7676e322cae57c68397ad2392d6b981bc308a2c6d2f1b4703c0f4018"
+      },
+      "sm1-13": {
+        "url": "https://images.pokemontcg.io/sm1/13_hires.png",
+        "sha256": "f77c824de5a346bb362b9e319561c9bdea7d63147dc6119111c5634074134a06"
+      },
+      "sm1-130": {
+        "url": "https://images.pokemontcg.io/sm1/130_hires.png",
+        "sha256": "4a07363a71e436f7945e83127ab57043007aaba50f168547303c1797e71b66e4"
+      },
+      "sm1-131": {
+        "url": "https://images.pokemontcg.io/sm1/131_hires.png",
+        "sha256": "19b5c0b71d87023533202eb931d1acb497292192a4b3db2f750a125ff5a86d5d"
+      },
+      "sm1-133": {
+        "url": "https://images.pokemontcg.io/sm1/133_hires.png",
+        "sha256": "f8912429b29cc6bb352634550c9ba592a2d37866e523629f39d3d280bb3bbfa0"
+      },
+      "sm1-134": {
+        "url": "https://images.pokemontcg.io/sm1/134_hires.png",
+        "sha256": "5b17e8848e94e15f530b8ba97b1576ffda818f8e8e4952922221cd07904cb804"
+      },
+      "sm1-137": {
+        "url": "https://images.pokemontcg.io/sm1/137_hires.png",
+        "sha256": "d7a108283da9611d0a7cfa8950161f0b6900d548a0eadc132a93db0aa8baf74f"
+      },
+      "sm1-14": {
+        "url": "https://images.pokemontcg.io/sm1/14_hires.png",
+        "sha256": "5a34a35abe9e0dfbb413c16e9d58b53e1f5c1253d1b280fee5fdeeb2f4ed447b"
+      },
+      "sm1-140": {
+        "url": "https://images.pokemontcg.io/sm1/140_hires.png",
+        "sha256": "01f995d83da219d4a9fe9ac067606c780f690106932be7a6458c847f688495f8",
+        "art_bottom": 0.463
+      },
+      "sm1-141": {
+        "url": "https://images.pokemontcg.io/sm1/141_hires.png",
+        "sha256": "acce73c30bf466e72c4600cfbbbfec7eedfd9f6986b3a1f198a8dbd577e9045f",
+        "art_bottom": 0.451
+      },
+      "sm1-142": {
+        "url": "https://images.pokemontcg.io/sm1/142_hires.png",
+        "sha256": "b83c650b05a9f1b548928c289906cbd77522e6ddd42d5990f81b72cf9a3e50a3",
+        "art_bottom": 0.422
+      },
+      "sm1-143": {
+        "url": "https://images.pokemontcg.io/sm1/143_hires.png",
+        "sha256": "b451dadcf21bf42c14c66c04141d06a03b5f8fd7aa2fe6dc695518407c7ca4f3",
+        "art_bottom": 0.498
+      },
+      "sm1-147": {
+        "url": "https://images.pokemontcg.io/sm1/147_hires.png",
+        "sha256": "16e2d879f208eb3a7431c84ec0ddf5180dd6aa4f8614eb0c274178b608c779e6"
+      },
+      "sm1-148": {
+        "url": "https://images.pokemontcg.io/sm1/148_hires.png",
+        "sha256": "06a43ed7bc7b41db08c42186d88923d17bd612a69e232309cc04b8a0f26874a3"
+      },
+      "sm1-15": {
+        "url": "https://images.pokemontcg.io/sm1/15_hires.png",
+        "sha256": "7a0fa32757575659935ec10355d35daf6acc99672b360aea22d19a82e1a97a06",
+        "art_bottom": 0.48
+      },
+      "sm1-158": {
+        "url": "https://images.pokemontcg.io/sm1/158_hires.png",
+        "sha256": "fe96e365d051052690b13d61668815c3d8a837683fa5ae1015b8f611d253a8ed"
+      },
+      "sm1-159": {
+        "url": "https://images.pokemontcg.io/sm1/159_hires.png",
+        "sha256": "ca33b60d2ad49f009fdc81311ce5743ff3e36eb263e7f3a402c3ad72f749d18f"
+      },
+      "sm1-160": {
+        "url": "https://images.pokemontcg.io/sm1/160_hires.png",
+        "sha256": "e00786319e1e07a03039185fd6d4c8e4e3d4d39b5cd2feb2ec408a426d23105d"
+      },
+      "sm1-161": {
+        "url": "https://images.pokemontcg.io/sm1/161_hires.png",
+        "sha256": "0cb70e3211efe955f932f5400cc28f68c680ec26410ae3d6251c4f50f4f70127"
+      },
+      "sm1-164": {
+        "url": "https://images.pokemontcg.io/sm1/164_hires.png",
+        "sha256": "4471cb8d2b88e2274fc00f0da406b21d0fbdfe8a51822ac0267f36d20125e428"
+      },
+      "sm1-165": {
+        "url": "https://images.pokemontcg.io/sm1/165_hires.png",
+        "sha256": "4769e4580abae3601c0e7f0575ade1f0bceb84d788abb0137e068c038e30148d"
+      },
+      "sm1-166": {
+        "url": "https://images.pokemontcg.io/sm1/166_hires.png",
+        "sha256": "de29e5d0e7bdc35d3d8787fee450b68b26d0ac7ef173b4f032cff92c7fb12c22"
+      },
+      "sm1-167": {
+        "url": "https://images.pokemontcg.io/sm1/167_hires.png",
+        "sha256": "67b91f3c8194af7b4c909ac01b5f0c11f93f08594842ab0c045b534f13d367d5"
+      },
+      "sm1-168": {
+        "url": "https://images.pokemontcg.io/sm1/168_hires.png",
+        "sha256": "e7befea3542dec0bef7c08ebf76280b5afbc0642798bfa1263230dad09eaf80e"
+      },
+      "sm1-169": {
+        "url": "https://images.pokemontcg.io/sm1/169_hires.png",
+        "sha256": "38096c0d48c85f4d21177bda2186c896cfbbd69212d89c49a994b6cc8b8b9cc6"
+      },
+      "sm1-170": {
+        "url": "https://images.pokemontcg.io/sm1/170_hires.png",
+        "sha256": "99be1b5810ac7de55338272b04e5832cbb9dafd2999d2e7ba34f49eadea8ab55"
+      },
+      "sm1-171": {
+        "url": "https://images.pokemontcg.io/sm1/171_hires.png",
+        "sha256": "b87756940669ff9bb80e383cbec30fe1c9ee331e9e73450a65c88d8bc3a0f991"
+      },
+      "sm1-172": {
+        "url": "https://images.pokemontcg.io/sm1/172_hires.png",
+        "sha256": "c206da8dcdcd0812d1f06111acc397ef6dba9b386560ff2b41542f4b34fc92b1"
+      },
+      "sm1-18": {
+        "url": "https://images.pokemontcg.io/sm1/18_hires.png",
+        "sha256": "a45cde8212e0649c2d79486ad1892498a09497e59967758ed1039c283534b30f"
+      },
+      "sm1-19": {
+        "url": "https://images.pokemontcg.io/sm1/19_hires.png",
+        "sha256": "d7114c6ceb44afc2397ca1eadf9fe1012cd9e7b4dd5a0380695b6efae33b70ae"
+      },
+      "sm1-20": {
+        "url": "https://images.pokemontcg.io/sm1/20_hires.png",
+        "sha256": "b787754059b3a18135c195fa386a7df9389355d328e239759dd3228a9a68b3b9"
+      },
+      "sm1-21": {
+        "url": "https://images.pokemontcg.io/sm1/21_hires.png",
+        "sha256": "bcf42bf81daacb2dae06ab8c4ebfa43f46513a6681d3c4e5be2f6a67b97a835b"
+      },
+      "sm1-22": {
+        "url": "https://images.pokemontcg.io/sm1/22_hires.png",
+        "sha256": "763abeb960a5c5e362bf49b6e4e1210b8b3d6a483384a85de372d19ea848ed1c"
+      },
+      "sm1-24": {
+        "url": "https://images.pokemontcg.io/sm1/24_hires.png",
+        "sha256": "88050aa3a21f83c37f18e1e84ab8a7c909f4500d7380c8cfb5949480a0cdc607"
+      },
+      "sm1-25": {
+        "url": "https://images.pokemontcg.io/sm1/25_hires.png",
+        "sha256": "a07e8a7fa1b56b27fd16e36d0c848c28fbd1b020ba46c1d8945941ae76a2a5ec"
+      },
+      "sm1-27": {
+        "url": "https://images.pokemontcg.io/sm1/27_hires.png",
+        "sha256": "87d241f422ce4d7ce217fadfed275de7d202ec1b7536fb9b2a4906c9247a1ce8",
+        "art_bottom": 0.478
+      },
+      "sm1-30": {
+        "url": "https://images.pokemontcg.io/sm1/30_hires.png",
+        "sha256": "0e4587565697f8238ca18c0a60a372f1a3b6c910070bfe340a8dac8db3580316"
+      },
+      "sm1-31": {
+        "url": "https://images.pokemontcg.io/sm1/31_hires.png",
+        "sha256": "de7a699fa7dab3cf5a7989a39d9409f4cf956f126aea2e7b4eee4fa824211e51"
+      },
+      "sm1-32": {
+        "url": "https://images.pokemontcg.io/sm1/32_hires.png",
+        "sha256": "889d0240b067b04d88b66e1732494dabfe8605843abdba3351e4c6631530bebe"
+      },
+      "sm1-35": {
+        "url": "https://images.pokemontcg.io/sm1/35_hires.png",
+        "sha256": "867dc6c37084e5d9126067ea9b94401b8959f6da604b277680cf82b4bef3a2f2",
+        "art_bottom": 0.511
+      },
+      "sm1-36": {
+        "url": "https://images.pokemontcg.io/sm1/36_hires.png",
+        "sha256": "c150818c0bbf5dcc187f6e780d94c17a6440553418cd907343d913795166ec7c"
+      },
+      "sm1-39": {
+        "url": "https://images.pokemontcg.io/sm1/39_hires.png",
+        "sha256": "3a8c400e4e50fd9406fef110eba38e2c36a3aacc3639ac20a67241367c9220d7"
+      },
+      "sm1-4": {
+        "url": "https://images.pokemontcg.io/sm1/4_hires.png",
+        "sha256": "1f88ce547d4f72ddafe5962740ee3c1cdd31d618130b8c55b2d62b97a2d73878"
+      },
+      "sm1-40": {
+        "url": "https://images.pokemontcg.io/sm1/40_hires.png",
+        "sha256": "ec3ca81edb708ba1ecb9cd0befc3c56462b35aa363129bd6c57c8acb2af71a0e"
+      },
+      "sm1-42": {
+        "url": "https://images.pokemontcg.io/sm1/42_hires.png",
+        "sha256": "96e0b37dc6e353e194c56df27741c8b361aa13397ae80f728229dc51ad645272",
+        "art_bottom": 0.476
+      },
+      "sm1-5": {
+        "url": "https://images.pokemontcg.io/sm1/5_hires.png",
+        "sha256": "4ac6d1c78d3f8bc19a9a91fd0ea643b269676cbf8a01aa0b14a99686143d697f"
+      },
+      "sm1-51": {
+        "url": "https://images.pokemontcg.io/sm1/51_hires.png",
+        "sha256": "f8930f4e83a351690de6e3f2dfd15e87678daf381b48ee4417f7770710e877ee"
+      },
+      "sm1-52": {
+        "url": "https://images.pokemontcg.io/sm1/52_hires.png",
+        "sha256": "b9e231fab8026ead7b7e6cfa2f8d92b0c4a812724bfc9a06dac9fa4393510bcd"
+      },
+      "sm1-59": {
+        "url": "https://images.pokemontcg.io/sm1/59_hires.png",
+        "sha256": "92309ad390c80403095b421f8749434c8949459153502beb20b4564547130b01"
+      },
+      "sm1-6": {
+        "url": "https://images.pokemontcg.io/sm1/6_hires.png",
+        "sha256": "1f879a1b30ecd33a6ed6cd5101c3ad959bfd8836377bf240a51283d19615e83c"
+      },
+      "sm1-60": {
+        "url": "https://images.pokemontcg.io/sm1/60_hires.png",
+        "sha256": "bd59b360c2d19155513e678949355497fe1173ec99f5ea6cbee271780a62553d"
+      },
+      "sm1-61": {
+        "url": "https://images.pokemontcg.io/sm1/61_hires.png",
+        "sha256": "7d7a72cf07d1d2ba4f0fba4386c2f281a50329d1668f4a85068fc0622f368daa",
+        "art_bottom": 0.476
+      },
+      "sm1-64": {
+        "url": "https://images.pokemontcg.io/sm1/64_hires.png",
+        "sha256": "e276cd8deb58e996c23637435867114e4020458b9106772c034976550113cf16"
+      },
+      "sm1-66": {
+        "url": "https://images.pokemontcg.io/sm1/66_hires.png",
+        "sha256": "1c57c406b277b5061db9cce279f5a2ecbef2533a85e4b97136d9b82d9958acd6",
+        "art_bottom": 0.466
+      },
+      "sm1-67": {
+        "url": "https://images.pokemontcg.io/sm1/67_hires.png",
+        "sha256": "f9f932ec3f4686ce83b7362a6720e1cf62e4b9725f7f8e5a1cfbf93cbdfe07f5"
+      },
+      "sm1-68": {
+        "url": "https://images.pokemontcg.io/sm1/68_hires.png",
+        "sha256": "70ef4dd45ccad094007922993522bebb12d61ae970325a3888b64063851a6c50"
+      },
+      "sm1-73": {
+        "url": "https://images.pokemontcg.io/sm1/73_hires.png",
+        "sha256": "308daaee52dfde8879c915a24391976722db0cecacf624710ddd97806e285188"
+      },
+      "sm1-76": {
+        "url": "https://images.pokemontcg.io/sm1/76_hires.png",
+        "sha256": "110596845f9d90f195a84eb3e716517ad647a6096678de1766b2a491b5880b4b"
+      },
+      "sm1-80": {
+        "url": "https://images.pokemontcg.io/sm1/80_hires.png",
+        "sha256": "12a0da54281328baaf05243238f03ec314fde87910367a57f90f53810357416e",
+        "art_bottom": 0.432
+      },
+      "sm1-86": {
+        "url": "https://images.pokemontcg.io/sm1/86_hires.png",
+        "sha256": "2c9c21a1b9d819c62bed2cf52028bea43a5d41babe87352c29130dcc8391ef33"
+      },
+      "sm1-87": {
+        "url": "https://images.pokemontcg.io/sm1/87_hires.png",
+        "sha256": "a3f88252a22a1ce644c4d6edbcc622df26773168eaecd27b09d2e878d0b9dcc8"
+      },
+      "sm1-88": {
+        "url": "https://images.pokemontcg.io/sm1/88_hires.png",
+        "sha256": "d5923001acb7f68a6dab1a04b83aee72a5d97058006286d0a8db102259d7c5a5"
+      },
+      "sm1-89": {
+        "url": "https://images.pokemontcg.io/sm1/89_hires.png",
+        "sha256": "9c24fc4c60039211f88fea72e524986bf03fbdae80985b8e51ff5f867c4a7b95",
+        "art_bottom": 0.504
+      },
+      "sm1-9": {
+        "url": "https://images.pokemontcg.io/sm1/9_hires.png",
+        "sha256": "fdfe04de351320f41b633896a93ccfaf1b30752bbda48010bd6e850f24532ee2"
+      },
+      "sm1-90": {
+        "url": "https://images.pokemontcg.io/sm1/90_hires.png",
+        "sha256": "aeab09d1645b1f351e40c20dd0dc763358a61f1e2b21903c0a19511862994411"
+      },
+      "sm1-91": {
+        "url": "https://images.pokemontcg.io/sm1/91_hires.png",
+        "sha256": "d338a93bab443bad24a45ef8b26f6e3bdd7525ab3a60bdbc7b04c3f2cba29ce0"
+      },
+      "sm1-94": {
+        "url": "https://images.pokemontcg.io/sm1/94_hires.png",
+        "sha256": "26366fb06709d17231b5ee1c47cbaa54177f58edb9668af2076e3a14b66e5f35"
+      },
+      "sm1-95": {
+        "url": "https://images.pokemontcg.io/sm1/95_hires.png",
+        "sha256": "bdfcdcc85f70706927bd4ecd734e4e2ed5485cf826f239989e565ac9af90a506"
+      },
+      "sm1-97": {
+        "url": "https://images.pokemontcg.io/sm1/97_hires.png",
+        "sha256": "0037109095ce7241c4ccb9fa70835044aa46ae8dc501933142e0afc5bc5a66ff"
+      },
+      "sm1-98": {
+        "url": "https://images.pokemontcg.io/sm1/98_hires.png",
+        "sha256": "f7ab4c0e54b2c7b842ff454a68c4c2f3a5288a28252035a38edd99327b3b6858"
+      },
+      "sm2-10": {
+        "url": "https://images.pokemontcg.io/sm2/10_hires.png",
+        "sha256": "d43298969f97536c58104bd745ea4f4943e4c1a13c8dbd5dc525e844fb870532"
+      },
+      "sm2-101": {
+        "url": "https://images.pokemontcg.io/sm2/101_hires.png",
+        "sha256": "c269aa82633a50d892726139a35e940209ab71b94818eac9b2420b3471b9d69c"
+      },
+      "sm2-105": {
+        "url": "https://images.pokemontcg.io/sm2/105_hires.png",
+        "sha256": "01e8fcf18c2248f32345374b206c888812365d225a8291a055c3f5fd69a439b7"
+      },
+      "sm2-106": {
+        "url": "https://images.pokemontcg.io/sm2/106_hires.png",
+        "sha256": "72d034b3e40cadb89ecf23f0032197bf862cbd206a2dbc58b6fb4f641c864bf5"
+      },
+      "sm2-109": {
+        "url": "https://images.pokemontcg.io/sm2/109_hires.png",
+        "sha256": "416c174282a54207858c9560a31225a7eed35bc393a6bfde7c5f92eeda4d8961"
+      },
+      "sm2-110": {
+        "url": "https://images.pokemontcg.io/sm2/110_hires.png",
+        "sha256": "b8393c67c213e77cc62fb252e8f6cb804ce6b0c03790fabeeff632e861f884a0"
+      },
+      "sm2-111": {
+        "url": "https://images.pokemontcg.io/sm2/111_hires.png",
+        "sha256": "83896440ba7a349beff88e3e9c7c14653d74ceae598ae54799977627c52371c3"
+      },
+      "sm2-114": {
+        "url": "https://images.pokemontcg.io/sm2/114_hires.png",
+        "sha256": "129e571579c28f475fa77f0190c859863bf6246d8ef84e5d2b1689d6ae59bf45"
+      },
+      "sm2-115": {
+        "url": "https://images.pokemontcg.io/sm2/115_hires.png",
+        "sha256": "c75bcdf6ac19085bb2d4c332822e93c90dd9410a746638427e36e68ae2f53a94",
+        "art_bottom": 0.466
+      },
+      "sm2-116": {
+        "url": "https://images.pokemontcg.io/sm2/116_hires.png",
+        "sha256": "b50704f33de47c2b6dca541dae54247c5e3767fcec44d4349fd4b5b24d902923"
+      },
+      "sm2-117": {
+        "url": "https://images.pokemontcg.io/sm2/117_hires.png",
+        "sha256": "14d748743701daad88d4bddbcd0988cc44487841a5511932809a62d6a1f9b414"
+      },
+      "sm2-118": {
+        "url": "https://images.pokemontcg.io/sm2/118_hires.png",
+        "sha256": "3581690c5ddccdac03a996b9e97c4a9cd03f6ae59f7020190c34ddbdae9b1bda"
+      },
+      "sm2-119": {
+        "url": "https://images.pokemontcg.io/sm2/119_hires.png",
+        "sha256": "e5d71478b91b01cbc8b54fcdce11bee2fde2be763015a95706253d783cec25cd"
+      },
+      "sm2-120": {
+        "url": "https://images.pokemontcg.io/sm2/120_hires.png",
+        "sha256": "8a8d359b4e470382e49e2f4213d38ec0cd09c4a8042b8819cb8d2a551186b2e1"
+      },
+      "sm2-121": {
+        "url": "https://images.pokemontcg.io/sm2/121_hires.png",
+        "sha256": "dc635577d8a557b99f6f86a7ed28d707227bb8d4c4358ff408cba62c8b5644d4"
+      },
+      "sm2-122": {
+        "url": "https://images.pokemontcg.io/sm2/122_hires.png",
+        "sha256": "49571efa3b557243201be911142a1883715ecf9ca0e6635d41535e1d8ba4c982"
+      },
+      "sm2-123": {
+        "url": "https://images.pokemontcg.io/sm2/123_hires.png",
+        "sha256": "00c83cb5d7a606c11cbf194a845c30d970bf7aee09e010702db4c6aaf0a8e3a1"
+      },
+      "sm2-124": {
+        "url": "https://images.pokemontcg.io/sm2/124_hires.png",
+        "sha256": "af50c1959483a7c02f7dd77c7b980c4d182e838ac1fcd21770d783253d8da692"
+      },
+      "sm2-125": {
+        "url": "https://images.pokemontcg.io/sm2/125_hires.png",
+        "sha256": "2b43002357ea86c72f83436a03286044027f390f56a9fc28e2419431d5c24e81"
+      },
+      "sm2-126": {
+        "url": "https://images.pokemontcg.io/sm2/126_hires.png",
+        "sha256": "69ff7941f90373eaf4e493d9780f612415579643958d820233031cc32014c66d"
+      },
+      "sm2-127": {
+        "url": "https://images.pokemontcg.io/sm2/127_hires.png",
+        "sha256": "21e773d8de6c9efa974695f1fb6c5096b9008073858e350eeffc98687da902ad"
+      },
+      "sm2-128": {
+        "url": "https://images.pokemontcg.io/sm2/128_hires.png",
+        "sha256": "98c81e82f1c56a7af8963c7191d152a1137e5bf4356046f7a18f3266e3752835"
+      },
+      "sm2-129": {
+        "url": "https://images.pokemontcg.io/sm2/129_hires.png",
+        "sha256": "0b79fad35d8c41698f620769431dff6d3e66438bcf89a29bd2e746d0d46b313d"
+      },
+      "sm2-130": {
+        "url": "https://images.pokemontcg.io/sm2/130_hires.png",
+        "sha256": "158ee3eb19bc18c1841585c926f7913e968d6af41bb4a1ec446cd37361891c66"
+      },
+      "sm2-132": {
+        "url": "https://images.pokemontcg.io/sm2/132_hires.png",
+        "sha256": "a37389455d2f69c2b6376fe8b7e1aa988e035635c489ffb16c8a7d072744bb74",
+        "art_bottom": 0.459
+      },
+      "sm2-135": {
+        "url": "https://images.pokemontcg.io/sm2/135_hires.png",
+        "sha256": "35ca3524e10b495aacf884a1837c4d12199182e35eaa09513817d5f3ef09de4c",
+        "art_bottom": 0.452
+      },
+      "sm2-137": {
+        "url": "https://images.pokemontcg.io/sm2/137_hires.png",
+        "sha256": "0c4cd0baf386ec4af9791da2fd5bb83675ca38835b5ab0ffcf2d21e42450a281",
+        "art_bottom": 0.426
+      },
+      "sm2-138": {
+        "url": "https://images.pokemontcg.io/sm2/138_hires.png",
+        "sha256": "5d59cfe76ba2c1ebb1a6dd4aff5ce06fd7c99b554e7e68b057aaa7dbe61d8fa9",
+        "art_bottom": 0.461
+      },
+      "sm2-139": {
+        "url": "https://images.pokemontcg.io/sm2/139_hires.png",
+        "sha256": "4dc37ae47a7d04334bd8e298d70eebfe126f090d7879587445310d0e82e94978",
+        "art_bottom": 0.491
+      },
+      "sm2-14": {
+        "url": "https://images.pokemontcg.io/sm2/14_hires.png",
+        "sha256": "29511f4843497ae5fd588cbdbc080433c6080e8085691da789c8f052e9ad32db"
+      },
+      "sm2-140": {
+        "url": "https://images.pokemontcg.io/sm2/140_hires.png",
+        "sha256": "aaf516d6125718cab5e443b6547367ca13409b970bf442a95a26dbd03e694a41",
+        "art_bottom": 0.523
+      },
+      "sm2-142": {
+        "url": "https://images.pokemontcg.io/sm2/142_hires.png",
+        "sha256": "a73301f1ba8441ed62074d589fc4f9d8d199ccc3ed95f82059bb1cf1bf556d66",
+        "art_bottom": 0.458
+      },
+      "sm2-145": {
+        "url": "https://images.pokemontcg.io/sm2/145_hires.png",
+        "sha256": "3421257120f0f3ba6f4deab24f49a9048f0f0c6dc1922c65c0b7773a63877daf"
+      },
+      "sm2-157a": {
+        "url": "https://images.pokemontcg.io/sm2/157a_hires.png",
+        "sha256": "2cec10115cebb8a39856735f0bf9a647427d0a7ef67e556ffa94ef7c1c60ab98",
+        "art_bottom": 0.491
+      },
+      "sm2-161": {
+        "url": "https://images.pokemontcg.io/sm2/161_hires.png",
+        "sha256": "b570f4986030f57e0a5791da72cba9d8bdfb9916c76441409c57029e91eb5cf3"
+      },
+      "sm2-163": {
+        "url": "https://images.pokemontcg.io/sm2/163_hires.png",
+        "sha256": "ae26fa25169624da0691d9ac0ca76d1a7686bd566eb4b7f48918fc3f5445f9c9"
+      },
+      "sm2-165": {
+        "url": "https://images.pokemontcg.io/sm2/165_hires.png",
+        "sha256": "5f1e10f721dff75792127bacf058c0eeab9ed17436fcbf52ef2c64eee31195b7"
+      },
+      "sm2-166": {
+        "url": "https://images.pokemontcg.io/sm2/166_hires.png",
+        "sha256": "6c973d4b3784af2f5d72475330b9ba584a864ef4f8132c6e06d74b780e849546"
+      },
+      "sm2-18": {
+        "url": "https://images.pokemontcg.io/sm2/18_hires.png",
+        "sha256": "bfdc8ebacd88146541523caa2886cc5df4ea32a7ea8d9c8f05e6baf7673d2c13",
+        "art_bottom": 0.464
+      },
+      "sm2-19": {
+        "url": "https://images.pokemontcg.io/sm2/19_hires.png",
+        "sha256": "9708041324fe5dd89bced365ea86291fde0fa075cb8bddf98c3a532461cfb885"
+      },
+      "sm2-20": {
+        "url": "https://images.pokemontcg.io/sm2/20_hires.png",
+        "sha256": "dfac2e20f2c1b97e952b351537da11fe4a395d4af80f66469d2784b35908a71f"
+      },
+      "sm2-21": {
+        "url": "https://images.pokemontcg.io/sm2/21_hires.png",
+        "sha256": "609eb33807273e3ca28295d134f32a60c14e932b8a9f31ed662b2fdb5f840d32"
+      },
+      "sm2-22": {
+        "url": "https://images.pokemontcg.io/sm2/22_hires.png",
+        "sha256": "ceb62ab207d7e90038b04da1dec51ee63c4d2837cada7cbbc71175e2d4d308bb",
+        "art_bottom": 0.466
+      },
+      "sm2-23": {
+        "url": "https://images.pokemontcg.io/sm2/23_hires.png",
+        "sha256": "95b9aceae0e4c644b3aeedf6bf7f9d523b8d18e64f7475b73c56beda6443e97d"
+      },
+      "sm2-24": {
+        "url": "https://images.pokemontcg.io/sm2/24_hires.png",
+        "sha256": "b187bbd83e5c3aca905185506a5e08436bc1ce7cfe0214a74bab03ddf2d0dc38"
+      },
+      "sm2-25": {
+        "url": "https://images.pokemontcg.io/sm2/25_hires.png",
+        "sha256": "ab4519cd78f7daee3222f370bb72b9ade1f9e53fefb96b4bfa94d58e59aafd8b"
+      },
+      "sm2-38": {
+        "url": "https://images.pokemontcg.io/sm2/38_hires.png",
+        "sha256": "7ddd698b1e462f1667b89c66bb64b2e37c52ffb6d1b4659b17885484b8979d01",
+        "art_bottom": 0.492
+      },
+      "sm2-42": {
+        "url": "https://images.pokemontcg.io/sm2/42_hires.png",
+        "sha256": "f8a4ccb9c4c52166972b216b9276a8c99efef32a7f463cac9d318c6d5a4a32c8"
+      },
+      "sm2-43": {
+        "url": "https://images.pokemontcg.io/sm2/43_hires.png",
+        "sha256": "688b656a8074ba703039a80bc376fd47786674edbad03e7ec001a21603dd6f88"
+      },
+      "sm2-44": {
+        "url": "https://images.pokemontcg.io/sm2/44_hires.png",
+        "sha256": "2103bd0e32b87666dd90611d38eb666b1ce8cf494d68f69ea3e35bfa2844fd33"
+      },
+      "sm2-45": {
+        "url": "https://images.pokemontcg.io/sm2/45_hires.png",
+        "sha256": "0c9f33ee94bd153bf646a19fc25bf17c0396005a4846a41ff2db504cd90f4725",
+        "art_bottom": 0.48
+      },
+      "sm2-47": {
+        "url": "https://images.pokemontcg.io/sm2/47_hires.png",
+        "sha256": "60c6bd8179cddd3e2eb79a1871d1a419f0fad25950b0c245c890fc5e1194a7d0",
+        "art_bottom": 0.459
+      },
+      "sm2-50": {
+        "url": "https://images.pokemontcg.io/sm2/50_hires.png",
+        "sha256": "7e85960be5e1ba5a670f63877c64314bfb1ac060d31f77b2bba7168740e87386"
+      },
+      "sm2-51": {
+        "url": "https://images.pokemontcg.io/sm2/51_hires.png",
+        "sha256": "5bea023affaf6fa6a449b645e7f71f25ad126978377470df1ab47b49974020f0"
+      },
+      "sm2-55": {
+        "url": "https://images.pokemontcg.io/sm2/55_hires.png",
+        "sha256": "47c6a8d46ca1b3520c0b2386da6f14a4a8a70680284c4ed90cc7541f38cabcf8"
+      },
+      "sm2-56": {
+        "url": "https://images.pokemontcg.io/sm2/56_hires.png",
+        "sha256": "0f90b191e67bc11e7fd5f1d89c6af95e4fb7acec7f8be4ddaf17fe1a911c0281"
+      },
+      "sm2-57": {
+        "url": "https://images.pokemontcg.io/sm2/57_hires.png",
+        "sha256": "85bf3ddad8f473031aacbd23b691ce3dad5c5cc0c9820b1dd8eb9c0150feecdc",
+        "art_bottom": 0.501
+      },
+      "sm2-6": {
+        "url": "https://images.pokemontcg.io/sm2/6_hires.png",
+        "sha256": "8e0807a8477fab2d34405222638c78f1cff921e38baf3af64de55e314e718db3"
+      },
+      "sm2-60": {
+        "url": "https://images.pokemontcg.io/sm2/60_hires.png",
+        "sha256": "95b69f540fd060332c4cedab543b5fc3153ea5cd953e457986e36552701d6770",
+        "art_bottom": 0.426
+      },
+      "sm2-62": {
+        "url": "https://images.pokemontcg.io/sm2/62_hires.png",
+        "sha256": "c185f800144f8fb0f0064960a73212cc9cc079882bbe8058c6af776924785325"
+      },
+      "sm2-64": {
+        "url": "https://images.pokemontcg.io/sm2/64_hires.png",
+        "sha256": "bb7169dbd84f60812a7ce2a3c9eae069a3ac4d7ae571d74daee45fee403ed0f4"
+      },
+      "sm2-65": {
+        "url": "https://images.pokemontcg.io/sm2/65_hires.png",
+        "sha256": "fc6e0efb5a2d8d229023cb62c95385ae2e3638c075ad8396c5f1a57a4b6e83c5"
+      },
+      "sm2-66": {
+        "url": "https://images.pokemontcg.io/sm2/66_hires.png",
+        "sha256": "69c96a9f3baa8bae17d3e39679451d8215e2216729acd6f135904033ea9aeb61"
+      },
+      "sm2-67": {
+        "url": "https://images.pokemontcg.io/sm2/67_hires.png",
+        "sha256": "d9dad5cbdbcef8ca87c4dc5ae53d585417b48c77ae0aa9a86f470a6a3db2bdce"
+      },
+      "sm2-68": {
+        "url": "https://images.pokemontcg.io/sm2/68_hires.png",
+        "sha256": "b3e5a4c5eb0851ff10071c876734f64f8b991210de81bd5af930e346864eb296"
+      },
+      "sm2-69": {
+        "url": "https://images.pokemontcg.io/sm2/69_hires.png",
+        "sha256": "4b9841e38ff722072b6db2363d53b79b3ff4432ef80e3628b8331b3f4780fd46"
+      },
+      "sm2-7": {
+        "url": "https://images.pokemontcg.io/sm2/7_hires.png",
+        "sha256": "f6f2940e8e0ff5ef9994bf11345574e1415fa3482f7a5d76453dcec74d570203"
+      },
+      "sm2-74": {
+        "url": "https://images.pokemontcg.io/sm2/74_hires.png",
+        "sha256": "173cfcaa92e9e3f712f4e518988ff0a4358d2326f107a55a0a08241827894cf3",
+        "art_bottom": 0.466
+      },
+      "sm2-78": {
+        "url": "https://images.pokemontcg.io/sm2/78_hires.png",
+        "sha256": "d5841c41a0ee344a3d4d57623499b671829ad50379ed2929ac6734ba5700b5a0"
+      },
+      "sm2-79": {
+        "url": "https://images.pokemontcg.io/sm2/79_hires.png",
+        "sha256": "0b78c221f50f615eb849a89f82f6b2c81a86632271297540ef41399ba68355da"
+      },
+      "sm2-83": {
+        "url": "https://images.pokemontcg.io/sm2/83_hires.png",
+        "sha256": "d842ce13db140706d0993acb6bb3baa39cac8495b0e98c8c5377aed3ee76d18b"
+      },
+      "sm2-84": {
+        "url": "https://images.pokemontcg.io/sm2/84_hires.png",
+        "sha256": "5d94d64cee7e253db4ff6ec47214b16c2ef916cc21f1c7d240a07f57d92d268c"
+      },
+      "sm2-85": {
+        "url": "https://images.pokemontcg.io/sm2/85_hires.png",
+        "sha256": "8e28cc0298268ab77eca4faca77c0145c4216665892996801e8552d0a4a90a36",
+        "art_bottom": 0.49
+      },
+      "sm2-86": {
+        "url": "https://images.pokemontcg.io/sm2/86_hires.png",
+        "sha256": "043e305cd6f889ce3c1a9db7742ad28652bc010cd843cc28c3116e2050c20bdf"
+      },
+      "sm2-88": {
+        "url": "https://images.pokemontcg.io/sm2/88_hires.png",
+        "sha256": "12b9cecb55177d5cdd88c5b6872dc930e700fe834f77a919bf2c4b0841a82c82"
+      },
+      "sm2-89": {
+        "url": "https://images.pokemontcg.io/sm2/89_hires.png",
+        "sha256": "7c92eae3ea4637e8c805091c291cd16c17e0ecf24e7308e956ab182ad21f7d50"
+      },
+      "sm2-9": {
+        "url": "https://images.pokemontcg.io/sm2/9_hires.png",
+        "sha256": "6c5d9f5c0b9d106a44752bed03391a02679aa370abf52f33ead03ae9d9e1d28b"
+      },
+      "sm2-90": {
+        "url": "https://images.pokemontcg.io/sm2/90_hires.png",
+        "sha256": "ac99c00e8bc13993751aa57a751d5072de6d91b5fe786736c36c974b59e2e946"
+      },
+      "sm2-91": {
+        "url": "https://images.pokemontcg.io/sm2/91_hires.png",
+        "sha256": "a3141c18ca3fb8c5c930ac01508519d4c9fdcecac44b4849b1eea5c4b5819793"
+      },
+      "sm2-92": {
+        "url": "https://images.pokemontcg.io/sm2/92_hires.png",
+        "sha256": "0f9d555af08f983ef9257d293e27194e21c86f588322f0b38344600a0b204093",
+        "art_bottom": 0.518
+      },
+      "sm2-93": {
+        "url": "https://images.pokemontcg.io/sm2/93_hires.png",
+        "sha256": "e309b96c22b833208143182877dcca0a5bedb85806f20ec497bdcfcc43273a00"
+      },
+      "sm2-95": {
+        "url": "https://images.pokemontcg.io/sm2/95_hires.png",
+        "sha256": "087f9884e9388c1733511a67d41857ac1efe47c2a246fbf632d5417cba882987"
+      },
+      "sm2-96": {
+        "url": "https://images.pokemontcg.io/sm2/96_hires.png",
+        "sha256": "94a73c3247b39b4e7ecec5de2f0764f0fd3371e27cc21504935c9defeea184a4"
+      },
+      "sm2-97": {
+        "url": "https://images.pokemontcg.io/sm2/97_hires.png",
+        "sha256": "a934bf594964a1a0902a3c8a4535d42a121b8404719066664b7b894003b3eb26"
+      },
+      "sm3-103": {
+        "url": "https://images.pokemontcg.io/sm3/103_hires.png",
+        "sha256": "9e6a0c869654a821b1f263d4bfd96a8f39ad380b6e53e5a9f5d743c42be81189"
+      },
+      "sm3-104": {
+        "url": "https://images.pokemontcg.io/sm3/104_hires.png",
+        "sha256": "c1be98a258a938e9c891391dda88bfc9c40ba64e97e41d96a6db775be310126d"
+      },
+      "sm3-105": {
+        "url": "https://images.pokemontcg.io/sm3/105_hires.png",
+        "sha256": "84bc455866510d4b9fe78c1b78b307827df8b2d30b5de6e62c3163155cb06e89"
+      },
+      "sm3-108": {
+        "url": "https://images.pokemontcg.io/sm3/108_hires.png",
+        "sha256": "04e4e0af28ba2db7e197ffdc75526bb4fcd2034a98465a8ca16f16c490ff24f1"
+      },
+      "sm3-109": {
+        "url": "https://images.pokemontcg.io/sm3/109_hires.png",
+        "sha256": "eb79bc2a45558cdfd9a78bdc1e2dc68680dcdaba9a5dcafe37fb51b7391b24d7"
+      },
+      "sm3-110": {
+        "url": "https://images.pokemontcg.io/sm3/110_hires.png",
+        "sha256": "958c3f9ca7a97a14081b2669c691412f303b9855e29196890dd4604a39bf47d0"
+      },
+      "sm3-112": {
+        "url": "https://images.pokemontcg.io/sm3/112_hires.png",
+        "sha256": "39c8f2f8c53194611e5c71eea999d1ef0dce99ff30a2c7b9475511fed0ccc3aa"
+      },
+      "sm3-113": {
+        "url": "https://images.pokemontcg.io/sm3/113_hires.png",
+        "sha256": "6b8528e4639a16b9452dd6d2d9188812c6eb2297ff5d80560e7dd611312da282"
+      },
+      "sm3-114": {
+        "url": "https://images.pokemontcg.io/sm3/114_hires.png",
+        "sha256": "df738b673a7e00c6b1fe5070455367229167579e66c1b2f57a9e70d0b79dea2e"
+      },
+      "sm3-115": {
+        "url": "https://images.pokemontcg.io/sm3/115_hires.png",
+        "sha256": "e12194fc8d4988fd7e630101abd7d75445f6c78a9792f6cbeaf8952f82bb6814"
+      },
+      "sm3-116": {
+        "url": "https://images.pokemontcg.io/sm3/116_hires.png",
+        "sha256": "c37189f1b889261c74a2422e5274f682ef39b3744c4911c57188d7f60c513b65"
+      },
+      "sm3-117": {
+        "url": "https://images.pokemontcg.io/sm3/117_hires.png",
+        "sha256": "969b1034196201074fe4b3ec4d4b679a87e831ee0ddedf382da75df31d8c76ea"
+      },
+      "sm3-118": {
+        "url": "https://images.pokemontcg.io/sm3/118_hires.png",
+        "sha256": "9691aecb6fbf7560578771ef5ae463d7192fe04ded09b0d0dd9fc9f762edcbc3"
+      },
+      "sm3-119": {
+        "url": "https://images.pokemontcg.io/sm3/119_hires.png",
+        "sha256": "4462897a54fe25d71f01f714554012a52bc35aac83906cdc688384219b996987"
+      },
+      "sm3-120": {
+        "url": "https://images.pokemontcg.io/sm3/120_hires.png",
+        "sha256": "87f83b7ab89ad95c11b341372a0cbb1079d79b313e6cbe905bb39bbc34cd113c"
+      },
+      "sm3-121": {
+        "url": "https://images.pokemontcg.io/sm3/121_hires.png",
+        "sha256": "54d627e326d241544eff9a8c79330a40118e2220146a1c22df642f4221ec9824"
+      },
+      "sm3-122": {
+        "url": "https://images.pokemontcg.io/sm3/122_hires.png",
+        "sha256": "261bf8d65fbc986d4af294d27e25cfb38ef2073bada8842735b70830c7122867"
+      },
+      "sm3-125": {
+        "url": "https://images.pokemontcg.io/sm3/125_hires.png",
+        "sha256": "81d416d6673c03ec09fb22723d8470f8919d66eedb9446e2bc9afe2b6fa9e54c"
+      },
+      "sm3-126": {
+        "url": "https://images.pokemontcg.io/sm3/126_hires.png",
+        "sha256": "39f5cf9f948f4e80f9c18f5188e3739c8ac3aca5da59fc64e667cb0e9ab63b4f"
+      },
+      "sm3-127": {
+        "url": "https://images.pokemontcg.io/sm3/127_hires.png",
+        "sha256": "040f9fdbc8c9e2107312a80e2f8fb0d4eaf6f5a0ede0a5893c202f3c096a5fe6"
+      },
+      "sm3-128": {
+        "url": "https://images.pokemontcg.io/sm3/128_hires.png",
+        "sha256": "0dfdc35278fb3fd5d86d9922669a124771251cf6ff2eb5fbc27098cf65bd7c97"
+      },
+      "sm3-129": {
+        "url": "https://images.pokemontcg.io/sm3/129_hires.png",
+        "sha256": "a0bf968f365d3180efa53b6a4abe6f6e572d2833dd8675902fac7b7bd3113313",
+        "art_bottom": 0.462
+      },
+      "sm3-130": {
+        "url": "https://images.pokemontcg.io/sm3/130_hires.png",
+        "sha256": "d0b45abe21833fb26f31b96057db90856aeb6dbb55938909a877b99e912edf1c",
+        "art_bottom": 0.51
+      },
+      "sm3-131": {
+        "url": "https://images.pokemontcg.io/sm3/131_hires.png",
+        "sha256": "cb214fc0aa1066e041f7b23fd28161fc7dffe7d08da82de94136594c04cad13b",
+        "art_bottom": 0.484
+      },
+      "sm3-133": {
+        "url": "https://images.pokemontcg.io/sm3/133_hires.png",
+        "sha256": "9a125a3807828743d5c5a1f206248ebd9604024ecaaf5d9bca974db479211180",
+        "art_bottom": 0.478
+      },
+      "sm3-139": {
+        "url": "https://images.pokemontcg.io/sm3/139_hires.png",
+        "sha256": "0f8cd67c6a7c8dc3758bb5b4764630c675e34ff17d34cfa522671fe7dbe116ec",
+        "art_bottom": 0.431
+      },
+      "sm3-140": {
+        "url": "https://images.pokemontcg.io/sm3/140_hires.png",
+        "sha256": "2c58812dcd9d25b44848fe589392cff63e0e89d884c3534bb8c5f7f81b33eb6c",
+        "art_bottom": 0.459
+      },
+      "sm3-141": {
+        "url": "https://images.pokemontcg.io/sm3/141_hires.png",
+        "sha256": "ea518dc2e4a304aab0b784c26f34ee2d972f9839b95e035ce6836ceb3fed2e47",
+        "art_bottom": 0.458
+      },
+      "sm3-142": {
+        "url": "https://images.pokemontcg.io/sm3/142_hires.png",
+        "sha256": "cfa733806b9ba5d4a2cea0a21116a2ff362d6a2ba7c7530c69a51405003546d8"
+      },
+      "sm3-143": {
+        "url": "https://images.pokemontcg.io/sm3/143_hires.png",
+        "sha256": "c71388f68baeee8d7f2b37f5c97eed96016e5b26e3cd13cc853503ff4006f9aa"
+      },
+      "sm3-144": {
+        "url": "https://images.pokemontcg.io/sm3/144_hires.png",
+        "sha256": "1d850ae47e2feb40bd766477607f62cb55774a252dc39b51c379f26a37c7435f"
+      },
+      "sm3-145": {
+        "url": "https://images.pokemontcg.io/sm3/145_hires.png",
+        "sha256": "470a387f2e6c159219ac7fce8305ae42bd2f7af7e3a8cf4a548d4eef60778050"
+      },
+      "sm3-147": {
+        "url": "https://images.pokemontcg.io/sm3/147_hires.png",
+        "sha256": "75456084a532e92a78a3d185e2935cf28093b226ac286f747bfb8ddbdeb9f345"
+      },
+      "sm3-16": {
+        "url": "https://images.pokemontcg.io/sm3/16_hires.png",
+        "sha256": "a513a0aa44ce14e938c6873bf6c28446f2ddf242a0c65fde5499f5a53bd36eaa"
+      },
+      "sm3-162": {
+        "url": "https://images.pokemontcg.io/sm3/162_hires.png",
+        "sha256": "bbcae0ee54c17544d1e92a70f444888bb5f1dba44759b8b281c5ff21f1988e9d"
+      },
+      "sm3-163": {
+        "url": "https://images.pokemontcg.io/sm3/163_hires.png",
+        "sha256": "19bc829e2221fd16cc24bc0b9753bd7040bf9cc632fa90b6b02f1d15b1a7991d"
+      },
+      "sm3-165": {
+        "url": "https://images.pokemontcg.io/sm3/165_hires.png",
+        "sha256": "af031ebe399ca580a0a7c8f849877869b6f7517174341b59c56f242facfbe997"
+      },
+      "sm3-166": {
+        "url": "https://images.pokemontcg.io/sm3/166_hires.png",
+        "sha256": "e6f46a5172396f2587a48244e6cdd392b9b945087b0f57f38c636a62f1336eee"
+      },
+      "sm3-17": {
+        "url": "https://images.pokemontcg.io/sm3/17_hires.png",
+        "sha256": "4120f070d3ef41dc6b304e1650624da6578a939c9527900eca5db6b0f65cd27e",
+        "art_bottom": 0.458
+      },
+      "sm3-18": {
+        "url": "https://images.pokemontcg.io/sm3/18_hires.png",
+        "sha256": "a57981f55c5a398fec5e5991028e260aad29a55aec962b6684b4af969407b961"
+      },
+      "sm3-19": {
+        "url": "https://images.pokemontcg.io/sm3/19_hires.png",
+        "sha256": "166056b8ecb1f2239fc4ff035b5a177ac3e44e03c408efedc52da5bedfe66159"
+      },
+      "sm3-20": {
+        "url": "https://images.pokemontcg.io/sm3/20_hires.png",
+        "sha256": "d19b550f5a0ba481169071a51986803a2e1146c8e32d45099b805884c0e11a2a",
+        "art_bottom": 0.548
+      },
+      "sm3-21": {
+        "url": "https://images.pokemontcg.io/sm3/21_hires.png",
+        "sha256": "fa94cc1bddc7df00b6f5cdbfd511c39f23b1fea8272dec36c402eadec113484e",
+        "art_bottom": 0.494
+      },
+      "sm3-25": {
+        "url": "https://images.pokemontcg.io/sm3/25_hires.png",
+        "sha256": "f25952bc83f28de22c8eb106594bdfc70b82322f60437e8bba3a9e49bd347b3c",
+        "art_bottom": 0.555
+      },
+      "sm3-28": {
+        "url": "https://images.pokemontcg.io/sm3/28_hires.png",
+        "sha256": "e7032f2087f1f07e11b2af6de1545563de0105d13125922bef85ec5860aa2141"
+      },
+      "sm3-33": {
+        "url": "https://images.pokemontcg.io/sm3/33_hires.png",
+        "sha256": "61b2aa8a5ed6396a011dd925bf3d27418df8a279627b2af97d70e8945c8f9f1f"
+      },
+      "sm3-39": {
+        "url": "https://images.pokemontcg.io/sm3/39_hires.png",
+        "sha256": "3596cb9d8408d5c5ab770742b3d36c09d4bd4fc464435699904c7f19b808683c",
+        "art_bottom": 0.476
+      },
+      "sm3-4": {
+        "url": "https://images.pokemontcg.io/sm3/4_hires.png",
+        "sha256": "d69ae3b47940b195951ced4c06a6eb6318160786a56193578c7de52af236e364"
+      },
+      "sm3-40": {
+        "url": "https://images.pokemontcg.io/sm3/40_hires.png",
+        "sha256": "346da33dba53f9da62cc65bbfc0aa1a881daa07cc0ed093e7d44580c8d1cbc35"
+      },
+      "sm3-41": {
+        "url": "https://images.pokemontcg.io/sm3/41_hires.png",
+        "sha256": "5e3972e9fa97b13e8fb0fc1758d7316c663b6cd12c4d9f6b4aec3fd5fffb45f5"
+      },
+      "sm3-5": {
+        "url": "https://images.pokemontcg.io/sm3/5_hires.png",
+        "sha256": "954e62dc114918eac8c2e6debb62e740f7eaee3f77af0bbe37c342eb2aca16b1"
+      },
+      "sm3-50": {
+        "url": "https://images.pokemontcg.io/sm3/50_hires.png",
+        "sha256": "f56ca164a4f444dd9b29ef49154e131ac51c32600e9a1164f24561521f3e07d3"
+      },
+      "sm3-6": {
+        "url": "https://images.pokemontcg.io/sm3/6_hires.png",
+        "sha256": "a71f954a4f4db1d988218ad1df86eb7cd7b9e489ef84304837809918a3bc2f40"
+      },
+      "sm3-61": {
+        "url": "https://images.pokemontcg.io/sm3/61_hires.png",
+        "sha256": "6cec7dc750ede8b31dcc27ab74ca566c9d85150771f2beba055433ccf7b65f9d"
+      },
+      "sm3-62": {
+        "url": "https://images.pokemontcg.io/sm3/62_hires.png",
+        "sha256": "19b287237b929750d0444f5088a72b69abf53e24d509320c025581be4e6887d9"
+      },
+      "sm3-63": {
+        "url": "https://images.pokemontcg.io/sm3/63_hires.png",
+        "sha256": "f6d8554d8beb713101924b272b3d19f03d5053df56323b9ceef7db4d8eb7c9d5",
+        "art_bottom": 0.453
+      },
+      "sm3-64": {
+        "url": "https://images.pokemontcg.io/sm3/64_hires.png",
+        "sha256": "f85f83c0ef0e9359a01cd3ee7e9cfa60677d8f224fb73a1cad10c57745e80072",
+        "art_bottom": 0.483
+      },
+      "sm3-69": {
+        "url": "https://images.pokemontcg.io/sm3/69_hires.png",
+        "sha256": "079225c264c35a258393413fc3a500a28a18a4c485493186d1e2103d93305b87"
+      },
+      "sm3-7": {
+        "url": "https://images.pokemontcg.io/sm3/7_hires.png",
+        "sha256": "feed1dc0217f1a70c21b1b88c8eb016e5fd4f99e04fad128be248593dc01b94c"
+      },
+      "sm3-72": {
+        "url": "https://images.pokemontcg.io/sm3/72_hires.png",
+        "sha256": "b70af710f72c6cdea1dbfb6ce0781b98181d98a63a4aa3d0effb0ce9d8d1afd5"
+      },
+      "sm3-73": {
+        "url": "https://images.pokemontcg.io/sm3/73_hires.png",
+        "sha256": "b9cf58658e6609e65235605fb081b02ff07a72063ae317e4b2e78c75bc98c0ea"
+      },
+      "sm3-74": {
+        "url": "https://images.pokemontcg.io/sm3/74_hires.png",
+        "sha256": "eb46be7268ae9c0339c174d7ab6e082d9593bd429de0d5d7611c98eb877d2cc6"
+      },
+      "sm3-8": {
+        "url": "https://images.pokemontcg.io/sm3/8_hires.png",
+        "sha256": "6557b3b473bdec6423023777d2b7eb82f1c3486d1467d7b575612717f351045f"
+      },
+      "sm3-80": {
+        "url": "https://images.pokemontcg.io/sm3/80_hires.png",
+        "sha256": "8d6076040ada53c00618fb77c7f2d4dca3d86b03f906cd23bb886d22cd1b415b",
+        "art_bottom": 0.488
+      },
+      "sm3-82": {
+        "url": "https://images.pokemontcg.io/sm3/82_hires.png",
+        "sha256": "84a5525b93821250ab15f712dfe9fb4cb83033002c8d6511ae7b5abfb8143ab8"
+      },
+      "sm3-84": {
+        "url": "https://images.pokemontcg.io/sm3/84_hires.png",
+        "sha256": "e63b7f5b4f874983b3591fb1cde0ca2d38d1ebc3c38f5db94f51597971759b10",
+        "art_bottom": 0.486
+      },
+      "sm3-87": {
+        "url": "https://images.pokemontcg.io/sm3/87_hires.png",
+        "sha256": "d63cd8d3e481f3ef4a79d21b71c29e118dd7ad0bea9ec68882ee5cbae11a8d6d"
+      },
+      "sm3-88": {
+        "url": "https://images.pokemontcg.io/sm3/88_hires.png",
+        "sha256": "5afffe5b5733423d1806c7d41beb98f59aa26f2a4e3abe34190ca80fe390bfdc",
+        "art_bottom": 0.431
+      },
+      "sm3-91": {
+        "url": "https://images.pokemontcg.io/sm3/91_hires.png",
+        "sha256": "1649e913c586622b49a63b08c1585227f208dd59f3cd4d428307c57b471b9a97"
+      },
+      "sm3-92": {
+        "url": "https://images.pokemontcg.io/sm3/92_hires.png",
+        "sha256": "23c2ff082fd7ad437519c8cc13909e01472457894326bb57c8052e91969f1cc1"
+      },
+      "sm3-93": {
+        "url": "https://images.pokemontcg.io/sm3/93_hires.png",
+        "sha256": "2c051c11f683ee5d74aa8eac53642d61963c6c890d5b97820076bd24161f868d",
+        "art_bottom": 0.462
+      },
+      "sm3-94": {
+        "url": "https://images.pokemontcg.io/sm3/94_hires.png",
+        "sha256": "0bcbe314e363205f4a607eb92d0c643f305bf26368ea0905e33775d68bec2141"
+      },
+      "sm3-99": {
+        "url": "https://images.pokemontcg.io/sm3/99_hires.png",
+        "sha256": "daf0c1d2044821b9559c75c539b58823d551e782b8d09c50addb67630cbb691d",
+        "art_bottom": 0.459
+      },
+      "sm35-1": {
+        "url": "https://images.pokemontcg.io/sm35/1_hires.png",
+        "sha256": "4a4b21a3c14fd0f568ea174adb7e66df8c7cc8c908b908e4bb84000e660d6bf1"
+      },
+      "sm35-10": {
+        "url": "https://images.pokemontcg.io/sm35/10_hires.png",
+        "sha256": "d8208391e19e957b723e24a1cdd30310724f7db6aa6275e9cd44760d3106ed74",
+        "art_bottom": 0.542
+      },
+      "sm35-11": {
+        "url": "https://images.pokemontcg.io/sm35/11_hires.png",
+        "sha256": "d03cbf8621ac4b325111717f375c0fcc68170b66952799109f33a64ed49fc38f"
+      },
+      "sm35-12": {
+        "url": "https://images.pokemontcg.io/sm35/12_hires.png",
+        "sha256": "377fc93927547c7e34bfa61e2cb2e766c4963b378883e2f222e082d040116a31"
+      },
+      "sm35-13": {
+        "url": "https://images.pokemontcg.io/sm35/13_hires.png",
+        "sha256": "7917837a0f9b2baa82307f567ce37d05d49377b6e69d48f7a7b477f6c9420d6d"
+      },
+      "sm35-14": {
+        "url": "https://images.pokemontcg.io/sm35/14_hires.png",
+        "sha256": "027f3b8b42e07d0cd3250bcbd3c6b2246f20531bdaa6888b836cec361c50fb52"
+      },
+      "sm35-17": {
+        "url": "https://images.pokemontcg.io/sm35/17_hires.png",
+        "sha256": "c5dde7a7b3483b3606ceb1f286bdc870660f45187863c44bd861921f57c8da65"
+      },
+      "sm35-2": {
+        "url": "https://images.pokemontcg.io/sm35/2_hires.png",
+        "sha256": "6c2a2c6d2b88816254aadb66566d1b8e98b3df1388ca16c9b6bf687c5c9ba5c1"
+      },
+      "sm35-24": {
+        "url": "https://images.pokemontcg.io/sm35/24_hires.png",
+        "sha256": "6340fd14fc9fbc86c21a2be0c6b39467f6618b3f2d67db52f7e924fd163e4ca4"
+      },
+      "sm35-26": {
+        "url": "https://images.pokemontcg.io/sm35/26_hires.png",
+        "sha256": "4c2ff5baa494fff8d1ec4de5e90a87800b076e3ced5ff881d674550f6dc1f584"
+      },
+      "sm35-28": {
+        "url": "https://images.pokemontcg.io/sm35/28_hires.png",
+        "sha256": "8571576a540678a86062c2efbff2c0abed2c9c8dbb263ab47151dd22c483cd30"
+      },
+      "sm35-29": {
+        "url": "https://images.pokemontcg.io/sm35/29_hires.png",
+        "sha256": "85a7660321dea321c29e8bd76af6bfcbda573a7c9ef09f2428cf4d31d4501913",
+        "art_bottom": 0.479
+      },
+      "sm35-3": {
+        "url": "https://images.pokemontcg.io/sm35/3_hires.png",
+        "sha256": "6dd74babb9019726c0addf9108f0957359d7f121bb3d6dc63b26866ebe408448"
+      },
+      "sm35-30": {
+        "url": "https://images.pokemontcg.io/sm35/30_hires.png",
+        "sha256": "8d17b79cdae27443ae1bed1626c99e2e8c9ec1a0523883990049e69195da6fde"
+      },
+      "sm35-31": {
+        "url": "https://images.pokemontcg.io/sm35/31_hires.png",
+        "sha256": "1970d6a06b915bff86145653ffec414341c4c65f319ec8abaed4afc4c5b4339c"
+      },
+      "sm35-32": {
+        "url": "https://images.pokemontcg.io/sm35/32_hires.png",
+        "sha256": "00132c12a4b442e6e387566d222f7d9913713a7b6587104e0245e85c75a3fa79"
+      },
+      "sm35-36": {
+        "url": "https://images.pokemontcg.io/sm35/36_hires.png",
+        "sha256": "d3d604eeb5047a9b9508ebf4ad9f6dd3e083e4a8bf12dc996461196dd8b967f6"
+      },
+      "sm35-37": {
+        "url": "https://images.pokemontcg.io/sm35/37_hires.png",
+        "sha256": "36d20bd45786517050ee4083712e0273b24fdbc733ac10da2463a7c738341011"
+      },
+      "sm35-39": {
+        "url": "https://images.pokemontcg.io/sm35/39_hires.png",
+        "sha256": "fc85dacaa6aade9701d913b684fa74881113176e4f800bb9062bffa696fee39b",
+        "art_bottom": 0.477
+      },
+      "sm35-41": {
+        "url": "https://images.pokemontcg.io/sm35/41_hires.png",
+        "sha256": "3e3e622b47e7fcbc8a5c39c72f9c6d40e450e912348c98d91915d30ef69c1d97"
+      },
+      "sm35-43": {
+        "url": "https://images.pokemontcg.io/sm35/43_hires.png",
+        "sha256": "025a672d3b65978d9048cabc0b68d104e235eeea338fcddc9b6c9c8d0a0efff2"
+      },
+      "sm35-44": {
+        "url": "https://images.pokemontcg.io/sm35/44_hires.png",
+        "sha256": "bfaf34b5c802f72442cf7f4ccfae38b0eb0e64bac746c0440d8159c8cc4e13b6"
+      },
+      "sm35-45": {
+        "url": "https://images.pokemontcg.io/sm35/45_hires.png",
+        "sha256": "6a20cdbc141e7056fd0e88b21b52853a4ea2bd40eada93ba8cf66a89401988b5"
+      },
+      "sm35-47": {
+        "url": "https://images.pokemontcg.io/sm35/47_hires.png",
+        "sha256": "5946257413ee56dccb1d66169e426e777c865d2c80cdeddf4a9b78f3d447d370"
+      },
+      "sm35-48": {
+        "url": "https://images.pokemontcg.io/sm35/48_hires.png",
+        "sha256": "5d6ce059362c2bd0bb4114e055263989211780747afad29615fd728cb6a08a28"
+      },
+      "sm35-49": {
+        "url": "https://images.pokemontcg.io/sm35/49_hires.png",
+        "sha256": "ac9dbda7ee82fb27d7489e797d05ea9ada5f08aa4357426faab5153e027301ee"
+      },
+      "sm35-50": {
+        "url": "https://images.pokemontcg.io/sm35/50_hires.png",
+        "sha256": "c215b84ae18221a8b3464108dacbdec16ea37666258f471113b11522abe1f03d"
+      },
+      "sm35-51": {
+        "url": "https://images.pokemontcg.io/sm35/51_hires.png",
+        "sha256": "c1c4a3a0e9cc51c0e095d0147eb8610b8fb27aaa4c5c0730e87b10dbdd8e3551"
+      },
+      "sm35-52": {
+        "url": "https://images.pokemontcg.io/sm35/52_hires.png",
+        "sha256": "78fe2089100b47912d75d7d005999a1369c53b1fc5350d8389d06b7e31d6e1db"
+      },
+      "sm35-53": {
+        "url": "https://images.pokemontcg.io/sm35/53_hires.png",
+        "sha256": "43c518b0b93ace139944aac4f28092a19be4ff07877b0c633ced6f5296ce1d1c",
+        "art_bottom": 0.478
+      },
+      "sm35-54": {
+        "url": "https://images.pokemontcg.io/sm35/54_hires.png",
+        "sha256": "c7195e52bc472eb955ae0b7b3bf2655957f4861fccc7eeaaf5099315afecf979"
+      },
+      "sm35-58": {
+        "url": "https://images.pokemontcg.io/sm35/58_hires.png",
+        "sha256": "f0b93d5b5870ee792f5ea31fecaf154ec5fa2982f2a77be742595d326e4d90c2"
+      },
+      "sm35-59": {
+        "url": "https://images.pokemontcg.io/sm35/59_hires.png",
+        "sha256": "b3d2c6bdb6f97955901f06747e7f351d1ecbe700eff32ced36a9d92b23abe598"
+      },
+      "sm35-60": {
+        "url": "https://images.pokemontcg.io/sm35/60_hires.png",
+        "sha256": "e1f367252bcb99e6a1c495ff952e54ec60858ba0c5167925d62186c7a297c708"
+      },
+      "sm35-61": {
+        "url": "https://images.pokemontcg.io/sm35/61_hires.png",
+        "sha256": "448c8a21a0cfc2f2e76d987fed0acfddbbfce3ee300303e3c8a4ffafab63acda"
+      },
+      "sm35-62": {
+        "url": "https://images.pokemontcg.io/sm35/62_hires.png",
+        "sha256": "f8c94dd72d170b6370a4a6fff2a997c01063a5240f866cf65642e34e591739af"
+      },
+      "sm35-63": {
+        "url": "https://images.pokemontcg.io/sm35/63_hires.png",
+        "sha256": "aab9a91f945e1700caf2c1fa35853d67dba97e62690ec9972c2f87af3a2d1cb7"
+      },
+      "sm35-64": {
+        "url": "https://images.pokemontcg.io/sm35/64_hires.png",
+        "sha256": "dbf792f21ec6a2ca293ef8d31e673271a424882f893ca759890da48b263459bc"
+      },
+      "sm35-65": {
+        "url": "https://images.pokemontcg.io/sm35/65_hires.png",
+        "sha256": "5fe6b3a2cfb31c0e3bde61dbf86588f48a1634066ced1bef8a895a7e3da81bf0"
+      },
+      "sm35-66": {
+        "url": "https://images.pokemontcg.io/sm35/66_hires.png",
+        "sha256": "66155956dfe5551c4c54043a95c895f29286703acce7aa66c6e4dd7b3d628ef2"
+      },
+      "sm35-67": {
+        "url": "https://images.pokemontcg.io/sm35/67_hires.png",
+        "sha256": "b214591026e07cbb2f2fbc1b224f6e9430eb41480fa8cb4d6ad21ce9fb00217c"
+      },
+      "sm35-68": {
+        "url": "https://images.pokemontcg.io/sm35/68_hires.png",
+        "sha256": "250315da63bbdb46d405621a7ccb43a8ca607caab15f2dd61db2c1b2b385317b"
+      },
+      "sm35-69": {
+        "url": "https://images.pokemontcg.io/sm35/69_hires.png",
+        "sha256": "f153bbe73fa05f8a1b8d04a60e245515862f2331870cef044647235375defa07"
+      },
+      "sm35-7": {
+        "url": "https://images.pokemontcg.io/sm35/7_hires.png",
+        "sha256": "39716293554440f12e53331058cef1cd85b223540ead4794d5645e1c44740edd"
+      },
+      "sm35-70": {
+        "url": "https://images.pokemontcg.io/sm35/70_hires.png",
+        "sha256": "2c8b15ec46ea344ea0acaaff0644a861649c37470068b8424136627d45bcc5f0"
+      },
+      "sm35-72": {
+        "url": "https://images.pokemontcg.io/sm35/72_hires.png",
+        "sha256": "fb49039dd0468364da934d0d07caf48dbaf33aaca822cf9519fd8248f4e8e573",
+        "art_bottom": 0.478
+      },
+      "sm35-73": {
+        "url": "https://images.pokemontcg.io/sm35/73_hires.png",
+        "sha256": "41ae8e73d3293b351aeb88a3a2c4a0b6c95ae3a0b56838fc40591769dd2b7931"
+      },
+      "sm35-75": {
+        "url": "https://images.pokemontcg.io/sm35/75_hires.png",
+        "sha256": "31533103da0141a787f74f712052934c9259b00b49415a5d942fb0575f1697d0",
+        "art_bottom": 0.479
+      },
+      "sm35-77a": {
+        "url": "https://images.pokemontcg.io/sm35/77a_hires.png",
+        "sha256": "dd0dd7a81dce28a3e11438f907e77fc81f53459ed3a5e319bd67226784f7b122",
+        "art_bottom": 0.477
+      },
+      "sm4-100": {
+        "url": "https://images.pokemontcg.io/sm4/100_hires.png",
+        "sha256": "496c297a2d28f37bf4b4158e96aff841ef00635ca8fe20651e8656458424aeb3"
+      },
+      "sm4-104": {
+        "url": "https://images.pokemontcg.io/sm4/104_hires.png",
+        "sha256": "092aea2f73bec1d1e3c426315ba3530c64fc70439b7c4954ba5ab600ce82885e",
+        "art_bottom": 0.463
+      },
+      "sm4-105": {
+        "url": "https://images.pokemontcg.io/sm4/105_hires.png",
+        "sha256": "0b56cb1c1c7181030376065bdc2e2b5d67883aa1967a1e862732543b52604231",
+        "art_bottom": 0.531
+      },
+      "sm4-106": {
+        "url": "https://images.pokemontcg.io/sm4/106_hires.png",
+        "sha256": "168a92f3b3617efd8b5fd0920ced065d14fa1b5c558c797c721cb7032712e576",
+        "art_bottom": 0.426
+      },
+      "sm4-108": {
+        "url": "https://images.pokemontcg.io/sm4/108_hires.png",
+        "sha256": "2199869acad397fdd2d9dace5933116d375ef3dfb1ad2b85549ed6e9bf81e1a6",
+        "art_bottom": 0.486
+      },
+      "sm4-109": {
+        "url": "https://images.pokemontcg.io/sm4/109_hires.png",
+        "sha256": "747d1cde3487d654505fea532b17fcb61ed03cf759108b5560f23ab1966dbb37"
+      },
+      "sm4-110": {
+        "url": "https://images.pokemontcg.io/sm4/110_hires.png",
+        "sha256": "1962217ed54276c8fc129b9127d2e7f501fcb831ceb689c99e60189fe2b25817"
+      },
+      "sm4-120": {
+        "url": "https://images.pokemontcg.io/sm4/120_hires.png",
+        "sha256": "6a82aad6f46d757226407ab12c4b6918997906c47fbde1d23edbbf4f23cfc7d4"
+      },
+      "sm4-121": {
+        "url": "https://images.pokemontcg.io/sm4/121_hires.png",
+        "sha256": "9017240919c91e86c03d4659e156a7596ca053c5fb3a473922f413dc4ebd50e5"
+      },
+      "sm4-122": {
+        "url": "https://images.pokemontcg.io/sm4/122_hires.png",
+        "sha256": "a0aeb378046f72088337e12b3bae139d47855489c96bd3c26bcbb31ac3caabe0"
+      },
+      "sm4-17": {
+        "url": "https://images.pokemontcg.io/sm4/17_hires.png",
+        "sha256": "3c86ccb8c908637970f916c943592bb86e1b2696e0d3185ee634c9cacfd4c2c5"
+      },
+      "sm4-29": {
+        "url": "https://images.pokemontcg.io/sm4/29_hires.png",
+        "sha256": "1cf44d402c607419930ef6b8a30b7d04d3aa20adbf6739db6544efb04450c928"
+      },
+      "sm4-32": {
+        "url": "https://images.pokemontcg.io/sm4/32_hires.png",
+        "sha256": "1d43f15d665a0a89f7c805695d6df199818d670d70399e4b710d598cb84550dc"
+      },
+      "sm4-33": {
+        "url": "https://images.pokemontcg.io/sm4/33_hires.png",
+        "sha256": "e788268bf879f13e76040639f58841e97aeb839c7c4b509dacaff485d2c724e2"
+      },
+      "sm4-4": {
+        "url": "https://images.pokemontcg.io/sm4/4_hires.png",
+        "sha256": "4f585cda05f6bf144138a84da89571c59b4a4980af2493e6367c734d0cfdf141"
+      },
+      "sm4-44": {
+        "url": "https://images.pokemontcg.io/sm4/44_hires.png",
+        "sha256": "07a1bba549913dbbf0c0fef72691e492030187b663be191e5f5da11af15605ef"
+      },
+      "sm4-45": {
+        "url": "https://images.pokemontcg.io/sm4/45_hires.png",
+        "sha256": "48684cc34085d013305024ceb579369be3655a0d95debced68a12f197e942940"
+      },
+      "sm4-49": {
+        "url": "https://images.pokemontcg.io/sm4/49_hires.png",
+        "sha256": "a1b1e750618c5fe8faedbfbe2491bff5b744fad9e3d9d1dd36afcb1f552d1a91",
+        "art_bottom": 0.429
+      },
+      "sm4-54": {
+        "url": "https://images.pokemontcg.io/sm4/54_hires.png",
+        "sha256": "397ef1c713d19940f0cdb04da6cb77921f595755b4b80ad1d44ac36774efc1f7"
+      },
+      "sm4-55": {
+        "url": "https://images.pokemontcg.io/sm4/55_hires.png",
+        "sha256": "9ecbdb273985ddf83cc0cdfb50da0c4a220b213ae490b72612ec267ec19c2daa"
+      },
+      "sm4-56": {
+        "url": "https://images.pokemontcg.io/sm4/56_hires.png",
+        "sha256": "4be313e3bc28656de9c4e201c9080982df86bdec3eb21411423e87a4c91a5c32"
+      },
+      "sm4-57": {
+        "url": "https://images.pokemontcg.io/sm4/57_hires.png",
+        "sha256": "6c5d2ca775defde522e1459356b85f6283208a6c24f105cb811440530d759e0e",
+        "art_bottom": 0.464
+      },
+      "sm4-58": {
+        "url": "https://images.pokemontcg.io/sm4/58_hires.png",
+        "sha256": "7e396a6f6349b1c6ca251af1a8e532ce2d763d41cd426482db198e118fabd786"
+      },
+      "sm4-59": {
+        "url": "https://images.pokemontcg.io/sm4/59_hires.png",
+        "sha256": "b5ac0415f63e9492ea82a882afd9b1a88dbf5362cc46c6f8e25f062151218e32"
+      },
+      "sm4-6": {
+        "url": "https://images.pokemontcg.io/sm4/6_hires.png",
+        "sha256": "04aa6f2c8d08ecf46d869bf38bc63c12dec7fe2e349579b7ba976a36d06e7e2f"
+      },
+      "sm4-60": {
+        "url": "https://images.pokemontcg.io/sm4/60_hires.png",
+        "sha256": "e7d1a39a8c1bd0ffe3c69bf627e9845e37dae74eda4142df79f395310294041b"
+      },
+      "sm4-61": {
+        "url": "https://images.pokemontcg.io/sm4/61_hires.png",
+        "sha256": "99f83e1cdf3a0fb51145b6d52cdfc08c0ec61041a376737718f8d3e7dc1935f3"
+      },
+      "sm4-62": {
+        "url": "https://images.pokemontcg.io/sm4/62_hires.png",
+        "sha256": "c92f60173752a03a5fdbaca2366676890b54efa9044ce985a807f17aedf9fa3c"
+      },
+      "sm4-63": {
+        "url": "https://images.pokemontcg.io/sm4/63_hires.png",
+        "sha256": "8e7490c7b07f7fd53974d50813a1d7a56f2980261916e95125130bc23d7ce67a",
+        "art_bottom": 0.531
+      },
+      "sm4-64": {
+        "url": "https://images.pokemontcg.io/sm4/64_hires.png",
+        "sha256": "3f8e09063688f28ebaa8b38c8bef40e5a1f640ba53d9ac4a9201e31126a87588"
+      },
+      "sm4-65": {
+        "url": "https://images.pokemontcg.io/sm4/65_hires.png",
+        "sha256": "bcb00ce6a098f29c7434139aab05a4f654f7cd1b9ec08a3fcd5cc70fe2c0a1c7"
+      },
+      "sm4-66": {
+        "url": "https://images.pokemontcg.io/sm4/66_hires.png",
+        "sha256": "13e438f809b33e71ab477b4479def2832c06794163ed16e27d523f3848b07a4c"
+      },
+      "sm4-67": {
+        "url": "https://images.pokemontcg.io/sm4/67_hires.png",
+        "sha256": "5320f48c9a47b2221563bc7c3e402da6af44af9174ad91dc3a891d0766f8a865"
+      },
+      "sm4-70": {
+        "url": "https://images.pokemontcg.io/sm4/70_hires.png",
+        "sha256": "12b79b37a45e519a0a265796f961d1aa2b0313bb18dcfd6982ac8de17ae8e1fc",
+        "art_bottom": 0.426
+      },
+      "sm4-73": {
+        "url": "https://images.pokemontcg.io/sm4/73_hires.png",
+        "sha256": "677993fdbf8ef9f56575feeec15829e5fd77ea331675078e6d31d7fefde2cb57"
+      },
+      "sm4-74": {
+        "url": "https://images.pokemontcg.io/sm4/74_hires.png",
+        "sha256": "b2417cdf77dcfc9e53134c8596ebea23bb89d9e399b3f45c1e25b874d24b4b78",
+        "art_bottom": 0.438
+      },
+      "sm4-78": {
+        "url": "https://images.pokemontcg.io/sm4/78_hires.png",
+        "sha256": "041c1600dcb09da9f2bcbeb5e40d7acb94ac8235ae4a3532ad72f45dfe8c6898"
+      },
+      "sm4-87": {
+        "url": "https://images.pokemontcg.io/sm4/87_hires.png",
+        "sha256": "f2a0879fde308423f469d77e83b8a203c0b92a5959c1c46551707136bf1e0725"
+      },
+      "sm4-88": {
+        "url": "https://images.pokemontcg.io/sm4/88_hires.png",
+        "sha256": "8c5d0f90228d1a68a058e3846b3349eba4874ae6e9f3f9959996024165555a3a"
+      },
+      "sm4-89": {
+        "url": "https://images.pokemontcg.io/sm4/89_hires.png",
+        "sha256": "6d7e27f81006e82017b0bafa973b2b59a140c464b8f9b31a774a613d8ee5d22a"
+      },
+      "sm4-90": {
+        "url": "https://images.pokemontcg.io/sm4/90_hires.png",
+        "sha256": "b494af36fa6bc59f0c72a3ab21ac40bbe43710e9c7220545ce5139f2a5d61418",
+        "art_bottom": 0.482
+      },
+      "sm4-91": {
+        "url": "https://images.pokemontcg.io/sm4/91_hires.png",
+        "sha256": "6fcbb1d56dde65403cab59fae93784638cbb7510c8aa9213caf94bcbf62c671f"
+      },
+      "sm4-92": {
+        "url": "https://images.pokemontcg.io/sm4/92_hires.png",
+        "sha256": "0d7f556e170da731f37f4d9d99ee8cca2fb2c6d579518e385bb9ed669e165426"
+      },
+      "sm4-94": {
+        "url": "https://images.pokemontcg.io/sm4/94_hires.png",
+        "sha256": "4a21f9af34d52fda7c937c11522ba76811de7afa7844a1f8fc3eccdc289b6e2d"
+      },
+      "sm4-95": {
+        "url": "https://images.pokemontcg.io/sm4/95_hires.png",
+        "sha256": "26236d821881b26d2a66f5f8767722ecde8f2eebea2fc18c03931a912ed219d9"
+      },
+      "sm4-96": {
+        "url": "https://images.pokemontcg.io/sm4/96_hires.png",
+        "sha256": "3649b846aad4b626453f8ce9c181f711185a4a42cdfe69a9edbdc6fa9d9e4db8"
+      },
+      "sm4-97": {
+        "url": "https://images.pokemontcg.io/sm4/97_hires.png",
+        "sha256": "c323200cce6e0b99b660d2feaee4c3c7f398c02fd4a13bb60e95b72f4f7c0b60"
+      },
+      "sm4-98": {
+        "url": "https://images.pokemontcg.io/sm4/98_hires.png",
+        "sha256": "26fd039d164eb0dd9e2794d5cf2531214a51fe948e8acee168864735f6c8de7a"
+      },
+      "sm4-99": {
+        "url": "https://images.pokemontcg.io/sm4/99_hires.png",
+        "sha256": "10b1b1f888732b4b4807551c34a414c5081149736f8bfb1443aa363967139f1e"
+      },
+      "sm5-105": {
+        "url": "https://images.pokemontcg.io/sm5/105_hires.png",
+        "sha256": "e22b3e82fd752f971f782d337c0473ce24e4159454c8ff146b3733e264279952"
+      },
+      "sm5-115": {
+        "url": "https://images.pokemontcg.io/sm5/115_hires.png",
+        "sha256": "d2785bc3f326fbc3cd11e49acab8b8cea6e45e22f15a4f939f9483c0ac5039a4"
+      },
+      "sm5-123": {
+        "url": "https://images.pokemontcg.io/sm5/123_hires.png",
+        "sha256": "2c3d2bc5e32d72e76f7f1c010b4f8d8c0f02ce818be9771c3f92e3447f77dfbe"
+      },
+      "sm5-142": {
+        "url": "https://images.pokemontcg.io/sm5/142_hires.png",
+        "sha256": "e1ae02d9a25a7a34dc193c0595ff927f64f40a2c34bb607f70cada0d06352d0f",
+        "art_bottom": 0.451
+      },
+      "sm5-150": {
+        "url": "https://images.pokemontcg.io/sm5/150_hires.png",
+        "sha256": "d9a016a7912e485cad18f3785dfa4cd3b5a39b7f70db96c018a4ae334640cbf3"
+      },
+      "sm5-166": {
+        "url": "https://images.pokemontcg.io/sm5/166_hires.png",
+        "sha256": "2f426f0acf9c0d13b3800336b5ea5af726e3afadf21a0c487c0667df5da056c1"
+      },
+      "sm5-172": {
+        "url": "https://images.pokemontcg.io/sm5/172_hires.png",
+        "sha256": "570fd99b26a47233d5cdd1c466b6b07d3563f354f441fd8ade7724dac9ba8d5f",
+        "art_bottom": 0.453
+      },
+      "sm5-173": {
+        "url": "https://images.pokemontcg.io/sm5/173_hires.png",
+        "sha256": "ce8be49a87f90f879439bcde2038c7987f57733524ca2bf684e6b936b06b88fe",
+        "art_bottom": 0.492
+      },
+      "sm5-30": {
+        "url": "https://images.pokemontcg.io/sm5/30_hires.png",
+        "sha256": "b5a4f21d49afd35067d2a8c5b7f17011506b71eb80418776bac7fe8dd64ac53b"
+      },
+      "sm5-91": {
+        "url": "https://images.pokemontcg.io/sm5/91_hires.png",
+        "sha256": "e445345e04e3d2b5a9e8927a733556229a0d50e247d4bf2315ca354344a6ca6e"
+      },
+      "sm5-92": {
+        "url": "https://images.pokemontcg.io/sm5/92_hires.png",
+        "sha256": "f20114f758b3ebf2814fe70d4902ac32c932c49050d7b005c086b1a93e0b23b9"
+      },
+      "sm5-93": {
+        "url": "https://images.pokemontcg.io/sm5/93_hires.png",
+        "sha256": "3649078d71d447f95a6e1407218f7778c21409baad68b5dd2ae52de1adaa3df2"
+      },
+      "sm5-94": {
+        "url": "https://images.pokemontcg.io/sm5/94_hires.png",
+        "sha256": "6708354b3f2ad953ef5f5d0792bc7dd7a5bb4367683a533d9466f31173ad3b7b"
+      },
+      "sm6-143": {
+        "url": "https://images.pokemontcg.io/sm6/143_hires.png",
+        "sha256": "de94c6915b4df307bf4d5dc0120b07ea294b101e920917f021a4c9f1899a2af5"
+      },
+      "sm7-129": {
+        "url": "https://images.pokemontcg.io/sm7/129_hires.png",
+        "sha256": "2e458799f27e567fed7b289d4829fff34f0245f1d111ac9bb487980712d712f6"
+      },
+      "sm7-133": {
+        "url": "https://images.pokemontcg.io/sm7/133_hires.png",
+        "sha256": "6d6c829e86f5d84a9b4b64e6d86172d4c0cbd090a1cd8fe59d492ebc6ecbfce6"
+      },
+      "sm7-183": {
+        "url": "https://images.pokemontcg.io/sm7/183_hires.png",
+        "sha256": "772b963e6fd75e459a442d5f1cea7513a59d2b7092c95909c856d6bc53e91aa9"
+      },
+      "sm8-105": {
+        "url": "https://images.pokemontcg.io/sm8/105_hires.png",
+        "sha256": "ed6e3efb8cf19732f5a8f600a1c024436c7ded76e2c593419117525a1cb1f10c"
+      },
+      "sma-SV15": {
+        "url": "https://images.pokemontcg.io/sma/SV15_hires.png",
+        "sha256": "8c3f7160e87bc2f162b3c9837663774c208cf92873be47134d37724704bccab2"
+      },
+      "sma-SV2": {
+        "url": "https://images.pokemontcg.io/sma/SV2_hires.png",
+        "sha256": "61c3416413f5391febb1256914bc4ecbe3a7e39b481f6887da5699b351247ec1"
+      },
+      "sma-SV20": {
+        "url": "https://images.pokemontcg.io/sma/SV20_hires.png",
+        "sha256": "642a07f048c77c7aa0ff6ad1f6c6b566256b12bf58b94fd1213e89836ab5d4b0"
+      },
+      "sma-SV25": {
+        "url": "https://images.pokemontcg.io/sma/SV25_hires.png",
+        "sha256": "171d9b4b046c91394b1ccbbff0083b0bcf1213bd669b32b1c4fad6be8a8f0354"
+      },
+      "sma-SV3": {
+        "url": "https://images.pokemontcg.io/sma/SV3_hires.png",
+        "sha256": "86c65e24c8ea20d629435e91687131068b598f499ee608c573c00c23eb4c87f1"
+      },
+      "sma-SV30": {
+        "url": "https://images.pokemontcg.io/sma/SV30_hires.png",
+        "sha256": "364490c4137cf8c3b235b9d3f924af011a62fec8eb6aeba1338920c5351a8402"
+      },
+      "sma-SV31": {
+        "url": "https://images.pokemontcg.io/sma/SV31_hires.png",
+        "sha256": "6e5dee20b92f91986ef75ae87fd4ee155c4a8bc073e359e00f9567114123af2b"
+      },
+      "sma-SV34": {
+        "url": "https://images.pokemontcg.io/sma/SV34_hires.png",
+        "sha256": "79f66c86f363cffacf7202e6986db408fe8f3b775f3302c07a12c37ca9f53cfb"
+      },
+      "sma-SV35": {
+        "url": "https://images.pokemontcg.io/sma/SV35_hires.png",
+        "sha256": "84bb49c1a777e900e93f973af2cf74b34c7765c51dbcc5bd0af9c08fca2bc351"
+      },
+      "sma-SV36": {
+        "url": "https://images.pokemontcg.io/sma/SV36_hires.png",
+        "sha256": "68191fc2013a7e85063322478c73265612fc158e74e5a432d5e9faf615bcbe0d"
+      },
+      "sma-SV4": {
+        "url": "https://images.pokemontcg.io/sma/SV4_hires.png",
+        "sha256": "372066c8572619704db092d55d9f7e34ce7622e234f30b737010f76d33b7626d"
+      },
+      "sma-SV41": {
+        "url": "https://images.pokemontcg.io/sma/SV41_hires.png",
+        "sha256": "7753e0d5ebdaa7cebe048f741f5ad4949602f88c083e75be474b1ffd9aeb7b88"
+      },
+      "sma-SV43": {
+        "url": "https://images.pokemontcg.io/sma/SV43_hires.png",
+        "sha256": "193444a165950c2c02d2cfce2c72b4115b3788fadca03ca69bbefa4b87f0ecaa"
+      },
+      "sma-SV44": {
+        "url": "https://images.pokemontcg.io/sma/SV44_hires.png",
+        "sha256": "0f5c8fb4fc70e4f8e6d42f850a5ca140ff14370ee395631b2ccb78fd778cfc71"
+      },
+      "sma-SV45": {
+        "url": "https://images.pokemontcg.io/sma/SV45_hires.png",
+        "sha256": "cababfbebaea5b2a1928da3a15bb1fbf2f6116b18a4f0db5eed3187d4d49f845"
+      },
+      "sma-SV47": {
+        "url": "https://images.pokemontcg.io/sma/SV47_hires.png",
+        "sha256": "df917403c253ea3c51921da0413add327e7ca29fd2081fa42c72174deff82e0d",
+        "art_bottom": 0.523
+      },
+      "sma-SV48": {
+        "url": "https://images.pokemontcg.io/sma/SV48_hires.png",
+        "sha256": "7b445ca0750e452eebd5d75b1e3db5646b52bf1b0290142f572d727c803124a6",
+        "art_bottom": 0.463
+      },
+      "sma-SV49": {
+        "url": "https://images.pokemontcg.io/sma/SV49_hires.png",
+        "sha256": "3731c5cecd021b9034de16cce4bc2b4ff7094de2687871ec84897664a4a06f26",
+        "art_bottom": 0.548
+      },
+      "sma-SV50": {
+        "url": "https://images.pokemontcg.io/sma/SV50_hires.png",
+        "sha256": "cbb032345f2b1653ab96adf0311be4cc57df9fc349487ff369c0b12d06c5ceeb",
+        "art_bottom": 0.482
+      },
+      "sma-SV52": {
+        "url": "https://images.pokemontcg.io/sma/SV52_hires.png",
+        "sha256": "9c73ffdeda85dc6672e0ac46dafaa485a87f17216cc73a6de726db14d8236313",
+        "art_bottom": 0.46
+      },
+      "sma-SV53": {
+        "url": "https://images.pokemontcg.io/sma/SV53_hires.png",
+        "sha256": "450f42dbf3ed97f2d1a2c0f575204bf96f4dfe9e4e2521ba6b953ce45ddbaaeb",
+        "art_bottom": 0.462
+      },
+      "sma-SV58": {
+        "url": "https://images.pokemontcg.io/sma/SV58_hires.png",
+        "sha256": "73b954d9d7afdc12a904f19325aa18300fe960ee43857f70f1499f65e0e67f1f",
+        "art_bottom": 0.453
+      },
+      "sma-SV59": {
+        "url": "https://images.pokemontcg.io/sma/SV59_hires.png",
+        "sha256": "733e3a104fc3ae8a50ac3ece5d38f364b11afd354b7e0b8957bc4dc2ac3b895f",
+        "art_bottom": 0.48
+      },
+      "sma-SV60": {
+        "url": "https://images.pokemontcg.io/sma/SV60_hires.png",
+        "sha256": "b5fa4b4272beae850c2bc905d3c54115e10d4fc1dd4ebe8a8a94894ad45d39b0",
+        "art_bottom": 0.478
+      },
+      "sma-SV66": {
+        "url": "https://images.pokemontcg.io/sma/SV66_hires.png",
+        "sha256": "fe756b43e38098e69580e760a8c764e39edcd3192417571c713db8a930af6db9",
+        "art_bottom": 0.464
+      },
+      "sma-SV68": {
+        "url": "https://images.pokemontcg.io/sma/SV68_hires.png",
+        "sha256": "a2d3e5da11da2babc28dd8f35778135ae775f4c0cb464fa263685ba9ef02eb97",
+        "art_bottom": 0.463
+      },
+      "sma-SV69": {
+        "url": "https://images.pokemontcg.io/sma/SV69_hires.png",
+        "sha256": "ede9ff2dc6675b1a2d32b681146b4fe4880ce988402e7d5f5006b101fd27c637",
+        "art_bottom": 0.424
+      },
+      "sma-SV70": {
+        "url": "https://images.pokemontcg.io/sma/SV70_hires.png",
+        "sha256": "ff5de7d218ef874382b2dc5c624f512aed82e9831377eaac7e31756218f6b45a",
+        "art_bottom": 0.428
+      },
+      "sma-SV71": {
+        "url": "https://images.pokemontcg.io/sma/SV71_hires.png",
+        "sha256": "bad47bc84b9ce8d69690618a207c2982df5818d79f5fa8955c381be591ad71fa",
+        "art_bottom": 0.53
+      },
+      "sma-SV73": {
+        "url": "https://images.pokemontcg.io/sma/SV73_hires.png",
+        "sha256": "5ce57a7bcd9cb53c5317f57439c534120eabb6fc7fddff505a626c806fe0fe89",
+        "art_bottom": 0.428
+      },
+      "sma-SV75": {
+        "url": "https://images.pokemontcg.io/sma/SV75_hires.png",
+        "sha256": "e27bf4aeaa49fdcfd36c73c2b38635e9109f0704269cd2dee8ca4610fd9eef9c",
+        "art_bottom": 0.46
+      },
+      "sma-SV76": {
+        "url": "https://images.pokemontcg.io/sma/SV76_hires.png",
+        "sha256": "4a8af516180fff6ea6557c9ec9572a07fa2e8f876fb72ca45d2b5d2414658313",
+        "art_bottom": 0.523
+      },
+      "sma-SV78": {
+        "url": "https://images.pokemontcg.io/sma/SV78_hires.png",
+        "sha256": "4cddc385b455132410b3f646af433c008f7746ee8d84db95da48f6d7a6ba747d",
+        "art_bottom": 0.457
+      },
+      "sma-SV79": {
+        "url": "https://images.pokemontcg.io/sma/SV79_hires.png",
+        "sha256": "42b1dd0845109258c2fc5be262d5e2a8d6953197b53ec3370f41dd7057e09bae",
+        "art_bottom": 0.481
+      },
+      "sma-SV8": {
+        "url": "https://images.pokemontcg.io/sma/SV8_hires.png",
+        "sha256": "c211b7815c69ef054c4032a210788645f4617be6394235b4a08ea38de028abb3"
+      },
+      "sma-SV80": {
+        "url": "https://images.pokemontcg.io/sma/SV80_hires.png",
+        "sha256": "bab39f1bddda841c3fdabdf3ae14e76f63970b1776762434dc0197ce03f40522",
+        "art_bottom": 0.457
+      },
+      "sma-SV87": {
+        "url": "https://images.pokemontcg.io/sma/SV87_hires.png",
+        "sha256": "6bb281f8d86c6c6c499683860aae2f031c9225d586f77f82078ea77d230a0c10"
+      },
+      "sma-SV88": {
+        "url": "https://images.pokemontcg.io/sma/SV88_hires.png",
+        "sha256": "397d7aef619c892061d76b16e4ab5b63c6c5767173aa082439e0d6569299ce4d"
+      },
+      "sma-SV91": {
+        "url": "https://images.pokemontcg.io/sma/SV91_hires.png",
+        "sha256": "3e1f19f882f39f3bf5016b04fb0dc049d0b101e74f2e3b36e2dfe36d7fd47cd7",
+        "art_bottom": 0.516
+      },
+      "sma-SV92": {
+        "url": "https://images.pokemontcg.io/sma/SV92_hires.png",
+        "sha256": "734692e0763532ce873eb4f9a0a6f1f6df9948faca5caba85cb5b99ba7aec006",
+        "art_bottom": 0.476
+      },
+      "sma-SV93": {
+        "url": "https://images.pokemontcg.io/sma/SV93_hires.png",
+        "sha256": "70e0e1880a681e0f7a53300678e7acabcee04f6cae425d82dcbb17289d5a1bbc",
+        "art_bottom": 0.452
+      },
+      "sma-SV94": {
+        "url": "https://images.pokemontcg.io/sma/SV94_hires.png",
+        "sha256": "e8083d1908a1aa6dba240c03c268269584b24e8ddf5c8066bf90332d78b59d1e",
+        "art_bottom": 0.425
+      },
+      "smp-SM05": {
+        "url": "https://images.pokemontcg.io/smp/SM05_hires.png",
+        "sha256": "ae7c7e09ef94620b8f6512e8f492d44534416ba0e680838be6f46787d03e3f98",
+        "art_bottom": 0.483
+      },
+      "smp-SM06": {
+        "url": "https://images.pokemontcg.io/smp/SM06_hires.png",
+        "sha256": "031cd47801f12a0a614b972a55022ed48f3edabb6c74b6d8c9002a18ef3dc758"
+      },
+      "smp-SM25": {
+        "url": "https://images.pokemontcg.io/smp/SM25_hires.png",
+        "sha256": "3281b0abc1478727b5c9457b199fe00a60be4c2fc1a7a30e5d27737c8208406d"
+      },
+      "smp-SM30": {
+        "url": "https://images.pokemontcg.io/smp/SM30_hires.png",
+        "sha256": "71409a758072a240d9ac2c9f623f21e2f0f8d2272cee247350cc6abe3b14fe99"
+      },
+      "smp-SM32": {
+        "url": "https://images.pokemontcg.io/smp/SM32_hires.png",
+        "sha256": "58d6d82da0e1d784cd258fdcc4c4c781aac3508f3ac9246111e4e40f98d08a81",
+        "art_bottom": 0.514
+      },
+      "smp-SM34": {
+        "url": "https://images.pokemontcg.io/smp/SM34_hires.png",
+        "sha256": "b9c804408267c320c9ffdb79859c8e76b88ae730a92b1883701415c79274cb6a",
+        "art_bottom": 0.479
+      },
+      "smp-SM37": {
+        "url": "https://images.pokemontcg.io/smp/SM37_hires.png",
+        "sha256": "5d95950a511ce5ea0adc75980eb8b159bdd4848b9197e8815c868d391b7de4cb",
+        "art_bottom": 0.52
+      },
+      "smp-SM44": {
+        "url": "https://images.pokemontcg.io/smp/SM44_hires.png",
+        "sha256": "97b298234a09fd8ff88c96214724aad79961cf05a02c8c7c0d59f3d97a74c134"
+      },
+      "smp-SM55": {
+        "url": "https://images.pokemontcg.io/smp/SM55_hires.png",
+        "sha256": "a125623a29ff6b93e88244ced0d228b89568afb5e28702ead15b8f17c70d95db"
+      },
+      "smp-SM60": {
+        "url": "https://images.pokemontcg.io/smp/SM60_hires.png",
+        "sha256": "3f3e1c561bda7f8946fed2abf5f6a7d0e43296ffba876361380445a58a9945ac",
+        "art_bottom": 0.547
+      },
+      "smp-SM66": {
+        "url": "https://images.pokemontcg.io/smp/SM66_hires.png",
+        "sha256": "054845c4757ae21370d7a4acccbcea4d39a7812f47c3160b431d34b21e2b605a",
+        "art_bottom": 0.512
+      },
+      "smp-SM67": {
+        "url": "https://images.pokemontcg.io/smp/SM67_hires.png",
+        "sha256": "40384eb8aa0cc43883beb8715cd8eb73a889849c95f31a377d5fcc9d580d2f5b",
+        "art_bottom": 0.504
+      },
+      "smp-SM68": {
+        "url": "https://images.pokemontcg.io/smp/SM68_hires.png",
+        "sha256": "4b86f9f69add07fa8bc8257070bebc577f39c5eed68692b2f692710bb9f0325e",
+        "art_bottom": 0.453
+      },
+      "smp-SM84": {
+        "url": "https://images.pokemontcg.io/smp/SM84_hires.png",
+        "sha256": "ba9dcb2c68a392b2936d06d07d1d414e26f45d478833bd5a34f87fc07b420803",
+        "art_bottom": 0.478
+      },
+      "smp-SM90": {
+        "url": "https://images.pokemontcg.io/smp/SM90_hires.png",
+        "sha256": "931cdb4b922b644d5baad2d3de34a8e26c785c69c73940e80e9faf871322c360",
+        "art_bottom": 0.477
+      }
+    }
+  },
+  "other_assets": {
+    "font": "Upstream Noto Sans SC, SIL OFL-1.1; see assets/font-license.txt",
+    "symbols_and_card_back": "PtcgDeckAgent upstream card UI assets; third-party Pokémon imagery is not covered by the code license."
+  },
+  "printing_records": 604
+}

@@ -1,0 +1,1479 @@
+extends Control
+signal leave_board
+var chosen_deck: Dictionary={}
+var resume_data: Dictionary={}
+var local_game:=false
+
+const Practice = preload("res://Match.gd")
+const Coin = preload("res://OpeningCoin.gd")
+const Table = preload("res://Table3D.gd")
+const Glow = preload("res://SelectionGlow.gd")
+const Health = preload("res://BoardHealth.gd")
+const Focus = preload("res://CardFocus.gd")
+const Arrival = preload("res://CardArrival.gd")
+var focus := Focus.new()
+var hand_buttons := {}
+var board_buttons := {}
+var hand_origin: Rect2
+var pressed_card: CardInstance
+var dragged_card: CardInstance
+var drag_art: TextureRect
+var drop_polygons: Array[PackedVector2Array] = []
+var opening_selected: CardInstance
+var dealt:=false
+var coin_revealed:=false
+var pan_hand:=false
+var pan_start:=0
+var board_fronts: Dictionary={}
+var drop_slots: Array[PokemonSlot] = []
+var hand_scroller: ScrollContainer
+var hold := Timer.new()
+var press_at := Vector2.ZERO
+var inspect_action: Callable
+var held := false
+var arrival_slot: PokemonSlot
+var arrival_energy := false
+var game: Practice
+var table := Table.new()
+var hud := Control.new()
+var modal := Control.new()
+var planes: Array[Sprite3D] = []
+var glows := {}
+var piles: Array[Sprite3D] = []
+var typeface: Font
+var back: Texture2D
+const PlainFace = preload("res://PlainCardFace.gd")
+var records := {}
+var fronts := {}
+var spec: Dictionary
+var selected_energy: CardInstance
+var field_choice: Dictionary = {}
+const Choices=preload("res://EffectChoices.gd")
+var effect_choices:=Choices.new(self)
+var pending_attack_visual: Dictionary={}
+var focus_actions: Array=[]
+var energy_icons: Dictionary=PlainFace.ENERGY.merged({"Y":preload("res://assets/e-fairy.png")})
+var drop_light: ColorRect
+var toast_until := 0
+var log_open := false
+var capture_dir := ""
+var recorded_intros := {}
+var message := "":
+	set(value):
+		message=value
+		toast_until=Time.get_ticks_msec()+2400
+var busy := false
+var testing := false
+var ai_timer := Timer.new()
+var hand_scroll := 0
+
+func _ready() -> void:
+	Engine.max_fps = 60
+	spec = JSON.parse_string(FileAccess.get_file_as_string("res://data.json"))
+	typeface = load("res://assets/font.ttf")
+	var ui_theme := Theme.new()
+	ui_theme.default_font = typeface
+	theme = ui_theme
+	back = load("res://assets/back.jpg")
+	prepare_faces()
+	add_child(table)
+	add_child(hud)
+	add_child(modal)
+	for layer: Control in [hud,modal]:
+		layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for i in 12: planes.append(table.add_card(back))
+	for side in [-1,1]:
+		for i in 2:
+			var top: Texture2D = back if i==0 else texture(CardData.from_dict(spec.cards.back()))
+			piles.append(table.add_pile(top,Vector2(270+214*side,576+side*(134+i*150)),30 if i==0 else 5,.06*side))
+	ai_timer.one_shot = true
+	add_child(ai_timer)
+	ai_timer.timeout.connect(ai_step)
+	add_child(focus)
+	focus.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	focus.dismissed.connect(refresh)
+	focus.chose_attack.connect(focus_action)
+	focus.chose_retreat.connect(begin_retreat)
+	hold.one_shot=true
+	hold.wait_time=.38
+	add_child(hold)
+	hold.timeout.connect(inspect_held)
+	new_match()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--match-check="):
+			testing = true
+			call_deferred("selfcheck",arg.trim_prefix("--match-check="))
+
+func new_match(staged := false) -> void:
+	ai_timer.stop()
+	if game: game.dispose()
+	game = Practice.new(spec,staged,chosen_deck,resume_data)
+	resume_data={}
+	if not game.restored: return
+	game.persistent=local_game and not staged
+	game.checkpoint()
+	opening_selected=null
+	dealt=staged or game.gsm.game_state.phase!=GameState.GamePhase.SETUP or game.gsm.game_state.players[0].active_pokemon!=null
+	coin_revealed=game.coin_shown
+	busy=false
+	selected_energy = null
+	field_choice.clear()
+	pending_attack_visual.clear()
+	hand_scroll = 0
+	log_open=false
+	message=""
+	refresh()
+
+func _exit_tree() -> void:
+	if game: game.dispose()
+
+func clear(layer: Control) -> void:
+	for child in layer.get_children():
+		layer.remove_child(child)
+		child.queue_free()
+
+func box(color: Color, radius: int = 12) -> StyleBoxFlat:
+	var result := StyleBoxFlat.new()
+	result.bg_color = color
+	result.set_corner_radius_all(radius)
+	return result
+
+func caption(parent: Control, value: String, rect: Rect2, px: int, dark := false) -> Label:
+	var node := Label.new()
+	node.text = value
+	node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	node.add_theme_font_size_override("font_size",px)
+	node.add_theme_color_override("font_color",Color("#18354b") if dark else Color.WHITE)
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(node)
+	node.position = rect.position
+	node.size = rect.size
+	return node
+
+func button(parent: Control,value: String,rect: Rect2,act: Callable,transparent := false) -> Button:
+	var node := Button.new()
+	node.text = value
+	node.focus_mode = Control.FOCUS_NONE
+	node.add_theme_font_size_override("font_size",18)
+	for state in ["normal","hover","pressed","disabled"]:
+		var fill:=Color("#eff7f9") if state=="normal" else Color("#d2e8ed")
+		var skin:=box(Color.TRANSPARENT if transparent else fill,24)
+		if not transparent:
+			skin.border_color=Color("#98b1bd")
+			skin.set_border_width_all(1)
+			skin.shadow_color=Color("#37576536")
+			skin.shadow_size=3
+			node.add_theme_color_override("font_color",Color("#284650"))
+			node.add_theme_color_override("font_hover_color",Color("#193e4d"))
+			node.add_theme_color_override("font_pressed_color",Color("#123443"))
+		node.add_theme_stylebox_override(state,skin)
+	parent.add_child(node)
+	node.position = rect.position
+	node.size = rect.size
+	if act.is_valid(): node.pressed.connect(act)
+	return node
+
+func art(parent: Control, texture: Texture2D, rect: Rect2) -> TextureRect:
+	var image := TextureRect.new()
+	image.texture = texture
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(image)
+	image.position = rect.position
+	image.size = rect.size
+	return image
+
+func prepare_faces() -> void:
+	for record: Dictionary in spec.cards:
+		var uid: String=record.set_code+"_"+record.card_index
+		records[uid]=record.duplicate(true)
+		if record.card_type in ["Item","Supporter","Tool","Stadium","Special Energy"]:
+			records[uid].attacks=[{"name":record.tag,"text":record.description,"cost":"","damage":""}]
+
+
+func make_face(record: Dictionary,board: bool) -> Texture2D:
+	var viewport:=SubViewport.new()
+	viewport.disable_3d=true
+	viewport.transparent_bg=true
+	viewport.size=Vector2i(PlainFace.FACE)
+	viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
+	add_child(viewport)
+	var face: Control
+	if record.card_type=="Basic Energy":
+		face=preload("res://EnergyFace.gd").new()
+		# Hand and drag sprites share one small animated face per energy type. Inspection has its own full-size view.
+		viewport.size_2d_override=Vector2i(PlainFace.FACE)
+		viewport.size_2d_override_stretch=true
+		viewport.size=Vector2i(320,447)
+		viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+	else:
+		var framed:=PlainFace.new()
+		framed.board_face=board
+		face=framed
+	viewport.add_child(face)
+	face.size=PlainFace.FACE
+	var display := record.duplicate(true)
+	if record.card_type in ["Item","Supporter","Tool","Stadium","Special Energy"]:
+		display.attacks = [{"name":record.tag, "text":record.description, "cost":"", "damage":""}]
+	face.bind(display,typeface)
+	return viewport.get_texture()
+
+func texture(card: CardData) -> Texture2D:
+	var uid:=card.get_uid()
+	if not fronts.has(uid): fronts[uid]=make_face(records[uid],false)
+	return fronts[uid]
+
+func player_input() -> bool:
+	var state := game.gsm.game_state
+	return game.interaction==null and not busy and not focus.visible and not state.is_game_over() and state.phase==GameState.GamePhase.MAIN and state.current_player_index==0 and game.gsm.get_pending_decision_snapshot().is_empty()
+
+func refresh() -> void:
+	hand_buttons.clear()
+	board_buttons.clear()
+	clear(hud)
+	clear(modal)
+	for plane in planes: plane.hide()
+	var state := game.gsm.game_state
+	for side in 2:
+		var p := state.players[side]
+		var base := 6*side
+		var pos_y := 719 if side==0 else 427
+		if p.active_pokemon: draw_slot(side,p.active_pokemon,base,Vector2(270,pos_y),166)
+		for i in p.bench.size():
+			draw_slot(side,p.bench[i],base+1+i,Vector2(270+(i-(p.bench.size()-1)*.5)*87,892 if side==0 else 254),80)
+		var offset := (1-side)*2
+		for pile in 2:
+			var plane := piles[offset+pile]
+			var count := p.deck.size() if pile==0 else p.discard_pile.size()
+			plane.visible = count>0
+			if pile==1 and count>0: plane.texture=texture(p.discard_pile.back().card_data)
+			var rect := table.bounds(plane)
+			if state.phase==GameState.GamePhase.SETUP and count==0: continue
+			if pile==1 and player_input(): button(hud,"",rect,show_discard.bind(side),true)
+			caption(hud,("%s %d" % ["牌库" if pile==0 else "弃牌",count]),Rect2(rect.get_center().x-47,rect.end.y,94,27),14,true)
+		if state.phase==GameState.GamePhase.SETUP: continue
+		var prize_x := 19 if side==0 else 362
+		var prize_y := 1141 if side==0 else 14
+		var meter:=preload("res://PrizeMeter.gd").new()
+		meter.remaining=p.prizes.size()
+		hud.add_child(meter)
+		meter.position=Vector2(prize_x,prize_y)
+		meter.size=Vector2(159,30)
+	var enemy := state.players[1]
+	for i in (mini(8,enemy.hand.size()) if dealt else 0):
+		var shift := i-(mini(8,enemy.hand.size())-1)*.5
+		var image := art(hud,back,Rect2(237+shift*26,56-shift*shift,65,90))
+		image.pivot_offset = image.size*.5
+		image.rotation_degrees = -shift*5
+	var pending := game.gsm.get_pending_decision_snapshot()
+	var count_text := "对手手牌  %d" % enemy.hand.size()
+	var replacing: bool=pending.get("kind")=="send_out" and pending.get("owner_player_index")==0
+	var notice:=caption(hud,count_text,Rect2(34,151,472,34),16,true)
+	notice.visible=dealt
+	notice.set_meta("turn_message",true)
+	if replacing or (message!="" and Time.get_ticks_msec()<toast_until):
+		notice.text="点选发光的备战宝可梦" if replacing else message
+		notice.add_theme_color_override("font_color",Color.WHITE)
+		notice.add_theme_stylebox_override("normal",box(Color("#334957db"),16))
+		if not replacing:
+			var fade:=notice.create_tween()
+			fade.tween_interval(maxf(0.,(toast_until-Time.get_ticks_msec())*.001-.25))
+			fade.tween_property(notice,"modulate:a",0.,.25)
+			fade.tween_callback(func():
+				notice.text=count_text
+				notice.remove_theme_stylebox_override("normal")
+				notice.add_theme_color_override("font_color",Color("#18354b"))
+				notice.modulate.a=1.
+			)
+	if state.phase==GameState.GamePhase.MAIN and not busy: button(hud,"记录",Rect2(91,14,72,36),show_log)
+	if state.turn_number>0: caption(hud,"第 %d 回合"%state.turn_number,Rect2(10,52,82,28),14,true)
+	if local_game and not busy: button(hud,"菜单",Rect2(12,14,72,36),func(): leave_board.emit())
+	if not game.save_ok: caption(hud,"本局存档写入失败",Rect2(100,184,340,38),18,true)
+	draw_hand(state.players[0])
+	if state.is_game_over():
+		var layer := board_ribbon("胜利" if state.winner_index==0 else "败北",413)
+		var winner: String="我方" if state.winner_index==0 else "对手"
+		var loser: String="对手" if state.winner_index==0 else "我方"
+		var reason:=state.win_reason
+		match reason:
+			"对手无宝可梦": reason=loser+"没有可上场的宝可梦"
+			"拿完奖赏卡": reason=winner+"领取了全部奖赏卡"
+			"deck_out": reason=loser+"在回合开始时无法抽牌"
+		caption(layer,reason,Rect2(24,475,492,53),21)
+		button(layer,"再来一局",Rect2(165,548,210,50),new_match)
+		if local_game: button(layer,"主菜单",Rect2(165,615,210,48),func(): leave_board.emit())
+	elif game.interaction!=null and not busy:
+		if pending_attack_visual.is_empty() and game.interaction.kind in ["attack","granted_attack"]:
+			pending_attack_visual=attack_visual(game.interaction.owner,game.interaction.action_index,game.interaction.kind=="granted_attack")
+		if game.interaction.chooser()==0: effect_choices.show()
+		elif not testing and ai_timer.is_stopped(): ai_timer.start(.55)
+	elif state.phase==GameState.GamePhase.SETUP:
+		opening_panel(pending)
+	elif not pending.is_empty() and pending.owner_player_index==0:
+		prompt_decision(pending)
+	elif player_input():
+		if not field_choice.is_empty():
+			button(hud,"取消选择",Rect2(389,609,135,48),cancel_energy)
+		elif selected_energy:
+			button(hud,"取消附能",Rect2(389,609,135,48),cancel_energy)
+		else:
+			button(hud,"攻击",Rect2(32,628,118,46),show_moves)
+			if state.stadium_card!=null:
+				button(hud,state.stadium_card.get_name(),Rect2(174,628,192,46),use_stadium)
+			button(hud,"结束回合",Rect2(390,628,118,46),confirm_end)
+	elif not testing and not busy and ai_timer.is_stopped():
+		ai_timer.start(.68)
+
+	if log_open and state.phase==GameState.GamePhase.MAIN and not state.is_game_over(): show_log()
+	else: log_open=false
+
+func show_log() -> void:
+	log_open=true
+	var layer:=board_ribbon("对战记录",327,true)
+	var lines:=RichTextLabel.new()
+	layer.add_child(lines)
+	lines.position=Vector2(43,418)
+	lines.size=Vector2(454,460)
+	lines.add_theme_font_size_override("normal_font_size",18)
+	var entries:=PackedStringArray()
+	for event in game.gsm.action_log:
+		if event.description.is_empty(): continue
+		var desc:=event.description
+		if event.player_index==1 and event.action_type in [GameAction.ActionType.DRAW_CARD,GameAction.ActionType.TAKE_PRIZE]:
+			desc="对手抽牌" if event.action_type==GameAction.ActionType.DRAW_CARD else "对手领取奖赏卡"
+		entries.append("第 %d 回合  ·  %s"%[event.turn_number,desc])
+	entries.reverse()
+	lines.text="\n\n".join(entries)
+	button(layer,"返回棋盘",Rect2(175,883,190,48),func(): log_open=false; refresh())
+
+func remaining_hp(slot: PokemonSlot) -> int:
+	return game.gsm.effect_processor.get_effective_remaining_hp(slot,game.gsm.game_state)
+
+func use_stadium() -> void:
+	if not player_input(): return
+	if game.gsm.can_use_stadium_effect(0):
+		game.act("declare_stadium",0)
+		refresh()
+	else:
+		var card:=game.gsm.game_state.stadium_card
+		var layer:=board_ribbon(card.get_name(),530,true)
+		caption(layer,card.card_data.description,Rect2(35,600,470,320),21)
+		button(layer,"返回牌桌",Rect2(180,1050,180,48),refresh)
+
+func draw_slot(side: int,slot: PokemonSlot,index: int,center: Vector2,width: float) -> void:
+	var plane := planes[index]
+	var uid:=slot.get_card_data().get_uid()
+	if not board_fronts.has(uid): board_fronts[uid]=make_face(records[uid],true)
+	plane.texture = board_fronts[uid]
+	table.pose(plane,center,width)
+	plane.show()
+	if arrival_slot==slot and not arrival_energy:
+		plane.hide()
+		return
+	if not glows.has(index):
+		glows[index] = Glow.on_card(plane,.8)
+	var pending:=game.gsm.get_pending_decision_snapshot()
+	var replaceable: bool=not busy and side==0 and pending.get("kind")=="send_out" and pending.owner_player_index==0 and slot in pending.bench
+	var effect_target:=slot in effect_choices.field_targets()
+	glows[index].visible = effect_target or replaceable or side==0 and player_input() and (slot in field_choice.get("slots",[]) if not field_choice.is_empty() else selected_energy!=null or slot==game.gsm.game_state.players[0].active_pokemon)
+	var rect := table.bounds(plane)
+	var hp := Health.new()
+	hp.set_meta("slot_id",slot.get_instance_id())
+	hp.bind(typeface)
+	hud.add_child(hp)
+	hp.position = rect.position+Vector2(rect.size.x*.56,-3)
+	hp.size = Vector2(rect.size.x*.43,rect.size.y*.15)
+	hp.update_value(remaining_hp(slot),game.gsm.effect_processor.get_effective_max_hp(slot,game.gsm.game_state))
+	var statuses: Array[String]=[]
+	for pair: Array in [["poisoned","毒"],["burned","灼"],["asleep","眠"],["paralyzed","麻"],["confused","混"]]:
+		if slot.status_conditions.get(pair[0],false): statuses.append(pair[1])
+	if not statuses.is_empty():
+		var label:=caption(hud," ".join(statuses),Rect2(rect.position+Vector2(0,20),Vector2(rect.size.x,24)),15)
+		label.add_theme_stylebox_override("normal",box(Color("#4b3659ed"),7))
+		label.set_meta("slot_id",slot.get_instance_id())
+	var amount := slot.attached_energy.size()-int(slot==arrival_slot and arrival_energy)
+	if amount>0:
+		var badge:=Panel.new()
+		hud.add_child(badge)
+		badge.mouse_filter=MOUSE_FILTER_IGNORE
+		badge.position=Vector2(rect.position.x,rect.end.y-16)
+		var types: Dictionary={}
+		for i in amount:
+			var energy:=slot.attached_energy[i]
+			var code:=game.gsm.effect_processor.get_energy_type(energy,game.gsm.game_state)
+			types[code]=int(types.get(code,0))+game.gsm.effect_processor.get_energy_colorless_count(energy,game.gsm.game_state)
+		var badge_width:=34 if rect.size.x<100 else 46
+		badge.size=Vector2(types.size()*badge_width,23)
+		var x:=0
+		for code: String in types:
+			art(badge,energy_icons.get(code,energy_icons["C"]),Rect2(x+1,2,18,18))
+			caption(badge,str(types[code]),Rect2(x+18,0,badge_width-18,23),14)
+			x+=badge_width
+		badge.set_meta("slot_id",slot.get_instance_id())
+		badge.add_theme_stylebox_override("panel",box(Color("#164552ed"),9))
+	if effect_target:
+		var selected_text:=effect_choices.assignment_label(slot)
+		if not selected_text.is_empty():
+			var assigned:=caption(hud,selected_text,Rect2(rect.position+Vector2(0,rect.size.y*.5-12),Vector2(rect.size.x,28)),15)
+			assigned.add_theme_stylebox_override("normal",box(Color("#164552ed"),7))
+		board_buttons[slot]=button(hud,"",rect,effect_choices.pick_slot.bind(slot),true)
+	elif replaceable:
+		board_buttons[slot]=button(hud,"",rect,replace_slot.bind(slot),true)
+	elif player_input():
+		var pick:=button(hud,"",rect,Callable(),true)
+		var inspect:=open_focus.bind(slot.get_card_data(),slot,false,false)
+		card_gesture(pick,inspect,select_slot.bind(slot) if side==0 else inspect)
+		board_buttons[slot]=pick
+
+func draw_hand(p: PlayerState) -> void:
+	var scroll := ScrollContainer.new()
+	hand_scroller=scroll
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	hud.add_child(scroll)
+	scroll.position = Vector2(12,970)
+	scroll.size = Vector2(516,160)
+	if not dealt: return
+	var fan:=Control.new()
+	scroll.add_child(fan)
+	var spacing:=minf(87.,410./maxi(1,p.hand.size()-1)) if p.hand.size()<=7 else 69.
+	var span:=(p.hand.size()-1)*spacing+102.
+	fan.custom_minimum_size=Vector2(maxf(span,516.),158)
+	for i in p.hand.size():
+		var card:=p.hand[i]
+		var bias:=clampf((i-(p.hand.size()-1)*.5)*.32,-1.,1.)
+		var pick:=button(fan,"",Rect2(maxf(0,(516.-span)*.5)+i*spacing,4.+8.*bias*bias,102,142),Callable(),true)
+		pick.pivot_offset=pick.size*.5
+		pick.rotation=bias*.115
+		if (selected_energy==card or field_choice.get("card")==card):
+			pick.position.y-=7
+			pick.rotation=0
+			pick.z_index=1
+		art(pick,texture(card.card_data),Rect2(Vector2.ZERO,pick.size))
+		if (selected_energy==card or field_choice.get("card")==card):
+			var glow:=Glow.new()
+			glow.attach(pick,1.,7)
+		hand_buttons[card]=pick
+		var setup:=opening_ready() and not busy and card.is_basic_pokemon() and (not p.active_pokemon or p.bench.size()<5)
+		pick.disabled=not player_input() and not setup
+		if setup:
+			var ring:=Glow.new()
+			ring.attach(pick,1.,6)
+			ring.material.set_shader_parameter("ink",Color("#3668ff"))
+			pick.set_meta("opening_card",card)
+		var inspect:=open_focus.bind(card.card_data,null,true,false,card)
+		card_gesture(pick,inspect,select_hand.bind(card),card)
+	scroll.set_deferred("scroll_horizontal",hand_scroll)
+	scroll.get_h_scroll_bar().value_changed.connect(func(value: float): hand_scroll=int(value))
+
+func card_gesture(pick: Button,inspect: Callable,tap: Callable, card: CardInstance=null) -> void:
+	pick.button_down.connect(func():
+		if not player_input() and not opening_ready(): return
+		held=false
+		pressed_card=card
+		inspect_action=inspect
+		hold.start()
+	)
+	pick.button_up.connect(hold.stop)
+	pick.pressed.connect(func():
+		if held: return
+		if opening_ready() and card: select_opening(card)
+		elif player_input(): tap.call()
+	)
+
+func inspect_held() -> void:
+	if not player_input() or not inspect_action.is_valid(): return
+	held=true
+	pressed_card=null
+	inspect_action.call()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			press_at=event.position
+			pan_hand=false
+			pan_start=hand_scroll
+		else:
+			pan_hand=false
+			hold.stop()
+			pressed_card=null
+			if dragged_card:
+				finish_drag(event.position)
+				# Let the original button receive button-up. held suppresses tap.
+	elif event.is_action_pressed("ui_cancel") and dragged_card:
+		cancel_drag()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion:
+		if pan_hand:
+			hand_scroller.scroll_horizontal=pan_start+roundi(press_at.x-event.position.x)
+			get_viewport().set_input_as_handled()
+		elif dragged_card:
+			move_drag(event.position)
+			get_viewport().set_input_as_handled()
+		elif (not hold.is_stopped() or (event.button_mask & MOUSE_BUTTON_MASK_LEFT and is_instance_valid(hand_scroller) and hand_scroller.get_global_rect().has_point(press_at) and not focus.visible)) and press_at.distance_to(event.position)>15.:
+			hold.stop()
+			held=true
+			var offset: Vector2=event.position-press_at
+			if absf(offset.x)>absf(offset.y) and hand_scroller.get_global_rect().has_point(press_at):
+				pan_hand=true
+				hand_scroller.scroll_horizontal=pan_start-roundi(offset.x)
+			elif pressed_card and offset.y < -8. and (absf(offset.y)>=absf(offset.x)*.6 or hand_scroller.get_h_scroll_bar().max_value<=hand_scroller.size.x):
+				start_drag(pressed_card,event.position)
+			pressed_card=null
+
+func projected_zone(center: Vector2,extent: Vector2,plane: Sprite3D=null) -> PackedVector2Array:
+	var poly:=PackedVector2Array()
+	for corner: Vector2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
+		var point:=center+corner*extent*.5
+		var world:=table.to_global(table.table_point(point.x,point.y,3))
+		if plane:
+			var local:=plane.texture.get_size()*.5*corner
+			world=plane.to_global(Vector3(local.x,-local.y,0.))
+		poly.append(table.camera.unproject_position(world))
+	return poly
+
+func setup_zone() -> PackedVector2Array:
+	if not game.gsm.game_state.players[0].active_pokemon:
+		return projected_zone(Vector2(270,719),Vector2(167,217))
+	return projected_zone(Vector2(270,892),Vector2(462,115))
+
+func start_drag(card: CardInstance,at: Vector2) -> void:
+	var p:=game.gsm.game_state.players[0]
+	if opening_ready() and not busy and card.is_basic_pokemon() and (not p.active_pokemon or p.bench.size()<5):
+		drop_polygons.append(setup_zone())
+		drop_slots.append(null)
+	elif not player_input(): return
+	elif card.is_energy() and game.can_attach(0,card):
+		for slot: PokemonSlot in [p.active_pokemon]+p.bench:
+			drop_polygons.append(projected_zone(Vector2.ZERO,Vector2.ZERO,planes[slot_index(slot,0)]))
+			drop_slots.append(slot)
+	elif not game.field_targets(0,card).is_empty() and (card.card_data.stage in ["Stage 1","Stage 2"] or game.can_train(0,card) or card.card_data.card_type=="Tool"):
+		for slot: PokemonSlot in game.field_targets(0,card):
+			drop_polygons.append(projected_zone(Vector2.ZERO,Vector2.ZERO,planes[slot_index(slot,0)]))
+			drop_slots.append(slot)
+	elif card.is_basic_pokemon() and game.can_bench(0,card):
+		drop_polygons.append(projected_zone(Vector2(270,892),Vector2(462,115)))
+		drop_slots.append(null)
+	else: return
+	drop_light=preload("res://DropLight.gd").new()
+	add_child(drop_light)
+	drop_light.bind(drop_polygons,opening_ready())
+	for glow in glows.values(): glow.hide()
+	dragged_card=card
+	hand_buttons[card].modulate.a=.2
+	drag_art=art(self,texture(card.card_data),Rect2(at,Vector2(107,148)))
+	drag_art.pivot_offset=drag_art.size*.5
+	drag_art.rotation=-.06
+	move_drag(at)
+
+func move_drag(at: Vector2) -> void:
+	drag_art.position=at-Vector2(drag_art.size.x*.5,drag_art.size.y*.65)
+
+func cancel_drag() -> void:
+	held=true
+	if dragged_card and hand_buttons.has(dragged_card): hand_buttons[dragged_card].modulate.a=1.
+	dragged_card=null
+	if is_instance_valid(drag_art): drag_art.queue_free()
+	if is_instance_valid(drop_light): drop_light.queue_free()
+	if player_input():
+		for slot: PokemonSlot in board_buttons:
+			if slot.pokemon_stack.back().owner_index==0:
+				glows[slot_index(slot,0)].visible=slot in field_choice.get("slots",[]) if not field_choice.is_empty() else selected_energy!=null or slot==game.gsm.game_state.players[0].active_pokemon
+	drop_polygons.clear()
+	drop_slots.clear()
+
+func finish_drag(at: Vector2) -> void:
+	var card:=dragged_card
+	var drop:=drag_art.get_rect()
+	var index:=-1
+	for i in drop_polygons.size():
+		if Geometry2D.is_point_in_polygon(at,drop_polygons[i]): index=i
+	var target: PokemonSlot=drop_slots[index] if index>=0 else null
+	cancel_drag()
+	if index<0: return
+	if opening_ready():
+		place_opening(card,drop)
+		return
+	if not player_input(): return
+	if target:
+		hand_origin=drop
+		if card.card_data.card_type in ["Item","Supporter","Tool"]:
+			play_trainer(card)
+			if game.interaction!=null: effect_choices.pick_slot(target)
+			return
+		if card.is_energy(): selected_energy=card
+		else: field_choice={"kind":"evolve", "card":card, "slots":game.field_targets(0,card)}
+		select_slot(target)
+	else: select_hand(card,drop)
+
+func _notification(what: int) -> void:
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(hold):
+		hold.stop()
+		pressed_card=null
+		if dragged_card: cancel_drag()
+
+func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_card: CardInstance=null) -> void:
+	if not player_input(): return
+	var record: Dictionary=records[cd.get_uid()].duplicate(true)
+	record.remaining=remaining_hp(slot) if slot else cd.hp
+	if slot: record.hp=game.gsm.effect_processor.get_effective_max_hp(slot,game.gsm.game_state)
+	record.attached_energy=[]
+	if slot:
+		for card: CardInstance in slot.attached_energy:
+			var processor:=game.gsm.effect_processor
+			var code:=processor.get_energy_type(card,game.gsm.game_state)
+			for n in processor.get_energy_colorless_count(card,game.gsm.game_state): record.attached_energy.append(code)
+		var index:=slot_index(slot,slot.pokemon_stack.back().owner_index)
+		planes[index].hide()
+		for child in hud.get_children():
+			if child.get_meta("slot_id",-1)==slot.get_instance_id(): child.hide()
+	var allowed: Array=[]
+	focus_actions.clear()
+	if moves:
+		record.attack_reasons=[]
+		var displayed: Array=[]
+		for i in cd.abilities.size():
+			displayed.append({"name":"特性 · "+str(cd.abilities[i].name),"text":cd.abilities[i].text,"cost":"","damage":""})
+			allowed.append(game.gsm.effect_processor.can_use_ability(slot,game.gsm.game_state,i))
+			record.attack_reasons.append(game.gsm.effect_processor.get_ability_unusable_reason(slot,game.gsm.game_state,i))
+			focus_actions.append({"kind":"ability","index":i,"slot":slot})
+			var ability:=game.gsm.effect_processor.get_ability_effect(slot,i,game.gsm.game_state)
+			if ability!=null and ability.has_method("get_granted_attacks_for_target") and slot==game.gsm.game_state.players[0].active_pokemon:
+				allowed[allowed.size()-1]=not game.gsm.effect_processor.get_granted_attacks(slot,game.gsm.game_state).is_empty()
+				focus_actions[focus_actions.size()-1].kind="granted_menu"
+				record.attack_reasons[record.attack_reasons.size()-1]="弃牌区没有可用的基础宝可梦招式"
+		for i in cd.attacks.size():
+			displayed.append(record.attacks[i])
+			var active:=slot==game.gsm.game_state.players[0].active_pokemon
+			allowed.append(active and game.gsm.can_use_attack(0,i))
+			record.attack_reasons.append(game.gsm.get_attack_unusable_reason(0,i) if active else "战斗场的宝可梦才能使用招式")
+			focus_actions.append({"kind":"attack","index":i,"slot":slot})
+		record.attacks=displayed
+	if hand_card: hand_buttons[hand_card].modulate.a=0.
+	for node in hud.get_children():
+		if node is Button and not node.text.is_empty(): node.hide()
+		elif node.has_meta("turn_message"): node.hide()
+	focus.present(record,texture(cd),allowed)
+	focus.retreat.disabled=not moves or slot!=game.gsm.game_state.players[0].active_pokemon or not game.gsm.rule_validator.can_retreat(game.gsm.game_state,0,game.gsm.effect_processor)
+	focus.retreat.tooltip_text=game.gsm.rule_validator.get_retreat_unusable_reason(game.gsm.game_state,0,game.gsm.effect_processor) if moves else ""
+
+func slot_index(slot: PokemonSlot,side: int) -> int:
+	var p:=game.gsm.game_state.players[side]
+	return 6*side if slot==p.active_pokemon else 6*side+1+p.bench.find(slot)
+
+func board_ribbon(title: String,y: int,long_panel:=false) -> ColorRect:
+	clear(modal)
+	var layer:=ColorRect.new()
+	modal.add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.color=Color(.11,.17,.24,.19)
+	var panel:=Panel.new()
+	layer.add_child(panel)
+	panel.position=Vector2(-10,y-10)
+	panel.size=Vector2(560,630 if long_panel else 205)
+	var surface:=box(Color("#263d50ed"),12)
+	surface.border_color=Color("#b1dbdc")
+	surface.set_border_width_all(2)
+	panel.add_theme_stylebox_override("panel",surface)
+	caption(layer,title,Rect2(20,y,500,53),28)
+	return layer
+
+func select_hand(card: CardInstance, drop := Rect2()) -> void:
+	if not player_input() or card not in game.gsm.game_state.players[0].hand: return
+	hand_origin=drop if drop.has_area() else hand_buttons[card].get_global_rect()
+	var deployed := false
+	selected_energy = null
+	field_choice.clear()
+	if card.card_data.stage in ["Stage 1","Stage 2"]:
+		var targets := game.field_targets(0,card)
+		if targets.is_empty(): message="当前没有可进化的宝可梦，进场和进化当回合不能再次进化"
+		else:
+			field_choice={"kind":"evolve", "card":card, "slots":targets}
+			message="选择发光的宝可梦进化"
+	elif card.card_data.card_type in ["Item","Supporter","Tool","Stadium"]:
+		play_trainer(card)
+		return
+	elif card.is_energy():
+		if game.can_attach(0,card):
+			selected_energy=card
+			message="选择我方宝可梦附着能量"
+		else: message="本回合已经附过能量"
+	elif game.can_bench(0,card) and game.act("bench",0,card):
+		message="%s 进入备战区" % card.get_name()
+		deployed=true
+	else: message="备战区已满"
+	if deployed: fly_to_slot(card,game.gsm.game_state.players[0].bench.back(),0)
+	else: refresh()
+
+func cancel_energy() -> void:
+	selected_energy=null
+	field_choice.clear()
+	message="选择手牌或战斗宝可梦"
+	refresh()
+
+func fly_to_slot(card: CardInstance,slot: PokemonSlot,side: int) -> void:
+	busy=true
+	arrival_slot=slot
+	arrival_energy=card.is_energy()
+	refresh()
+	var target:=table.bounds(planes[slot_index(slot,side)])
+	var source:=hand_origin if side==0 else Rect2(236,55,69,96)
+	var fx:=Arrival.new()
+	add_child(fx)
+	fx.landed.connect(func():
+		arrival_slot=null
+		refresh()
+	)
+	var tween:=fx.play(source,target,texture(card.card_data),arrival_energy,energy_icons.get(card.card_data.energy_provides,energy_icons["C"]),card.card_data.energy_provides=="R",spec.effect)
+	await tween.finished
+	fx.queue_free()
+	arrival_slot=null
+	busy=false
+	refresh()
+
+func select_slot(slot: PokemonSlot) -> void:
+	if not player_input(): return
+	if not field_choice.is_empty():
+		if slot not in field_choice.slots: return
+		var kind: String = field_choice.kind
+		var card: CardInstance = field_choice.get("card")
+		var accepted := game.act(kind,0,card if card!=null else 0,slot,field_choice.get("choices",[]))
+		field_choice.clear()
+		if accepted and kind=="evolve": fly_to_slot(card,slot,0)
+		else: refresh()
+	elif selected_energy:
+		var card := selected_energy
+		var accepted := game.act("attach",0,card,slot)
+		if accepted:
+			message=""
+		selected_energy=null
+		if accepted: fly_to_slot(card,slot,0)
+		else: refresh()
+	elif slot==game.gsm.game_state.players[0].active_pokemon:
+		show_moves()
+	else:
+		open_focus(slot.get_card_data(),slot,false,true)
+
+func show_moves() -> void:
+	if not player_input(): return
+	var slot := game.gsm.game_state.players[0].active_pokemon
+	open_focus(slot.get_card_data(),slot,false,true)
+
+func confirm_end() -> void:
+	if not player_input(): return
+	var p:=game.gsm.game_state.players[0]
+	var options:=PackedStringArray()
+	for card in p.hand:
+		if card.is_energy() and game.can_attach(0,card) and "附能" not in options: options.append("附能")
+	for i in p.active_pokemon.get_card_data().attacks.size():
+		if game.gsm.can_use_attack(0,i):
+			options.append("攻击")
+			break
+	if options.is_empty():
+		end_player_turn()
+		return
+	var layer:=board_ribbon("还可以"+"、".join(options),480)
+	button(layer,"继续行动",Rect2(65,573,175,50),refresh)
+	button(layer,"结束回合",Rect2(300,573,175,50),end_player_turn)
+
+func end_player_turn() -> void:
+	if not player_input(): return
+	game.act("end",0)
+	message="我方结束回合"
+	refresh()
+
+func attack_visual(side: int,index: int,granted:=false) -> Dictionary:
+	var slot:=game.gsm.game_state.players[side].active_pokemon
+	var victim:=game.gsm.game_state.players[1-side].active_pokemon
+	var move: Dictionary=game.gsm.effect_processor.get_granted_attacks(slot,game.gsm.game_state)[index] if granted else slot.get_card_data().attacks[index]
+	return {"side":side,"index":index,"slot":slot,"victim":victim,"before_hp":remaining_hp(victim),"card":slot.get_card_data(),"move":move,"log_start":game.gsm.action_log.size(),"attacker_damage":slot.damage_counters,"was_confused":slot.status_conditions.confused}
+
+func attack(side: int,index: int,granted:=false) -> void:
+	if busy or (side==0 and not player_input()): return
+	var visual:=attack_visual(side,index,granted)
+	game.last_damage=0
+	if not game.act("declare_granted_attack" if granted else "declare_attack",side,index): return
+	if game.interaction!=null and game.interaction.kind in ["attack","granted_attack"]:
+		pending_attack_visual=visual
+		refresh()
+		return
+	await animate_attack(visual)
+
+func animate_attack(visual: Dictionary) -> void:
+	if visual.get("was_confused",false) and visual.slot.damage_counters>=int(visual.get("attacker_damage",0))+30 and not game.gsm.attack_completed(int(visual.side),int(visual.get("log_start",0))):
+		message="混乱判定失败，受到 30 点伤害，本次招式未使出"
+		refresh()
+		return
+	var side: int=visual.side
+	var index: int=visual.index
+	var slot: PokemonSlot=visual.slot
+	var victim: PokemonSlot=visual.victim
+	var before_hp: int=visual.before_hp
+	var cd: CardData=visual.card
+	var name_of_move: String=visual.move.name if visual.has("move") else cd.attacks[index].name
+	var caster:=cd.name
+	busy=true
+	clear(modal)
+	var attacker := planes[6*side]
+	var defender := planes[6*(1-side)]
+	var origin_rect:=table.bounds(attacker)
+	var hp: Health
+	var hidden: Array[Control]=[]
+	for child in hud.get_children():
+		if child.get_meta("slot_id",-1)==slot.get_instance_id():
+			hidden.append(child)
+			child.hide()
+		if child is Health and child.get_meta("slot_id",-1)==victim.get_instance_id(): hp=child
+	for child in hud.get_children():
+		if (child is Button and not child.text.is_empty()) or child.has_meta("turn_message"): child.hide()
+	var intro:=preload("res://AttackIntro.gd").new()
+	add_child(intro)
+	attacker.hide()
+	var lift:=intro.play(texture(cd),origin_rect,side,name_of_move,caster,Color(str(PlainFace.TINT[cd.energy_type])))
+	if capture_dir!="" and not recorded_intros.has(side):
+		recorded_intros[side]=true
+		if side==0 and DisplayServer.get_name()!="headless": sample_attack(capture_dir)
+		await get_tree().create_timer(.53).timeout
+		await capture(capture_dir,"attack-intro-%d"%side)
+	await lift.finished
+	remove_child(intro)
+	intro.queue_free()
+	attacker.show()
+	for child in hidden: child.show()
+	var where := table.bounds(defender).get_center()
+	var flame := Sprite2D.new()
+	flame.texture = load("res://assets/effect.png")
+	flame.hframes = int(spec.effect.cols)
+	flame.vframes = int(spec.effect.rows)
+	flame.position=where
+	flame.scale = Vector2.ONE*190./(flame.texture.get_width()/float(flame.hframes))
+	var additive := CanvasItemMaterial.new()
+	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	flame.material=additive
+	hud.add_child(flame)
+	flame.hide()
+	var impact := Label.new()
+	hud.add_child(impact)
+	impact.position=where-Vector2(72,45)
+	impact.size=Vector2(144,60)
+	impact.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	impact.add_theme_font_size_override("font_size",44)
+	impact.add_theme_constant_override("outline_size",8)
+	impact.add_theme_color_override("font_outline_color",Color("#684427"))
+	impact.text="−%d" % game.last_damage
+	impact.hide()
+	var target := defender.position
+	var after_hp:=remaining_hp(victim) if game.gsm.game_state.players[1-side].active_pokemon==victim else 0
+	var countdown: Tween
+	if hp and after_hp<before_hp: countdown=hp.animate_loss(after_hp)
+	var tween := create_tween()
+	tween.tween_callback(impact.show)
+	tween.tween_callback(func():
+		flame.show()
+		var flash := flame.create_tween()
+		var frames := flame.hframes*flame.vframes
+		flash.tween_method(func(f: float): flame.frame=mini(int(f),frames-1),0.,float(frames),frames/float(spec.effect.fps))
+		flash.tween_callback(flame.hide)
+	)
+	tween.tween_property(defender,"position",target+Vector3(13,0,10),.06)
+	tween.tween_property(defender,"position",target-Vector3(8,0,0),.09)
+	tween.tween_property(defender,"position",target,.10)
+	tween.tween_interval(.30)
+	await tween.finished
+	if countdown and countdown.is_running(): await countdown.finished
+	var ko := game.gsm.game_state.players[1-side].active_pokemon==null
+	if ko:
+		tween=create_tween()
+		tween.tween_callback(func(): impact.text="击倒")
+		tween.tween_property(defender,"modulate:a",0.,.35)
+		await tween.finished
+	defender.modulate=Color.WHITE
+	message=("%s · 弃置对手牌库上方最多 10 张" % name_of_move) if cd.attacks[index].get("is_gx_attack",false) else ("%s 造成 %d 点伤害%s" % [name_of_move,game.last_damage,"，击倒对手" if ko else ""])
+	busy=false
+	refresh()
+
+func opening_panel(pending: Dictionary) -> void:
+	if busy: return
+	var side:=int(pending.get("owner_player_index",0))
+	match pending.get("kind",""):
+		"choose_starting_player":
+			if not coin_revealed:
+				var coin:=Coin.new()
+				coin.winner=side
+				modal.add_child(coin)
+				coin.position=Vector2(0,260)
+				coin.size=Vector2(540,550)
+				coin.landed.connect(func(): coin_revealed=true; game.coin_shown=true; game.checkpoint(); refresh())
+				caption(hud,"上下滑动硬币，或摇一摇手机",Rect2(30,802,480,45),20,true)
+			else:
+				caption(hud,"正面 · 你选择先后手" if side==0 else "反面 · 对手选择先后手",Rect2(30,485,480,50),24,true)
+				if side==0:
+					button(hud,"先攻",Rect2(107,567,142,50),choose_first.bind(0,true))
+					button(hud,"后攻",Rect2(292,567,142,50),choose_first.bind(0,false))
+				elif not testing: ai_timer.start(.8)
+		"mulligan_extra_draw":
+			caption(hud,"重抽补牌" if side==0 else "对手正在补牌",Rect2(30,468,480,48),22,true)
+			if side==0:
+				var amount:=SpinBox.new()
+				amount.max_value=int(pending.mulligan_count)
+				amount.value=amount.max_value
+				hud.add_child(amount)
+				amount.position=Vector2(100,550)
+				amount.size=Vector2(147,50)
+				button(hud,"确认补牌",Rect2(267,550,167,50),func(): bonus_draw(0,int(amount.value)))
+			elif not testing: ai_timer.start(.65)
+		_:
+			if not dealt:
+				deal_opening()
+				return
+			var active:=game.gsm.game_state.players[0].active_pokemon
+			caption(hud,"将基础宝可梦放入战斗位" if not active else "可继续放入备战区",Rect2(22,538,496,40),19,true)
+			if game.gsm.game_state.players[0].bench.size()<5:
+				var light:=preload("res://DropLight.gd").new()
+				hud.add_child(light)
+				var zones: Array[PackedVector2Array]=[setup_zone()]
+				light.bind(zones,true)
+				# Keep hand cards and their blue outlines at full brightness.
+				hud.move_child(light,0)
+				var region:=Polygon2D.new()
+				region.polygon=zones[0]
+				region.color=Color(.1,.28,1.,.05)
+				hud.add_child(region)
+				var hit:=Control.new()
+				hud.add_child(hit)
+				hit.position=zones[0][0]-Vector2(16,4)
+				hit.size=zones[0][2]-zones[0][0]+Vector2(32,8)
+				hit.gui_input.connect(func(event: InputEvent):
+					if opening_selected and event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and Geometry2D.is_point_in_polygon(hit.position+event.position,zones[0]):
+						place_opening(opening_selected)
+				)
+			if active: button(hud,"开始对战",Rect2(383,627,137,48),finish_opening)
+
+func deal_opening() -> void:
+	busy=true
+	var parties:=game.gsm.game_state.players
+	var t:=create_tween()
+	for i in maxi(parties[0].hand.size(),parties[1].hand.size()):
+		for side in 2:
+			if i>=parties[side].hand.size(): continue
+			var source:=table.bounds(piles[2 if side==0 else 0])
+			var n:=parties[side].hand.size()
+			var gap:=minf(69.,410./maxi(1,n-1)) if side==0 else 25.
+			var dest:=Vector2(270+(i-(n-1)*.5)*gap,1042 if side==0 else 92)
+			var extent:=Vector2(96,134) if side==0 else Vector2(65,90)
+			var card:=art(modal,texture(parties[0].hand[i].card_data) if side==0 else back,source)
+			card.hide()
+			t.tween_callback(card.show)
+			t.tween_property(card,"position",dest-extent*.5,.12).set_trans(Tween.TRANS_SINE)
+			t.parallel().tween_property(card,"size",extent,.12)
+	await t.finished
+	dealt=true
+	busy=false
+	refresh()
+
+func choose_first(side: int,first: bool) -> void:
+	if not coin_revealed: return
+	if game.act("first",side,first): refresh()
+
+func bonus_draw(side: int,count: int) -> void:
+	if game.act("bonus",side,count): refresh()
+
+func opening_ready() -> bool:
+	return game.gsm.game_state.phase==GameState.GamePhase.SETUP and game.gsm.get_pending_decision_snapshot().is_empty() and dealt and not busy
+
+func select_opening(card: CardInstance) -> void:
+	if not opening_ready() or not card.is_basic_pokemon(): return
+	opening_selected=card
+	refresh()
+	hand_buttons[card].position.y-=14
+
+func place_opening(card: CardInstance,source:=Rect2()) -> void:
+	if not opening_ready(): return
+	var p:=game.gsm.game_state.players[0]
+	var from:=source if source.has_area() else (hand_buttons[card] as Button).get_global_rect()
+	var first:=not p.active_pokemon
+	var ok:=game.act("lead",0,card) if first else game.act("reserve",0,card)
+	if ok:
+		opening_selected=null
+		hand_origin=from
+		fly_to_slot(card,p.active_pokemon if first else p.bench.back(),0)
+
+func finish_opening() -> void:
+	var state:=game.gsm.game_state
+	if not opening_ready() or not state.players[0].active_pokemon: return
+	var enemy:=state.players[1]
+	for card: CardInstance in enemy.hand.duplicate():
+		if not card.is_basic_pokemon(): continue
+		if not enemy.active_pokemon: game.act("lead",1,card)
+		else: game.act("reserve",1,card)
+	if game.act("ready",0):
+		message="双方各放六张奖赏，我方先攻，本回合不能攻击" if state.first_player_index==0 else "双方各放六张奖赏，对手先攻"
+	refresh()
+
+func prompt_decision(pending: Dictionary) -> void:
+	var p := game.gsm.game_state.players[0]
+	if pending.kind=="take_prize":
+		var layer := board_ribbon("领取奖赏卡 · 还需 %d 张" % int(pending.get("count",1)),520,p.get_prize_layout().size()>6)
+		for i in p.get_prize_layout().size():
+			var pick := button(layer,"已领取",Rect2(17+(i%6)*85,588+(i/6)*118,77,105),prize.bind(i))
+			if p.get_prize_at_slot(i):
+				var card:=p.get_prize_at_slot(i)
+				art(pick,texture(card.card_data) if card.face_up else back,Rect2(0,0,77,105))
+			else: pick.disabled=true
+
+func prize(index: int) -> void:
+	if game.act("prize",0,index):
+		message="奖赏加入手牌 · %s" % game.gsm.game_state.players[0].hand.back().get_name()
+		refresh()
+
+func replace_slot(slot: PokemonSlot) -> void:
+	if game.act("promote",0,0,slot):
+		message="%s 上场" % slot.get_pokemon_name()
+		refresh()
+
+func ai_step() -> void:
+	if busy: return
+	if game.gsm.game_state.phase==GameState.GamePhase.SETUP:
+		var prompt:=game.gsm.get_pending_decision_snapshot()
+		if prompt.get("owner_player_index")!=1: return
+		if prompt.kind=="choose_starting_player" and coin_revealed: choose_first(1,false)
+		elif prompt.kind=="mulligan_extra_draw": bonus_draw(1,prompt.mulligan_count)
+		return
+	var a := game.opponent_action()
+	if a.is_empty(): return
+	match a.kind:
+		"bench":
+			if game.act("bench",1,a.card): message="对手将%s放入备战区" % a.card.get_name()
+		"evolve":
+			if game.act("evolve",1,a.card,a.slot): fly_to_slot(a.card,a.slot,1)
+			return
+		"trainer":
+			if game.act("declare_trainer",1,a.card): message="对手使用了%s" % a.card.get_name()
+		"declare":
+			game.act("declare_"+a.action,1,a.get("card",a.get("index",0)),a.get("slot"))
+		"effect_choice":
+			finish_effect_choice(a.token,a.choices,1)
+			return
+		"retreat":
+			if game.act("retreat",1,0,a.slot,a.choices): message="对手撤退并派出%s" % a.slot.get_pokemon_name()
+		"energy":
+			if game.act("attach",1,a.card,a.slot): message=""
+		"granted_attack":
+			attack(1,a.index,true)
+			return
+		"attack":
+			attack(1,a.index)
+			return
+		"end":
+			game.act("end",1)
+			message="对手结束回合，轮到你了"
+		"prize":
+			game.act("prize",1,a.index)
+			message="对手领取一张奖赏卡"
+		"replace":
+			game.act("promote",1,0,a.slot)
+			message="对手派出%s" % a.slot.get_pokemon_name()
+	if a.kind=="energy": fly_to_slot(a.card,a.slot,1)
+	elif a.kind=="bench": fly_to_slot(a.card,game.gsm.game_state.players[1].bench.back(),1)
+	else: refresh()
+
+func pointer(at: Vector2,pressed: bool) -> void:
+	var event:=InputEventMouseButton.new()
+	event.position=at
+	event.global_position=at
+	event.button_index=MOUSE_BUTTON_LEFT
+	event.pressed=pressed
+	get_viewport().push_input(event,true)
+
+func test_drag(card: CardInstance, to: Vector2, folder: String, capture_name := "") -> void:
+	await get_tree().process_frame
+	var start: Vector2=hand_buttons[card].get_global_rect().get_center()
+	pointer(start,true)
+	for pos: Vector2 in [start+Vector2(0,-28),to]:
+		var motion:=InputEventMouseMotion.new()
+		motion.position=pos
+		motion.global_position=pos
+		motion.relative=pos-start
+		motion.button_mask=MOUSE_BUTTON_MASK_LEFT
+		get_viewport().push_input(motion,true)
+	if not capture_name.is_empty(): await capture(folder,capture_name)
+	pointer(to,false)
+
+func capture(folder: String, name_of_frame: String) -> void:
+	if DisplayServer.get_name()=="headless": return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join(name_of_frame+".png"))
+
+func sample_attack(folder: String) -> void:
+	for i in 30:
+		await capture(folder,"hit_%02d"%i)
+		await get_tree().create_timer(.045).timeout
+
+func sample_arrival(folder: String,prefix: String) -> void:
+	if DisplayServer.get_name()=="headless": return
+	for i in 13:
+		await get_tree().create_timer(.06).timeout
+		await capture(folder,prefix+"_%02d"%i)
+
+func selfcheck(folder: String) -> void:
+	capture_dir=folder
+	new_match(true)
+	var state := game.gsm.game_state
+	var p := state.players[0]
+	var checks := {}
+	# A single fire energy on the active Litten pays for Bite.
+	var litten_slot:=state.players[1].active_pokemon
+	state.current_player_index=1
+	state.first_player_index=1
+	state.turn_number=1
+	checks["litten_first_turn_blocked"]=not game.gsm.can_use_attack(1,0) and "先攻" in game.gsm.get_attack_unusable_reason(1,0)
+	state.first_player_index=0
+	state.turn_number=2
+	checks["litten_second_player_bite"]=litten_slot.get_card_data().attacks[0].name=="咬住" and game.gsm.can_use_attack(1,0) and not game.gsm.can_use_attack(1,1)
+	state.turn_number=4
+	checks["litten_later_bite"]=game.gsm.can_use_attack(1,0)
+	state.current_player_index=0
+	state.turn_number=5
+	confirm_end()
+	checks["confirm_when_playable"]=modal.get_child_count()==1 and state.current_player_index==0
+	refresh()
+	var hp_test:=Health.new()
+	hud.add_child(hp_test)
+	hp_test.bind(typeface)
+	hp_test.update_value(70,70)
+	var loss:=hp_test.animate_loss(40)
+	var shown: Array[int]=[]
+	while loss.is_running():
+		if shown.is_empty() or shown.back()!=hp_test.current: shown.append(hp_test.current)
+		await get_tree().process_frame
+	checks["hp_ticks_by_ten"]=shown==[70,60,50,40] and not hp_test.hurt and hp_test.scale==Vector2.ONE
+	checks["60_cards_each"] = game.gsm.count_player_total_cards(0)==60 and game.gsm.count_player_total_cards(1)==60
+	await get_tree().process_frame
+	var pick: Button=hand_buttons[p.hand[0]]
+	var touch_at:=pick.get_global_rect().get_center()
+	pointer(touch_at,true)
+	await get_tree().create_timer(.42).timeout
+	pointer(touch_at,false)
+	var inspected:=focus.floating.layer as PlainFace
+	checks["framed_illustration_only"]=inspected!=null and inspected.artwork.get_width()>=580 and inspected.artwork.get_width()>inspected.artwork.get_height() and texture(p.hand[0].card_data) is ViewportTexture
+	checks["move_description_space"]=inspected.move_rows.size()==2 and inspected.move_rows[1].position.y-inspected.move_rows[0].position.y>=inspected.move_rows[0].content_height()
+	checks["hold_hand_inspects_without_play"]=focus.visible and not focus.skill_mode and p.bench.size()==1
+	await get_tree().create_timer(.22).timeout
+	await capture(folder,"inspect")
+	var before_yaw:=focus.floating.yaw
+	focus.dragging=true
+	var motion:=InputEventMouseMotion.new()
+	motion.relative=Vector2(45,11)
+	focus._input(motion)
+	checks["inspection_rotates"]=focus.floating.yaw!=before_yaw
+	focus.close_card()
+	touch_at=board_buttons[p.bench[0]].get_global_rect().get_center()
+	pointer(touch_at,true)
+	await get_tree().create_timer(.42).timeout
+	pointer(touch_at,false)
+	checks["hold_bench_inspects"]=focus.visible and focus.record.name==p.bench[0].get_pokemon_name()
+	var litten:=focus.floating.layer as PlainFace
+	checks["pocket_litten_art"]=litten.artwork.get_size()==Vector2(616,384)
+	await get_tree().create_timer(.22).timeout
+	await capture(folder,"litten-05")
+	focus.close_card()
+	show_moves()
+	checks["focus_matches_energy"]=focus.visible and focus.skill_mode and focus.attached.get_child_count()==1 and focus.unused_skill.disabled
+	await get_tree().create_timer(.4).timeout
+	await capture(folder,"moves")
+	focus.close_card()
+	var basic:=p.hand[0]
+	await test_drag(basic,Vector2(265,202),folder)
+	checks["invalid_drag_returns_card"]=basic in p.hand and p.bench.size()==1 and not focus.visible
+	var bench_centre: Vector2=board_buttons[p.bench[0]].get_global_rect().get_center()
+	await test_drag(basic,bench_centre+Vector2(82,0),folder,"drag-basic")
+	checks["drag_plays_once"]=p.bench.size()==2 and basic not in p.hand
+	await sample_arrival(folder,"bench")
+	while busy: await get_tree().process_frame
+	if p.bench.size()<2:
+		print("DRAG_CHECK_FAILED ",checks)
+		get_tree().quit(1)
+		return
+	await test_drag(p.hand.back(),board_buttons[p.bench[1]].get_global_rect().get_center(),folder,"drag-energy")
+	checks["energy_on_chosen_bench"]=p.bench[1].attached_energy.size()==1 and arrival_slot==p.bench[1]
+	await sample_arrival(folder,"energy")
+	while busy: await get_tree().process_frame
+	new_match(true)
+	state=game.gsm.game_state
+	p=state.players[0]
+	await get_tree().process_frame
+	touch_at=hand_buttons[p.hand[0]].get_global_rect().get_center()
+	pointer(touch_at,true)
+	pointer(touch_at,false)
+	checks["tap_plays_without_dialog"]=not focus.visible and p.bench.size()==2
+	while busy: await get_tree().process_frame
+	checks["bench_from_hand"] = p.bench.size()==2
+	await get_tree().process_frame
+	touch_at=hand_buttons[p.hand[0]].get_global_rect().get_center()
+	pointer(touch_at,true)
+	pointer(touch_at,false)
+	var target_point: Vector2=board_buttons[p.active_pokemon].get_global_rect().get_center()
+	pointer(target_point,true)
+	pointer(target_point,false)
+	while busy: await get_tree().process_frame
+	checks["attach_to_active"] = p.active_pokemon.attached_energy.size()==2
+	if DisplayServer.get_name()!="headless":
+		await get_tree().create_timer(.55).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(folder.path_join("midgame.png"))
+	select_hand(p.hand[0])
+	checks["second_energy_rejected"] = selected_energy==null
+	testing=false
+	show_moves()
+	checks["both_attacks_available"]=not focus.unused_skill.disabled
+	focus.unused_skill.pressed.emit()
+	while busy: await get_tree().process_frame
+	checks["second_attack_commits"]=game.last_damage==20
+	for i in 300:
+		if player_input(): break
+		await get_tree().create_timer(.04).timeout
+	checks["automatic_opponent_handoff"] = player_input() and state.turn_number==7
+	testing=true
+	new_match(true)
+	var first_state:=game.gsm.game_state
+	var first_player:=first_state.players[0]
+	first_state.turn_number=1
+	first_state.energy_attached_this_turn=true
+	for card: CardInstance in first_player.hand.duplicate():
+		if card.is_energy():
+			first_player.hand.erase(card)
+			first_player.discard_pile.append(card)
+	checks["optional_bench_available"]=game.can_bench(0,first_player.hand[0])
+	confirm_end()
+	checks["direct_end_without_action"]=first_state.current_player_index==1 and modal.get_child_count()==0
+	new_match()
+	state=game.gsm.game_state
+	p=state.players[0]
+	var copies: Dictionary={}
+	for card in p.deck:
+		var uid:=card.card_data.get_uid()
+		copies[uid]=int(copies.get(uid,0))+1
+	checks["deck_mix"]=copies.size()==11 and copies.get("CSM1DC_FIR")==12 and copies.get("CSM1DC_GRA")==12 and copies.values().count(4)==9
+	var shake:=Coin.new()
+	add_child(shake)
+	shake.hide()
+	shake.sample_acceleration(Vector3(0,9.8,0),.7)
+	shake.sample_acceleration(Vector3(23,9.8,0),.02)
+	shake.sample_acceleration(Vector3(0,9.8,0),.11)
+	shake.sample_acceleration(Vector3(-23,9.8,0),.02)
+	checks["deliberate_shake_starts_coin"]=shake.tossing
+	shake.queue_free()
+	var first_choice:=game.gsm.get_pending_decision_snapshot()
+	checks["opening_choice"]=first_choice.get("kind")=="choose_starting_player" and p.deck.size()==60 and p.hand.is_empty()
+	var coin:=modal.get_child(0) as Coin
+	await get_tree().create_timer(.23).timeout
+	await capture(folder,"coin-ready")
+	coin.sample_acceleration(Vector3(0,9.8,0),.5)
+	coin.sample_acceleration(Vector3(0,10,0),.4)
+	checks["gentle_motion_ignored"]=not coin.tossing
+	var center:=coin.get_global_rect().get_center()
+	pointer(center,true)
+	pointer(center+Vector2(0,-115),false)
+	checks["swipe_starts_coin"]=coin.tossing
+	await get_tree().create_timer(.46).timeout
+	await capture(folder,"coin-air")
+	while not coin_revealed: await get_tree().process_frame
+	if first_choice.owner_player_index==0: choose_first(0,true)
+	else: ai_step()
+	var bonus:=game.gsm.get_pending_decision_snapshot()
+	if bonus.get("kind")=="mulligan_extra_draw":
+		if bonus.owner_player_index==0: bonus_draw(0,bonus.mulligan_count)
+		else: ai_step()
+	while busy: await get_tree().process_frame
+	checks["opening_hand"]=p.hand.size()>=7 and not p.active_pokemon
+	await capture(folder,"opening")
+	for card: CardInstance in p.hand.duplicate():
+		if not card.is_basic_pokemon() or p.bench.size()>=5: continue
+		await get_tree().process_frame
+		var zone:=setup_zone()
+		await test_drag(card,(zone[0]+zone[2])*.5,folder)
+		while busy: await get_tree().process_frame
+		if p.active_pokemon: break
+	if not p.active_pokemon:
+		print("OPENING_DRAG_FAILED")
+		get_tree().quit(1)
+		return
+	finish_opening()
+	checks["six_prizes_each"]=state.turn_number==1 and p.prizes.size()==6 and state.players[1].prizes.size()==6
+	checks["both_revealed"]=p.active_pokemon.get_top_card().face_up and state.players[1].active_pokemon.get_top_card().face_up
+	var own_turns := 0
+	var ai_attacks := 0
+	var picked := 0
+	var promoted := 0
+	for step in 550:
+		if state.is_game_over(): break
+		var before := game.gsm.get_pending_decision_snapshot()
+		if not before.is_empty() and before.owner_player_index==0:
+			if before.kind=="take_prize":
+				for i in p.get_prize_layout().size():
+					if p.get_prize_at_slot(i):
+						prize(i)
+						picked+=1
+						break
+			elif before.kind=="send_out":
+				var pick_slot: PokemonSlot=before.bench[0]
+				var spot: Vector2=board_buttons[pick_slot].get_global_rect().get_center()
+				pointer(spot,true)
+				pointer(spot,false)
+				promoted+=1
+			else: break
+		elif state.current_player_index==1 or not before.is_empty():
+			var a:=game.opponent_action()
+			if a.is_empty(): break
+			if a.kind=="attack": ai_attacks+=1
+			ai_step()
+			while busy: await get_tree().process_frame
+		else:
+			for card: CardInstance in p.hand.duplicate():
+				if card.is_basic_pokemon() and game.can_bench(0,card):
+					select_hand(card)
+					while busy: await get_tree().process_frame
+				elif card.is_energy() and game.can_attach(0,card):
+					select_hand(card)
+					var target := p.active_pokemon
+					if target.attached_energy.size()>=2 and not p.bench.is_empty(): target=p.bench[0]
+					select_slot(target)
+					while busy: await get_tree().process_frame
+			var best := -1
+			for i in p.active_pokemon.get_card_data().attacks.size():
+				if game.gsm.can_use_attack(0,i): best=i
+			own_turns+=1
+			if best>=0: await attack(0,best)
+			else: end_player_turn()
+	checks["played_from_opening"] = own_turns>=1
+	checks["opponent_played"] = state.turn_number>=2
+	checks["terminal_result"] = state.winner_index in [0,1] and not state.win_reason.is_empty()
+	await capture(folder,"completed-battle")
+	print("FULL_MATCH turns=",state.turn_number," winner=",state.winner_index," reason=",state.win_reason," prizes_left=",p.prizes.size(),"/",state.players[1].prizes.size())
+	checks["game_over"] = state.is_game_over()
+	checks["conserved"] = game.gsm.count_player_total_cards(0)==60 and game.gsm.count_player_total_cards(1)==60
+	for again: Button in modal.find_children("*","Button",true,false):
+		if again.text=="再来一局":
+			var at:=again.get_global_rect().get_center()
+			pointer(at,true)
+			pointer(at,false)
+			break
+	checks["replay_fresh_shuffle"]=game.gsm.game_state.turn_number==0 and game.gsm.game_state.players[0].deck.size()==60 and game.gsm.get_pending_decision_snapshot().get("kind")=="choose_starting_player"
+	print("MIDGAME_CHECK ",JSON.stringify(checks)," player_turns=",own_turns," ai_attacks=",ai_attacks)
+	get_tree().quit(1 if checks.values().has(false) else 0)
+
+func play_trainer(card: CardInstance) -> void:
+	var kind: String={"Tool":"tool","Stadium":"play_stadium"}.get(card.card_data.card_type,"trainer")
+	if not game.act("declare_"+kind,0,card):
+		message="当前无法使用这张牌，请检查回合限制、费用和合法目标"
+	else: message="使用"+card.get_name()
+	refresh()
+
+func begin_retreat() -> void:
+	if not player_input(): return
+	var state := game.gsm.game_state
+	if not game.gsm.rule_validator.can_retreat(state,0,game.gsm.effect_processor): return
+	var p := state.players[0]
+	var cost := game.gsm.effect_processor.get_effective_retreat_cost(p.active_pokemon,state)
+	field_choice={"kind":"retreat", "slots":p.bench.duplicate(), "choices":[]}
+	if cost==0:
+		message="选择发光的备战宝可梦换上战斗场"
+		refresh()
+		return
+	choose_retreat_energy(cost)
+
+func choose_retreat_energy(cost: int) -> void:
+	var layer := board_ribbon("撤退 · 选择提供 %d 个能量的卡牌" % cost,470,true)
+	var energies: Array[CardInstance] = game.gsm.game_state.players[0].active_pokemon.attached_energy
+	var scroll := ScrollContainer.new()
+	layer.add_child(scroll)
+	scroll.position=Vector2(30,535)
+	scroll.size=Vector2(480,95)
+	var row := HBoxContainer.new()
+	scroll.add_child(row)
+	for i in energies.size():
+		var pick := Button.new()
+		pick.text=("✓ " if i in field_choice.choices else "")+energies[i].get_name()
+		pick.custom_minimum_size=Vector2(144,65)
+		row.add_child(pick)
+		pick.pressed.connect(func():
+			if i in field_choice.choices: field_choice.choices.erase(i)
+			elif field_choice.choices.size()<cost: field_choice.choices.append(i)
+			choose_retreat_energy(cost)
+		)
+	button(layer,"取消",Rect2(40,660,180,48),cancel_energy)
+	var confirm := button(layer,"选择上场宝可梦",Rect2(242,660,260,48),func(): message="选择发光的备战宝可梦换上战斗场"; refresh())
+	var provided:=0
+	for i: int in field_choice.choices: provided+=game.gsm.effect_processor.get_energy_colorless_count(energies[i],game.gsm.game_state)
+	confirm.disabled=provided<cost
+	for i: int in field_choice.choices:
+		if provided-game.gsm.effect_processor.get_energy_colorless_count(energies[i],game.gsm.game_state)>=cost: confirm.disabled=true
+
+func focus_action(index: int) -> void:
+	if index<0 or index>=focus_actions.size(): return
+	var action: Dictionary=focus_actions[index]
+	if action.kind=="attack": attack(0,action.index)
+	elif action.kind=="granted_menu": show_granted_attacks(action.slot)
+	else:
+		game.act("declare_ability",0,action.index,action.slot)
+		refresh()
+
+func show_discard(side: int) -> void:
+	if not player_input(): return
+	var layer:=board_ribbon("我方弃牌区" if side==0 else "对手弃牌区",560,true)
+	var scroll:=ScrollContainer.new()
+	layer.add_child(scroll)
+	scroll.position=Vector2(24,625); scroll.size=Vector2(492,400)
+	var list:=VBoxContainer.new()
+	scroll.add_child(list)
+	var cards:=game.gsm.game_state.players[side].discard_pile
+	for i in cards.size():
+		var card: CardInstance=cards[i]
+		var effect:=game.gsm.effect_processor.get_effect(card.card_data.effect_id)
+		var usable: bool=side==0 and effect!=null and effect.has_method("can_use_from_discard") and effect.can_use_from_discard(card,game.gsm.game_state)
+		var pick:=Button.new()
+		list.add_child(pick)
+		pick.custom_minimum_size=Vector2(470,62)
+		pick.text=("复原 · " if usable else "")+card.get_name()
+		pick.add_theme_font_size_override("font_size",19)
+		pick.pressed.connect(func():
+			if usable: game.act("declare_discard_ability",0,i); refresh()
+			else: clear(modal); open_focus(card.card_data,null,false,false)
+		)
+	button(layer,"返回牌桌",Rect2(180,1070,180,48),refresh)
+
+func show_granted_attacks(slot: PokemonSlot) -> void:
+	refresh()
+	var layer:=board_ribbon("暗影狩猎 · 选择招式",560,true)
+	var scroll:=ScrollContainer.new()
+	layer.add_child(scroll)
+	scroll.position=Vector2(24,625); scroll.size=Vector2(492,400)
+	var list:=VBoxContainer.new()
+	scroll.add_child(list)
+	var attacks:=game.gsm.effect_processor.get_granted_attacks(slot,game.gsm.game_state)
+	for i in attacks.size():
+		var move: Dictionary=attacks[i]
+		var pick:=Button.new()
+		list.add_child(pick)
+		pick.custom_minimum_size=Vector2(470,65)
+		pick.text=str(move.get("display_label",move.name))+"  "+str(move.get("cost",""))+"  "+str(move.get("damage",""))
+		pick.add_theme_font_size_override("font_size",18)
+		pick.disabled=not game.gsm.rule_validator.can_use_granted_attack(game.gsm.game_state,0,slot,move,game.gsm.effect_processor)
+		pick.tooltip_text=game.gsm.rule_validator.get_granted_attack_unusable_reason(game.gsm.game_state,0,slot,move,game.gsm.effect_processor)
+		pick.pressed.connect(func(): attack(0,i,true))
+	button(layer,"返回牌桌",Rect2(180,1070,180,48),refresh)
+
+func finish_effect_choice(token: int,indices: Array,side:=0) -> void:
+	var previous: RefCounted=game.interaction
+	if not game.act("effect_choice",side,token,null,indices):
+		message="选择已失效，请重新选择"
+		refresh()
+		return
+	if previous!=null and previous.kind in ["attack","granted_attack"] and previous!=game.interaction and not pending_attack_visual.is_empty():
+		var visual:=pending_attack_visual.duplicate()
+		pending_attack_visual.clear()
+		animate_attack(visual)
+	else: refresh()

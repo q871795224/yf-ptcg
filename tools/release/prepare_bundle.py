@@ -1,0 +1,134 @@
+"""Assemble public release assets and a credential-free, runnable Godot source snapshot."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import zipfile
+import re
+import subprocess
+ROOT=Path(__file__).resolve().parents[2]
+
+def sha256(path):
+    with Path(path).open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+
+def create_manifest(apk,config,tag):
+    if tag!='v'+config['version_name']:raise ValueError('Release tag must match the built version')
+    if type(config['version_code']) is not int or config['version_code']<=0:raise ValueError('Positive integer version code required')
+    apk=Path(apk)
+    if not apk.name.endswith('.apk') or not 0<apk.stat().st_size<=512*1024*1024:raise ValueError('Invalid APK')
+    return dict(schema=1,package_name=config['package_name'],version_name=config['version_name'],version_code=config['version_code'],
+                tag_name=tag,apk_name=apk.name,size=apk.stat().st_size,sha256=sha256(apk))
+
+def prepare(project,apk,out,source_repo,aapt="aapt"):
+    config=json.loads((project/'app-release.json').read_text())
+    badging=subprocess.check_output([str(aapt),'dump','badging',str(apk)],text=True)
+    actual=re.search(r"package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'",badging)
+    if not actual or (actual[1],int(actual[2]),actual[3])!=(config['package_name'],config['version_code'],config['version_name']):
+        raise ValueError('APK package/version does not match the source configuration')
+    provenance=json.loads((project/'asset-provenance.json').read_text())
+    if provenance.get('profile')!='public' or provenance.get('pocket_extracted_assets') is not False:raise ValueError('Only the public asset profile may be published')
+    for name,expected in provenance['generated_assets'].items():
+        if sha256(project/'assets'/name)!=expected:raise ValueError('Generated public asset changed: '+name)
+    gallery=json.loads((project/'gallery.json').read_text())
+    references=provenance['card_images']['sources']
+    if len(gallery)!=604 or any(c['artwork']not in references for c in gallery):raise ValueError('Public gallery contains an untracked illustration override')
+    expected_art={c['reference']+'.bin' for c in gallery}|{c['artwork']+'-art.bin' for c in gallery if c['sub']!='基本能量'}
+    if {p.name for p in (project/'print_art').iterdir() if p.is_file() and p.suffix=='.bin'}!=expected_art:raise ValueError('Unexpected card art files in public project')
+    out.mkdir(parents=True,exist_ok=True);source_repo.mkdir(parents=True,exist_ok=True)
+    target=out/f'PTCG-A-{config["version_name"]}.apk';shutil.copyfile(apk,target)
+    bundle=out/f'game-assets-v{config["version_name"]}.zip'
+    with zipfile.ZipFile(bundle,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
+        for folder in ['assets','print_art']:
+            for p in sorted((project/folder).rglob('*')):
+                if p.is_file() and not p.name.endswith(('.import','.uid')):
+                    if p.is_symlink():raise ValueError('Asset symlink is not allowed')
+                    archive.write(p,p.relative_to(project))
+    manifest=create_manifest(target,config,'v'+config['version_name'])
+    (out/'update.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+    shutil.copyfile(project/'asset-provenance.json',out/'asset-provenance.json')
+    files=[target,bundle,out/'update.json',out/'asset-provenance.json']
+    (out/'SHA256SUMS').write_text(''.join(sha256(p)+'  '+p.name+'\n' for p in files))
+    game=source_repo/'game';game.mkdir(exist_ok=True)
+    copied={}
+    for p in sorted(project.rglob('*')):
+        relative=p.relative_to(project)
+        if not p.is_file() or p.is_symlink() or relative.parts[0] in ['assets','print_art','.godot']:continue
+        if p.suffix not in ['.gd','.tscn','.gdshaderinc','.json'] and p.name!='project.godot':continue
+        if p.name=='export_presets.cfg':continue
+        destination=game/relative;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,destination)
+        copied[str(relative)]=sha256(destination)
+    portable='''[preset.0]
+name="Android"
+platform="Android"
+runnable=true
+export_filter="all_resources"
+include_filter="*.json,print_art/*.bin,assets/font-license.txt,contracts/ptcgdap/*.json"
+export_path="../build/PTCG-A.apk"
+[preset.0.options]
+architectures/armeabi-v7a=false
+architectures/arm64-v8a=true
+architectures/x86=false
+architectures/x86_64=false
+version/code={version_code}
+version/name="{version_name}"
+package/unique_name="{package_name}"
+package/name="PTCG A卡池对战"
+package/signed=true
+screen/immersive_mode=true
+permissions/internet=true
+permissions/access_network_state=true
+permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INSTALL_PACKAGES")
+'''.format(**config)
+    (game/'export_presets.cfg').write_text(portable)
+    tool_dest=source_repo/'tools/release';tool_dest.mkdir(parents=True,exist_ok=True)
+    for name in ['prepare_bundle.py','fetch_assets.py','public_assets.py','finalize_apk.py','verify_android_release.py']:
+        shutil.copyfile(ROOT/'tools/release'/name,tool_dest/name)
+    shutil.copytree(ROOT/'tools/release/tests',tool_dest/'tests',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+    tests=source_repo/'tools/pocket/tests';tests.mkdir(parents=True,exist_ok=True)
+    for p in (ROOT/'tools/pocket/tests').glob('*.gd'):shutil.copyfile(p,tests/p.name)
+    docs=source_repo/'docs';docs.mkdir(exist_ok=True)
+    for name in ['ROADMAP.md','RELEASING.md']:shutil.copyfile(ROOT/'docs'/name,docs/name)
+    (docs/'PLAN.md').write_text('# 当前进度\n\n已发布 '+config['version_name']+'：固定首发 A 池 461 个卡号、22 套预组、自由对战、图鉴组牌、存档恢复及游戏内更新。\n\n后续产品路线见 [ROADMAP.md](ROADMAP.md)。验证记录见 Releases 的更新说明。\n')
+    readme=ROOT/'README.md'
+    if not readme.exists():readme=ROOT/'docs/README-public.md'
+    shutil.copyfile(readme,source_repo/'README.md')
+    license_path=ROOT/'LICENSE'
+    if not license_path.exists():license_path=ROOT/'PtcgDeckAgent-Windows/source/LICENSE'
+    shutil.copyfile(license_path,source_repo/'LICENSE')
+    (source_repo/'NOTICE').write_text('''yf-ptcg
+Based on PtcgDeckAgent by beralee and contributors:
+https://github.com/beralee/PtcgDeckAgent
+Upstream code: Apache License 2.0; see LICENSE.
+The bundled Godot rules dependency closure retains the upstream implementation.
+Local additions cover the A-era effects, mobile board, deck library and updater.
+Generated copies of GameStateMachine, PokemonSlot, BenchLimitHelper and
+EffectRareCandy include A-era type, bench-limit and evolution hooks.
+Noto Sans SC is distributed under SIL OFL-1.1 in the asset bundle.
+Pokémon card names, card imagery, symbols and the card back belong to their
+respective owners and are not licensed by the Apache code license.
+The public asset profile excludes extracted Pokémon TCG Pocket resources.
+This is an unofficial, noncommercial fan project.
+''')
+    (source_repo/'.gitignore').write_text('''game/.godot/
+game/assets/
+game/print_art/
+.local/
+build/
+__pycache__/
+*.py[cod]
+*.keystore
+*.jks
+*.save
+*.tmp
+.DS_Store
+''')
+    (source_repo/'source-manifest.json').write_text(json.dumps(dict(version=config['version_name'],apk_sha256=manifest['sha256'],
+        asset_bundle=bundle.name,asset_bundle_sha256=sha256(bundle),upstream='https://github.com/beralee/PtcgDeckAgent',game_sources=copied),indent=2)+'\n')
+    return manifest
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--project',type=Path,required=True);parser.add_argument('--apk',type=Path,required=True)
+    parser.add_argument('--aapt',default='aapt');parser.add_argument('--out',type=Path,required=True);parser.add_argument('--source-repo',type=Path,required=True)
+    a=parser.parse_args();print(json.dumps(prepare(a.project,a.apk,a.out,a.source_repo,a.aapt),indent=2))

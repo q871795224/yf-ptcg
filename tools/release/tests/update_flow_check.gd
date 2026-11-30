@@ -1,0 +1,65 @@
+extends SceneTree
+const Updater=preload("res://AppUpdater.gd")
+const Store=preload("res://LocalStore.gd")
+class FixtureUpdater extends Updater:
+	var endpoint: String
+	var mode:="normal"
+	func latest_url() -> String: return endpoint+"/"+mode+"/release"
+	func transport_url(url: String) -> String:
+		return url if url.begins_with(endpoint) else endpoint+"/"+mode+"/"+url.get_file()
+class FakeInstaller extends RefCounted:
+	var calls:=0
+	func request_install(path: String,package_name: String,version_code: int) -> Dictionary:
+		assert(path==Updater.APK and package_name=="org.yfptcg.amidgame" and version_code==18)
+		calls+=1
+		return {"state":"permission" if calls==1 else "installing","message":"Fixture installation"}
+var checks:=0
+var failed:=false
+func _initialize() -> void: call_deferred("run")
+func check(value: bool,label: String) -> void:
+	checks+=1
+	if not value: failed=true; push_error("UPDATE_FLOW_FAILED "+label)
+func until(updater: Updater,expected: Array) -> void:
+	for tick in 800:
+		if updater.state in expected: return
+		await create_timer(.02).timeout
+	check(false,"timeout waiting for "+str(expected)+" / "+updater.state)
+func run() -> void:
+	if not OS.get_user_data_dir().contains("yf-ptcg-update-test"):
+		check(false,"isolated updater test directory");quit(1);return
+	check(Store.write(Store.BATTLE,{"sentinel":"battle"}) and Store.write(Store.DECKS,{"sentinel":"decks"}),"seed existing saves")
+	var updater:=FixtureUpdater.new()
+	updater.endpoint=OS.get_cmdline_user_args()[0]
+	updater.config={"github_repository":"q871795224/yf-ptcg","package_name":"org.yfptcg.amidgame","version_code":17}
+	root.add_child(updater)
+	if FileAccess.file_exists(Updater.APK): DirAccess.remove_absolute(Updater.APK)
+	updater.check_update();await until(updater,["available","error"])
+	check(updater.state=="available" and updater.info.version_code==18,"HTTP release and manifest discover new version")
+	updater.download_update();await until(updater,["ready","error"])
+	check(updater.state=="ready" and updater.file_matches(Updater.APK) and not FileAccess.file_exists(Updater.PART),"download, checksum, atomic ready file")
+	var installer:=FakeInstaller.new();updater.installer=installer
+	updater.install_update();check(updater.state=="permission" and installer.calls==1,"open permission settings")
+	updater.install_update();check(updater.state=="installing" and installer.calls==2,"retry installation after returning from settings")
+	updater.check_update();await until(updater,["ready","error"])
+	check(updater.state=="ready","reuse validated cached APK")
+	DirAccess.remove_absolute(Updater.APK)
+	updater.mode="current";updater.check_update();await until(updater,["current","error"])
+	check(updater.state=="current","same version does not offer downgrade")
+	for mode: String in ["malformed","notfound"]:
+		updater.mode=mode;updater.check_update();await until(updater,["error"])
+		check(updater.state=="error" and not updater.busy(),"recoverable request failure "+mode)
+	updater.mode="corrupt";updater.check_update();await until(updater,["available","error"])
+	updater.download_update();await until(updater,["ready","error"])
+	check(updater.state=="error" and not FileAccess.file_exists(Updater.APK) and not FileAccess.file_exists(Updater.PART),"reject altered download without exposing installer")
+	updater.mode="slow";updater.check_update();await until(updater,["available","error"]);updater.download_update()
+	for tick in 200:
+		if updater.progress().downloaded>0: break
+		await create_timer(.02).timeout
+	check(updater.progress().downloaded>0 and updater.progress().total>0,"streaming download progress")
+	updater.cancel();check(not updater.busy() and not FileAccess.file_exists(Updater.PART),"cancel removes partial file")
+	updater.mode="normal";updater.check_update();updater.cancel();updater.check_update();await until(updater,["available","error"])
+	check(updater.state=="available","late canceled request cannot replace newer state")
+	check(Store.read(Store.BATTLE).get("sentinel")=="battle" and Store.read(Store.DECKS).get("sentinel")=="decks","update leaves both save files unchanged")
+	updater.queue_free();await process_frame
+	if not failed: print("UPDATE_FLOW_PASS checks=",checks)
+	quit(1 if failed else 0)

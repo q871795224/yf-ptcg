@@ -1,0 +1,12 @@
+game/.godot/
+game/assets/
+game/print_art/
+.local/
+build/
+__pycache__/
+*.py[cod]
+*.keystore
+*.jks
+*.save
+*.tmp
+.DS_Store

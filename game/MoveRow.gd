@@ -1,0 +1,73 @@
+extends Control
+## Identical design coordinates for the printed face and the upright action buttons.
+const WIDTH := 750.0
+const BODY := 30
+const INK := Color("#211d30")
+const PAPER := Color("#fff9ee")
+var move: Dictionary
+var ability := false
+var body_font: Font
+var heading := FontVariation.new()
+var icons: Dictionary
+var ruled := true
+var density := 1.0
+const WRAP := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+
+func body_width() -> float:
+	return WIDTH / density - 30
+
+func bind(value: Dictionary,is_ability: bool,font: Font,symbols: Dictionary) -> void:
+	move = value
+	ability = is_ability
+	body_font = font
+	heading.base_font = font
+	heading.variation_embolden = .38
+	icons = symbols
+	mouse_filter = MOUSE_FILTER_IGNORE
+	queue_redraw()
+
+func content_height() -> float:
+	if move.is_empty(): return 0
+	if str(move.text).strip_edges().is_empty(): return density * (72 + body_font.get_height(BODY))
+	return density * (74 + body_font.get_multiline_string_size(move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,WRAP).y)
+
+func lettering(type: Font,at: Vector2,text: String,px: int,color: Color) -> void:
+	draw_string_outline(type,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,2,PAPER)
+	draw_string(type,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
+
+func _draw() -> void:
+	if move.is_empty(): return
+	var k := size.x/WIDTH * density
+	var width := WIDTH / density
+	draw_set_transform(Vector2.ZERO,0,Vector2.ONE*k)
+	if ruled:
+		draw_polyline(PackedVector2Array([Vector2(0,4),Vector2(18,0),Vector2(width,3)]),Color(.27,.22,.34,.54),3,true)
+	var x := 8
+	if ability:
+		# Shear a true rounded capsule; the silver bevel and text share its transform.
+		var matrix := Transform2D(Vector2(k,0),Vector2(-.23*k,k),Vector2(16,0)*k)
+		draw_set_transform_matrix(matrix)
+		var badge := StyleBoxFlat.new()
+		badge.bg_color = Color("ad2535")
+		badge.border_color = Color("d7d8df")
+		badge.set_border_width_all(4)
+		badge.set_corner_radius_all(21)
+		draw_style_box(badge,Rect2(6,9,142,44))
+		draw_string(heading,Vector2(6,43),"特性",HORIZONTAL_ALIGNMENT_CENTER,142,30,Color.WHITE)
+		draw_set_transform(Vector2.ZERO,0,Vector2.ONE*k)
+	else:
+		for symbol in str(move.cost):
+			if icons.has(symbol): draw_texture_rect(icons[symbol],Rect2(x,11,38,38),false)
+			else: lettering(body_font,Vector2(x,48),symbol,28,INK)
+			x += 39
+	var damage := str(move.get("damage",""))
+	var w := heading.get_string_size(damage,HORIZONTAL_ALIGNMENT_LEFT,-1,45).x
+	var left := maxi(157,x+12)
+	var px := 41
+	while px>16 and heading.get_string_size(move.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width-28-w-left:
+		px -= 1
+	lettering(heading,Vector2(left,50),move.name,px,Color("922336") if ability else INK)
+	lettering(heading,Vector2(width-14-w,50),damage,45,INK)
+	var body_pos := Vector2(14,65+body_font.get_ascent(BODY))
+	draw_multiline_string_outline(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,1,PAPER,WRAP)
+	draw_multiline_string(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,INK,WRAP)
