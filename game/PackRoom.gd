@@ -8,6 +8,8 @@ var packs: Packs
 var series:=0
 var stage:=Control.new()
 var audio:=preload("res://PackSound.gd").new()
+var display_wall: TextureRect
+var shop_controls: Control
 var wrapper: Wrapper
 var effect: Light
 var animation: Tween
@@ -17,6 +19,7 @@ var card_holder: Control
 var face: Control
 var night:=false
 var tilt_origin:=Vector2.ZERO
+var reveal_layer: TextureRect
 
 func setup(lobby: Control,collection: Packs) -> void:
 	host=lobby
@@ -62,13 +65,28 @@ func shop() -> void:
 	if not packs.readable:
 		line("收藏存档读取失败",480,25)
 		return
-	for i in Packs.SERIES.size():
-		host.button(stage,Packs.SERIES[i].name,23+i*166,119,158,52,select_series.bind(i),i==series)
 	var cfg: Dictionary=Packs.SERIES[series]
+	var ink:=Color(cfg.ink)
+	var gradient:=Gradient.new()
+	gradient.offsets=PackedFloat32Array([0.,.51,1.])
+	gradient.colors=PackedColorArray([ink.lightened(.26),ink.darkened(.27),Color("#0e1825")])
+	var wall:=GradientTexture2D.new()
+	wall.gradient=gradient
+	wall.fill=GradientTexture2D.FILL_RADIAL
+	wall.fill_from=Vector2(.42,.41)
+	wall.fill_to=Vector2(.94,.95)
+	display_wall=host.picture(stage,wall,0,184,540,595)
+	display_wall.stretch_mode=TextureRect.STRETCH_SCALE
+	shop_controls=Control.new()
+	shop_controls.mouse_filter=MOUSE_FILTER_IGNORE
+	host.place(stage,shop_controls,0,0,540,1200)
+	for i in Packs.SERIES.size():
+		host.button(shop_controls,Packs.SERIES[i].name,23+i*166,119,158,52,select_series.bind(i),i==series)
 	var owned:=0
 	for c: Dictionary in packs.pools[series]:
 		if packs.counts().has(c.id): owned+=1
-	line("本包已收集  %d / %d"%[owned,packs.pools[series].size()],192,18)
+	var count_label: Label=host.label(shop_controls,"本包已收集   %d / %d"%[owned,packs.pools[series].size()],20,192,500,35,17,Color("#e0ebef"),true)
+	count_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	wrapper=Wrapper.new()
 	wrapper.portrait=host.print_image(host.by_id[cfg.cover].artwork+"-art")
 	wrapper.typeface=host.panel_title
@@ -76,25 +94,17 @@ func shop() -> void:
 	wrapper.tint=Color(cfg.ink)
 	wrapper.gold=Color(cfg.light)
 	wrapper.tooltip_text="按住蓄力后松手，或横划撕开"
-	var shadow:=Panel.new()
-	shadow.mouse_filter=MOUSE_FILTER_IGNORE
-	var skin: StyleBoxFlat=host.skin(Color("#3b505515"),4)
-	skin.shadow_size=16
-	skin.shadow_offset=Vector2(3,9)
-	skin.shadow_color=Color("#28374645")
-	shadow.add_theme_stylebox_override("panel",skin)
-	host.place(stage,shadow,120,260,300,437)
-	shadow.rotation_degrees=-3
-	host.place(stage,wrapper,120,254,300,437)
+	host.place(stage,wrapper,105,251,322,450)
 	wrapper.rotation_degrees=-3
 	wrapper.torn.connect(open_pack)
-	line("按住蓄力后松手，或横划撕开",723,19)
-	host.button(stage,"拆开这包",115,789,310,59,open_pack,true)
-	host.label(stage,"本包收录",28,887,226,38,22,host.NAVY,true)
-	host.button(stage,"查看配率",396,884,119,42,rates)
+	var hint: Label=host.label(shop_controls,"按住蓄力后松手，或横划撕开",18,726,504,40,19,Color("#e0ebef"))
+	hint.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	host.button(shop_controls,"拆开这包",115,789,310,59,open_pack,true)
+	host.label(shop_controls,"本包收录",28,887,226,38,22,host.NAVY,true)
+	host.button(shop_controls,"查看配率",396,884,119,42,rates)
 	for i in 3:
 		var card: Dictionary=host.by_id[cfg.featured[i]]
-		var preview: Button=host.button(stage,"",26+i*165,943,156,190,inspect.bind(card))
+		var preview: Button=host.button(shop_controls,"",26+i*165,943,156,190,inspect.bind(card))
 		var pic: TextureRect=host.picture(preview,load(card.full_print),4,4,148,182)
 		pic.tooltip_text=card.name
 		preview.tooltip_text=card.name
@@ -151,8 +161,12 @@ func open_pack() -> void:
 	var last: Dictionary=host.by_id[packs.pending().pulls[4].id]
 	wrapper.gold=accent(rank_for(last))
 	animation=create_tween()
-	animation.tween_property(wrapper,"lip",1.,.24).set_trans(Tween.TRANS_QUAD)
-	animation.parallel().tween_property(wrapper,"rotation_degrees",2.,.24)
+	animation.tween_property(wrapper,"lip",1.,.65).set_trans(Tween.TRANS_SINE)
+	animation.parallel().tween_property(wrapper,"rotation_degrees",2.,.52)
+	animation.parallel().tween_property(wrapper,"position:y",319.,.46)
+	animation.parallel().tween_property(shop_controls,"modulate:a",0.,.16)
+	animation.parallel().tween_property(display_wall,"position:y",97.,.24)
+	animation.parallel().tween_property(display_wall,"size:y",1103.,.24)
 	light_show(rank_for(last))
 	animation.tween_property(wrapper,"modulate:a",0.,.15)
 	animation.tween_callback(stack)
@@ -245,59 +259,34 @@ func flip() -> void:
 		animation.tween_callback(shadow_print.bind(card,rank))
 		animation.tween_property(card_holder,"scale",Vector2(.95,.95),.15)
 		animation.tween_interval(.26 if rank==1 else .44)
-	animation.tween_callback(show_face.bind(card))
-	if highlight: animation.tween_callback(foil_sweep.bind(rank))
-	animation.tween_callback(audio.cue.bind("foil" if highlight else "flip"))
-	animation.tween_property(card_holder,"scale",Vector2.ONE,.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	if highlight: light_show(rank)
+	if highlight:
+		animation.tween_callback(audio.cue.bind("foil"))
+		animation.tween_method(dissolve_shadow,0.,1.,.64).set_trans(Tween.TRANS_SINE)
+		animation.parallel().tween_property(card_holder,"scale",Vector2.ONE,.50).set_trans(Tween.TRANS_SINE)
+		light_show(rank)
+		animation.tween_callback(reveal_layer_done)
+	else:
+		animation.tween_callback(show_face.bind(card))
+		animation.tween_callback(audio.cue.bind("flip"))
+		animation.tween_property(card_holder,"scale",Vector2.ONE,.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	animation.tween_callback(flip_done.bind(pull,highlight,rank))
 
-func foil_sweep(rank: int) -> void:
-	var foil: ColorRect=host.surface(card_holder,Color.WHITE,0,0,400,559)
-	var shader:=Shader.new()
-	shader.code="""shader_type canvas_item;
-	render_mode blend_add;
-	uniform float travel;
-	uniform vec4 metal : source_color;
-	void fragment(){
-		float d=abs(UV.x+.54*UV.y-travel);
-		float flash=exp(-d*d*100.)*.20+exp(-d*d*2400.)*.36;
-		vec2 edge=abs(UV-.5)-vec2(.465,.475);
-		float clip=1.-smoothstep(.022,.034,length(max(edge,vec2(0.))));
-		COLOR=vec4(metal.rgb,flash*clip);
-	}"""
-	var mat:=ShaderMaterial.new()
-	mat.shader=shader
-	mat.set_shader_parameter("metal",accent(rank))
-	mat.set_shader_parameter("travel",-.4)
-	foil.material=mat
-	var shimmer:=foil.create_tween()
-	shimmer.tween_method(func(value: float): mat.set_shader_parameter("travel",value),-.4,1.9,.56)
-	shimmer.tween_callback(foil.queue_free)
-
 func shadow_print(card: Dictionary,rank: int) -> void:
-	host.reset(card_holder)
-	host.surface(card_holder,accent(rank),0,0,400,559)
-	host.surface(card_holder,Color("#202b38"),3,3,394,553)
-	var atlas:=AtlasTexture.new()
-	atlas.atlas=host.print_image(card.reference)
-	var dims:=atlas.atlas.get_size()
-	var crop:=Rect2(.10,.17,.80,.33) if card.kind=="训练家" else Rect2(.10,.16,.80,.28)
-	atlas.region=Rect2(crop.position*dims,crop.size*dims)
-	var silhouette: TextureRect=host.picture(card_holder,atlas,8,8,384,543,true)
-	var shader:=Shader.new()
-	shader.code="""shader_type canvas_item;
-	uniform vec4 glow : source_color;
-	void fragment() {
-		vec3 art=texture(TEXTURE,UV).rgb;
-		float light=dot(art,vec3(.299,.587,.114));
-		float contour=smoothstep(.39,.56,light);
-		COLOR=vec4(mix(vec3(.048,.068,.10),glow.rgb*.78,contour),1.);
-	}"""
+	show_face(card)
+	# Align the reveal mask to this exact printing, including full-art cards and trainers.
+	var print_texture: Texture2D=load(card.full_print) if card.has("full_print") else host.print_image(card.reference)
+	reveal_layer=host.picture(card_holder,print_texture,0,0,400,559)
+	reveal_layer.stretch_mode=TextureRect.STRETCH_SCALE
 	var mat:=ShaderMaterial.new()
-	mat.shader=shader
-	mat.set_shader_parameter("glow",accent(rank))
-	silhouette.material=mat
+	mat.shader=preload("res://PackReveal.gdshader")
+	mat.set_shader_parameter("metal",accent(rank))
+	reveal_layer.material=mat
+
+func dissolve_shadow(value: float) -> void:
+	reveal_layer.material.set_shader_parameter("reveal",value)
+
+func reveal_layer_done() -> void:
+	reveal_layer.queue_free()
 
 func flip_done(pull: Dictionary,highlight: bool,rank: int) -> void:
 	busy=false

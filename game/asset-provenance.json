@@ -2527,7 +2527,8 @@
   },
   "other_assets": {
     "font": "Upstream Noto Sans SC, SIL OFL-1.1; see assets/font-license.txt",
-    "symbols_and_card_back": "PtcgDeckAgent upstream card UI assets; third-party Pokémon imagery is not covered by the code license."
+    "symbols_and_card_back": "PtcgDeckAgent upstream card UI assets; third-party Pokémon imagery is not covered by the code license.",
+    "pack_effects": "gl-transitions: Hewlett-Packard InvertedPageCurl (BSD-3-Clause), hjm1fb GlowDissolve (MIT); see assets/pack-effects-license.txt"
   },
   "printing_records": 604
 }
