@@ -21,7 +21,10 @@ func run() -> void:
 			lobby.open_detail(card)
 			await settle()
 			await snap("face-"+uid)
-			if card.full_art:
+			var templated_gx:=preload("res://CardArt.gd").uses_gx_template(card)
+			if templated_gx:
+				check(lobby.inspector.layer.artwork is AtlasTexture and not lobby.inspector.layer.move_rows.is_empty(),"ordinary GX renders clean artwork with native Chinese moves")
+			elif card.full_art:
 				var face: Control=lobby.inspector.layer
 				check(face.art_plate.texture==load(card.full_print),"full face uses the exact Chinese print")
 				check(face.move_rows.is_empty() and face.art_plate.stretch_mode==TextureRect.STRETCH_KEEP_ASPECT_CENTERED,"no replacement text or stretched illustration")
@@ -35,7 +38,7 @@ func run() -> void:
 			lobby.original=true
 			lobby.card_detail(card)
 			await settle()
-			if card.has("full_print"):
+			if card.has("full_print") and not templated_gx:
 				check(lobby.inspector.front.texture==lobby.print_image(card.reference),"explicit English reference uses the full HD print")
 			elif card.has("cn_original"):
 				check(lobby.inspector.front.texture==load(card.cn_original),"ordinary template switches to bundled matching Chinese print")

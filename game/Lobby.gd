@@ -271,6 +271,7 @@ func launch(saved: Dictionary,persist: bool,save_path:=Store.BATTLE) -> void:
 	if save_path==Adventure.BATTLE:
 		var run: Dictionary=packs.state.adventure
 		board.battle_names=[run.player_name,Adventure.trainer_name(run)]
+		board.battle_portraits=[str(run.get("player_portrait","red")),"roark" if Adventure.legacy_gym(run) else Adventure.TRAINERS[int(run.step)-1]]
 	board.local_game=persist
 	board.resume_data=saved
 	if library.lists.has(library.active): board.chosen_deck=counts_by_uid(library.lists[library.active])
@@ -458,6 +459,7 @@ func print_image(key: String,small: bool=false) -> Texture2D:
 	return texture
 
 func make_face(card: Dictionary) -> Face:
+	if preload("res://CardArt.gd").uses_gx_template(card): return preload("res://PlainCardFace.gd").new()
 	if card.full_art: return preload("res://LayeredFace.gd").new()
 	if card.kind=="能量": return preload("res://EnergyFace.gd").new()
 	return preload("res://PlainCardFace.gd").new()
@@ -560,6 +562,7 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.card_type="Pokemon" if card.kind=="宝可梦" else ("Basic Energy" if card.sub=="基本能量" else card.kind)
 	data.energy_provides=data.energy_type
 	data.reference="res://print_art/"+str(card.reference)+".bin"
+	if card.has("template_art_bottom"): data.template_art_bottom=card.template_art_bottom
 	if data.full_print=="" and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
 	if card.has("foil"):
 		data.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
@@ -571,10 +574,10 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.rule=Face.effect_text(str(data.rule), card.sub)
 	if data.rule!="" and card.kind!="能量" and not (gx and data.rule==GX_PRIZE_RULE):
 		data.attacks.append({"name":"" if card.kind=="训练家" else "规则","cost":"","damage":"","text":data.rule})
-	return data
+	return preload("res://CardArt.gd").template_record(data)
 
 func detail_version(next: Dictionary,previous: Dictionary,reward_view: bool) -> void:
-	if next.has("full_print")!=previous.has("full_print"): original=false
+	if (next.has("full_print") and not preload("res://CardArt.gd").uses_gx_template(next))!=(previous.has("full_print") and not preload("res://CardArt.gd").uses_gx_template(previous)): original=false
 	card_detail(next,reward_view)
 
 func card_detail(card: Dictionary,reward_view:=false) -> void:
@@ -588,7 +591,7 @@ func card_detail(card: Dictionary,reward_view:=false) -> void:
 	place(body,view,6,70,512,727)
 	view.fit_inspector(Vector2(512,727))
 	inspector=view
-	var print_only:=card.has("full_print")
+	var print_only:=card.has("full_print") and not preload("res://CardArt.gd").uses_gx_template(card)
 	if original and print_only:
 		view.present(print_image(card.reference),false)
 	elif original:

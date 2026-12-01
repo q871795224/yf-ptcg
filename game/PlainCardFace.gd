@@ -155,8 +155,9 @@ func bind(value: Dictionary,typeface: Font) -> void:
 			row.ruled=false
 			add_child(row)
 			move_rows.append(row)
-		var used:=fit_rows(RULES_BOTTOM-RULES_TOP)
-		var extra:=maxf(0.,RULES_BOTTOM-RULES_TOP-used)/maxi(1,entries.size())
+		var bottom:=RULES_BOTTOM-(37. if str(card.name).ends_with("GX") else 0.)
+		var used:=fit_rows(bottom-RULES_TOP)
+		var extra:=maxf(0.,bottom-RULES_TOP-used)/maxi(1,entries.size())
 		var y:=RULES_TOP
 		for row in move_rows:
 			row.position=Vector2(45,y+extra*.48)
@@ -194,5 +195,7 @@ func _draw() -> void:
 		draw_line(Vector2(51,y),Vector2(789,y),Color(dark,.37),2,true)
 		draw_line(Vector2(51,y+3),Vector2(789,y+3),Color(PEARL,.6),2,true)
 	if card.card_type=="Pokemon":
+		if str(card.name).ends_with("GX"):
+			draw_string(display_font,Vector2(48,1074),"宝可梦GX昏厥时，对手拿取2张奖赏卡。",HORIZONTAL_ALIGNMENT_CENTER,744,21,INK)
 		draw_rect(Rect2(36,1091,768,56),Color(affinity.lightened(.68),.78))
 		draw_footer()

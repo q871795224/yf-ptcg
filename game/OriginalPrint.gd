@@ -1,7 +1,7 @@
 extends RefCounted
 ## Fetch only when the player requests a Chinese print that isn't bundled.
 static func switch_label(card: Dictionary, alternate: bool) -> String:
-	if card.has("full_print"): return "简中原版" if alternate else "英文参考"
+	if card.has("full_print") and not preload("res://CardArt.gd").uses_gx_template(card): return "简中原版" if alternate else "英文参考"
 	return "模板" if alternate else "简中原版"
 
 static func show_chinese(host: Control,card: Dictionary,display: Callable,failed: Callable) -> void:

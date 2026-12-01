@@ -3,6 +3,9 @@ var energy_icons: Dictionary=Face.ENERGY.merged({"Y":preload("res://assets/e-fai
 signal dismissed
 signal chose_attack(index: int)
 signal chose_retreat
+signal chose_play
+signal chose_tools
+signal chose_status
 
 var font: Font
 var record: Dictionary
@@ -34,6 +37,9 @@ var retreat_cost: HBoxContainer
 var unused_skill: Button
 var face_switch: Button
 var detail_attack: Button
+var play_card: Button
+var tools_card: Button
+var status_card: Button
 
 func _ready() -> void:
 	mouse_filter=MOUSE_FILTER_IGNORE
@@ -86,6 +92,9 @@ func layout() -> void:
 	var fs := minf(k.x,k.y)
 	detail.size = size
 	place(face_switch,359,141,151,52)
+	place(play_card,150,1050,240,58)
+	place(status_card,27,141,314,52)
+	place(tools_card,27,202,486,45)
 	if skill_mode:
 		place(floating,135,510,385,612)
 	else:
@@ -131,6 +140,10 @@ func build_detail() -> void:
 	face_switch=button("",Callable(),detail)
 	face_switch.toggle_mode=true
 	face_switch.toggled.connect(switch_face)
+	play_card=button("使用此卡",func(): close_card(); chose_play.emit(),detail)
+	play_card.hide()
+	tools_card=button("",func(): close_card(); chose_tools.emit(),detail)
+	status_card=button("",func(): close_card(); chose_status.emit(),detail)
 	detail_attack = button("",choose.bind(0),detail)
 	var action_style := style(Color("ffd69e"))
 	action_style.border_color = Color("ffedd0")
@@ -321,6 +334,11 @@ func switch_face(original: bool) -> void:
 	else: floating.use_layered(record,font)
 
 func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
+	play_card.hide()
+	tools_card.text="附着道具 · "+str(value.get("tools_text",""))
+	tools_card.visible=not str(value.get("tools_text","")).is_empty()
+	status_card.text="状态 · "+str(value.get("status_text",""))
+	status_card.visible=not str(value.get("status_text","")).is_empty()
 	record=value
 	face_switch.set_pressed_no_signal(false)
 	face_switch.set_meta("uid",str(value.get("set_code",""))+"_"+str(value.get("card_index","")))

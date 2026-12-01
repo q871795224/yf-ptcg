@@ -20,6 +20,12 @@ python3 tools/release/release.py resume --job <任务路径>
 
 CLI 校验最终 APK 的清单元数据、签名及全部下载更新路径，再验证规则整局与可用的旧存档；完整附件先上传 draft，逐份比对 GitHub 的长度和 SHA-256 后才设为 latest，并真实下载最终 APK。任务结果写入 JSON，模型只需读取摘要及失败步骤日志。Android 系统安装仍需设备验收。
 
+### 上传失败后的恢复
+
+1. 用 `status --job <任务路径>` 查看失败步骤。第 0.19.10 版在 `publish` 步骤遇到 `lookup uploads.github.com: no such host`，详见任务的 `publish.log`。这时 GitHub 可能已收到部分附件，先确认该 tag 对应的发行仍是本次任务的 draft。
+2. 域名解析恢复后，对原任务执行 `python3 tools/release/release.py resume --job <任务路径>`。工具复用已构建的 APK、源码提交和 draft，并核对所有附件的长度和 SHA-256，再正式发布。
+3. 等任务到 `published / done`，确认 `online-verification.json` 的 `full_download_verified` 为 `true`。这一步才覆盖游戏内更新所用的 latest 清单和公开 APK 的完整下载。如已公开但下载校验失败，保留已发行的 tag，修复网络后恢复原任务的线上校验。
+
 ## 发行文件
 
 | 文件 | 用途 |

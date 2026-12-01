@@ -51,6 +51,7 @@ func run() -> void:
 	await tap(find(board.modal,"确认"))
 	check(board.game.interaction==null,"search resolves through normal UI")
 	check(board.game.gsm.game_state.players[0].discard_pile.size()==3,"shared search paid both cards and Ultra Ball")
+	await wait_idle()
 	fixture()
 	var oranguru:=add_card("CSM1aC_118")
 	var state: GameState=board.game.gsm.game_state

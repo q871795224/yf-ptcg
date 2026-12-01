@@ -9,6 +9,7 @@ var gravity:=Vector3.ZERO
 var previous_peak:=Vector3.ZERO
 var peak_age:=1.
 var age:=0.
+var last_direction:=1.
 
 func _ready() -> void:
 	stretch=true
@@ -45,6 +46,16 @@ void fragment(){
 	disk.material_override=mat
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			tracking=true
+			press_y=event.position.y
+		elif tracking:
+			tracking=false
+			if absf(event.position.y-press_y)>48: toss(signf(press_y-event.position.y))
+	elif tracking and event is InputEventScreenDrag and absf(event.position.y-press_y)>48:
+		tracking=false
+		toss(signf(press_y-event.position.y))
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			tracking=true
@@ -76,9 +87,11 @@ func sample_acceleration(sample: Vector3,delta: float) -> void:
 func toss(direction: float) -> void:
 	if tossing: return
 	tossing=true
-	var target:=PI*.5+(PI if winner==1 else 0.)+direction*TAU*4
+	last_direction=1. if direction>=0. else -1.
+	var landing:=PI*.5+(PI if winner==1 else 0.)
+	var target:=disk.rotation.x+last_direction*TAU*4+wrapf(landing-disk.rotation.x,-PI,PI)
 	var t:=create_tween()
 	t.tween_property(disk,"rotation:x",target,1.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	t.parallel().tween_method(func(p:float): disk.position.y=.115*sin(PI*p); disk.rotation.z=.14*sin(TAU*p),0.,1.,1.2)
+	t.parallel().tween_method(func(p:float): disk.position.y=last_direction*.115*sin(PI*p); disk.rotation.z=last_direction*.14*sin(TAU*p),0.,1.,1.2)
 	t.tween_interval(.36)
 	t.tween_callback(func(): landed.emit())

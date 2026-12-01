@@ -220,6 +220,11 @@ func make_slot(cd: CardData, side: int) -> PokemonSlot:
 	return slot
 
 func record_action(action: GameAction) -> void:
+	if action.action_type==GameAction.ActionType.POKEMON_CHECK:
+		action.data.presentation_status=gsm.effect_processor.last_status_feedback.duplicate(true)
+		action.data.presentation_coin_start=gsm.effect_processor.last_status_coin_start
+	if action.action_type in [GameAction.ActionType.PLAY_TRAINER,GameAction.ActionType.PLAY_TOOL,GameAction.ActionType.PLAY_STADIUM] and not action.data.get("not_played",false) and log_source!=null:
+		action.data.presentation_trainer=log_source.card_data.get_uid()
 	if action.action_type==GameAction.ActionType.ATTACK:
 		# Capture attack consequences before poison, burn and the next turn's checks.
 		var counters: Dictionary={}
@@ -384,6 +389,13 @@ func opponent_action(side:=1) -> Dictionary:
 func field_targets(side: int, card: CardInstance) -> Array[PokemonSlot]:
 	var result: Array[PokemonSlot] = []
 	var p := gsm.game_state.players[side]
+	var effect:=gsm.effect_processor.get_effect(card.card_data.effect_id)
+	if effect is EffectRareCandy:
+		for step: Dictionary in effect.get_interaction_steps(card,gsm.game_state):
+			for pair: Dictionary in step.get("items",[]):
+				var target: PokemonSlot=pair.get("target_slot")
+				if target!=null and target not in result: result.append(target)
+		return result
 	for slot: PokemonSlot in [p.active_pokemon] + p.bench:
 		if slot == null: continue
 		if card.card_data.stage in ["Stage 1", "Stage 2"]:

@@ -5,6 +5,31 @@ const Starters=preload("res://AdventureStarters.gd")
 const CardGrid=preload("res://CollectionGrid.gd")
 const Face=preload("res://LayeredFace.gd")
 
+func claim_bundle() -> void:
+	var route: Dictionary=lobby.packs.state.adventure
+	await snap("reward-choices")
+	check(route.reward_offers.size()==3,"victory offers three buildable bundles")
+	for offer: Dictionary in route.reward_offers:
+		var total:=0
+		for id: String in offer.cards:
+			check(lobby.by_id.has(id) and lobby.by_id[id].playable,"reward printing belongs to playable A pool")
+			total+=int(offer.cards[id])
+		check(total==6,"each bundle supplies six cards")
+	var before: Dictionary=route.counts.duplicate()
+	var personal: Dictionary=lobby.packs.counts().duplicate()
+	var chosen: Dictionary=route.reward_offers[0].cards.duplicate()
+	await tap(find(lobby.page,"查看与领取"))
+	var id: String=chosen.keys()[0]
+	await tap(card_tile(lobby.overlay,id))
+	check(not lobby.overlay.find_children("*","SubViewportContainer",true,false).is_empty(),"reward card opens floating inspection")
+	await snap("reward-floating-card")
+	await tap(find(lobby.overlay,"返回奖励"))
+	await tap(find(lobby.overlay,"领取这组 6 张"))
+	var room: Control=lobby.page.get_child(0)
+	room.take_bundle(0)
+	for key: String in chosen: before[key]=int(before.get(key,0))+int(chosen[key])
+	check(lobby.packs.state.adventure.counts==before and lobby.packs.counts()==personal and not lobby.packs.state.adventure.has("reward_offers"),"bundle grants once to this run and cannot be double-claimed")
+
 func batch() -> void:
 	var slider: HSlider=room.stage.get_node("PackFormat")
 	await tap_at(slider.get_global_rect().end-Vector2(5,20))
@@ -64,11 +89,14 @@ func adventure() -> void:
 	check(lobby.scene_name=="home","can leave adventure before naming")
 	await tap(find(lobby.page,"训练家冒险"))
 	var name_field: LineEdit=lobby.page.find_children("*","LineEdit",true,false)[0]
+	await tap(find(lobby.page,"叶子"))
+	await snap("trainer-selection")
 	var initial:=name_field.text
 	await tap(find(lobby.page,"随机取名"))
 	check(name_field.text!=initial,"random suggestion changes")
 	name_field.text="阿星"
 	await tap(find(lobby.page,"领取起始牌组"))
+	check(lobby.packs.state.adventure.player_portrait=="leaf","chosen trainer portrait is persisted")
 	var offers: Array=lobby.packs.state.adventure.offers.duplicate()
 	await tap(find(lobby.page,"‹ 返回"))
 	check(lobby.page.find_children("*","LineEdit",true,false)[0].text=="阿星","return to entered name before picking starter")
@@ -104,6 +132,7 @@ func adventure() -> void:
 		await tap(find(lobby.page,"开始挑战"))
 		var seed_value: int=lobby.board.game.battle_seed
 		check(lobby.board.battle_names[0]=="阿星","saved player name reaches battle")
+		check(lobby.board.battle_portraits[0]=="leaf","selected portrait reaches prebattle VS")
 		if step==1: check(lobby.board.battle_names[1]=="青绿","rival name in battle")
 		check(lobby.board.game.save_path==Adventure.BATTLE and lobby.board.game.restored,"battle launched with adventure decks")
 		lobby.leave()
@@ -115,6 +144,7 @@ func adventure() -> void:
 		lobby.board.game.checkpoint()
 		lobby.leave()
 		check(lobby.packs.state.adventure.step==step+1,"one victory advances exactly one stop")
+		await claim_bundle()
 		if step==1:
 			await tap(find(lobby.page,"领取首胜补充包"))
 			room=lobby.page.get_child(0)
@@ -124,7 +154,9 @@ func adventure() -> void:
 			await ready_for("cut")
 			await swipe_seal()
 			check(not lobby.packs.state.adventure.reward_due and lobby.packs.pending(true).pulls.size()==5,"one real reward pack")
-			var expected: Dictionary=route.deck.duplicate()
+			var expected: Dictionary=lobby.packs.state.adventure.counts.duplicate()
+			for pull: Dictionary in lobby.packs.pending(true).pulls:
+				expected[pull.id]-=1
 			var reward: Dictionary=lobby.packs.pending(true).duplicate(true)
 			for pull: Dictionary in reward.pulls:
 				expected[pull.id]=int(expected.get(pull.id,0))+1
@@ -140,11 +172,6 @@ func adventure() -> void:
 			await tap(find(room,"开封结果"))
 			await tap(find(room,"返回冒险"))
 			check(lobby.packs.counts(true)==expected and lobby.packs.pending()==personal.pending,"finishing reward cannot clear personal reveal")
-		elif step==2:
-			var before:=int(lobby.packs.counts(true).get("1334",0))
-			await tap(find(lobby.page,"领取 巢穴球"))
-			check(lobby.packs.counts(true)["1334"]==before+1 and lobby.packs.counts()==personal.counts,"card prize credited only once to current adventure")
-		else: await tap(find(lobby.page,"领取 3 枚金币"))
 	await shop_and_slots()
 	var coins: int=lobby.packs.state.adventure.coins
 	var copies:=int(lobby.packs.counts(true).get("1334",0))
@@ -204,7 +231,8 @@ func check_print(parent: Control,card: Dictionary) -> void:
 		if not child is Face: continue
 		if child.card.get("uid")!=card.uid: continue
 		matched=true
-		if card.has("full_print"): check(child.art_plate.texture==load(card.full_print),"adventure uses the complete printed GX face")
+		if card.has("full_print") and card.rarity not in ["RR","无标记"]: check(child.art_plate.texture==load(card.full_print),"special full-art printing retains original face")
+		elif card.name.ends_with("GX"): check(child.get_script()==preload("res://PlainCardFace.gd"),"ordinary GX uses the shared native-text template")
 		check(is_equal_approx(child.scale.x,child.scale.y),"GX card keeps uniform scale")
 	check(matched,"expected GX visible")
 
@@ -223,7 +251,11 @@ func card_tile(parent: Control,id: String) -> Button:
 	return null
 
 func buy_print(id: String) -> void:
-	await tap(card_tile(lobby.page,id))
+	var target:=card_tile(lobby.page,id)
+	# Virtualized rows settle their layout after scrolling before a touch.
+	await settle()
+	await tap(target)
+	await snap("shop-purchase-"+id)
 	await tap(find(lobby.overlay,"购买 1 张"))
 
 func check_sold(id: String) -> void:
@@ -257,7 +289,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 			var pair: Array=enemies[step-2]
 			check(enemy==lobby.counts_by_uid(Starters.deck(pair[0],pair[1])),"trainer uses persisted half-deck pair")
 		await end_route_battle(0)
-		await tap(find(lobby.page,"领取 3 枚金币"))
+		await claim_bundle()
 		check(lobby.packs.state.adventure.step==step+1,"advance after victory")
 	check(lobby.deck_ready(Starters.GYM_DECK),"legal gym list")
 	check_print(lobby.page,lobby.by_id[Starters.GYM_LEAD])
@@ -301,6 +333,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	var stale: Dictionary=Store.read(Adventure.BATTLE)
 	stale.winner=0
 	await end_route_battle(0)
+	await claim_bundle()
 	check_print(lobby.page,lobby.by_id[Starters.GYM_LEAD])
 	var personal: Dictionary=lobby.packs.counts().duplicate()
 	var prior:=int(lobby.packs.counts(true).get("477",0))
@@ -319,7 +352,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	chapter.take_gift("477")
 	check(lobby.packs.state.adventure.gym_gift=="477" and lobby.packs.counts(true)["477"]==prior+1 and lobby.packs.counts()==personal and lobby.packs.state.adventure.deck==deck_before,"one selected gym printing enters only this adventure; the active deck remains legal")
 	var completed: Dictionary=lobby.packs.state.adventure.duplicate(true)
-	check(completed.step==10 and completed.badges==["灰色徽章"] and completed.coins==shop_price,"first badge and payout persist together")
+	check(completed.step==10 and completed.badges==["灰色徽章"] and completed.coins==shop_price+10,"first badge and twelve-gold payout persist together")
 	check(Store.write(Adventure.BATTLE,stale),"simulate stale terminal checkpoint after an interrupted cleanup")
 	await tap(find(lobby.page,"返回首页"))
 	lobby.queue_free()
@@ -429,6 +462,8 @@ func legacy_inventory() -> void:
 
 func run() -> void:
 	if not OS.get_user_data_dir().contains("yf-ptcg-a-theme-test"): quit(1); return
+	output=OS.get_cmdline_user_args()[0]
+	DirAccess.make_dir_recursive_absolute(output)
 	create_timer(75).timeout.connect(func(): push_error("ADVENTURE_BATCH_TIMEOUT"); quit(1))
 	DirAccess.remove_absolute(Packs.PATH)
 	DirAccess.remove_absolute(Adventure.BATTLE)

@@ -2,6 +2,7 @@ extends Panel
 
 var remaining := 0
 var phase := 0.
+var side:=0
 
 func _ready() -> void:
 	mouse_filter=MOUSE_FILTER_IGNORE
@@ -17,6 +18,9 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	var caption:="对手还需 %d 张"%remaining if side==0 else "我方还需 %d 张"%remaining
+	draw_string(get_theme_default_font(),Vector2(8,13),caption,HORIZONTAL_ALIGNMENT_CENTER,size.x-16,12,Color("#f0f7f5"))
+	draw_set_transform(Vector2(4,18))
 	if remaining>6:
 		draw_string(get_theme_default_font(),Vector2(14,21),"奖赏卡  %d" % remaining,HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color("#e8f2ed"))
 		return

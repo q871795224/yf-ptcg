@@ -1,6 +1,24 @@
 extends EffectProcessor
 var a_preview:=false
+var last_status_feedback: Array[Dictionary]=[]
+var last_status_coin_start:=0
 const Activated=preload("res://AAbility.gd")
+
+func process_pokemon_check(state: GameState) -> Array[PokemonSlot]:
+	last_status_coin_start=coin_flipper.consumed.size() if "consumed" in coin_flipper else 0
+	var before: Array[Dictionary]=[]
+	for side in 2:
+		var slot:=state.players[side].active_pokemon
+		if slot!=null:
+			before.append({"slot":slot,"side":side,"counters":slot.damage_counters,"hp":get_effective_remaining_hp(slot,state),"states":slot.status_conditions.duplicate()})
+	var result:=super.process_pokemon_check(state)
+	last_status_feedback.clear()
+	for saved: Dictionary in before:
+		var slot: PokemonSlot=saved.slot
+		var damage:=maxi(0,slot.damage_counters-int(saved.counters))
+		if damage==0 and saved.states==slot.status_conditions: continue
+		last_status_feedback.append({"slot_id":slot.get_instance_id(),"side":saved.side,"damage":damage,"before_hp":saved.hp,"before":saved.states,"after":slot.status_conditions.duplicate()})
+	return result
 
 func can_use_victory_star(side: int,state: GameState) -> bool:
 	if state.shared_turn_flags.get("a_victory_star_used_"+str(side),-1)==state.turn_number: return false

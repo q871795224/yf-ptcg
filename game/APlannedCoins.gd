@@ -2,10 +2,16 @@ extends CoinFlipper
 ## Roll an attack's coin group once, then let its existing effects consume those results.
 var consumed: Array[bool]=[]
 var planned: Array[bool]=[]
+var details: Array[Dictionary]=[]
 func _init(port: RefCounted=null) -> void: super(port)
 func flip() -> bool:
-	var result:=bool(planned.pop_front()) if not planned.is_empty() else super.flip()
+	return flip_with_metadata({})
+func flip_with_metadata(metadata: Dictionary) -> bool:
+	var prepared:=not planned.is_empty()
+	var result:=bool(planned.pop_front()) if prepared else super.flip_with_metadata(metadata)
+	if prepared: coin_flipped.emit(result)
 	consumed.append(result)
+	details.append(metadata.duplicate(true))
 	return result
 func install(results: Array) -> void: planned.assign(results)
 func sample(groups: Array,attacker: PokemonSlot,state: GameState,processor: EffectProcessor) -> Array:

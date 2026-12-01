@@ -71,6 +71,10 @@ func put_hand(p: PlayerState, uid: String) -> CardInstance:
 	return card
 
 func fixture() -> void:
+	if board.has_node("MatchIntro"):
+		var intro:=board.get_node("MatchIntro")
+		board.remove_child(intro)
+		intro.queue_free()
 	if board.game: board.game.dispose()
 	board.game=Match.new(board.spec,false,board.spec.theme_deck)
 	var game: Match=board.game
@@ -142,6 +146,7 @@ func run() -> void:
 	await tap(board.hand_buttons[evolution])
 	check(board.field_choice.is_empty() and evolution in p.hand,"tap cannot play an evolution")
 	await snap("04-evolution-target")
+	board.focus.close_card(); await settle()
 	await board.test_drag(evolution,board.board_buttons[p.active_pokemon].get_global_rect().get_center(),output)
 	await create_timer(1.2).timeout
 	check(p.active_pokemon.get_pokemon_name()=="火恐龙","touch evolves on actual board")
@@ -191,6 +196,7 @@ func run() -> void:
 	await tap(board.board_buttons[p.bench[0]])
 	check(p.active_pokemon.get_pokemon_name()=="火斑喵","touch retreat switches active")
 	check(p.bench[0].attached_energy.size()==3,"touch retreat discards two chosen energies")
+	await wait_idle()
 	fixture()
 	p=board.game.gsm.game_state.players[0]
 	var potion:=put_hand(p,"CSM1DC_237")
@@ -214,6 +220,7 @@ func run() -> void:
 	await settle()
 	await board.test_drag(potion,board.board_buttons[p.active_pokemon].get_global_rect().get_center(),output)
 	check(p.active_pokemon.damage_counters==10,"touch Potion heals selected target")
+	await wait_idle()
 	var nest:=put_hand(p,"CSM1DC_247")
 	board.refresh()
 	await settle()
@@ -222,18 +229,21 @@ func run() -> void:
 	await tap(find(board.modal,"小火龙"))
 	await tap(find(board.modal,"确认"))
 	check(p.bench.size()==2,"touch Nest Ball benches selected card")
+	await wait_idle()
 	var switch_card:=put_hand(p,"CSM1DC_257")
 	board.refresh()
 	await settle()
 	await board.test_drag(switch_card,board.board_buttons[p.bench[1]].get_global_rect().get_center(),output)
 	await snap("09-switch-target")
 	check(p.active_pokemon.get_pokemon_name()=="小火龙","touch Switch chooses actual bench")
+	await wait_idle()
 	var hau:=put_hand(p,"CSM1DC_295")
 	board.refresh()
 	await settle()
 	var count:=p.hand.size()
 	await tap(board.hand_buttons[hau])
 	check(hau in p.hand and count==p.hand.size(),"tap Hau does not spend it")
+	board.focus.close_card(); await settle()
 	await board.test_drag(hau,Vector2(250,690),output)
 	check(p.hand.size()==count+2 and board.busy,"drag Hau draws three with a flight")
 	await wait_idle()

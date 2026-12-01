@@ -42,3 +42,9 @@
 ## 0.19.10 关都训练家
 
 小刚与青绿使用《火红／叶绿》的训练家正面像素图，取自 pret/pokefirered 的固定版本。发行资源清单记录两张图片的地址和文件摘要。[小刚](https://github.com/pret/pokefirered/blob/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/trainers/front_pics/leader_brock_front_pic.png) · [青绿](https://github.com/pret/pokefirered/blob/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics/trainers/front_pics/rival_early_front_pic.png)
+
+## 0.19.11 普通 GX 模板与玩家形象
+
+56 条普通 GX 印刷使用已登记高清参考图的上方无字区域，边界取各图已保存的 art_bottom，再由中文模板绘制规则和数值。没有生成去字底板，也没有换用不同构图的原画。SR、SSR、UR 全图和原卡对照保留。
+
+新增赤红、叶子、阿响、琴音的全身像素图，来源为 Pokémon Showdown 训练家图库中的 red、leaf-gen3、ethan、lyra。发行资源清单逐张记录下载地址和 SHA-256；沿用原有小刚、青绿及其他训练家素材。

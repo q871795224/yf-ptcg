@@ -110,7 +110,9 @@ func run() -> void:
 	fixture(); state=board.game.gsm.game_state
 	var stadium:=add_card("CSM1DC_319")
 	board.refresh(); await settle(); await board.test_drag(stadium,Vector2(250,690),output)
-	await tap(find(board.hud,"潺潺之丘"))
+	await wait_idle()
+	await tap(board.hud.get_node("StadiumCard"))
+	await tap(find(board.modal,"使用竞技场效果"))
 	check(board.game.interaction!=null and board.game.interaction.kind=="stadium","stadium board button opens deck search")
 	await snap("advanced-09-stadium-search")
 	await tap(find(board.modal,"不选并继续"))
@@ -139,12 +141,12 @@ func run() -> void:
 	await settle()
 	await tap(find(board.hud,"攻击"))
 	await tap(board.focus.detail_attack)
-	var result: Label=null
+	var result: GridContainer=null
 	for frame in 85:
 		result=board.modal.find_child("CoinResults",true,false)
-		if result!=null and "2 · 反面" in result.text: break
+		if result!=null and result.get_child_count()==2: break
 		await create_timer(.08).timeout
-	check(result!=null and result.text=="1 · 正面　2 · 反面" and board.busy,"Double Chop presents both actual rolls in order before impact")
+	check(result!=null and result.get_child_count()==2 and result.get_child(0).get_meta("heads")==true and result.get_child(1).get_meta("heads")==false and board.busy,"Double Chop presents both actual faces in order before impact")
 	await create_timer(.65).timeout
 	check(is_instance_valid(result) and result.is_visible_in_tree(),"both results remain readable")
 	await snap("advanced-11-double-chop")

@@ -2,6 +2,7 @@ extends Control
 
 const Starters=preload("res://AdventureStarters.gd")
 const Store=preload("res://LocalStore.gd")
+const Rewards=preload("res://AdventureRewards.gd")
 const BATTLE:="user://a-adventure-match-v1.save"
 const STOPS:=["劲敌","捕虫少年","精英训练家","林间商店","登山客","遗迹调查员","劲敌再战","山麓补给站","尼比道馆"]
 const GOODS:=["1334","1356","1340"]
@@ -20,6 +21,9 @@ var restarting:=false
 var page_back: Callable
 var modal_back: Callable
 var previous_quit_on_back:=true
+const PLAYER_PORTRAITS:=["red","leaf","ethan","lyra"]
+const PORTRAIT_NAMES:=["赤红","叶子","阿响","琴音"]
+var chosen_portrait:="red"
 
 func setup(lobby: Control,from_home:=false) -> void:
 	host=lobby
@@ -96,6 +100,7 @@ func menu() -> void:
 	host.button(panel,"查看出战牌组",233,321,229,57,current_deck)
 	host.button(self,"继续冒险",32,639,476,73,continue_run,true)
 	host.button(self,"重新开始冒险",32,747,476,63,begin_restart)
+	host.button(self,"更换训练家形象",32,846,476,63,welcome)
 
 func begin_restart() -> void:
 	restarting=true
@@ -153,6 +158,17 @@ func show_route() -> void:
 	frame(menu)
 	host.label(self,"起始牌组　"+str(host.by_id[Starters.LEADS[run.starter]].name),35,1120,470,46,19,host.TEAL)
 	var step:=int(run.step)
+	if run.has("reward_offers"):
+		reward_choices()
+		return
+	if run.has("prize"):
+		var prize: Dictionary=host.by_id[run.prize]
+		host.label(self,"选择战后奖励",35,142,470,60,30,host.NAVY,true)
+		display_card(self,prize,Rect2(122,249,296,415))
+		host.button(self,"查看奖励卡牌",35,702,470,58,reward_inspect.bind(prize,show_route))
+		host.button(self,"领取 "+str(prize.name),35,806,470,66,claim.bind(true),true)
+		host.button(self,"领取 3 枚金币",35,911,470,66,claim.bind(false))
+		return
 	if step>STOPS.size():
 		chapter_complete()
 		return
@@ -166,11 +182,6 @@ func show_route() -> void:
 		host.button(self,"继续查看首胜卡包",35,645,470,74,func(): host.pack_room(true),true)
 	elif run.get("reward_due",false):
 		host.button(self,"领取首胜补充包",35,645,470,74,func(): host.pack_room(true),true)
-	elif run.has("prize"):
-		var prize: Dictionary=host.by_id[run.prize]
-		host.label(self,"选择战后奖励",35,578,450,55,24,host.NAVY,true)
-		host.button(self,"领取 "+str(prize.name),35,650,470,66,claim.bind(true),true)
-		host.button(self,"领取 3 枚金币",35,740,470,66,claim.bind(false))
 	else:
 		portrait(self,"roark" if legacy_gym(run) else TRAINERS[step-1],Rect2(30,512,108,115))
 		var caption: String=trainer_name(run)+"　·　"+str(lead.name)
@@ -188,12 +199,27 @@ func portrait(parent: Control,key: String,rect: Rect2) -> void:
 
 func welcome() -> void:
 	frame(menu if restarting or run.has("deck") else host.home)
-	portrait(self,"oak",Rect2(103,112,334,334))
-	var panel: Panel=host.collection_panel(self,27,463,486,278)
+	portrait(self,"oak",Rect2(197,112,146,170))
+	var panel: Panel=host.collection_panel(self,27,285,486,200)
 	host.label(panel,"大木博士",25,18,430,52,27,host.TEAL,true)
-	var speech: Label=host.label(panel,"山路尽头就是尼比道馆。青绿已经领到了牌组，正等着和你交手呢。出发前，先告诉我你的名字吧！",25,70,436,177,24)
+	var speech: Label=host.label(panel,"青绿正等着和你交手呢！选一个训练家形象，再告诉我你的名字吧。",25,70,436,117,24)
 	if run.has("deck"): speech.text="欢迎回来！我在整理这次道馆挑战的对战记录。你的训练家名该怎么写？"
 	speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	chosen_portrait=str(run.get("player_portrait","red"))
+	var choices: Array[Button]=[]
+	for i in PLAYER_PORTRAITS.size():
+		var key: String=PLAYER_PORTRAITS[i]
+		var pick: Button=host.button(self,"✓ "+PORTRAIT_NAMES[i] if key==chosen_portrait else PORTRAIT_NAMES[i],24+i*130,666,122,54,func(): pass)
+		pick.set_meta("portrait",key)
+		choices.append(pick)
+		portrait(self,key,Rect2(24+i*130,501,122,152))
+		var image_pick:=Button.new()
+		host.place(self,image_pick,24+i*130,501,122,152)
+		image_pick.flat=true
+		image_pick.pressed.connect(func(): pick.pressed.emit())
+		pick.pressed.connect(func():
+			chosen_portrait=key
+			for j in choices.size(): choices[j].text=("✓ " if PLAYER_PORTRAITS[j]==key else "")+PORTRAIT_NAMES[j])
 	var field:=LineEdit.new()
 	host.place(self,field,32,786,315,67)
 	host.style_input(field)
@@ -206,10 +232,12 @@ func welcome() -> void:
 		if chosen.is_empty(): return
 		if restarting:
 			run.player_name=chosen
+			run.player_portrait=chosen_portrait
 			show_route()
 		else:
 			var next: Dictionary=host.packs.state.duplicate(true)
 			next.adventure.player_name=chosen
+			next.adventure.player_portrait=chosen_portrait
 			if save(next): continue_run()
 	,true)
 	field.text_changed.connect(func(value: String): submit.disabled=value.strip_edges().is_empty())
@@ -350,7 +378,7 @@ func choose(index: int) -> void:
 		show_route()
 
 func battle() -> void:
-	if run.step not in [1,2,3,5,6,7,9] or run.get("reward_due",false) or run.has("prize") or not host.packs.pending(true).is_empty(): return
+	if run.step not in [1,2,3,5,6,7,9] or run.get("reward_due",false) or run.has("prize") or run.has("reward_offers") or not host.packs.pending(true).is_empty(): return
 	if not host.deck_ready(run.deck) or not host.owns_route_deck(run.deck):
 		host.deck_notice("冒险牌组需满 60 张")
 		return
@@ -376,13 +404,60 @@ func resolve(winner: int) -> void:
 	if winner==0:
 		var step:=int(run.step)
 		next.adventure.step=step+1
-		next.adventure.coins+=2
+		next.adventure.coins+=12 if step==9 else (8 if step in [1,7] else 6)
+		next.adventure.reward_offers=Rewards.offers(host.catalog,run)
 		if step==1: next.adventure.reward_due=true
 		elif step==9: next.adventure.badges=["岩峰徽章" if legacy_gym(run) else BADGE]
-		else: next.adventure.prize=PRIZES[step]
 	if save(next):
 		if FileAccess.file_exists(BATTLE): DirAccess.remove_absolute(BATTLE)
 		show_route()
+
+func reward_choices() -> void:
+	host.label(self,"胜利 · 选择一组补强",28,130,490,65,32,host.NAVY,true)
+	host.label(self,"每组 6 张，加入本次冒险，可查看后再选",28,206,490,46,20,host.TEAL)
+	for i in run.reward_offers.size():
+		var offer: Dictionary=run.reward_offers[i]
+		var panel: Panel=host.collection_panel(self,23,281+i*231,494,207)
+		host.label(panel,offer.title,18,10,460,44,25,host.NAVY,true)
+		var ids: Array=offer.cards.keys()
+		for j in mini(3,ids.size()):
+			var id: String=ids[j]
+			display_card(panel,host.by_id[id],Rect2(16+j*93,60,79,108))
+			var inspect:=Button.new()
+			host.place(panel,inspect,16+j*93,60,79,108)
+			inspect.flat=true
+			inspect.pressed.connect(reward_inspect.bind(host.by_id[id],show_route))
+			host.label(panel,"×%d"%int(offer.cards[id]),16+j*93,169,79,28,17)
+		host.button(panel,"查看与领取",303,83,172,66,reward_bundle.bind(i),true)
+
+func reward_bundle(index: int) -> void:
+	if not run.has("reward_offers") or index<0 or index>=run.reward_offers.size(): return
+	var offer: Dictionary=run.reward_offers[index]
+	var panel:=deck_panel(offer.title,offer.cards,func(card): reward_inspect(card,reward_bundle.bind(index)))
+	host.button(panel,"领取这组 6 张",148,849,368,65,take_bundle.bind(index),true)
+
+func reward_inspect(card: Dictionary,back: Callable) -> void:
+	var panel: Panel=host.dialog(card.name,1008,524)
+	var floating:=preload("res://FloatingCard.gd").new()
+	floating.layer=host.make_face(card)
+	host.place(panel,floating,6,78,512,727)
+	floating.fit_inspector(Vector2(512,727))
+	floating.present(preload("res://assets/back.jpg"),false)
+	floating.use_layered(host.template_data(card),host.theme.default_font)
+	var touch:=Control.new()
+	host.place(panel,touch,6,78,512,727)
+	touch.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT: floating.turn(event.relative))
+	modal_back=back
+	host.button(panel,"返回奖励",27,903,470,66,back)
+
+func take_bundle(index: int) -> void:
+	if not run.has("reward_offers") or index<0 or index>=run.reward_offers.size(): return
+	var next: Dictionary=host.packs.state.duplicate(true)
+	for id: String in run.reward_offers[index].cards:
+		next.adventure.counts[id]=int(run.counts.get(id,0))+int(run.reward_offers[index].cards[id])
+	next.adventure.erase("reward_offers")
+	if save(next): show_route()
 
 func claim(card: bool) -> void:
 	if not run.has("prize"): return

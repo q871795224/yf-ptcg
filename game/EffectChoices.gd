@@ -6,6 +6,28 @@ var session_id:=-1
 var selected: Array=[]
 var source_index:=-1
 var scroll_offset:=0
+var evolution_source: CardInstance
+var evolution_target: PokemonSlot
+
+func evolution_pairs() -> Array:
+	var items: Array=step().get("items",[])
+	if items.is_empty(): return []
+	for item: Variant in items:
+		if not item is Dictionary or item.get("kind")!="evolve" or not item.get("card") is CardInstance or not item.get("target_slot") is PokemonSlot: return []
+	return items
+
+func evolution_cards() -> Array:
+	var result: Array=[]
+	for pair: Dictionary in evolution_pairs():
+		if evolution_target!=null and pair.target_slot!=evolution_target: continue
+		if pair.card not in result: result.append(pair.card)
+	return result
+
+func choose_evolution_card(card: CardInstance) -> void:
+	if card not in evolution_cards(): return
+	evolution_source=card
+	if evolution_target!=null: pick_slot(evolution_target)
+	else: board.refresh()
 
 func _init(owner: Control) -> void:
 	board=owner
@@ -16,6 +38,13 @@ func step() -> Dictionary:
 func field_targets() -> Array:
 	var current:=step()
 	if board.game.interaction==null or board.game.interaction.chooser()!=0: return []
+	var pairs:=evolution_pairs()
+	if not pairs.is_empty():
+		var targets: Array=[]
+		for pair: Dictionary in pairs:
+			if evolution_source!=null and pair.card!=evolution_source: continue
+			if pair.target_slot not in targets: targets.append(pair.target_slot)
+		return targets
 	if current.get("ui_mode","") in ["card_assignment","counter_distribution"]:
 		return current.get("target_items",[])
 	var items: Array=current.get("items",[])
@@ -32,6 +61,8 @@ func sync() -> void:
 		selected.clear()
 		source_index=-1
 		scroll_offset=0
+		evolution_source=null
+		evolution_target=null
 
 func on_hand() -> bool:
 	var session: RefCounted=board.game.interaction
@@ -52,6 +83,11 @@ func show() -> void:
 	var parent: Control=board.hud
 	var mode: String=current.get("ui_mode","")
 	var hand_cost:=on_hand()
+	if not evolution_pairs().is_empty():
+		var prompt: Label=board.caption(parent,"点选发光的 2 阶进化手牌与场上基础宝可梦",Rect2(15,177,510,58),20,true)
+		prompt.name="EvolutionPrompt"
+		board.button(parent,"取消进化",Rect2(369,609,151,48),cancel)
+		return
 	var readonly: bool=current.get("readonly",false) or current.get("id","")=="empty_search_view_deck"
 	var visual:=false
 	if hand_cost:
@@ -175,6 +211,13 @@ func pick(index: int) -> void:
 	else: board.refresh()
 
 func pick_slot(slot: PokemonSlot) -> void:
+	var pairs:=evolution_pairs()
+	if not pairs.is_empty():
+		if slot not in field_targets(): return
+		evolution_target=slot
+		if evolution_source==null: board.refresh(); return
+		for i in pairs.size():
+			if pairs[i].card==evolution_source and pairs[i].target_slot==slot: pick(i); return
 	var current:=step()
 	var targets:=field_targets()
 	var index:=targets.find(slot)
