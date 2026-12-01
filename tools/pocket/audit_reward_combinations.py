@@ -20,7 +20,16 @@ def audit(root=ROOT):
     source = root / "game/data.json"
     gallery_source = root / "game/gallery.json"
     spec = json.loads(source.read_text())
-    gallery = [c for c in json.loads(gallery_source.read_text()) if c["playable"] and c["kind"] == "宝可梦"]
+    all_cards = [c for c in json.loads(gallery_source.read_text()) if c["playable"]]
+    gallery = [c for c in all_cards if c["kind"] == "宝可梦"]
+    categories = {}
+    for subtype in ("物品", "宝可梦道具", "支援者", "竞技场", "基本能量", "特殊能量"):
+        names = sorted({c["name"] for c in all_cards if c["sub"] == subtype})
+        categories[subtype] = {"name_count": len(names), "names": names}
+    item_names = sorted(set(categories["物品"]["names"]) | set(categories["宝可梦道具"]["names"]))
+    categories["物品与道具合计"] = {"name_count": len(item_names), "names": item_names, "three_name_combinations": comb(len(item_names), 3)}
+    categories["竞技场"]["three_name_combinations"] = comb(categories["竞技场"]["name_count"], 3)
+    categories["特殊能量"]["four_name_combinations"] = comb(categories["特殊能量"]["name_count"], 4)
     prints = defaultdict(list)
     for card in gallery:
         prints[card["name"]].append(card)
@@ -124,6 +133,7 @@ def audit(root=ROOT):
             "gx_names": sum(node["gx"] for node in nodes.values()), "gx_stages": dict(Counter(n["stage"] for n in nodes.values() if n["gx"])),
             "gx_combinations": len(gx_combinations), "gx_combinations_with_missing_ancestors": sum(bool(t["blocked_names"]) for t in gx_combinations),
         },
+        "non_pokemon_categories": categories,
         "ready_evolution_templates": ready, "two_name_families": short, "standalone_basic_names": singletons,
         "blocked_evolutions": blocked, "complete_three_stage_paths": three_paths,
         "gx_by_type": gx_by_type, "gx_combinations": gx_combinations, "pokemon": nodes,
@@ -142,6 +152,14 @@ def markdown(data):
              "- GX 组合按卡面宝可梦属性分组，从不同名称中无序选择三个，每种四张。不要求已持有进化前置，也不按关卡设置额外门槛。",
              "- 不统计能量赠送为组合内容；能量赠送规则不改变下列数量。", "",
              f"范围：{s['playable_pokemon_printings']} 条可玩宝可梦印刷、{s['playable_pokemon_engine_records']} 个引擎卡号、{s['pokemon_names']} 个不同名称。", "",
+             "## 非宝可梦卡的名称统计", "",
+             "| 类别 | 不同名称数 |", "| --- | ---: |"]
+    for subtype, entry in data["non_pokemon_categories"].items():
+        lines.append(f"| {subtype} | {entry['name_count']} |")
+    categories = data["non_pokemon_categories"]
+    lines += ["", "这里的十九种“训练家”具体指支援者。物品、宝可梦道具、支援者和竞技场在规则分类中都属于训练家卡。能量合计十三种，其中基本能量九种，特殊能量四种。", "",
+              f"按三种不同名称随机选取，物品与道具合池可形成 {categories['物品与道具合计']['three_name_combinations']} 种名称组合，竞技场可形成 {categories['竞技场']['three_name_combinations']} 种；四种特殊能量全部取入是 {categories['特殊能量']['four_name_combinations']} 组。此处未按玩家库存过滤，也未修改生成器。", "",
+              "特殊能量：" + "、".join(categories["特殊能量"]["names"]) + "。", "",
              "## 可直接使用的进化家族", "",
              f"共 {s['three_name_templates']} 组三种卡各四张，{s['four_name_templates']} 组四种卡各三张。表内卡牌并列列出，不能把同级分支按顺序继续进化。", "",
              "| 序号 | 基础宝可梦 | 组合内容 | 每种张数 |", "| --- | --- | --- | ---: |"]
@@ -153,7 +171,7 @@ def markdown(data):
     for i, entry in enumerate(data["two_name_families"], 1):
         lines.append(f"| {i} | {' → '.join(entry['cards'])} | 4 |")
     lines += ["", f"另有 {s['standalone_basic_names']} 种基础宝可梦在当前卡池中没有任何后续进化，不计作进化链组合。", "",
-              "## 卡池中的断链", "", "以下是整个当前卡池缺少前置，与玩家当前库存是否拥有前置无关。本次只标出问题，没有扩充卡池或改规则。", "",
+              "## 卡池中的断链", "", "以下是整个当前卡池缺少前置，与玩家当前库存是否拥有前置无关。五种前置均在首发商品中，但标为 B，被项目自定义的 A 标筛选排除；它们影响七张进化卡。梦歌仙人掌的前置名称另已从“沙漠奈亚”修正为来源卡名“刺球仙人掌”。详见[卡池筛选来源核对](launch-pool-scope.md)。本次没有扩充卡池。", "",
               "| 受影响的卡 | 直接前置 | 卡池中缺少的祖先 |", "| --- | --- | --- |"]
     for entry in data["blocked_evolutions"]:
         lines.append(f"| {entry['name']} | {entry['direct_parent']} | {entry['missing_ancestor']} |")

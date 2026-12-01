@@ -1,0 +1,102 @@
+{
+  "source": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/ptcg_chs_infos.json",
+  "source_sha256": "42d8c80eba57d10c1d9d73e5bc42bdfae73e88baded5866d3f48154f5d3614e0",
+  "project_filter": {
+    "products": [
+      "CSM1DC",
+      "CSM1aC",
+      "CSM1bC",
+      "CSM1cC"
+    ],
+    "allowed_marks": [
+      "A"
+    ],
+    "basic_energy_exception": true
+  },
+  "official_format_reference": "https://www.pokemon.cn/tcg/other/17169.html",
+  "official_format_excerpt": "在“太阳&月亮”限定赛制中可使用的卡牌依然为卡牌左下角的赛制标记为A、B、C的卡牌及9种属性的基本能量卡牌。",
+  "excluded_parents": [
+    {
+      "uid": "CSM1DC_011",
+      "name": "刺球仙人掌",
+      "product": "起始卡组 横空出世GX",
+      "number": "011/324",
+      "mark": "B",
+      "printing_ids": [
+        1098
+      ],
+      "image_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/10.png",
+      "affected_evolutions": [
+        "梦歌仙人掌"
+      ]
+    },
+    {
+      "uid": "CSM1DC_048",
+      "name": "夜盗火蜥",
+      "product": "起始卡组 横空出世GX",
+      "number": "048/324",
+      "mark": "B",
+      "printing_ids": [
+        1135
+      ],
+      "image_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/4/47.png",
+      "affected_evolutions": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "uid": "CSM1aC_056",
+      "name": "科斯莫姆",
+      "product": "补充包 横空出世 赫",
+      "number": "056/151",
+      "mark": "B",
+      "printing_ids": [
+        156,
+        354
+      ],
+      "image_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/97.png",
+      "affected_evolutions": [
+        "露奈雅拉GX",
+        "索尔迦雷欧GX"
+      ]
+    },
+    {
+      "uid": "CSM1aC_100",
+      "name": "黏黏宝",
+      "product": "补充包 横空出世 赫",
+      "number": "100/151",
+      "mark": "B",
+      "printing_ids": [
+        200,
+        384
+      ],
+      "image_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/171.png",
+      "affected_evolutions": [
+        "黏美儿",
+        "黏美龙"
+      ]
+    },
+    {
+      "uid": "CSM1bC_079",
+      "name": "阿罗拉 臭泥",
+      "product": "补充包 横空出世 苍",
+      "number": "079/151",
+      "mark": "B",
+      "printing_ids": [
+        510,
+        698
+      ],
+      "image_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/140.png",
+      "affected_evolutions": [
+        "阿罗拉 臭臭泥GX"
+      ]
+    }
+  ],
+  "data_correction": {
+    "card": "CSM1DC_012",
+    "name": "梦歌仙人掌",
+    "field": "evolves_from",
+    "before": "沙漠奈亚",
+    "after": "刺球仙人掌"
+  }
+}
