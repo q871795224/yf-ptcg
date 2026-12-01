@@ -1,5 +1,7 @@
 # 对战与冒险界面修正
 
+本文后半按时间记录了奖励方案的演变，包含已停用的十二张、人物主题等讨论。2026-12-02 用户已确认最新效果分组与组合方向；新实现以[交接文档](reward-implementation-handoff.md)、[完整奖励方案](full-launch-reward-proposal.md)及[效果目录](supporter-effect-groups.md)为准，历史“待确认”不自动恢复为当前问题。
+
 本轮修改基于 0.19.11，完成于 2026-12-01，尚未发布新版 APK。验证环境为 macOS、Godot 4.7.1，执行人为 Codex；Android 真机触控与性能未测。
 
 ## 当前行为
