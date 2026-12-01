@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "First curated draft for review; not installed in the runtime reward generator.",
+  "status": "Superseded by effect-first grouping. Retained only as a historical design draft; do not use it to implement the current generator.",
   "design": {
     "structure": "One named Supporter anchor plus three different Item/Tool/Stadium helpers.",
     "priority": "Character identity sets the theme; printed card effects determine preferred helpers and usage conditions.",
@@ -1128,5 +1128,6 @@
   "source": {
     "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/ptcg_chs_infos.json",
     "sha256": "42d8c80eba57d10c1d9d73e5bc42bdfae73e88baded5866d3f48154f5d3614e0"
-  }
+  },
+  "superseded_by": "data/rewards/supporter-effect-groups.json"
 }

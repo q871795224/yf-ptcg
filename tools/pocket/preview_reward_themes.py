@@ -126,7 +126,8 @@ def review(draft, catalog):
 
 
 def markdown(draft):
-    lines = ["# 支援者人物主题组合首稿", "",
+    lines = ["# 支援者人物主题组合历史稿", "",
+             "本稿已停止采用，以下仅保留历史设计记录。当前按效果、条件和属性分组，见[支援者效果组](supporter-effect-groups.md)；不得据此实现当前生成器。", "",
              "五十位支援者各一套首版主题。人物定位决定主题，卡牌实际效果决定配套；本稿已核对来源卡的效果文本，仍供用户审阅，尚未替换运行时生成器。人物描述为设计概括，主题名为本项目命名。", "",
              "[主题数据](../../data/rewards/supporter-themes.json) · [可复算预览与替补检查](../../tools/pocket/preview_reward_themes.py)", "",
              "## 固定卡与替补", "",
@@ -163,7 +164,7 @@ def main():
         assert path.read_text() == text, "Theme document is stale"
     else:
         path.write_text(text)
-    print(f"REWARD_THEME_PREVIEW_PASS checks={checks} themes={len(draft['themes'])} helper_pool={len(draft['helper_pool'])}")
+    print(f"ARCHIVED_THEME_DRAFT_VALIDATED checks={checks} themes={len(draft['themes'])} helper_pool={len(draft['helper_pool'])}")
 
 
 if __name__ == "__main__":
