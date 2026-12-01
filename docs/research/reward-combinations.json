@@ -1,0 +1,6826 @@
+{
+  "schema": 1,
+  "counting_rules": {
+    "unit": "Different Pokemon names; alternate art, reverse foil and duplicate printings do not create new combinations.",
+    "evolution": "All descendants sharing a Basic root form one family. Parallel ordinary/GX and alternate evolution branches are included together; they are not sequential stages.",
+    "ready": "Three names times four copies, or four names times three copies, exactly twelve cards.",
+    "gx": "Three distinct GX names of one printed Pokemon type; order is ignored. No evolution-ownership, opponent, or stage eligibility gate.",
+    "versions": "Printing IDs, engine UIDs and gallery groups are retained per name; choosing a particular rules version/printing remains separate from name-level counting."
+  },
+  "sources": {
+    "game/data.json": "54e55fbbd93a032cd677e8f2dac441e19a220c48a1396545e9ec99a99d580031",
+    "game/gallery.json": "5a32a3217f278717bb3b8a49e906b7758d9b4ada8a21b92cbc15fda17d8117e4"
+  },
+  "summary": {
+    "playable_pokemon_printings": 417,
+    "playable_pokemon_engine_records": 319,
+    "pokemon_names": 226,
+    "ready_evolution_templates": 23,
+    "three_name_templates": 17,
+    "four_name_templates": 6,
+    "two_name_families": 41,
+    "standalone_basic_names": 62,
+    "blocked_evolution_names": 7,
+    "complete_three_stage_paths": 22,
+    "ordinary_three_stage_paths": 14,
+    "gx_three_stage_paths": 8,
+    "gx_names": 50,
+    "gx_stages": {
+      "Stage 1": 17,
+      "Basic": 23,
+      "Stage 2": 10
+    },
+    "gx_combinations": 117,
+    "gx_combinations_with_missing_ancestors": 34
+  },
+  "ready_evolution_templates": [
+    {
+      "id": "evolution:伊布",
+      "root": "伊布",
+      "cards": {
+        "伊布": 3,
+        "仙子伊布GX": 3,
+        "太阳伊布GX": 3,
+        "月亮伊布GX": 3
+      },
+      "total": 12,
+      "edges": [
+        [
+          "伊布",
+          "仙子伊布GX"
+        ],
+        [
+          "伊布",
+          "太阳伊布GX"
+        ],
+        [
+          "伊布",
+          "月亮伊布GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:伪螳草",
+      "root": "伪螳草",
+      "cards": {
+        "伪螳草": 4,
+        "兰螳花": 4,
+        "兰螳花GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "伪螳草",
+          "兰螳花"
+        ],
+        [
+          "伪螳草",
+          "兰螳花GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:单首龙",
+      "root": "单首龙",
+      "cards": {
+        "单首龙": 4,
+        "双首暴龙": 4,
+        "三首恶龙": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "单首龙",
+          "双首暴龙"
+        ],
+        [
+          "双首暴龙",
+          "三首恶龙"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:可可多拉",
+      "root": "可可多拉",
+      "cards": {
+        "可可多拉": 4,
+        "可多拉": 4,
+        "波士可多拉": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "可可多拉",
+          "可多拉"
+        ],
+        [
+          "可多拉",
+          "波士可多拉"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:多边兽",
+      "root": "多边兽",
+      "cards": {
+        "多边兽": 4,
+        "多边兽2型": 4,
+        "多边兽乙型": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "多边兽",
+          "多边兽2型"
+        ],
+        [
+          "多边兽2型",
+          "多边兽乙型"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:妙蛙种子",
+      "root": "妙蛙种子",
+      "cards": {
+        "妙蛙种子": 4,
+        "妙蛙草": 4,
+        "妙蛙花": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "妙蛙种子",
+          "妙蛙草"
+        ],
+        [
+          "妙蛙草",
+          "妙蛙花"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:小火龙",
+      "root": "小火龙",
+      "cards": {
+        "小火龙": 4,
+        "火恐龙": 4,
+        "喷火龙GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "小火龙",
+          "火恐龙"
+        ],
+        [
+          "火恐龙",
+          "喷火龙GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:小箭雀",
+      "root": "小箭雀",
+      "cards": {
+        "小箭雀": 4,
+        "火箭雀": 4,
+        "烈箭鹰": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "小箭雀",
+          "火箭雀"
+        ],
+        [
+          "火箭雀",
+          "烈箭鹰"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:强颚鸡母虫",
+      "root": "强颚鸡母虫",
+      "cards": {
+        "强颚鸡母虫": 3,
+        "虫电宝": 3,
+        "锹农炮虫": 3,
+        "锹农炮虫GX": 3
+      },
+      "total": 12,
+      "edges": [
+        [
+          "强颚鸡母虫",
+          "虫电宝"
+        ],
+        [
+          "虫电宝",
+          "锹农炮虫"
+        ],
+        [
+          "虫电宝",
+          "锹农炮虫GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:拉鲁拉丝",
+      "root": "拉鲁拉丝",
+      "cards": {
+        "拉鲁拉丝": 4,
+        "奇鲁莉安": 4,
+        "沙奈朵GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "拉鲁拉丝",
+          "奇鲁莉安"
+        ],
+        [
+          "奇鲁莉安",
+          "沙奈朵GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:木木枭",
+      "root": "木木枭",
+      "cards": {
+        "木木枭": 3,
+        "投羽枭": 3,
+        "狙射树枭": 3,
+        "狙射树枭GX": 3
+      },
+      "total": 12,
+      "edges": [
+        [
+          "木木枭",
+          "投羽枭"
+        ],
+        [
+          "投羽枭",
+          "狙射树枭"
+        ],
+        [
+          "投羽枭",
+          "狙射树枭GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:火斑喵",
+      "root": "火斑喵",
+      "cards": {
+        "火斑喵": 3,
+        "炎热喵": 3,
+        "炽焰咆哮虎": 3,
+        "炽焰咆哮虎GX": 3
+      },
+      "total": 12,
+      "edges": [
+        [
+          "火斑喵",
+          "炎热喵"
+        ],
+        [
+          "炎热喵",
+          "炽焰咆哮虎"
+        ],
+        [
+          "炎热喵",
+          "炽焰咆哮虎GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:球球海狮",
+      "root": "球球海狮",
+      "cards": {
+        "球球海狮": 4,
+        "花漾海狮": 4,
+        "西狮海壬GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "球球海狮",
+          "花漾海狮"
+        ],
+        [
+          "花漾海狮",
+          "西狮海壬GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:甜竹竹",
+      "root": "甜竹竹",
+      "cards": {
+        "甜竹竹": 4,
+        "甜舞妮": 4,
+        "甜冷美后": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "甜竹竹",
+          "甜舞妮"
+        ],
+        [
+          "甜舞妮",
+          "甜冷美后"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:皮卡丘",
+      "root": "皮卡丘",
+      "cards": {
+        "皮卡丘": 4,
+        "雷丘": 4,
+        "雷丘GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "皮卡丘",
+          "雷丘"
+        ],
+        [
+          "皮卡丘",
+          "雷丘GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:童偶熊",
+      "root": "童偶熊",
+      "cards": {
+        "童偶熊": 4,
+        "穿着熊": 4,
+        "穿着熊GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "童偶熊",
+          "穿着熊"
+        ],
+        [
+          "童偶熊",
+          "穿着熊GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:胆小虫",
+      "root": "胆小虫",
+      "cards": {
+        "胆小虫": 4,
+        "具甲武者": 4,
+        "具甲武者GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "胆小虫",
+          "具甲武者"
+        ],
+        [
+          "胆小虫",
+          "具甲武者GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:腕力",
+      "root": "腕力",
+      "cards": {
+        "腕力": 3,
+        "豪力": 3,
+        "怪力": 3,
+        "怪力GX": 3
+      },
+      "total": 12,
+      "edges": [
+        [
+          "腕力",
+          "豪力"
+        ],
+        [
+          "豪力",
+          "怪力"
+        ],
+        [
+          "豪力",
+          "怪力GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:蚊香蝌蚪",
+      "root": "蚊香蝌蚪",
+      "cards": {
+        "蚊香蝌蚪": 3,
+        "蚊香君": 3,
+        "蚊香泳士": 3,
+        "蚊香蛙皇": 3
+      },
+      "total": 12,
+      "edges": [
+        [
+          "蚊香蝌蚪",
+          "蚊香君"
+        ],
+        [
+          "蚊香君",
+          "蚊香泳士"
+        ],
+        [
+          "蚊香君",
+          "蚊香蛙皇"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:走路草",
+      "root": "走路草",
+      "cards": {
+        "走路草": 4,
+        "臭臭花": 4,
+        "霸王花": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "走路草",
+          "臭臭花"
+        ],
+        [
+          "臭臭花",
+          "霸王花"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:铁哑铃",
+      "root": "铁哑铃",
+      "cards": {
+        "铁哑铃": 4,
+        "金属怪": 4,
+        "巨金怪GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "铁哑铃",
+          "金属怪"
+        ],
+        [
+          "金属怪",
+          "巨金怪GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:阿罗拉 六尾",
+      "root": "阿罗拉 六尾",
+      "cards": {
+        "阿罗拉 六尾": 4,
+        "阿罗拉 九尾": 4,
+        "阿罗拉 九尾GX": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "阿罗拉 六尾",
+          "阿罗拉 九尾"
+        ],
+        [
+          "阿罗拉 六尾",
+          "阿罗拉 九尾GX"
+        ]
+      ]
+    },
+    {
+      "id": "evolution:阿罗拉 小拳石",
+      "root": "阿罗拉 小拳石",
+      "cards": {
+        "阿罗拉 小拳石": 4,
+        "阿罗拉 隆隆石": 4,
+        "阿罗拉 隆隆岩": 4
+      },
+      "total": 12,
+      "edges": [
+        [
+          "阿罗拉 小拳石",
+          "阿罗拉 隆隆石"
+        ],
+        [
+          "阿罗拉 隆隆石",
+          "阿罗拉 隆隆岩"
+        ]
+      ]
+    }
+  ],
+  "two_name_families": [
+    {
+      "root": "伞电蜥",
+      "cards": {
+        "伞电蜥": 4,
+        "光电伞蜥": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "催眠貘",
+      "cards": {
+        "催眠貘": 4,
+        "引梦貘人": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "南瓜精",
+      "cards": {
+        "南瓜精": 4,
+        "南瓜怪人": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "卡蒂狗",
+      "cards": {
+        "卡蒂狗": 4,
+        "风速狗": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "嗡蝠",
+      "cards": {
+        "嗡蝠": 4,
+        "音波龙GX": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "天蝎",
+      "cards": {
+        "天蝎": 4,
+        "天蝎王": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "好坏星",
+      "cards": {
+        "好坏星": 4,
+        "超坏星GX": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "好胜蟹",
+      "cards": {
+        "好胜蟹": 4,
+        "好胜毛蟹": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "小木灵",
+      "cards": {
+        "小木灵": 4,
+        "朽木妖": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "属性：空",
+      "cards": {
+        "属性：空": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "岩狗狗",
+      "cards": {
+        "岩狗狗": 4,
+        "鬃岩狼人GX": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "布鲁",
+      "cards": {
+        "布鲁": 4,
+        "布鲁皇": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "幕下力士",
+      "cards": {
+        "幕下力士": 4,
+        "铁掌力士": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "戴鲁比",
+      "cards": {
+        "戴鲁比": 4,
+        "黑鲁加": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "扒手猫",
+      "cards": {
+        "扒手猫": 4,
+        "酷豹": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "掘掘兔",
+      "cards": {
+        "掘掘兔": 4,
+        "掘地兔": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "无壳海兔",
+      "cards": {
+        "无壳海兔": 4,
+        "海兔兽": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "朝北鼻",
+      "cards": {
+        "朝北鼻": 4,
+        "大朝北鼻": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "木棉球",
+      "cards": {
+        "木棉球": 4,
+        "风妖精": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "沙丘娃",
+      "cards": {
+        "沙丘娃": 4,
+        "噬沙堡爷": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "泥偶小人",
+      "cards": {
+        "泥偶小人": 4,
+        "泥偶巨人": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "派拉斯",
+      "cards": {
+        "派拉斯": 4,
+        "派拉斯特": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "滑滑小子",
+      "cards": {
+        "滑滑小子": 4,
+        "头巾混混": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "烈雀",
+      "cards": {
+        "烈雀": 4,
+        "大嘴雀": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "燃烧虫",
+      "cards": {
+        "燃烧虫": 4,
+        "火神蛾": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "猫鼬少",
+      "cards": {
+        "猫鼬少": 4,
+        "猫鼬探长GX": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "玛瑙水母",
+      "cards": {
+        "玛瑙水母": 4,
+        "毒刺水母": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "皮皮",
+      "cards": {
+        "皮皮": 4,
+        "皮可西": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "睡睡菇",
+      "cards": {
+        "睡睡菇": 4,
+        "灯罩夜菇": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "破破袋",
+      "cards": {
+        "破破袋": 4,
+        "灰尘山": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "索罗亚",
+      "cards": {
+        "索罗亚": 4,
+        "索罗亚克GX": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "蔓藤怪",
+      "cards": {
+        "蔓藤怪": 4,
+        "巨蔓藤": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "蛋蛋",
+      "cards": {
+        "蛋蛋": 4,
+        "阿罗拉 椰蛋树GX": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "迷你龙",
+      "cards": {
+        "迷你龙": 4,
+        "哈克龙": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "阿柏蛇",
+      "cards": {
+        "阿柏蛇": 4,
+        "阿柏怪": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "阿罗拉 地鼠",
+      "cards": {
+        "阿罗拉 地鼠": 4,
+        "阿罗拉 三地鼠": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "阿罗拉 小拉达",
+      "cards": {
+        "阿罗拉 小拉达": 4,
+        "阿罗拉 拉达": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "阿罗拉 穿山鼠",
+      "cards": {
+        "阿罗拉 穿山鼠": 4,
+        "阿罗拉 穿山王": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "霹雳电球",
+      "cards": {
+        "霹雳电球": 4,
+        "顽皮雷弹": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "鲤鱼王",
+      "cards": {
+        "鲤鱼王": 4,
+        "暴鲤龙": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    },
+    {
+      "root": "黑暗鸦",
+      "cards": {
+        "黑暗鸦": 4,
+        "乌鸦头头": 4
+      },
+      "total": 8,
+      "unassigned_slots": 4
+    }
+  ],
+  "standalone_basic_names": [
+    "伊裴尔塔尔",
+    "凤王GX",
+    "凯罗斯",
+    "凯路迪欧",
+    "卡比兽GX",
+    "卡璞・哞哞GX",
+    "卡璞・蝶蝶",
+    "卡璞・蝶蝶GX",
+    "卡璞・鳍鳍GX",
+    "卡璞・鸣鸣",
+    "卡璞・鸣鸣GX",
+    "吉利蛋",
+    "哲尔尼亚斯",
+    "大嘴娃",
+    "大奶罐",
+    "太阳岩",
+    "太阳珊瑚",
+    "奈克洛兹玛GX",
+    "帕路奇亚",
+    "弱丁鱼GX",
+    "恶食大王GX",
+    "打击鬼",
+    "托戈德玛尔",
+    "投掷猴",
+    "拉帝欧斯",
+    "拉普拉斯GX",
+    "晃晃斑",
+    "智挥猩",
+    "树才怪",
+    "树枕尾熊",
+    "比克提尼",
+    "炎帝GX",
+    "烈空坐",
+    "煤炭龟",
+    "爆炸头水牛",
+    "爆焰龟兽GX",
+    "爆肌蚊GX",
+    "玛夏多",
+    "玛夏多GX",
+    "玛机雅娜",
+    "电束木GX",
+    "盔甲鸟",
+    "科斯莫古",
+    "纸御剑GX",
+    "老翁龙",
+    "老翁龙GX",
+    "肯泰罗GX",
+    "花岩怪",
+    "花疗环环",
+    "花舞鸟",
+    "莱希拉姆",
+    "蒂安希",
+    "虚吾伊德GX",
+    "谢米",
+    "费洛美螂GX",
+    "超梦GX",
+    "达克莱伊",
+    "达克莱伊GX",
+    "铁火辉夜GX",
+    "雷公",
+    "飘浮泡泡",
+    "饭匙蛇"
+  ],
+  "blocked_evolutions": [
+    {
+      "name": "梦歌仙人掌",
+      "direct_parent": "沙漠奈亚",
+      "missing_ancestor": "沙漠奈亚",
+      "known_path": [
+        "梦歌仙人掌"
+      ],
+      "gx": false
+    },
+    {
+      "name": "焰后蜥GX",
+      "direct_parent": "夜盗火蜥",
+      "missing_ancestor": "夜盗火蜥",
+      "known_path": [
+        "焰后蜥GX"
+      ],
+      "gx": true
+    },
+    {
+      "name": "索尔迦雷欧GX",
+      "direct_parent": "科斯莫姆",
+      "missing_ancestor": "科斯莫姆",
+      "known_path": [
+        "索尔迦雷欧GX"
+      ],
+      "gx": true
+    },
+    {
+      "name": "阿罗拉 臭臭泥GX",
+      "direct_parent": "阿罗拉 臭泥",
+      "missing_ancestor": "阿罗拉 臭泥",
+      "known_path": [
+        "阿罗拉 臭臭泥GX"
+      ],
+      "gx": true
+    },
+    {
+      "name": "露奈雅拉GX",
+      "direct_parent": "科斯莫姆",
+      "missing_ancestor": "科斯莫姆",
+      "known_path": [
+        "露奈雅拉GX"
+      ],
+      "gx": true
+    },
+    {
+      "name": "黏美儿",
+      "direct_parent": "黏黏宝",
+      "missing_ancestor": "黏黏宝",
+      "known_path": [
+        "黏美儿"
+      ],
+      "gx": false
+    },
+    {
+      "name": "黏美龙",
+      "direct_parent": "黏美儿",
+      "missing_ancestor": "黏黏宝",
+      "known_path": [
+        "黏美儿",
+        "黏美龙"
+      ],
+      "gx": false
+    }
+  ],
+  "complete_three_stage_paths": [
+    [
+      "单首龙",
+      "双首暴龙",
+      "三首恶龙"
+    ],
+    [
+      "小火龙",
+      "火恐龙",
+      "喷火龙GX"
+    ],
+    [
+      "多边兽",
+      "多边兽2型",
+      "多边兽乙型"
+    ],
+    [
+      "妙蛙种子",
+      "妙蛙草",
+      "妙蛙花"
+    ],
+    [
+      "铁哑铃",
+      "金属怪",
+      "巨金怪GX"
+    ],
+    [
+      "腕力",
+      "豪力",
+      "怪力"
+    ],
+    [
+      "腕力",
+      "豪力",
+      "怪力GX"
+    ],
+    [
+      "拉鲁拉丝",
+      "奇鲁莉安",
+      "沙奈朵GX"
+    ],
+    [
+      "可可多拉",
+      "可多拉",
+      "波士可多拉"
+    ],
+    [
+      "火斑喵",
+      "炎热喵",
+      "炽焰咆哮虎"
+    ],
+    [
+      "火斑喵",
+      "炎热喵",
+      "炽焰咆哮虎GX"
+    ],
+    [
+      "小箭雀",
+      "火箭雀",
+      "烈箭鹰"
+    ],
+    [
+      "木木枭",
+      "投羽枭",
+      "狙射树枭"
+    ],
+    [
+      "木木枭",
+      "投羽枭",
+      "狙射树枭GX"
+    ],
+    [
+      "甜竹竹",
+      "甜舞妮",
+      "甜冷美后"
+    ],
+    [
+      "蚊香蝌蚪",
+      "蚊香君",
+      "蚊香泳士"
+    ],
+    [
+      "蚊香蝌蚪",
+      "蚊香君",
+      "蚊香蛙皇"
+    ],
+    [
+      "球球海狮",
+      "花漾海狮",
+      "西狮海壬GX"
+    ],
+    [
+      "强颚鸡母虫",
+      "虫电宝",
+      "锹农炮虫"
+    ],
+    [
+      "强颚鸡母虫",
+      "虫电宝",
+      "锹农炮虫GX"
+    ],
+    [
+      "阿罗拉 小拳石",
+      "阿罗拉 隆隆石",
+      "阿罗拉 隆隆岩"
+    ],
+    [
+      "走路草",
+      "臭臭花",
+      "霸王花"
+    ]
+  ],
+  "gx_by_type": [
+    {
+      "element": "草",
+      "energy_type": "G",
+      "names": [
+        "兰螳花GX",
+        "具甲武者GX",
+        "卡璞・哞哞GX",
+        "狙射树枭GX",
+        "费洛美螂GX"
+      ],
+      "name_count": 5,
+      "combination_count": 10,
+      "stages": {
+        "Stage 1": 2,
+        "Basic": 2,
+        "Stage 2": 1
+      }
+    },
+    {
+      "element": "火",
+      "energy_type": "R",
+      "names": [
+        "凤王GX",
+        "喷火龙GX",
+        "炎帝GX",
+        "炽焰咆哮虎GX",
+        "焰后蜥GX",
+        "爆焰龟兽GX"
+      ],
+      "name_count": 6,
+      "combination_count": 20,
+      "stages": {
+        "Basic": 3,
+        "Stage 2": 2,
+        "Stage 1": 1
+      }
+    },
+    {
+      "element": "水",
+      "energy_type": "W",
+      "names": [
+        "卡璞・鳍鳍GX",
+        "弱丁鱼GX",
+        "拉普拉斯GX",
+        "西狮海壬GX",
+        "阿罗拉 九尾GX"
+      ],
+      "name_count": 5,
+      "combination_count": 10,
+      "stages": {
+        "Basic": 3,
+        "Stage 2": 1,
+        "Stage 1": 1
+      }
+    },
+    {
+      "element": "雷",
+      "energy_type": "L",
+      "names": [
+        "卡璞・鸣鸣GX",
+        "电束木GX",
+        "锹农炮虫GX",
+        "雷丘GX"
+      ],
+      "name_count": 4,
+      "combination_count": 4,
+      "stages": {
+        "Basic": 2,
+        "Stage 2": 1,
+        "Stage 1": 1
+      }
+    },
+    {
+      "element": "超",
+      "energy_type": "P",
+      "names": [
+        "卡璞・蝶蝶GX",
+        "太阳伊布GX",
+        "奈克洛兹玛GX",
+        "虚吾伊德GX",
+        "超坏星GX",
+        "超梦GX",
+        "露奈雅拉GX"
+      ],
+      "name_count": 7,
+      "combination_count": 35,
+      "stages": {
+        "Basic": 4,
+        "Stage 1": 2,
+        "Stage 2": 1
+      }
+    },
+    {
+      "element": "斗",
+      "energy_type": "F",
+      "names": [
+        "怪力GX",
+        "爆肌蚊GX",
+        "玛夏多GX",
+        "鬃岩狼人GX"
+      ],
+      "name_count": 4,
+      "combination_count": 4,
+      "stages": {
+        "Stage 2": 1,
+        "Basic": 2,
+        "Stage 1": 1
+      }
+    },
+    {
+      "element": "恶",
+      "energy_type": "D",
+      "names": [
+        "恶食大王GX",
+        "月亮伊布GX",
+        "索罗亚克GX",
+        "达克莱伊GX",
+        "阿罗拉 臭臭泥GX"
+      ],
+      "name_count": 5,
+      "combination_count": 10,
+      "stages": {
+        "Basic": 2,
+        "Stage 1": 3
+      }
+    },
+    {
+      "element": "钢",
+      "energy_type": "M",
+      "names": [
+        "巨金怪GX",
+        "索尔迦雷欧GX",
+        "纸御剑GX",
+        "铁火辉夜GX"
+      ],
+      "name_count": 4,
+      "combination_count": 4,
+      "stages": {
+        "Stage 2": 2,
+        "Basic": 2
+      }
+    },
+    {
+      "element": "妖",
+      "energy_type": "Y",
+      "names": [
+        "仙子伊布GX",
+        "沙奈朵GX"
+      ],
+      "name_count": 2,
+      "combination_count": 0,
+      "stages": {
+        "Stage 1": 1,
+        "Stage 2": 1
+      }
+    },
+    {
+      "element": "龙",
+      "energy_type": "N",
+      "names": [
+        "阿罗拉 椰蛋树GX",
+        "音波龙GX"
+      ],
+      "name_count": 2,
+      "combination_count": 0,
+      "stages": {
+        "Stage 1": 2
+      }
+    },
+    {
+      "element": "无色",
+      "energy_type": "C",
+      "names": [
+        "卡比兽GX",
+        "猫鼬探长GX",
+        "穿着熊GX",
+        "老翁龙GX",
+        "肯泰罗GX",
+        "银伴战兽GX"
+      ],
+      "name_count": 6,
+      "combination_count": 20,
+      "stages": {
+        "Basic": 3,
+        "Stage 1": 3
+      }
+    }
+  ],
+  "gx_combinations": [
+    {
+      "id": "gx:G:兰螳花GX|具甲武者GX|卡璞・哞哞GX",
+      "element": "草",
+      "cards": {
+        "兰螳花GX": 4,
+        "具甲武者GX": 4,
+        "卡璞・哞哞GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:兰螳花GX|具甲武者GX|狙射树枭GX",
+      "element": "草",
+      "cards": {
+        "兰螳花GX": 4,
+        "具甲武者GX": 4,
+        "狙射树枭GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:兰螳花GX|具甲武者GX|费洛美螂GX",
+      "element": "草",
+      "cards": {
+        "兰螳花GX": 4,
+        "具甲武者GX": 4,
+        "费洛美螂GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:兰螳花GX|卡璞・哞哞GX|狙射树枭GX",
+      "element": "草",
+      "cards": {
+        "兰螳花GX": 4,
+        "卡璞・哞哞GX": 4,
+        "狙射树枭GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:兰螳花GX|卡璞・哞哞GX|费洛美螂GX",
+      "element": "草",
+      "cards": {
+        "兰螳花GX": 4,
+        "卡璞・哞哞GX": 4,
+        "费洛美螂GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:兰螳花GX|狙射树枭GX|费洛美螂GX",
+      "element": "草",
+      "cards": {
+        "兰螳花GX": 4,
+        "狙射树枭GX": 4,
+        "费洛美螂GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:具甲武者GX|卡璞・哞哞GX|狙射树枭GX",
+      "element": "草",
+      "cards": {
+        "具甲武者GX": 4,
+        "卡璞・哞哞GX": 4,
+        "狙射树枭GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:具甲武者GX|卡璞・哞哞GX|费洛美螂GX",
+      "element": "草",
+      "cards": {
+        "具甲武者GX": 4,
+        "卡璞・哞哞GX": 4,
+        "费洛美螂GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:具甲武者GX|狙射树枭GX|费洛美螂GX",
+      "element": "草",
+      "cards": {
+        "具甲武者GX": 4,
+        "狙射树枭GX": 4,
+        "费洛美螂GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:G:卡璞・哞哞GX|狙射树枭GX|费洛美螂GX",
+      "element": "草",
+      "cards": {
+        "卡璞・哞哞GX": 4,
+        "狙射树枭GX": 4,
+        "费洛美螂GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:凤王GX|喷火龙GX|炎帝GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "喷火龙GX": 4,
+        "炎帝GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:凤王GX|喷火龙GX|炽焰咆哮虎GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "喷火龙GX": 4,
+        "炽焰咆哮虎GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:凤王GX|喷火龙GX|焰后蜥GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "喷火龙GX": 4,
+        "焰后蜥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:凤王GX|喷火龙GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "喷火龙GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:凤王GX|炎帝GX|炽焰咆哮虎GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "炎帝GX": 4,
+        "炽焰咆哮虎GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:凤王GX|炎帝GX|焰后蜥GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "炎帝GX": 4,
+        "焰后蜥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:凤王GX|炎帝GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "炎帝GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:凤王GX|炽焰咆哮虎GX|焰后蜥GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "炽焰咆哮虎GX": 4,
+        "焰后蜥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:凤王GX|炽焰咆哮虎GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "炽焰咆哮虎GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:凤王GX|焰后蜥GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "凤王GX": 4,
+        "焰后蜥GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:喷火龙GX|炎帝GX|炽焰咆哮虎GX",
+      "element": "火",
+      "cards": {
+        "喷火龙GX": 4,
+        "炎帝GX": 4,
+        "炽焰咆哮虎GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:喷火龙GX|炎帝GX|焰后蜥GX",
+      "element": "火",
+      "cards": {
+        "喷火龙GX": 4,
+        "炎帝GX": 4,
+        "焰后蜥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:喷火龙GX|炎帝GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "喷火龙GX": 4,
+        "炎帝GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:喷火龙GX|炽焰咆哮虎GX|焰后蜥GX",
+      "element": "火",
+      "cards": {
+        "喷火龙GX": 4,
+        "炽焰咆哮虎GX": 4,
+        "焰后蜥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:喷火龙GX|炽焰咆哮虎GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "喷火龙GX": 4,
+        "炽焰咆哮虎GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:喷火龙GX|焰后蜥GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "喷火龙GX": 4,
+        "焰后蜥GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:炎帝GX|炽焰咆哮虎GX|焰后蜥GX",
+      "element": "火",
+      "cards": {
+        "炎帝GX": 4,
+        "炽焰咆哮虎GX": 4,
+        "焰后蜥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:炎帝GX|炽焰咆哮虎GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "炎帝GX": 4,
+        "炽焰咆哮虎GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:R:炎帝GX|焰后蜥GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "炎帝GX": 4,
+        "焰后蜥GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:R:炽焰咆哮虎GX|焰后蜥GX|爆焰龟兽GX",
+      "element": "火",
+      "cards": {
+        "炽焰咆哮虎GX": 4,
+        "焰后蜥GX": 4,
+        "爆焰龟兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "焰后蜥GX"
+      ]
+    },
+    {
+      "id": "gx:W:卡璞・鳍鳍GX|弱丁鱼GX|拉普拉斯GX",
+      "element": "水",
+      "cards": {
+        "卡璞・鳍鳍GX": 4,
+        "弱丁鱼GX": 4,
+        "拉普拉斯GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:卡璞・鳍鳍GX|弱丁鱼GX|西狮海壬GX",
+      "element": "水",
+      "cards": {
+        "卡璞・鳍鳍GX": 4,
+        "弱丁鱼GX": 4,
+        "西狮海壬GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:卡璞・鳍鳍GX|弱丁鱼GX|阿罗拉 九尾GX",
+      "element": "水",
+      "cards": {
+        "卡璞・鳍鳍GX": 4,
+        "弱丁鱼GX": 4,
+        "阿罗拉 九尾GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:卡璞・鳍鳍GX|拉普拉斯GX|西狮海壬GX",
+      "element": "水",
+      "cards": {
+        "卡璞・鳍鳍GX": 4,
+        "拉普拉斯GX": 4,
+        "西狮海壬GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:卡璞・鳍鳍GX|拉普拉斯GX|阿罗拉 九尾GX",
+      "element": "水",
+      "cards": {
+        "卡璞・鳍鳍GX": 4,
+        "拉普拉斯GX": 4,
+        "阿罗拉 九尾GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:卡璞・鳍鳍GX|西狮海壬GX|阿罗拉 九尾GX",
+      "element": "水",
+      "cards": {
+        "卡璞・鳍鳍GX": 4,
+        "西狮海壬GX": 4,
+        "阿罗拉 九尾GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:弱丁鱼GX|拉普拉斯GX|西狮海壬GX",
+      "element": "水",
+      "cards": {
+        "弱丁鱼GX": 4,
+        "拉普拉斯GX": 4,
+        "西狮海壬GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:弱丁鱼GX|拉普拉斯GX|阿罗拉 九尾GX",
+      "element": "水",
+      "cards": {
+        "弱丁鱼GX": 4,
+        "拉普拉斯GX": 4,
+        "阿罗拉 九尾GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:弱丁鱼GX|西狮海壬GX|阿罗拉 九尾GX",
+      "element": "水",
+      "cards": {
+        "弱丁鱼GX": 4,
+        "西狮海壬GX": 4,
+        "阿罗拉 九尾GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:W:拉普拉斯GX|西狮海壬GX|阿罗拉 九尾GX",
+      "element": "水",
+      "cards": {
+        "拉普拉斯GX": 4,
+        "西狮海壬GX": 4,
+        "阿罗拉 九尾GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:L:卡璞・鸣鸣GX|电束木GX|锹农炮虫GX",
+      "element": "雷",
+      "cards": {
+        "卡璞・鸣鸣GX": 4,
+        "电束木GX": 4,
+        "锹农炮虫GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:L:卡璞・鸣鸣GX|电束木GX|雷丘GX",
+      "element": "雷",
+      "cards": {
+        "卡璞・鸣鸣GX": 4,
+        "电束木GX": 4,
+        "雷丘GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:L:卡璞・鸣鸣GX|锹农炮虫GX|雷丘GX",
+      "element": "雷",
+      "cards": {
+        "卡璞・鸣鸣GX": 4,
+        "锹农炮虫GX": 4,
+        "雷丘GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:L:电束木GX|锹农炮虫GX|雷丘GX",
+      "element": "雷",
+      "cards": {
+        "电束木GX": 4,
+        "锹农炮虫GX": 4,
+        "雷丘GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|太阳伊布GX|奈克洛兹玛GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "太阳伊布GX": 4,
+        "奈克洛兹玛GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|太阳伊布GX|虚吾伊德GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "太阳伊布GX": 4,
+        "虚吾伊德GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|太阳伊布GX|超坏星GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "太阳伊布GX": 4,
+        "超坏星GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|太阳伊布GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "太阳伊布GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|太阳伊布GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "太阳伊布GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|奈克洛兹玛GX|虚吾伊德GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "奈克洛兹玛GX": 4,
+        "虚吾伊德GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|奈克洛兹玛GX|超坏星GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "奈克洛兹玛GX": 4,
+        "超坏星GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|奈克洛兹玛GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "奈克洛兹玛GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|奈克洛兹玛GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "奈克洛兹玛GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|虚吾伊德GX|超坏星GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "虚吾伊德GX": 4,
+        "超坏星GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|虚吾伊德GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "虚吾伊德GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|虚吾伊德GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "虚吾伊德GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|超坏星GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "超坏星GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|超坏星GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "超坏星GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:卡璞・蝶蝶GX|超梦GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "卡璞・蝶蝶GX": 4,
+        "超梦GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:太阳伊布GX|奈克洛兹玛GX|虚吾伊德GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "奈克洛兹玛GX": 4,
+        "虚吾伊德GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:太阳伊布GX|奈克洛兹玛GX|超坏星GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "奈克洛兹玛GX": 4,
+        "超坏星GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:太阳伊布GX|奈克洛兹玛GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "奈克洛兹玛GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:太阳伊布GX|奈克洛兹玛GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "奈克洛兹玛GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:太阳伊布GX|虚吾伊德GX|超坏星GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "虚吾伊德GX": 4,
+        "超坏星GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:太阳伊布GX|虚吾伊德GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "虚吾伊德GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:太阳伊布GX|虚吾伊德GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "虚吾伊德GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:太阳伊布GX|超坏星GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "超坏星GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:太阳伊布GX|超坏星GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "超坏星GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:太阳伊布GX|超梦GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "太阳伊布GX": 4,
+        "超梦GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:奈克洛兹玛GX|虚吾伊德GX|超坏星GX",
+      "element": "超",
+      "cards": {
+        "奈克洛兹玛GX": 4,
+        "虚吾伊德GX": 4,
+        "超坏星GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:奈克洛兹玛GX|虚吾伊德GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "奈克洛兹玛GX": 4,
+        "虚吾伊德GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:奈克洛兹玛GX|虚吾伊德GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "奈克洛兹玛GX": 4,
+        "虚吾伊德GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:奈克洛兹玛GX|超坏星GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "奈克洛兹玛GX": 4,
+        "超坏星GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:奈克洛兹玛GX|超坏星GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "奈克洛兹玛GX": 4,
+        "超坏星GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:奈克洛兹玛GX|超梦GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "奈克洛兹玛GX": 4,
+        "超梦GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:虚吾伊德GX|超坏星GX|超梦GX",
+      "element": "超",
+      "cards": {
+        "虚吾伊德GX": 4,
+        "超坏星GX": 4,
+        "超梦GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:P:虚吾伊德GX|超坏星GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "虚吾伊德GX": 4,
+        "超坏星GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:虚吾伊德GX|超梦GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "虚吾伊德GX": 4,
+        "超梦GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:P:超坏星GX|超梦GX|露奈雅拉GX",
+      "element": "超",
+      "cards": {
+        "超坏星GX": 4,
+        "超梦GX": 4,
+        "露奈雅拉GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "露奈雅拉GX"
+      ]
+    },
+    {
+      "id": "gx:F:怪力GX|爆肌蚊GX|玛夏多GX",
+      "element": "斗",
+      "cards": {
+        "怪力GX": 4,
+        "爆肌蚊GX": 4,
+        "玛夏多GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:F:怪力GX|爆肌蚊GX|鬃岩狼人GX",
+      "element": "斗",
+      "cards": {
+        "怪力GX": 4,
+        "爆肌蚊GX": 4,
+        "鬃岩狼人GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:F:怪力GX|玛夏多GX|鬃岩狼人GX",
+      "element": "斗",
+      "cards": {
+        "怪力GX": 4,
+        "玛夏多GX": 4,
+        "鬃岩狼人GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:F:爆肌蚊GX|玛夏多GX|鬃岩狼人GX",
+      "element": "斗",
+      "cards": {
+        "爆肌蚊GX": 4,
+        "玛夏多GX": 4,
+        "鬃岩狼人GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:D:恶食大王GX|月亮伊布GX|索罗亚克GX",
+      "element": "恶",
+      "cards": {
+        "恶食大王GX": 4,
+        "月亮伊布GX": 4,
+        "索罗亚克GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:D:恶食大王GX|月亮伊布GX|达克莱伊GX",
+      "element": "恶",
+      "cards": {
+        "恶食大王GX": 4,
+        "月亮伊布GX": 4,
+        "达克莱伊GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:D:恶食大王GX|月亮伊布GX|阿罗拉 臭臭泥GX",
+      "element": "恶",
+      "cards": {
+        "恶食大王GX": 4,
+        "月亮伊布GX": 4,
+        "阿罗拉 臭臭泥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "阿罗拉 臭臭泥GX"
+      ]
+    },
+    {
+      "id": "gx:D:恶食大王GX|索罗亚克GX|达克莱伊GX",
+      "element": "恶",
+      "cards": {
+        "恶食大王GX": 4,
+        "索罗亚克GX": 4,
+        "达克莱伊GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:D:恶食大王GX|索罗亚克GX|阿罗拉 臭臭泥GX",
+      "element": "恶",
+      "cards": {
+        "恶食大王GX": 4,
+        "索罗亚克GX": 4,
+        "阿罗拉 臭臭泥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "阿罗拉 臭臭泥GX"
+      ]
+    },
+    {
+      "id": "gx:D:恶食大王GX|达克莱伊GX|阿罗拉 臭臭泥GX",
+      "element": "恶",
+      "cards": {
+        "恶食大王GX": 4,
+        "达克莱伊GX": 4,
+        "阿罗拉 臭臭泥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "阿罗拉 臭臭泥GX"
+      ]
+    },
+    {
+      "id": "gx:D:月亮伊布GX|索罗亚克GX|达克莱伊GX",
+      "element": "恶",
+      "cards": {
+        "月亮伊布GX": 4,
+        "索罗亚克GX": 4,
+        "达克莱伊GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:D:月亮伊布GX|索罗亚克GX|阿罗拉 臭臭泥GX",
+      "element": "恶",
+      "cards": {
+        "月亮伊布GX": 4,
+        "索罗亚克GX": 4,
+        "阿罗拉 臭臭泥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "阿罗拉 臭臭泥GX"
+      ]
+    },
+    {
+      "id": "gx:D:月亮伊布GX|达克莱伊GX|阿罗拉 臭臭泥GX",
+      "element": "恶",
+      "cards": {
+        "月亮伊布GX": 4,
+        "达克莱伊GX": 4,
+        "阿罗拉 臭臭泥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "阿罗拉 臭臭泥GX"
+      ]
+    },
+    {
+      "id": "gx:D:索罗亚克GX|达克莱伊GX|阿罗拉 臭臭泥GX",
+      "element": "恶",
+      "cards": {
+        "索罗亚克GX": 4,
+        "达克莱伊GX": 4,
+        "阿罗拉 臭臭泥GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "阿罗拉 臭臭泥GX"
+      ]
+    },
+    {
+      "id": "gx:M:巨金怪GX|索尔迦雷欧GX|纸御剑GX",
+      "element": "钢",
+      "cards": {
+        "巨金怪GX": 4,
+        "索尔迦雷欧GX": 4,
+        "纸御剑GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "索尔迦雷欧GX"
+      ]
+    },
+    {
+      "id": "gx:M:巨金怪GX|索尔迦雷欧GX|铁火辉夜GX",
+      "element": "钢",
+      "cards": {
+        "巨金怪GX": 4,
+        "索尔迦雷欧GX": 4,
+        "铁火辉夜GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "索尔迦雷欧GX"
+      ]
+    },
+    {
+      "id": "gx:M:巨金怪GX|纸御剑GX|铁火辉夜GX",
+      "element": "钢",
+      "cards": {
+        "巨金怪GX": 4,
+        "纸御剑GX": 4,
+        "铁火辉夜GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:M:索尔迦雷欧GX|纸御剑GX|铁火辉夜GX",
+      "element": "钢",
+      "cards": {
+        "索尔迦雷欧GX": 4,
+        "纸御剑GX": 4,
+        "铁火辉夜GX": 4
+      },
+      "total": 12,
+      "blocked_names": [
+        "索尔迦雷欧GX"
+      ]
+    },
+    {
+      "id": "gx:C:卡比兽GX|猫鼬探长GX|穿着熊GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "猫鼬探长GX": 4,
+        "穿着熊GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|猫鼬探长GX|老翁龙GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "猫鼬探长GX": 4,
+        "老翁龙GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|猫鼬探长GX|肯泰罗GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "猫鼬探长GX": 4,
+        "肯泰罗GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|猫鼬探长GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "猫鼬探长GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|穿着熊GX|老翁龙GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "穿着熊GX": 4,
+        "老翁龙GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|穿着熊GX|肯泰罗GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "穿着熊GX": 4,
+        "肯泰罗GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|穿着熊GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "穿着熊GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|老翁龙GX|肯泰罗GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "老翁龙GX": 4,
+        "肯泰罗GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|老翁龙GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "老翁龙GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:卡比兽GX|肯泰罗GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "卡比兽GX": 4,
+        "肯泰罗GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:猫鼬探长GX|穿着熊GX|老翁龙GX",
+      "element": "无色",
+      "cards": {
+        "猫鼬探长GX": 4,
+        "穿着熊GX": 4,
+        "老翁龙GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:猫鼬探长GX|穿着熊GX|肯泰罗GX",
+      "element": "无色",
+      "cards": {
+        "猫鼬探长GX": 4,
+        "穿着熊GX": 4,
+        "肯泰罗GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:猫鼬探长GX|穿着熊GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "猫鼬探长GX": 4,
+        "穿着熊GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:猫鼬探长GX|老翁龙GX|肯泰罗GX",
+      "element": "无色",
+      "cards": {
+        "猫鼬探长GX": 4,
+        "老翁龙GX": 4,
+        "肯泰罗GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:猫鼬探长GX|老翁龙GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "猫鼬探长GX": 4,
+        "老翁龙GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:猫鼬探长GX|肯泰罗GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "猫鼬探长GX": 4,
+        "肯泰罗GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:穿着熊GX|老翁龙GX|肯泰罗GX",
+      "element": "无色",
+      "cards": {
+        "穿着熊GX": 4,
+        "老翁龙GX": 4,
+        "肯泰罗GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:穿着熊GX|老翁龙GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "穿着熊GX": 4,
+        "老翁龙GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:穿着熊GX|肯泰罗GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "穿着熊GX": 4,
+        "肯泰罗GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    },
+    {
+      "id": "gx:C:老翁龙GX|肯泰罗GX|银伴战兽GX",
+      "element": "无色",
+      "cards": {
+        "老翁龙GX": 4,
+        "肯泰罗GX": 4,
+        "银伴战兽GX": 4
+      },
+      "total": 12,
+      "blocked_names": []
+    }
+  ],
+  "pokemon": {
+    "三首恶龙": {
+      "stage": "Stage 2",
+      "parent": "双首暴龙",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_096"
+      ],
+      "printing_ids": [
+        "527",
+        "710"
+      ],
+      "gallery_groups": [
+        "4158d7a57c83bad16f8c"
+      ]
+    },
+    "乌鸦头头": {
+      "stage": "Stage 1",
+      "parent": "黑暗鸦",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_147"
+      ],
+      "printing_ids": [
+        "1234"
+      ],
+      "gallery_groups": [
+        "d9a0c46198a6a76aa638"
+      ]
+    },
+    "仙子伊布GX": {
+      "stage": "Stage 1",
+      "parent": "伊布",
+      "gx": true,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_083",
+        "CSM1cC_179",
+        "CSM1cC_200"
+      ],
+      "printing_ids": [
+        "838",
+        "934",
+        "955"
+      ],
+      "gallery_groups": [
+        "55d1714edb8bb4b29467"
+      ]
+    },
+    "伊布": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1bC_108",
+        "CSM1cC_101",
+        "CSM1cC_166"
+      ],
+      "printing_ids": [
+        "539",
+        "717",
+        "856",
+        "921",
+        "1042"
+      ],
+      "gallery_groups": [
+        "763955113f00b2644d26",
+        "d411ae57faa809d93d27"
+      ]
+    },
+    "伊裴尔塔尔": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_097"
+      ],
+      "printing_ids": [
+        "528",
+        "711"
+      ],
+      "gallery_groups": [
+        "cfff1e6b25edd0b3bc71"
+      ]
+    },
+    "伞电蜥": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1DC_095"
+      ],
+      "printing_ids": [
+        "1182"
+      ],
+      "gallery_groups": [
+        "bebfb351c3f53a91f4c1"
+      ]
+    },
+    "伪螳草": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_032"
+      ],
+      "printing_ids": [
+        "463",
+        "662"
+      ],
+      "gallery_groups": [
+        "1f0d029cd67197255476"
+      ]
+    },
+    "催眠貘": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_100"
+      ],
+      "printing_ids": [
+        "1187"
+      ],
+      "gallery_groups": [
+        "f5b13df81117a6a12e45"
+      ]
+    },
+    "光电伞蜥": {
+      "stage": "Stage 1",
+      "parent": "伞电蜥",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1DC_096"
+      ],
+      "printing_ids": [
+        "1183"
+      ],
+      "gallery_groups": [
+        "060262c7b9cd3169af3b"
+      ]
+    },
+    "兰螳花": {
+      "stage": "Stage 1",
+      "parent": "伪螳草",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_033"
+      ],
+      "printing_ids": [
+        "464",
+        "663"
+      ],
+      "gallery_groups": [
+        "028dc685de298990b24e"
+      ]
+    },
+    "兰螳花GX": {
+      "stage": "Stage 1",
+      "parent": "伪螳草",
+      "gx": true,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_034"
+      ],
+      "printing_ids": [
+        "465"
+      ],
+      "gallery_groups": [
+        "de4022d915fcec688afa"
+      ]
+    },
+    "具甲武者": {
+      "stage": "Stage 1",
+      "parent": "胆小虫",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_039"
+      ],
+      "printing_ids": [
+        "470",
+        "668"
+      ],
+      "gallery_groups": [
+        "449550de1795e52cbba2"
+      ]
+    },
+    "具甲武者GX": {
+      "stage": "Stage 1",
+      "parent": "胆小虫",
+      "gx": true,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_040",
+        "CSM1bC_163",
+        "CSM1bC_185"
+      ],
+      "printing_ids": [
+        "471",
+        "594",
+        "616"
+      ],
+      "gallery_groups": [
+        "3b861000cdc765f7b670"
+      ]
+    },
+    "凤王GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1aC_014",
+        "CSM1aC_169",
+        "CSM1aC_191"
+      ],
+      "printing_ids": [
+        "114",
+        "269",
+        "291"
+      ],
+      "gallery_groups": [
+        "9b4e597bf7ffa4bfa7b4"
+      ]
+    },
+    "凯罗斯": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_006"
+      ],
+      "printing_ids": [
+        "437",
+        "641"
+      ],
+      "gallery_groups": [
+        "e8416e2188be8a6a6b51"
+      ]
+    },
+    "凯路迪欧": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_070"
+      ],
+      "printing_ids": [
+        "1157"
+      ],
+      "gallery_groups": [
+        "7e5365c0b7f4dc5889dd"
+      ]
+    },
+    "单首龙": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_094"
+      ],
+      "printing_ids": [
+        "525",
+        "708"
+      ],
+      "gallery_groups": [
+        "29e2c43fe08d8cb4d0ee"
+      ]
+    },
+    "南瓜怪人": {
+      "stage": "Stage 1",
+      "parent": "南瓜精",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_051"
+      ],
+      "printing_ids": [
+        "151",
+        "350"
+      ],
+      "gallery_groups": [
+        "64a6ec310fab3685033b"
+      ]
+    },
+    "南瓜精": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_050"
+      ],
+      "printing_ids": [
+        "150",
+        "349"
+      ],
+      "gallery_groups": [
+        "8e669a9b8084817ed861"
+      ]
+    },
+    "卡比兽GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1cC_102"
+      ],
+      "printing_ids": [
+        "857"
+      ],
+      "gallery_groups": [
+        "6a61e7909ce9bc951d1f"
+      ]
+    },
+    "卡璞・哞哞GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_041",
+        "CSM1bC_164",
+        "CSM1bC_195"
+      ],
+      "printing_ids": [
+        "472",
+        "595",
+        "626"
+      ],
+      "gallery_groups": [
+        "d4d13ca42c08b4adcd70"
+      ]
+    },
+    "卡璞・蝶蝶": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1DC_198"
+      ],
+      "printing_ids": [
+        "1285"
+      ],
+      "gallery_groups": [
+        "2f7ead35eb2cedbf6b1d"
+      ]
+    },
+    "卡璞・蝶蝶GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_121",
+        "CSM1aC_054",
+        "CSM1aC_174",
+        "CSM1aC_202"
+      ],
+      "printing_ids": [
+        "154",
+        "274",
+        "302",
+        "1208"
+      ],
+      "gallery_groups": [
+        "2e625c189ab117547f00"
+      ]
+    },
+    "卡璞・鳍鳍GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_036",
+        "CSM1cC_173",
+        "CSM1cC_203"
+      ],
+      "printing_ids": [
+        "791",
+        "928",
+        "958"
+      ],
+      "gallery_groups": [
+        "bb7390b11503c2484f5b"
+      ]
+    },
+    "卡璞・鸣鸣": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_069"
+      ],
+      "printing_ids": [
+        "500",
+        "691"
+      ],
+      "gallery_groups": [
+        "6ac11c3c19997c19f68f"
+      ]
+    },
+    "卡璞・鸣鸣GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_070",
+        "CSM1bC_166",
+        "CSM1bC_196"
+      ],
+      "printing_ids": [
+        "501",
+        "597",
+        "627"
+      ],
+      "gallery_groups": [
+        "f007065b8e5224f19dde"
+      ]
+    },
+    "卡蒂狗": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_031"
+      ],
+      "printing_ids": [
+        "1118"
+      ],
+      "gallery_groups": [
+        "dfc281bc46980f072174"
+      ]
+    },
+    "双首暴龙": {
+      "stage": "Stage 1",
+      "parent": "单首龙",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_095"
+      ],
+      "printing_ids": [
+        "526",
+        "709"
+      ],
+      "gallery_groups": [
+        "e6e7369025c629de24f5"
+      ]
+    },
+    "可可多拉": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1DC_168"
+      ],
+      "printing_ids": [
+        "1255"
+      ],
+      "gallery_groups": [
+        "bfaef8bcfcce7e7241e9"
+      ]
+    },
+    "可多拉": {
+      "stage": "Stage 1",
+      "parent": "可可多拉",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1DC_169"
+      ],
+      "printing_ids": [
+        "1256"
+      ],
+      "gallery_groups": [
+        "fab956d915e827403ca8"
+      ]
+    },
+    "吉利蛋": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1aC_107"
+      ],
+      "printing_ids": [
+        "207",
+        "390"
+      ],
+      "gallery_groups": [
+        "d89da56592160460b5be"
+      ]
+    },
+    "哈克龙": {
+      "stage": "Stage 1",
+      "parent": "迷你龙",
+      "gx": false,
+      "energy_types": [
+        "N"
+      ],
+      "engine_uids": [
+        "CSM1bC_102"
+      ],
+      "printing_ids": [
+        "533",
+        "714"
+      ],
+      "gallery_groups": [
+        "739217a647431b3ccd8e"
+      ]
+    },
+    "哲尔尼亚斯": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1DC_194"
+      ],
+      "printing_ids": [
+        "1281"
+      ],
+      "gallery_groups": [
+        "f7604a65a717a38cf8c9"
+      ]
+    },
+    "喷火龙GX": {
+      "stage": "Stage 2",
+      "parent": "火恐龙",
+      "gx": true,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1aC_004",
+        "CSM1aC_168",
+        "CSM1aC_190"
+      ],
+      "printing_ids": [
+        "104",
+        "268",
+        "290"
+      ],
+      "gallery_groups": [
+        "356f6da5a54246fffe29"
+      ]
+    },
+    "嗡蝠": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1bC_114",
+        "CSM1bC_160"
+      ],
+      "printing_ids": [
+        "545",
+        "591",
+        "722"
+      ],
+      "gallery_groups": [
+        "3638039a8a7e91f6b48b"
+      ]
+    },
+    "噬沙堡爷": {
+      "stage": "Stage 1",
+      "parent": "沙丘娃",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_120"
+      ],
+      "printing_ids": [
+        "1207"
+      ],
+      "gallery_groups": [
+        "1436b55b5905055d7bc2"
+      ]
+    },
+    "多边兽": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1aC_110"
+      ],
+      "printing_ids": [
+        "210",
+        "393"
+      ],
+      "gallery_groups": [
+        "5c4843bac5539909dc5b"
+      ]
+    },
+    "多边兽2型": {
+      "stage": "Stage 1",
+      "parent": "多边兽",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1aC_111"
+      ],
+      "printing_ids": [
+        "211",
+        "394"
+      ],
+      "gallery_groups": [
+        "be324b1d674945be3219"
+      ]
+    },
+    "多边兽乙型": {
+      "stage": "Stage 2",
+      "parent": "多边兽2型",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1aC_112"
+      ],
+      "printing_ids": [
+        "212",
+        "395"
+      ],
+      "gallery_groups": [
+        "b4bafc6c20760bbead48"
+      ]
+    },
+    "大嘴娃": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1DC_167",
+        "CSM1aC_072"
+      ],
+      "printing_ids": [
+        "172",
+        "365",
+        "1254"
+      ],
+      "gallery_groups": [
+        "41fc13b53b7191d9c3b6"
+      ]
+    },
+    "大嘴雀": {
+      "stage": "Stage 1",
+      "parent": "烈雀",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1bC_107"
+      ],
+      "printing_ids": [
+        "538",
+        "716"
+      ],
+      "gallery_groups": [
+        "8c4b4956cd582a23e261"
+      ]
+    },
+    "大奶罐": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1DC_209"
+      ],
+      "printing_ids": [
+        "1296"
+      ],
+      "gallery_groups": [
+        "02185531f6f68f0b7ac9"
+      ]
+    },
+    "大朝北鼻": {
+      "stage": "Stage 1",
+      "parent": "朝北鼻",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1DC_173"
+      ],
+      "printing_ids": [
+        "1260"
+      ],
+      "gallery_groups": [
+        "45bfeeb6ea5dbf2d820d"
+      ]
+    },
+    "天蝎": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_127"
+      ],
+      "printing_ids": [
+        "1214"
+      ],
+      "gallery_groups": [
+        "273e97a8b9f11e0f8f3a"
+      ]
+    },
+    "天蝎王": {
+      "stage": "Stage 1",
+      "parent": "天蝎",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_128"
+      ],
+      "printing_ids": [
+        "1215"
+      ],
+      "gallery_groups": [
+        "3b3c5067b3a03c022278"
+      ]
+    },
+    "太阳伊布GX": {
+      "stage": "Stage 1",
+      "parent": "伊布",
+      "gx": true,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_034",
+        "CSM1aC_172",
+        "CSM1aC_195"
+      ],
+      "printing_ids": [
+        "134",
+        "272",
+        "295"
+      ],
+      "gallery_groups": [
+        "8c46f02b52bf0273d27c"
+      ]
+    },
+    "太阳岩": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_134"
+      ],
+      "printing_ids": [
+        "1221"
+      ],
+      "gallery_groups": [
+        "b8f8267d41c9801113ae"
+      ]
+    },
+    "太阳珊瑚": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_056"
+      ],
+      "printing_ids": [
+        "1143"
+      ],
+      "gallery_groups": [
+        "7c4ce1bdbc23684be9c1"
+      ]
+    },
+    "头巾混混": {
+      "stage": "Stage 1",
+      "parent": "滑滑小子",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_156"
+      ],
+      "printing_ids": [
+        "1243"
+      ],
+      "gallery_groups": [
+        "43cfea9f53c18a2343af"
+      ]
+    },
+    "奇鲁莉安": {
+      "stage": "Stage 1",
+      "parent": "拉鲁拉丝",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_074",
+        "CSM1cC_163"
+      ],
+      "printing_ids": [
+        "829",
+        "918",
+        "1024"
+      ],
+      "gallery_groups": [
+        "abb4ed4fa936f0adabb3"
+      ]
+    },
+    "奈克洛兹玛GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_059"
+      ],
+      "printing_ids": [
+        "159"
+      ],
+      "gallery_groups": [
+        "c94b75e551d236280cb8"
+      ]
+    },
+    "好坏星": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_117"
+      ],
+      "printing_ids": [
+        "1204"
+      ],
+      "gallery_groups": [
+        "14dfd80ee9064d639541"
+      ]
+    },
+    "好胜毛蟹": {
+      "stage": "Stage 1",
+      "parent": "好胜蟹",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1cC_057"
+      ],
+      "printing_ids": [
+        "812",
+        "1011"
+      ],
+      "gallery_groups": [
+        "65f521993a9fbf76b5b2"
+      ]
+    },
+    "好胜蟹": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1cC_056"
+      ],
+      "printing_ids": [
+        "811",
+        "1010"
+      ],
+      "gallery_groups": [
+        "c833244cdb5ae211ae4b"
+      ]
+    },
+    "妙蛙种子": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_001"
+      ],
+      "printing_ids": [
+        "1088"
+      ],
+      "gallery_groups": [
+        "b4736e42dcc91bdc4209"
+      ]
+    },
+    "妙蛙花": {
+      "stage": "Stage 2",
+      "parent": "妙蛙草",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_003"
+      ],
+      "printing_ids": [
+        "1090"
+      ],
+      "gallery_groups": [
+        "6bffec2f3e249ee7deb0"
+      ]
+    },
+    "妙蛙草": {
+      "stage": "Stage 1",
+      "parent": "妙蛙种子",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_002"
+      ],
+      "printing_ids": [
+        "1089"
+      ],
+      "gallery_groups": [
+        "079a236ab5d7ca98a8d7"
+      ]
+    },
+    "小木灵": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_020"
+      ],
+      "printing_ids": [
+        "1107"
+      ],
+      "gallery_groups": [
+        "9b30ca83067310e012b2"
+      ]
+    },
+    "小火龙": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_028"
+      ],
+      "printing_ids": [
+        "1115"
+      ],
+      "gallery_groups": [
+        "1178adfa37a1bb608fe8"
+      ]
+    },
+    "小箭雀": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1aC_115"
+      ],
+      "printing_ids": [
+        "215",
+        "398"
+      ],
+      "gallery_groups": [
+        "91c50dc69aa813c728cb"
+      ]
+    },
+    "属性：空": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1DC_221",
+        "CSM1cC_116",
+        "CSM1cC_168"
+      ],
+      "printing_ids": [
+        "871",
+        "923",
+        "1055",
+        "1308"
+      ],
+      "gallery_groups": [
+        "8e7646c1510f1fc1bb0d",
+        "ae62b92efca3cff43e50"
+      ]
+    },
+    "岩狗狗": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_142"
+      ],
+      "printing_ids": [
+        "1229"
+      ],
+      "gallery_groups": [
+        "a2ae3a923349d4ecb850"
+      ]
+    },
+    "巨蔓藤": {
+      "stage": "Stage 1",
+      "parent": "蔓藤怪",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_008"
+      ],
+      "printing_ids": [
+        "1095"
+      ],
+      "gallery_groups": [
+        "ed4276c525a5352883b6"
+      ]
+    },
+    "巨金怪GX": {
+      "stage": "Stage 2",
+      "parent": "金属怪",
+      "gx": true,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_076",
+        "CSM1aC_177",
+        "CSM1aC_199"
+      ],
+      "printing_ids": [
+        "176",
+        "277",
+        "299"
+      ],
+      "gallery_groups": [
+        "6ac50e22c9166f8ba733"
+      ]
+    },
+    "布鲁": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1DC_186"
+      ],
+      "printing_ids": [
+        "1273"
+      ],
+      "gallery_groups": [
+        "dfcdce7f6a33730ca3f4"
+      ]
+    },
+    "布鲁皇": {
+      "stage": "Stage 1",
+      "parent": "布鲁",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1DC_187"
+      ],
+      "printing_ids": [
+        "1274"
+      ],
+      "gallery_groups": [
+        "6f68d37396174215ea51"
+      ]
+    },
+    "帕路奇亚": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_067"
+      ],
+      "printing_ids": [
+        "1154"
+      ],
+      "gallery_groups": [
+        "32e8562313ac3a805b2a"
+      ]
+    },
+    "幕下力士": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_131"
+      ],
+      "printing_ids": [
+        "1218"
+      ],
+      "gallery_groups": [
+        "d25e654f5e89ee968ea7"
+      ]
+    },
+    "引梦貘人": {
+      "stage": "Stage 1",
+      "parent": "催眠貘",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_101"
+      ],
+      "printing_ids": [
+        "1188"
+      ],
+      "gallery_groups": [
+        "d1a01bc0a36ba88b3456"
+      ]
+    },
+    "弱丁鱼GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_035"
+      ],
+      "printing_ids": [
+        "790"
+      ],
+      "gallery_groups": [
+        "c0ebde519f3f9754a456"
+      ]
+    },
+    "强颚鸡母虫": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_031"
+      ],
+      "printing_ids": [
+        "462",
+        "661"
+      ],
+      "gallery_groups": [
+        "af644404495ebbaa3a8f"
+      ]
+    },
+    "怪力": {
+      "stage": "Stage 2",
+      "parent": "豪力",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_124"
+      ],
+      "printing_ids": [
+        "1211"
+      ],
+      "gallery_groups": [
+        "bca7356897e1e3a1a4ff"
+      ]
+    },
+    "怪力GX": {
+      "stage": "Stage 2",
+      "parent": "豪力",
+      "gx": true,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_125"
+      ],
+      "printing_ids": [
+        "1212"
+      ],
+      "gallery_groups": [
+        "725405b9916dd16db661"
+      ]
+    },
+    "恶食大王GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_100",
+        "CSM1bC_171",
+        "CSM1bC_191"
+      ],
+      "printing_ids": [
+        "531",
+        "602",
+        "622"
+      ],
+      "gallery_groups": [
+        "5fdf0585cf7a22264768"
+      ]
+    },
+    "戴鲁比": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_148"
+      ],
+      "printing_ids": [
+        "1235"
+      ],
+      "gallery_groups": [
+        "618b03de050a526ff5da"
+      ]
+    },
+    "扒手猫": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_088"
+      ],
+      "printing_ids": [
+        "519",
+        "703"
+      ],
+      "gallery_groups": [
+        "6874d8ec7caca218e9ba"
+      ]
+    },
+    "打击鬼": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_137"
+      ],
+      "printing_ids": [
+        "1224"
+      ],
+      "gallery_groups": [
+        "a106ffb8d0dfb00c7ff0"
+      ]
+    },
+    "托戈德玛尔": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_068"
+      ],
+      "printing_ids": [
+        "499",
+        "690"
+      ],
+      "gallery_groups": [
+        "930dc35670a2f9116b87"
+      ]
+    },
+    "投掷猴": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1cC_061"
+      ],
+      "printing_ids": [
+        "816",
+        "1014"
+      ],
+      "gallery_groups": [
+        "e0ac2515ff6b2470699e"
+      ]
+    },
+    "投羽枭": {
+      "stage": "Stage 1",
+      "parent": "木木枭",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_023",
+        "CSM1bC_029",
+        "CSM1bC_153"
+      ],
+      "printing_ids": [
+        "460",
+        "584",
+        "660",
+        "1110"
+      ],
+      "gallery_groups": [
+        "f83d08df4a2c9b30f07b"
+      ]
+    },
+    "拉帝欧斯": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_105"
+      ],
+      "printing_ids": [
+        "1192"
+      ],
+      "gallery_groups": [
+        "85a217579e1ffb024265"
+      ]
+    },
+    "拉普拉斯GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_015"
+      ],
+      "printing_ids": [
+        "770"
+      ],
+      "gallery_groups": [
+        "dfb02e224fe5777996b9"
+      ]
+    },
+    "拉鲁拉丝": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_073",
+        "CSM1cC_162"
+      ],
+      "printing_ids": [
+        "828",
+        "917",
+        "1023"
+      ],
+      "gallery_groups": [
+        "e6a1471be91134f480d3"
+      ]
+    },
+    "掘地兔": {
+      "stage": "Stage 1",
+      "parent": "掘掘兔",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1cC_108"
+      ],
+      "printing_ids": [
+        "863",
+        "1048"
+      ],
+      "gallery_groups": [
+        "ad9b68f2ec48e62f5b5b"
+      ]
+    },
+    "掘掘兔": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1cC_107"
+      ],
+      "printing_ids": [
+        "862",
+        "1047"
+      ],
+      "gallery_groups": [
+        "6ea44c074a5b5f24c69e"
+      ]
+    },
+    "无壳海兔": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_066",
+        "CSM1cC_025"
+      ],
+      "printing_ids": [
+        "780",
+        "988",
+        "1153"
+      ],
+      "gallery_groups": [
+        "8a124e39847cdad154cc"
+      ]
+    },
+    "晃晃斑": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1DC_211"
+      ],
+      "printing_ids": [
+        "1298"
+      ],
+      "gallery_groups": [
+        "f8dcc996187bddc8891d"
+      ]
+    },
+    "智挥猩": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1aC_118",
+        "CSM1aC_167"
+      ],
+      "printing_ids": [
+        "218",
+        "267",
+        "401"
+      ],
+      "gallery_groups": [
+        "e406af95afde153b30f0"
+      ]
+    },
+    "暴鲤龙": {
+      "stage": "Stage 1",
+      "parent": "鲤鱼王",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_013"
+      ],
+      "printing_ids": [
+        "768",
+        "979"
+      ],
+      "gallery_groups": [
+        "e7aaff498a7a3f1c6059"
+      ]
+    },
+    "月亮伊布GX": {
+      "stage": "Stage 1",
+      "parent": "伊布",
+      "gx": true,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_083",
+        "CSM1bC_168",
+        "CSM1bC_188"
+      ],
+      "printing_ids": [
+        "514",
+        "599",
+        "619"
+      ],
+      "gallery_groups": [
+        "6ce21573c71a9f27367a"
+      ]
+    },
+    "朝北鼻": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_133"
+      ],
+      "printing_ids": [
+        "1220"
+      ],
+      "gallery_groups": [
+        "5a7ac45724c79016ecbe"
+      ]
+    },
+    "木木枭": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_022",
+        "CSM1bC_028",
+        "CSM1bC_152"
+      ],
+      "printing_ids": [
+        "459",
+        "583",
+        "659",
+        "1109"
+      ],
+      "gallery_groups": [
+        "6b9650b58f737fae9fbe"
+      ]
+    },
+    "木棉球": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_077"
+      ],
+      "printing_ids": [
+        "832",
+        "1026"
+      ],
+      "gallery_groups": [
+        "8618ade7da4906bc8520"
+      ]
+    },
+    "朽木妖": {
+      "stage": "Stage 1",
+      "parent": "小木灵",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_021"
+      ],
+      "printing_ids": [
+        "1108"
+      ],
+      "gallery_groups": [
+        "c863f6f5c012524c9d38"
+      ]
+    },
+    "树才怪": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1cC_037",
+        "CSM1cC_157"
+      ],
+      "printing_ids": [
+        "792",
+        "912",
+        "994"
+      ],
+      "gallery_groups": [
+        "322e71917ce070eabc70"
+      ]
+    },
+    "树枕尾熊": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1bC_116"
+      ],
+      "printing_ids": [
+        "547",
+        "724"
+      ],
+      "gallery_groups": [
+        "f907de9d6cb26e2d3633"
+      ]
+    },
+    "梦歌仙人掌": {
+      "stage": "Stage 1",
+      "parent": "沙漠奈亚",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_012"
+      ],
+      "printing_ids": [
+        "1099"
+      ],
+      "gallery_groups": [
+        "c0fe5724760e18bbe2f1"
+      ]
+    },
+    "毒刺水母": {
+      "stage": "Stage 1",
+      "parent": "玛瑙水母",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_055"
+      ],
+      "printing_ids": [
+        "1142"
+      ],
+      "gallery_groups": [
+        "62139e253402032771fb"
+      ]
+    },
+    "比克提尼": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1aC_022"
+      ],
+      "printing_ids": [
+        "122",
+        "328"
+      ],
+      "gallery_groups": [
+        "69567bb153b20c27108c"
+      ]
+    },
+    "沙丘娃": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_119"
+      ],
+      "printing_ids": [
+        "1206"
+      ],
+      "gallery_groups": [
+        "ef09f8eee834af4a7fc9"
+      ]
+    },
+    "沙奈朵GX": {
+      "stage": "Stage 2",
+      "parent": "奇鲁莉安",
+      "gx": true,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_076",
+        "CSM1cC_178",
+        "CSM1cC_199"
+      ],
+      "printing_ids": [
+        "831",
+        "933",
+        "954"
+      ],
+      "gallery_groups": [
+        "6ac913c72c68f47d37ec"
+      ]
+    },
+    "波士可多拉": {
+      "stage": "Stage 2",
+      "parent": "可多拉",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1DC_170"
+      ],
+      "printing_ids": [
+        "1257"
+      ],
+      "gallery_groups": [
+        "b50d7afabc1c8bbf8bfd"
+      ]
+    },
+    "泥偶小人": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_113"
+      ],
+      "printing_ids": [
+        "1200"
+      ],
+      "gallery_groups": [
+        "40b6288c9ab183cc3d74"
+      ]
+    },
+    "泥偶巨人": {
+      "stage": "Stage 1",
+      "parent": "泥偶小人",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_114"
+      ],
+      "printing_ids": [
+        "1201"
+      ],
+      "gallery_groups": [
+        "bab20803f6c3f36eb070"
+      ]
+    },
+    "派拉斯": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_004"
+      ],
+      "printing_ids": [
+        "1091"
+      ],
+      "gallery_groups": [
+        "b54c48dc4215d4f92261"
+      ]
+    },
+    "派拉斯特": {
+      "stage": "Stage 1",
+      "parent": "派拉斯",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_005"
+      ],
+      "printing_ids": [
+        "1092"
+      ],
+      "gallery_groups": [
+        "1e386bd3b4b0cd2de1ad"
+      ]
+    },
+    "海兔兽": {
+      "stage": "Stage 1",
+      "parent": "无壳海兔",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_136",
+        "CSM1cC_044"
+      ],
+      "printing_ids": [
+        "799",
+        "1001",
+        "1223"
+      ],
+      "gallery_groups": [
+        "4e5b06b8e32c8f91e4fe",
+        "91b824e47b3d630914e5"
+      ]
+    },
+    "滑滑小子": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_155"
+      ],
+      "printing_ids": [
+        "1242"
+      ],
+      "gallery_groups": [
+        "aa3653dcbd19dfb06a44"
+      ]
+    },
+    "火恐龙": {
+      "stage": "Stage 1",
+      "parent": "小火龙",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_029"
+      ],
+      "printing_ids": [
+        "1116"
+      ],
+      "gallery_groups": [
+        "971a33e03fd6af5d3acd"
+      ]
+    },
+    "火斑喵": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_043"
+      ],
+      "printing_ids": [
+        "1130"
+      ],
+      "gallery_groups": [
+        "78d24a47aa978dfa5e6b"
+      ]
+    },
+    "火神蛾": {
+      "stage": "Stage 1",
+      "parent": "燃烧虫",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_041"
+      ],
+      "printing_ids": [
+        "1128"
+      ],
+      "gallery_groups": [
+        "378c1dd068f7f0a373df"
+      ]
+    },
+    "火箭雀": {
+      "stage": "Stage 1",
+      "parent": "小箭雀",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1aC_116"
+      ],
+      "printing_ids": [
+        "216",
+        "399"
+      ],
+      "gallery_groups": [
+        "2a3ee6569e873babd2ab"
+      ]
+    },
+    "灯罩夜菇": {
+      "stage": "Stage 1",
+      "parent": "睡睡菇",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_090"
+      ],
+      "printing_ids": [
+        "845",
+        "1036"
+      ],
+      "gallery_groups": [
+        "63a0817d662c11168517"
+      ]
+    },
+    "灰尘山": {
+      "stage": "Stage 1",
+      "parent": "破破袋",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_047"
+      ],
+      "printing_ids": [
+        "147",
+        "346"
+      ],
+      "gallery_groups": [
+        "c882c10287f17daf7a9a"
+      ]
+    },
+    "炎帝GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1aC_013"
+      ],
+      "printing_ids": [
+        "113"
+      ],
+      "gallery_groups": [
+        "9adea09ff3e1cee8d1c2"
+      ]
+    },
+    "炎热喵": {
+      "stage": "Stage 1",
+      "parent": "火斑喵",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_044"
+      ],
+      "printing_ids": [
+        "1131"
+      ],
+      "gallery_groups": [
+        "eea91a6fc49b4b8f3823"
+      ]
+    },
+    "炽焰咆哮虎": {
+      "stage": "Stage 2",
+      "parent": "炎热喵",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_045"
+      ],
+      "printing_ids": [
+        "1132"
+      ],
+      "gallery_groups": [
+        "ae30f84d3b28c2131629"
+      ]
+    },
+    "炽焰咆哮虎GX": {
+      "stage": "Stage 2",
+      "parent": "炎热喵",
+      "gx": true,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_046"
+      ],
+      "printing_ids": [
+        "1133"
+      ],
+      "gallery_groups": [
+        "83eb69c55ba763fbef0c"
+      ]
+    },
+    "烈空坐": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1DC_213"
+      ],
+      "printing_ids": [
+        "1300"
+      ],
+      "gallery_groups": [
+        "b653f66c774f34e2430a"
+      ]
+    },
+    "烈箭鹰": {
+      "stage": "Stage 2",
+      "parent": "火箭雀",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1aC_117"
+      ],
+      "printing_ids": [
+        "217",
+        "400"
+      ],
+      "gallery_groups": [
+        "3aea8d59a60d7fca34db"
+      ]
+    },
+    "烈雀": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1bC_106"
+      ],
+      "printing_ids": [
+        "537",
+        "715"
+      ],
+      "gallery_groups": [
+        "0940348642e423b514ba"
+      ]
+    },
+    "焰后蜥GX": {
+      "stage": "Stage 1",
+      "parent": "夜盗火蜥",
+      "gx": true,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_049"
+      ],
+      "printing_ids": [
+        "1136"
+      ],
+      "gallery_groups": [
+        "2b37784caa692289e427"
+      ]
+    },
+    "煤炭龟": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_036"
+      ],
+      "printing_ids": [
+        "1123"
+      ],
+      "gallery_groups": [
+        "e933f03d8e1e9f808ee5"
+      ]
+    },
+    "燃烧虫": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_040"
+      ],
+      "printing_ids": [
+        "1127"
+      ],
+      "gallery_groups": [
+        "a2d46692c552ee73564e"
+      ]
+    },
+    "爆炸头水牛": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1DC_215"
+      ],
+      "printing_ids": [
+        "1302"
+      ],
+      "gallery_groups": [
+        "2fabcdb0ab0fe98c0dd6"
+      ]
+    },
+    "爆焰龟兽GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1aC_030",
+        "CSM1aC_193"
+      ],
+      "printing_ids": [
+        "130",
+        "293"
+      ],
+      "gallery_groups": [
+        "a76e78666ff3e74178ab"
+      ]
+    },
+    "爆肌蚊GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1cC_064",
+        "CSM1cC_177",
+        "CSM1cC_198"
+      ],
+      "printing_ids": [
+        "819",
+        "932",
+        "953"
+      ],
+      "gallery_groups": [
+        "e0137e9ad256a25e48a2"
+      ]
+    },
+    "狙射树枭": {
+      "stage": "Stage 2",
+      "parent": "投羽枭",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_024"
+      ],
+      "printing_ids": [
+        "1111"
+      ],
+      "gallery_groups": [
+        "441eb5dca291de00b57d"
+      ]
+    },
+    "狙射树枭GX": {
+      "stage": "Stage 2",
+      "parent": "投羽枭",
+      "gx": true,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_025",
+        "CSM1bC_030",
+        "CSM1bC_162",
+        "CSM1bC_184"
+      ],
+      "printing_ids": [
+        "461",
+        "593",
+        "615",
+        "1112"
+      ],
+      "gallery_groups": [
+        "dddb3d758b06b372edd8"
+      ]
+    },
+    "猫鼬少": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1DC_219"
+      ],
+      "printing_ids": [
+        "1306"
+      ],
+      "gallery_groups": [
+        "c66f1166127cd78e55f1"
+      ]
+    },
+    "猫鼬探长GX": {
+      "stage": "Stage 1",
+      "parent": "猫鼬少",
+      "gx": true,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1DC_220"
+      ],
+      "printing_ids": [
+        "1307"
+      ],
+      "gallery_groups": [
+        "df51e27986e232a28931"
+      ]
+    },
+    "玛夏多": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_060"
+      ],
+      "printing_ids": [
+        "160",
+        "355"
+      ],
+      "gallery_groups": [
+        "304fa7ed744e9126c77f"
+      ]
+    },
+    "玛夏多GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1cC_065"
+      ],
+      "printing_ids": [
+        "820"
+      ],
+      "gallery_groups": [
+        "1b9514eb85a97bf94131"
+      ]
+    },
+    "玛机雅娜": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_094"
+      ],
+      "printing_ids": [
+        "194",
+        "380"
+      ],
+      "gallery_groups": [
+        "40037158bb591e2cf72b"
+      ]
+    },
+    "玛瑙水母": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_054"
+      ],
+      "printing_ids": [
+        "1141"
+      ],
+      "gallery_groups": [
+        "012af4e375b0da97f76c"
+      ]
+    },
+    "球球海狮": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_074"
+      ],
+      "printing_ids": [
+        "1161"
+      ],
+      "gallery_groups": [
+        "e0b8ce27301636db157e"
+      ]
+    },
+    "甜冷美后": {
+      "stage": "Stage 2",
+      "parent": "甜舞妮",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_037"
+      ],
+      "printing_ids": [
+        "468",
+        "666"
+      ],
+      "gallery_groups": [
+        "c21c1ed6d0f5aa50696b"
+      ]
+    },
+    "甜竹竹": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_035"
+      ],
+      "printing_ids": [
+        "466",
+        "664"
+      ],
+      "gallery_groups": [
+        "ba4ed940df95db6dfe76"
+      ]
+    },
+    "甜舞妮": {
+      "stage": "Stage 1",
+      "parent": "甜竹竹",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_036"
+      ],
+      "printing_ids": [
+        "467",
+        "665"
+      ],
+      "gallery_groups": [
+        "76053141d5d92947fbcb"
+      ]
+    },
+    "电束木GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_072",
+        "CSM1bC_167",
+        "CSM1bC_187"
+      ],
+      "printing_ids": [
+        "503",
+        "598",
+        "618"
+      ],
+      "gallery_groups": [
+        "d38d98f137b53b7eeafe"
+      ]
+    },
+    "皮卡丘": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1DC_078",
+        "CSM1bC_044"
+      ],
+      "printing_ids": [
+        "475",
+        "670",
+        "1165"
+      ],
+      "gallery_groups": [
+        "ab0c6eed2e5bd2d253ac",
+        "af9e5938c22bb5aa8491"
+      ]
+    },
+    "皮可西": {
+      "stage": "Stage 1",
+      "parent": "皮皮",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1DC_182",
+        "CSM1cC_067"
+      ],
+      "printing_ids": [
+        "822",
+        "1018",
+        "1269"
+      ],
+      "gallery_groups": [
+        "5eff6ea59b93de374426"
+      ]
+    },
+    "皮皮": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1DC_181",
+        "CSM1cC_066"
+      ],
+      "printing_ids": [
+        "821",
+        "1017",
+        "1268"
+      ],
+      "gallery_groups": [
+        "abf5f1c12adc31fd5c40"
+      ]
+    },
+    "盔甲鸟": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_071"
+      ],
+      "printing_ids": [
+        "171",
+        "364"
+      ],
+      "gallery_groups": [
+        "72878c66f20d0d74212d"
+      ]
+    },
+    "睡睡菇": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1DC_196",
+        "CSM1cC_089"
+      ],
+      "printing_ids": [
+        "844",
+        "1035",
+        "1283"
+      ],
+      "gallery_groups": [
+        "fe96039142476943ec17"
+      ]
+    },
+    "破破袋": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_046"
+      ],
+      "printing_ids": [
+        "146",
+        "345"
+      ],
+      "gallery_groups": [
+        "efa68f312ba68cdfecb3"
+      ]
+    },
+    "科斯莫古": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_055"
+      ],
+      "printing_ids": [
+        "155",
+        "353"
+      ],
+      "gallery_groups": [
+        "3683a91e1753dbe92671"
+      ]
+    },
+    "穿着熊": {
+      "stage": "Stage 1",
+      "parent": "童偶熊",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_145"
+      ],
+      "printing_ids": [
+        "1232"
+      ],
+      "gallery_groups": [
+        "97913209e54ceb838277"
+      ]
+    },
+    "穿着熊GX": {
+      "stage": "Stage 1",
+      "parent": "童偶熊",
+      "gx": true,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1cC_115"
+      ],
+      "printing_ids": [
+        "870"
+      ],
+      "gallery_groups": [
+        "5507904e74e228c195ce"
+      ]
+    },
+    "童偶熊": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C",
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_144",
+        "CSM1cC_114"
+      ],
+      "printing_ids": [
+        "869",
+        "1054",
+        "1231"
+      ],
+      "gallery_groups": [
+        "152d38ad62ebded71196",
+        "5561c8708739286de2ed"
+      ]
+    },
+    "索尔迦雷欧GX": {
+      "stage": "Stage 2",
+      "parent": "科斯莫姆",
+      "gx": true,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_090",
+        "CSM1aC_178",
+        "CSM1aC_204"
+      ],
+      "printing_ids": [
+        "190",
+        "278",
+        "304"
+      ],
+      "gallery_groups": [
+        "154155b5ec9d38dde45a"
+      ]
+    },
+    "索罗亚": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_090",
+        "CSM1bC_158"
+      ],
+      "printing_ids": [
+        "521",
+        "589",
+        "705"
+      ],
+      "gallery_groups": [
+        "3c4a8662c806fd3b7cc4"
+      ]
+    },
+    "索罗亚克GX": {
+      "stage": "Stage 1",
+      "parent": "索罗亚",
+      "gx": true,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_158",
+        "CSM1bC_091",
+        "CSM1bC_170",
+        "CSM1bC_190"
+      ],
+      "printing_ids": [
+        "522",
+        "601",
+        "621",
+        "1245"
+      ],
+      "gallery_groups": [
+        "3de97edbfba679594d29"
+      ]
+    },
+    "纸御剑GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_093",
+        "CSM1aC_179",
+        "CSM1aC_200"
+      ],
+      "printing_ids": [
+        "193",
+        "279",
+        "300"
+      ],
+      "gallery_groups": [
+        "922269dcc245da96a9b0"
+      ]
+    },
+    "老翁龙": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "N"
+      ],
+      "engine_uids": [
+        "CSM1DC_204"
+      ],
+      "printing_ids": [
+        "1291"
+      ],
+      "gallery_groups": [
+        "c8de5f2e90045d4b8f53"
+      ]
+    },
+    "老翁龙GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1bC_117",
+        "CSM1bC_174",
+        "CSM1bC_194"
+      ],
+      "printing_ids": [
+        "548",
+        "605",
+        "625"
+      ],
+      "gallery_groups": [
+        "a3f4e1d16a9c78f0c638"
+      ]
+    },
+    "肯泰罗GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1cC_100"
+      ],
+      "printing_ids": [
+        "855"
+      ],
+      "gallery_groups": [
+        "d0708a6b7eae957af386"
+      ]
+    },
+    "胆小虫": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_038",
+        "CSM1bC_154"
+      ],
+      "printing_ids": [
+        "469",
+        "585",
+        "667"
+      ],
+      "gallery_groups": [
+        "c57bd6af0d0975b261b4"
+      ]
+    },
+    "腕力": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_122"
+      ],
+      "printing_ids": [
+        "1209"
+      ],
+      "gallery_groups": [
+        "712c9f3119297413f24e"
+      ]
+    },
+    "臭臭花": {
+      "stage": "Stage 1",
+      "parent": "走路草",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_002"
+      ],
+      "printing_ids": [
+        "433",
+        "637"
+      ],
+      "gallery_groups": [
+        "bb1278b2e2c0c2ea454a"
+      ]
+    },
+    "花岩怪": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_153",
+        "CSM1bC_085"
+      ],
+      "printing_ids": [
+        "516",
+        "702",
+        "1240"
+      ],
+      "gallery_groups": [
+        "077e62bbc7f53ff209c0"
+      ]
+    },
+    "花漾海狮": {
+      "stage": "Stage 1",
+      "parent": "球球海狮",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_075"
+      ],
+      "printing_ids": [
+        "1162"
+      ],
+      "gallery_groups": [
+        "e4baea1d1f6b6815d708"
+      ]
+    },
+    "花疗环环": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_091"
+      ],
+      "printing_ids": [
+        "846",
+        "1037"
+      ],
+      "gallery_groups": [
+        "3282ad33061c411d1f20"
+      ]
+    },
+    "花舞鸟": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P",
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_047",
+        "CSM1DC_116",
+        "CSM1aC_053"
+      ],
+      "printing_ids": [
+        "153",
+        "352",
+        "1134",
+        "1203"
+      ],
+      "gallery_groups": [
+        "ed2b554171565d228a25",
+        "eed0eb69372696c61398",
+        "fe7cf7fc2ab2d45c8b89"
+      ]
+    },
+    "莱希拉姆": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_042"
+      ],
+      "printing_ids": [
+        "1129"
+      ],
+      "gallery_groups": [
+        "fc59fc85d886aa901cc7"
+      ]
+    },
+    "蒂安希": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_086",
+        "CSM1cC_164"
+      ],
+      "printing_ids": [
+        "841",
+        "919",
+        "1032"
+      ],
+      "gallery_groups": [
+        "b4b0fff64da8a98bbda8"
+      ]
+    },
+    "蔓藤怪": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_007"
+      ],
+      "printing_ids": [
+        "1094"
+      ],
+      "gallery_groups": [
+        "dd0f86132254cb65026f"
+      ]
+    },
+    "虚吾伊德GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_058"
+      ],
+      "printing_ids": [
+        "158"
+      ],
+      "gallery_groups": [
+        "daed8c6c65d9fe9a0f31"
+      ]
+    },
+    "虫电宝": {
+      "stage": "Stage 1",
+      "parent": "强颚鸡母虫",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_064"
+      ],
+      "printing_ids": [
+        "495",
+        "687"
+      ],
+      "gallery_groups": [
+        "b01afcfa8d55427c77f4"
+      ]
+    },
+    "蚊香君": {
+      "stage": "Stage 1",
+      "parent": "蚊香蝌蚪",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_007"
+      ],
+      "printing_ids": [
+        "762",
+        "973"
+      ],
+      "gallery_groups": [
+        "bc4cf6a8d29a78f0d2c9"
+      ]
+    },
+    "蚊香泳士": {
+      "stage": "Stage 2",
+      "parent": "蚊香君",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_008"
+      ],
+      "printing_ids": [
+        "763",
+        "974"
+      ],
+      "gallery_groups": [
+        "efb9af740d1b0da74c21"
+      ]
+    },
+    "蚊香蛙皇": {
+      "stage": "Stage 2",
+      "parent": "蚊香君",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_009"
+      ],
+      "printing_ids": [
+        "764",
+        "975"
+      ],
+      "gallery_groups": [
+        "efb496924e337ee8aa7c"
+      ]
+    },
+    "蚊香蝌蚪": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_006"
+      ],
+      "printing_ids": [
+        "761",
+        "972"
+      ],
+      "gallery_groups": [
+        "71fe8e862c8b4240fe4c"
+      ]
+    },
+    "蛋蛋": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_006"
+      ],
+      "printing_ids": [
+        "1093"
+      ],
+      "gallery_groups": [
+        "d738f03cbcf7ea13097e"
+      ]
+    },
+    "西狮海壬GX": {
+      "stage": "Stage 2",
+      "parent": "花漾海狮",
+      "gx": true,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_077"
+      ],
+      "printing_ids": [
+        "1164"
+      ],
+      "gallery_groups": [
+        "9f6e5a42047632a18de7"
+      ]
+    },
+    "谢米": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1DC_016"
+      ],
+      "printing_ids": [
+        "1103"
+      ],
+      "gallery_groups": [
+        "97bb8406f493abece7b6"
+      ]
+    },
+    "豪力": {
+      "stage": "Stage 1",
+      "parent": "腕力",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_123"
+      ],
+      "printing_ids": [
+        "1210"
+      ],
+      "gallery_groups": [
+        "702d2f34ceddcbcb075b"
+      ]
+    },
+    "费洛美螂GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_043"
+      ],
+      "printing_ids": [
+        "474"
+      ],
+      "gallery_groups": [
+        "3a9b6305bcc935110509"
+      ]
+    },
+    "走路草": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_001"
+      ],
+      "printing_ids": [
+        "432",
+        "636"
+      ],
+      "gallery_groups": [
+        "b7cea7570a59500f0f1c"
+      ]
+    },
+    "超坏星GX": {
+      "stage": "Stage 1",
+      "parent": "好坏星",
+      "gx": true,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_118"
+      ],
+      "printing_ids": [
+        "1205"
+      ],
+      "gallery_groups": [
+        "15087d1a64106ec79bf4"
+      ]
+    },
+    "超梦GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_031",
+        "CSM1aC_171",
+        "CSM1aC_194"
+      ],
+      "printing_ids": [
+        "131",
+        "271",
+        "294"
+      ],
+      "gallery_groups": [
+        "eb5e71c610092f5ba479"
+      ]
+    },
+    "达克莱伊": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_154"
+      ],
+      "printing_ids": [
+        "1241"
+      ],
+      "gallery_groups": [
+        "c4d889764727edfad0da"
+      ]
+    },
+    "达克莱伊GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_086",
+        "CSM1bC_169",
+        "CSM1bC_189"
+      ],
+      "printing_ids": [
+        "517",
+        "600",
+        "620"
+      ],
+      "gallery_groups": [
+        "8b00e3cf84b42b6e55c4"
+      ]
+    },
+    "迷你龙": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "N"
+      ],
+      "engine_uids": [
+        "CSM1bC_101"
+      ],
+      "printing_ids": [
+        "532",
+        "713"
+      ],
+      "gallery_groups": [
+        "3da2505e8b0f4b39b700"
+      ]
+    },
+    "酷豹": {
+      "stage": "Stage 1",
+      "parent": "扒手猫",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_089"
+      ],
+      "printing_ids": [
+        "520",
+        "704"
+      ],
+      "gallery_groups": [
+        "31828fc40ebee0652d0a"
+      ]
+    },
+    "金属怪": {
+      "stage": "Stage 1",
+      "parent": "铁哑铃",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_074",
+        "CSM1aC_164"
+      ],
+      "printing_ids": [
+        "174",
+        "264",
+        "367"
+      ],
+      "gallery_groups": [
+        "6498a03c5c1882ec1f32"
+      ]
+    },
+    "铁哑铃": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_073",
+        "CSM1aC_163"
+      ],
+      "printing_ids": [
+        "173",
+        "263",
+        "366"
+      ],
+      "gallery_groups": [
+        "96463308ba2cf826cded"
+      ]
+    },
+    "铁掌力士": {
+      "stage": "Stage 1",
+      "parent": "幕下力士",
+      "gx": false,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_132"
+      ],
+      "printing_ids": [
+        "1219"
+      ],
+      "gallery_groups": [
+        "ca8b459e27527344d4c4"
+      ]
+    },
+    "铁火辉夜GX": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": true,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1DC_179"
+      ],
+      "printing_ids": [
+        "1266"
+      ],
+      "gallery_groups": [
+        "64fb98a547996b6a331b"
+      ]
+    },
+    "银伴战兽GX": {
+      "stage": "Stage 1",
+      "parent": "属性：空",
+      "gx": true,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1cC_117",
+        "CSM1cC_181",
+        "CSM1cC_202"
+      ],
+      "printing_ids": [
+        "872",
+        "936",
+        "957"
+      ],
+      "gallery_groups": [
+        "4b8f2b4b204aaeaf948e"
+      ]
+    },
+    "锹农炮虫": {
+      "stage": "Stage 2",
+      "parent": "虫电宝",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_065"
+      ],
+      "printing_ids": [
+        "496",
+        "688"
+      ],
+      "gallery_groups": [
+        "43c164113141c0175b8a"
+      ]
+    },
+    "锹农炮虫GX": {
+      "stage": "Stage 2",
+      "parent": "虫电宝",
+      "gx": true,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_066"
+      ],
+      "printing_ids": [
+        "497"
+      ],
+      "gallery_groups": [
+        "64781c5fcd7d7e1731f2"
+      ]
+    },
+    "阿柏怪": {
+      "stage": "Stage 1",
+      "parent": "阿柏蛇",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_099"
+      ],
+      "printing_ids": [
+        "1186"
+      ],
+      "gallery_groups": [
+        "ce0f4837e45a59dc8c21"
+      ]
+    },
+    "阿柏蛇": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1DC_098"
+      ],
+      "printing_ids": [
+        "1185"
+      ],
+      "gallery_groups": [
+        "dbea67e0081cd531c2d8"
+      ]
+    },
+    "阿罗拉 三地鼠": {
+      "stage": "Stage 1",
+      "parent": "阿罗拉 地鼠",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_066"
+      ],
+      "printing_ids": [
+        "166",
+        "360"
+      ],
+      "gallery_groups": [
+        "8330d636436313f07e14"
+      ]
+    },
+    "阿罗拉 九尾": {
+      "stage": "Stage 1",
+      "parent": "阿罗拉 六尾",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_004"
+      ],
+      "printing_ids": [
+        "759",
+        "971"
+      ],
+      "gallery_groups": [
+        "230c37c5a40675ea574e"
+      ]
+    },
+    "阿罗拉 九尾GX": {
+      "stage": "Stage 1",
+      "parent": "阿罗拉 六尾",
+      "gx": true,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_005",
+        "CSM1cC_169",
+        "CSM1cC_191"
+      ],
+      "printing_ids": [
+        "760",
+        "924",
+        "946"
+      ],
+      "gallery_groups": [
+        "c9be1e7a874dea284cf1"
+      ]
+    },
+    "阿罗拉 六尾": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1DC_053",
+        "CSM1cC_003",
+        "CSM1cC_152"
+      ],
+      "printing_ids": [
+        "758",
+        "907",
+        "970",
+        "1140"
+      ],
+      "gallery_groups": [
+        "405f69165fb29470abba",
+        "6b44ffb09fce0f539c17"
+      ]
+    },
+    "阿罗拉 地鼠": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "M"
+      ],
+      "engine_uids": [
+        "CSM1aC_065"
+      ],
+      "printing_ids": [
+        "165",
+        "359"
+      ],
+      "gallery_groups": [
+        "4d0228f636e997c3e08e"
+      ]
+    },
+    "阿罗拉 小拉达": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_074"
+      ],
+      "printing_ids": [
+        "505",
+        "694"
+      ],
+      "gallery_groups": [
+        "c979c5f6fed571429f79"
+      ]
+    },
+    "阿罗拉 小拳石": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_046"
+      ],
+      "printing_ids": [
+        "477",
+        "672"
+      ],
+      "gallery_groups": [
+        "9a92902e25ff99244166"
+      ]
+    },
+    "阿罗拉 拉达": {
+      "stage": "Stage 1",
+      "parent": "阿罗拉 小拉达",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_075"
+      ],
+      "printing_ids": [
+        "506",
+        "695"
+      ],
+      "gallery_groups": [
+        "b5eaf989b8936e61360e"
+      ]
+    },
+    "阿罗拉 椰蛋树GX": {
+      "stage": "Stage 1",
+      "parent": "蛋蛋",
+      "gx": true,
+      "energy_types": [
+        "N"
+      ],
+      "engine_uids": [
+        "CSM1DC_200"
+      ],
+      "printing_ids": [
+        "1287"
+      ],
+      "gallery_groups": [
+        "f2a9c41ffabe7fefb195"
+      ]
+    },
+    "阿罗拉 穿山王": {
+      "stage": "Stage 1",
+      "parent": "阿罗拉 穿山鼠",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_002"
+      ],
+      "printing_ids": [
+        "757",
+        "969"
+      ],
+      "gallery_groups": [
+        "326620cc7d1d0f529775"
+      ]
+    },
+    "阿罗拉 穿山鼠": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_001"
+      ],
+      "printing_ids": [
+        "756",
+        "968"
+      ],
+      "gallery_groups": [
+        "67bfb3a854dea916de2d"
+      ]
+    },
+    "阿罗拉 臭臭泥GX": {
+      "stage": "Stage 1",
+      "parent": "阿罗拉 臭泥",
+      "gx": true,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1bC_081"
+      ],
+      "printing_ids": [
+        "512"
+      ],
+      "gallery_groups": [
+        "d2d5e56a88329fe19dd2"
+      ]
+    },
+    "阿罗拉 隆隆岩": {
+      "stage": "Stage 2",
+      "parent": "阿罗拉 隆隆石",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_048"
+      ],
+      "printing_ids": [
+        "479",
+        "674"
+      ],
+      "gallery_groups": [
+        "62ae908fe346200d4499"
+      ]
+    },
+    "阿罗拉 隆隆石": {
+      "stage": "Stage 1",
+      "parent": "阿罗拉 小拳石",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_047"
+      ],
+      "printing_ids": [
+        "478",
+        "673"
+      ],
+      "gallery_groups": [
+        "4a96ccb43480128f6b49"
+      ]
+    },
+    "雷丘": {
+      "stage": "Stage 1",
+      "parent": "皮卡丘",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1bC_045"
+      ],
+      "printing_ids": [
+        "476",
+        "671"
+      ],
+      "gallery_groups": [
+        "d45a79647b372b1d942a"
+      ]
+    },
+    "雷丘GX": {
+      "stage": "Stage 1",
+      "parent": "皮卡丘",
+      "gx": true,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1DC_079",
+        "CSM1DC_325",
+        "CSM1DC_331"
+      ],
+      "printing_ids": [
+        "1166",
+        "1412",
+        "1418"
+      ],
+      "gallery_groups": [
+        "c8ae88187b1cf7ae6c92"
+      ]
+    },
+    "雷公": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1DC_084"
+      ],
+      "printing_ids": [
+        "1171"
+      ],
+      "gallery_groups": [
+        "2aa7e4f8efef14cba2df"
+      ]
+    },
+    "露奈雅拉GX": {
+      "stage": "Stage 2",
+      "parent": "科斯莫姆",
+      "gx": true,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_057",
+        "CSM1aC_175",
+        "CSM1aC_203"
+      ],
+      "printing_ids": [
+        "157",
+        "275",
+        "303"
+      ],
+      "gallery_groups": [
+        "bfd6ab9d3ff10faaa999"
+      ]
+    },
+    "霸王花": {
+      "stage": "Stage 2",
+      "parent": "臭臭花",
+      "gx": false,
+      "energy_types": [
+        "G"
+      ],
+      "engine_uids": [
+        "CSM1bC_003"
+      ],
+      "printing_ids": [
+        "434",
+        "638"
+      ],
+      "gallery_groups": [
+        "4f31d8f96a5f56d26850"
+      ]
+    },
+    "霹雳电球": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1DC_080"
+      ],
+      "printing_ids": [
+        "1167"
+      ],
+      "gallery_groups": [
+        "9867dcbedfbe81877c85"
+      ]
+    },
+    "音波龙GX": {
+      "stage": "Stage 1",
+      "parent": "嗡蝠",
+      "gx": true,
+      "energy_types": [
+        "N"
+      ],
+      "engine_uids": [
+        "CSM1bC_105",
+        "CSM1bC_173",
+        "CSM1bC_193"
+      ],
+      "printing_ids": [
+        "536",
+        "604",
+        "624"
+      ],
+      "gallery_groups": [
+        "ac4575ef012d7093da43"
+      ]
+    },
+    "顽皮雷弹": {
+      "stage": "Stage 1",
+      "parent": "霹雳电球",
+      "gx": false,
+      "energy_types": [
+        "L"
+      ],
+      "engine_uids": [
+        "CSM1DC_081"
+      ],
+      "printing_ids": [
+        "1168"
+      ],
+      "gallery_groups": [
+        "b3582a56c6896ea28356"
+      ]
+    },
+    "风妖精": {
+      "stage": "Stage 1",
+      "parent": "木棉球",
+      "gx": false,
+      "energy_types": [
+        "Y"
+      ],
+      "engine_uids": [
+        "CSM1cC_078"
+      ],
+      "printing_ids": [
+        "833",
+        "1027"
+      ],
+      "gallery_groups": [
+        "10555df335c3f55eaf8c"
+      ]
+    },
+    "风速狗": {
+      "stage": "Stage 1",
+      "parent": "卡蒂狗",
+      "gx": false,
+      "energy_types": [
+        "R"
+      ],
+      "engine_uids": [
+        "CSM1DC_032"
+      ],
+      "printing_ids": [
+        "1119"
+      ],
+      "gallery_groups": [
+        "0e5241e1c55668738fc6"
+      ]
+    },
+    "飘浮泡泡": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "C"
+      ],
+      "engine_uids": [
+        "CSM1bC_112"
+      ],
+      "printing_ids": [
+        "543",
+        "721"
+      ],
+      "gallery_groups": [
+        "a632a1d40f0ccfb3d4ba"
+      ]
+    },
+    "饭匙蛇": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "P"
+      ],
+      "engine_uids": [
+        "CSM1aC_038",
+        "CSM1aC_155"
+      ],
+      "printing_ids": [
+        "138",
+        "255",
+        "339"
+      ],
+      "gallery_groups": [
+        "09f894f31fc160d5c5b0"
+      ]
+    },
+    "鬃岩狼人GX": {
+      "stage": "Stage 1",
+      "parent": "岩狗狗",
+      "gx": true,
+      "energy_types": [
+        "F"
+      ],
+      "engine_uids": [
+        "CSM1DC_143",
+        "CSM1cC_060",
+        "CSM1cC_176",
+        "CSM1cC_197"
+      ],
+      "printing_ids": [
+        "815",
+        "931",
+        "952",
+        "1230"
+      ],
+      "gallery_groups": [
+        "0013be6bdd9b6ed9d2c8",
+        "f49f6b3dcc8fc48f9501"
+      ]
+    },
+    "鲤鱼王": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "W"
+      ],
+      "engine_uids": [
+        "CSM1cC_012"
+      ],
+      "printing_ids": [
+        "767",
+        "978"
+      ],
+      "gallery_groups": [
+        "1f0dba2c85c98c44f567"
+      ]
+    },
+    "黏美儿": {
+      "stage": "Stage 1",
+      "parent": "黏黏宝",
+      "gx": false,
+      "energy_types": [
+        "N"
+      ],
+      "engine_uids": [
+        "CSM1aC_101"
+      ],
+      "printing_ids": [
+        "201",
+        "385"
+      ],
+      "gallery_groups": [
+        "4827d5901764548fd135"
+      ]
+    },
+    "黏美龙": {
+      "stage": "Stage 2",
+      "parent": "黏美儿",
+      "gx": false,
+      "energy_types": [
+        "N"
+      ],
+      "engine_uids": [
+        "CSM1aC_102"
+      ],
+      "printing_ids": [
+        "202",
+        "386"
+      ],
+      "gallery_groups": [
+        "fe3f9c8b8ef287e39af8"
+      ]
+    },
+    "黑暗鸦": {
+      "stage": "Basic",
+      "parent": "",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_146"
+      ],
+      "printing_ids": [
+        "1233"
+      ],
+      "gallery_groups": [
+        "68a1426e8d786bc2f96c"
+      ]
+    },
+    "黑鲁加": {
+      "stage": "Stage 1",
+      "parent": "戴鲁比",
+      "gx": false,
+      "energy_types": [
+        "D"
+      ],
+      "engine_uids": [
+        "CSM1DC_149"
+      ],
+      "printing_ids": [
+        "1236"
+      ],
+      "gallery_groups": [
+        "162e25a1670d40349a1a"
+      ]
+    }
+  }
+}
