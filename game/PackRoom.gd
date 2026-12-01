@@ -325,6 +325,7 @@ func view_card(index: int,first:=false) -> void:
 	face=print_on(card_holder,card,390,546)
 	card_holder.gui_input.connect(card_input)
 	if int(pull.copies)==1: badge(stage,CARD_POS.x-4,CARD_POS.y-37)
+	if int(pull.get("converted_coins",0))>0: text(stage,"重复卡已折为 %d 金币"%int(pull.converted_coins),60,944,420,38,21)
 	rarity_marks(card)
 	if quantity>1:
 		text(stage,"第 %d / %d 包"%[floori(float(cursor)/pack_size)+1,quantity],324,898,150,42,18)
@@ -398,10 +399,13 @@ func results() -> void:
 	mat.shader=GUIDE
 	stripe.material=mat
 	var groups: Dictionary={}
+	var converted:=0
 	for pull: Dictionary in packs.pending(reward).pulls:
+		converted+=int(pull.get("converted_coins",0))
 		if not groups.has(pull.id): groups[pull.id]={"count":0,"is_new":false}
 		groups[pull.id].count+=1
 		if int(pull.copies)==1: groups[pull.id].is_new=true
+	if converted>0: text(stage,"重复卡折合 +%d 金币"%converted,35,167,470,36,20,host.TEAL)
 	var ids:=groups.keys()
 	ids.sort_custom(func(a,b):
 		var ar:=rank_of(host.by_id[a])

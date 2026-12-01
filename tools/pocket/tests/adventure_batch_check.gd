@@ -4,6 +4,7 @@ const Adventure=preload("res://AdventureRoom.gd")
 const Starters=preload("res://AdventureStarters.gd")
 const CardGrid=preload("res://CollectionGrid.gd")
 const Face=preload("res://LayeredFace.gd")
+var purchased_featured: String=""
 
 func claim_bundle() -> void:
 	var route: Dictionary=lobby.packs.state.adventure
@@ -54,7 +55,8 @@ func batch() -> void:
 			grades.append(card.rarity)
 			foils+=int(lobby.packs.is_foil(card))
 			tally[pull.id]=int(tally.get(pull.id,0))+1
-			check(tally[pull.id]==pull.copies,"NEW and cumulative copy snapshot")
+			if card.sub!="基本能量": tally[pull.id]=mini(4,int(tally[pull.id]))
+			check(tally[pull.id]==pull.copies,"NEW and capped copy snapshot")
 		check(foils>=5,"each 25-card pack has its five foils")
 		for grade: String in gaps:
 			gaps[grade]=0 if grade in grades else gaps[grade]+1
@@ -156,10 +158,10 @@ func adventure() -> void:
 			check(not lobby.packs.state.adventure.reward_due and lobby.packs.pending(true).pulls.size()==5,"one real reward pack")
 			var expected: Dictionary=lobby.packs.state.adventure.counts.duplicate()
 			for pull: Dictionary in lobby.packs.pending(true).pulls:
-				expected[pull.id]-=1
+				expected[pull.id]-=int(int(pull.get("converted_coins",0))==0)
 			var reward: Dictionary=lobby.packs.pending(true).duplicate(true)
 			for pull: Dictionary in reward.pulls:
-				expected[pull.id]=int(expected.get(pull.id,0))+1
+				expected[pull.id]=int(expected.get(pull.id,0))+int(int(pull.get("converted_coins",0))==0)
 				check(expected[pull.id]==pull.copies,"reward NEW and copy snapshots use only route inventory")
 			check(lobby.packs.counts(true)==expected and lobby.packs.state.counts==personal.counts and lobby.packs.state.misses==personal.misses,"reward grants and guarantee counters stay apart")
 			check(lobby.packs.pending()==personal.pending,"pending personal pack can coexist with a reward")
@@ -174,13 +176,14 @@ func adventure() -> void:
 			check(lobby.packs.counts(true)==expected and lobby.packs.pending()==personal.pending,"finishing reward cannot clear personal reveal")
 	await shop_and_slots()
 	var coins: int=lobby.packs.state.adventure.coins
-	var copies:=int(lobby.packs.counts(true).get("1334",0))
-	await buy_print("1334")
-	check(lobby.packs.state.adventure.coins==coins-2 and lobby.packs.counts(true)["1334"]==copies+1,"shop charges and grants together")
+	purchased_featured=Adventure.GOODS.filter(func(id): return int(lobby.packs.counts(true).get(id,0))<4 and id not in lobby.packs.state.adventure.sold)[0]
+	var copies:=int(lobby.packs.counts(true).get(purchased_featured,0))
+	await buy_print(purchased_featured)
+	check(lobby.packs.state.adventure.coins==coins-2 and lobby.packs.counts(true)[purchased_featured]==copies+1,"shop charges and grants together")
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	await tap(find(lobby.page,"继续冒险"))
-	await check_sold("1334")
+	await check_sold(purchased_featured)
 	check(old_battle==Store.read(Store.BATTLE),"shop saved independently from free battle")
 
 	await finish_chapter(old_battle)
@@ -270,7 +273,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	await tap(find(lobby.page,"前往第 5 关"))
 	var route: Dictionary=lobby.packs.state.adventure
 	check(route.step==5 and route.enemies.size()==5 and route.enemies.slice(0,3)==first_three,"extend the three saved opponents once")
-	check(route.deck==old_deck and route.coins==wallet and lobby.packs.counts()==collection and "1334" in route.sold,"retain old deck, inventory, coins and shop purchase")
+	check(route.deck==old_deck and route.coins==wallet and lobby.packs.counts()==collection and purchased_featured in route.sold,"retain old deck, inventory, coins and shop purchase")
 	var enemies: Array=route.enemies.duplicate(true)
 	var lead_pair: Array=enemies[0]
 	var first_enemy: Dictionary=Starters.deck(lead_pair[0],lead_pair[1])
@@ -349,7 +352,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	await tap(find(lobby.overlay,"领取这张"))
 	var chapter: Control=lobby.page.get_child(0)
 	chapter.take_gift("477")
-	check(lobby.packs.state.adventure.gym_gift=="477" and lobby.packs.counts(true)["477"]==prior+1 and lobby.packs.counts()==personal and lobby.packs.state.adventure.deck==deck_before,"one selected gym printing enters only this adventure; the active deck remains legal")
+	check(lobby.packs.state.adventure.gym_gift=="477" and lobby.packs.counts(true)["477"]==mini(4,prior+1) and lobby.packs.counts()==personal and lobby.packs.state.adventure.deck==deck_before,"one selected gym printing enters only this adventure; the active deck remains legal")
 	var completed: Dictionary=lobby.packs.state.adventure.duplicate(true)
 	check(completed.step==10 and completed.badges==["灰色徽章"] and completed.coins==shop_price+10,"first badge and twelve-gold payout persist together")
 	check(Store.write(Adventure.BATTLE,stale),"simulate stale terminal checkpoint after an interrupted cleanup")
@@ -455,6 +458,8 @@ func legacy_inventory() -> void:
 	owned["533"]=2
 	owned["964"]=1
 	owned["1334"]=int(owned.get("1334",0))+1
+	for id: String in owned:
+		if lobby.by_id[id].sub!="基本能量": owned[id]=mini(4,int(owned[id]))
 	check(migrated.counts(true)==owned and migrated.counts()==old.counts and migrated.state.adventure.deck==edited,"reconstruct starter, bought cards, active deck and pending pulls")
 	check(migrated.pending().is_empty() and migrated.pending(true).cursor==0 and migrated.pending(true).pulls[1].copies==2,"legacy pending is moved once and uses adventure copy numbers")
 	check(Packs.new(lobby.catalog).state==migrated.state,"migration is persistent and idempotent")

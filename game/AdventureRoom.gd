@@ -3,6 +3,7 @@ extends Control
 const Starters=preload("res://AdventureStarters.gd")
 const Store=preload("res://LocalStore.gd")
 const Rewards=preload("res://AdventureRewards.gd")
+const Economy=preload("res://CardEconomy.gd")
 const BATTLE:="user://a-adventure-match-v1.save"
 const STOPS:=["劲敌","捕虫少年","精英训练家","林间商店","登山客","遗迹调查员","劲敌再战","山麓补给站","尼比道馆"]
 const GOODS:=["1334","1356","1340"]
@@ -15,7 +16,7 @@ const GIVEN_NAMES:=["晴川","小枫","千夏","小遥","阿澈","朝阳","小�
 var host: Control
 var run: Dictionary
 
-const PREMIUM:={"RR":6,"S":8,"SR":10,"SSR":12,"UR":14}
+const PREMIUM=Economy.PREMIUM
 var shelf:="精选"
 var restarting:=false
 var page_back: Callable
@@ -120,7 +121,7 @@ func save(next: Dictionary) -> bool:
 		var panel: Panel=host.dialog("冒险进度保存失败",245)
 		host.button(panel,"返回",32,135,385,54,host.home)
 		return false
-	run=next.adventure
+	run=host.packs.state.adventure
 	return true
 
 func has_current_battle(saved: Dictionary) -> bool:
@@ -437,11 +438,11 @@ func resolve(winner: int) -> void:
 		show_route()
 
 func reward_choices() -> void:
-	host.label(self,"胜利 · 选择补强",28,130,490,65,32,host.NAVY,true)
+	host.label(self,"胜利 · 选择卡牌组合",28,130,490,65,32,host.NAVY,true)
 	for i in run.reward_offers.size():
 		var offer: Dictionary=run.reward_offers[i]
 		var panel: Panel=host.collection_panel(self,23,242+i*231,494,207)
-		host.label(panel,offer.title,18,10,460,44,25,host.NAVY,true)
+		host.label(panel,{"主力进化补强":"进化链组合","同属性新战力":"同属性组合","检索与运转支援":"战术组合"}.get(str(offer.title),offer.title),18,10,460,44,25,host.NAVY,true)
 		var ids: Array=offer.cards.keys()
 		var gap:=minf(93.,276./maxi(1,ids.size()))
 		for j in ids.size():
@@ -543,10 +544,7 @@ func on_shelf(card: Dictionary) -> bool:
 	return false
 
 func price(card: Dictionary) -> int:
-	if PREMIUM.has(card.rarity): return PREMIUM[card.rarity]
-	if card.sub=="基本能量": return 1
-	if card.sub=="特殊能量": return 3
-	return 2
+	return Economy.price(card)
 
 func meltable(id: String) -> int:
 	var reserved:=maxi(1,int(run.deck.get(id,0)))
@@ -556,7 +554,7 @@ func meltable(id: String) -> int:
 func trade_detail(card: Dictionary) -> void:
 	var melting:=shelf=="熔卡"
 	var cost:=price(card)
-	var value:=maxi(1,floori(cost/3.0))
+	var value:=Economy.melt_value(card)
 	var view: Control=host.inspect_card(card)
 	host.label(view,"本次持有 %d 张　·　金币 %d"%[int(run.counts.get(card.id,0)),int(run.coins)],28,914,484,43,22)
 	var action: Button
@@ -566,10 +564,12 @@ func trade_detail(card: Dictionary) -> void:
 		action.disabled=meltable(card.id)<=0
 	else:
 		var sold: bool=shelf=="精选" and card.id in run.sold
+		var full:=Economy.capped(card) and int(run.counts.get(card.id,0))>=Economy.COPY_LIMIT
 		host.label(view,"价格　%d 金币"%cost,28,965,484,43,21,host.TEAL)
 		var caption:="已售罄" if sold else ("金币不足" if run.coins<cost else "购买 1 张")
+		if full and not sold: caption="已满 4 张"
 		action=host.button(view,caption,250,1040,260,65,trade.bind(card),true)
-		action.disabled=sold or run.coins<cost
+		action.disabled=sold or full or run.coins<cost
 	modal_back=view.dismiss
 	view.dismissed.connect(func(): modal_back=Callable())
 	host.button(view,"返回",28,1040,185,65,view.dismiss)
@@ -582,9 +582,10 @@ func trade(card: Dictionary) -> void:
 	if shelf=="熔卡":
 		if meltable(id)<1: return
 		next.adventure.counts[id]-=1
-		next.adventure.coins+=maxi(1,floori(cost/3.0))
+		next.adventure.coins+=Economy.melt_value(card)
 	else:
 		if not on_shelf(card) or run.coins<cost: return
+		if Economy.capped(card) and int(run.counts.get(id,0))>=Economy.COPY_LIMIT: return
 		if shelf=="精选":
 			if id in run.sold: return
 			next.adventure.sold.append(id)

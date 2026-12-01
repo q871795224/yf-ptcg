@@ -49,12 +49,12 @@ static func offers(catalog: Array,run: Dictionary) -> Array:
 			for energy: Dictionary in by_name.values():
 				if energy.sub=="基本能量" and energy.element==main_type: cards[energy.id]=2; break
 		fill_support(cards,by_name,owned,main_type)
-		result.append({"title":"主力进化补强" if result.is_empty() else "同属性新战力","cards":cards})
+		result.append({"title":"进化链组合" if result.is_empty() else "同属性组合","cards":cards})
 		if result.size()==2: break
 	# Search, draw, and switching make both new and existing evolution lines usable.
 	var support: Dictionary={}
 	fill_support(support,by_name,owned,main_type)
-	result.append({"title":"检索与运转支援","cards":support})
+	result.append({"title":"战术组合","cards":support})
 	return result
 
 static func fill_support(cards: Dictionary,by_name: Dictionary,owned: Dictionary,element: String) -> void:

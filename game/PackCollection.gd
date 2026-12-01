@@ -2,6 +2,7 @@ extends RefCounted
 
 const Store=preload("res://LocalStore.gd")
 const Starters=preload("res://AdventureStarters.gd")
+const Economy=preload("res://CardEconomy.gd")
 const PATH:="user://a-pack-collection-v1.save"
 const SERIES:=[
 	{"name":"赫","set":"CSM1aC","ink":"943d42","light":"f1c16b","featured":["104","114","190"]},
@@ -15,13 +16,18 @@ var rng:=RandomNumberGenerator.new()
 var pools: Array=[]
 var state: Dictionary
 var readable:=true
+var by_id: Dictionary={}
 
 func _init(cards: Array) -> void:
+	for card: Dictionary in cards: by_id[str(card.id)]=card
 	state=Store.read(PATH)
 	if not FileAccess.file_exists(PATH):
 		state={"counts":{},"pending":{}}
 	readable=state.get("counts") is Dictionary and state.get("pending") is Dictionary
 	if readable: migrate_adventure()
+	if readable:
+		var next:=state.duplicate(true)
+		if normalize_inventories(next): readable=commit(next)
 	for series: Dictionary in SERIES:
 		var pool: Array=[]
 		for c: Dictionary in cards:
@@ -57,9 +63,41 @@ func pending(adventure:=false) -> Dictionary:
 	return state.get("adventure",{}).get("pending",{}) if adventure else state.get("pending",{})
 
 func commit(next: Dictionary) -> bool:
-	if not readable or not Store.write(PATH,next): return false
-	state=next
+	if not readable: return false
+	var checked:=next.duplicate(true)
+	normalize_inventories(checked)
+	if not Store.write(PATH,checked): return false
+	state=checked
 	return true
+
+func normalize_inventories(data: Dictionary) -> bool:
+	var changed:=normalize_inventory(data)
+	if data.get("adventure",{}).get("counts") is Dictionary:
+		changed=normalize_inventory(data.adventure) or changed
+	return changed
+
+func normalize_inventory(inventory: Dictionary) -> bool:
+	var changed:=false
+	var overflow: Dictionary={}
+	for id: String in inventory.get("counts",{}):
+		if not by_id.has(id) or not Economy.capped(by_id[id]): continue
+		var excess:=int(inventory.counts[id])-Economy.COPY_LIMIT
+		if excess<=0: continue
+		inventory.counts[id]=Economy.COPY_LIMIT
+		inventory.coins=int(inventory.get("coins",0))+excess*Economy.melt_value(by_id[id])
+		overflow[id]=excess
+		changed=true
+	# Old unfinished packs already own their cards. Attribute converted copies
+	# to their reveal records without crediting the same surplus twice.
+	for pull: Dictionary in inventory.get("pending",{}).get("pulls",[]):
+		var id:=str(pull.id)
+		if not by_id.has(id) or not Economy.capped(by_id[id]) or int(pull.copies)<=Economy.COPY_LIMIT: continue
+		pull.copies=Economy.COPY_LIMIT
+		if int(overflow.get(id,0))>0:
+			pull.converted_coins=Economy.melt_value(by_id[id])
+			overflow[id]-=1
+		changed=true
+	return changed
 
 func open(series: int, pack_size:=5, quantity:=1, reward:=false) -> bool:
 	if not readable or not pending(reward).is_empty() or series<0 or series>=pools.size(): return false
@@ -117,8 +155,13 @@ func draw_one(next: Dictionary,pulls: Array,pool: Array,plain: Array,regular_foi
 	for card in sampled:
 		var id: String=card.id
 		var copies:=int(next.counts.get(id,0))+1
-		next.counts[id]=copies
-		pulls.append({"id":id,"copies":copies})
+		var pull: Dictionary={"id":id,"copies":copies}
+		if Economy.capped(card) and copies>Economy.COPY_LIMIT:
+			pull.copies=Economy.COPY_LIMIT
+			pull.converted_coins=Economy.melt_value(card)
+			next.coins=int(next.get("coins",0))+int(pull.converted_coins)
+		next.counts[id]=int(pull.copies)
+		pulls.append(pull)
 	return true
 
 func view_card(index: int,adventure:=false) -> bool:

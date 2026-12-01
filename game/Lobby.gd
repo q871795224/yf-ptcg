@@ -402,7 +402,7 @@ func gallery() -> void:
 	search.clear_button_enabled=true
 	place(page,search,18,211,504,53)
 	search.text_changed.connect(func(value: String): term=value.strip_edges(); filter_cards())
-	choose(page,["全部类别","宝可梦","训练家","能量"],kind,18,155,func(v): kind=v)
+	choose(page,["全部类别","宝可梦","训练家","物品","宝可梦道具","支援者","竞技场","能量"],kind,18,155,func(v): kind=v)
 	choose(page,["全部属性","草","火","水","雷","超","斗","恶","钢","妖","龙","无"],element,182,148,func(v): element=v)
 	var filters:=["可用卡牌","牌组内"] if adventure_edit else ["全部卡牌","已收藏","已接入对战","牌组内"]
 	choose(page,filters,subset,339,183,func(v): subset=v)
@@ -484,7 +484,9 @@ func filter_cards() -> void:
 	matches_list.clear()
 	var seen: Dictionary={}
 	for c: Dictionary in catalog:
-		if kind!="全部类别" and c.kind!=kind: continue
+		if kind in ["物品","宝可梦道具","支援者","竞技场"]:
+			if c.sub!=kind: continue
+		elif kind!="全部类别" and c.kind!=kind: continue
 		if element!="全部属性" and c.element!=element: continue
 		if subset=="已接入对战" and not c.playable: continue
 		if subset=="牌组内" and not working.has(c.id): continue
@@ -504,7 +506,9 @@ func filter_cards() -> void:
 			var count:=0
 			for version: Dictionary in versions[c.group]: count+=int(working.get(version.id,0))
 			counts[c.id]=count
-	elif subset=="已收藏": counts=packs.counts()
+	elif subset=="已收藏":
+		counts=packs.counts()
+		status.text+="　金币 %d"%int(packs.state.get("coins",0))
 	gallery_scroll=card_grid(entries,matches_list,Rect2(0,0,512,792),open_detail,counts)
 	gallery_scroll.blocked_by_overlay=overlay
 	if matches_list.is_empty():
