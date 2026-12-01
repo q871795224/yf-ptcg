@@ -30,9 +30,9 @@ func run() -> void:
 	check(board.focus.visible and not board.focus.skill_mode,"hand long press uses the same floating inspection")
 	board.focus.close_card(); await settle()
 	var record: Dictionary=board.records.CSM1DC_077
-	check(not record.has("full_print") and record.artwork_texture is AtlasTexture,"ordinary Primarina GX uses the Chinese template and clean high-resolution art window")
+	check(record.has("full_print"),"Primarina GX retains complete full-card composition")
 	board.open_focus(CardData.from_dict(record),null,true,false,card)
-	await snap("feedback-primarina-template")
+	await snap("feedback-primarina-complete")
 	board.focus.close_card()
 	fixture(); state=board.game.gsm.game_state
 	state.players[0].active_pokemon.damage_counters=20
@@ -125,8 +125,6 @@ func run() -> void:
 	await create_timer(1.).timeout
 	board.busy=false
 	board.game.chosen.clear()
-	board.show_match_intro(); await settle()
-	check(board.has_node("MatchIntro"),"prebattle has a dedicated VS screen")
-	await snap("feedback-vs")
+	check(not board.has_node("MatchIntro"),"battle has no extra prebattle confirmation page")
 	if not failed: print("BATTLE_FEEDBACK_PASS checks=",checks)
 	board.queue_free(); await settle(); quit(1 if failed else 0)

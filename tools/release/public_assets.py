@@ -79,12 +79,11 @@ def write_provenance(project: Path, authored: dict, gallery: list, art_index: di
                 'cols':2,'rows':8,'fps':30,'source':'Project procedural fire from 0.17.1',
                 'sha256':hashlib.sha256((project/'assets/reserve/yf-fire-v1.png').read_bytes()).hexdigest()}},
             'card_images':{'source':'Printed card references plus standalone illustrations supplied by the project art team.',
-                           'derived_layout':'Ordinary GX cards use a clean upper illustration window from the high-resolution reference with native Chinese template text. SR/SSR/UR full-art prints retain complete Simplified Chinese originals with live foil. Original scans remain separately available.',
+                           'derived_layout':'GX prints preserve their complete Simplified Chinese composition with live foil. Ordinary non-GX cards use native Chinese templates and standalone illustrations. Original references remain separately available.',
                            'complete_chinese_prints':prints, 'sources':art_index['sources'], 'authored_illustrations':illustrations},
             'other_assets':{'font':'Upstream Noto Sans SC, SIL OFL-1.1; see assets/font-license.txt',
                             'rarity_icons':'Microsoft Fluent Emoji 3D Gem stone and Star (MIT), see assets/pack-effects-license.txt',
                             'pack_effects':'gl-transitions: Hewlett-Packard InvertedPageCurl (BSD-3-Clause), hjm1fb GlowDissolve (MIT); see assets/pack-effects-license.txt',
                             'symbols_and_card_back':'PtcgDeckAgent upstream card UI assets; third-party Pokémon imagery is not covered by the code license.'},
             'printing_records':len(gallery)}
-    record['card_images']['template_windows']={c['id']:{'reference':c['reference'],'left':.17,'top':.17,'bottom':c['template_art_bottom'],'preserve_aspect':True} for c in gallery if 'template_art_bottom' in c}
     (project/'asset-provenance.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')

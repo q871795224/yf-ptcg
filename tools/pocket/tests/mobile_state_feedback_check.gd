@@ -49,13 +49,13 @@ func attachments_and_stadium() -> void:
 		state.players[side].deck.pop_back(); slot.attached_tools.append(tool)
 		board.refresh(); await settle()
 		await tap(board.hud.get_node("ToolBadge%d"%slot.get_instance_id()))
-		check(find(board.modal,tool.get_name())!=null,"attached tools are inspectable for either side")
+		check(board.modal.get_node("CardInspect").record.name==tool.get_name(),"attached tools are inspectable for either side")
 		await snap("tools-side-%d"%side)
-		await tap(find(board.modal,"返回牌桌"))
+		await tap(find(board.modal,"×"))
 		await tap(board.board_buttons[slot])
 		check(board.focus.tools_card.visible and tool.get_name() in board.focus.tools_card.text,"card focus identifies its attached tool")
 		await tap(board.focus.tools_card)
-		await tap(find(board.modal,"返回牌桌"))
+		await tap(find(board.modal,"×"))
 		check(tool in slot.get_attached_tools(),"inspection keeps equipment attached")
 	var sea:=CardInstance.create(root.get_node("CardDatabase").get_card("CSM1DC","316"),1)
 	state.players[1].deck.pop_back(); state.stadium_card=sea; state.stadium_owner_index=1
@@ -63,16 +63,16 @@ func attachments_and_stadium() -> void:
 	check(board.hud.has_node("StadiumCard"),"stadium has a named card area")
 	await tap(board.hud.get_node("StadiumCard"))
 	check(board.game.interaction==null,"passive Sea opens explanation without creating a decision")
-	check(board.modal.find_child("InfoRules",true,false).size.x<=480,"stadium rules stay inside the mobile panel")
+	check(board.modal.get_node("CardInspect").record.name==sea.get_name(),"stadium opens shared floating card")
 	await snap("stadium-passive")
-	await tap(find(board.modal,"返回牌桌"))
+	await tap(find(board.modal,"×"))
 	state.players[0].active_pokemon.status_conditions.poisoned=true
 	board.refresh(); await settle()
 	await tap(board.hud.get_node("StatusBadge%d"%state.players[0].active_pokemon.get_instance_id()))
 	check(board.modal.get_child_count()>0,"status badge opens actual rules")
-	check(board.modal.find_child("InfoRules",true,false).size.x<=480,"status explanation stays inside the mobile panel")
+	check(board.modal.get_node("CardInspect").find_children("*","RichTextLabel",true,false).size()==1,"status rules accompany the same floating Pokemon")
 	await snap("status-rules")
-	await tap(find(board.modal,"返回牌桌"))
+	await tap(find(board.modal,"×"))
 
 func prizes_and_conditions() -> void:
 	fixture(); var state: GameState=board.game.gsm.game_state

@@ -459,7 +459,6 @@ func print_image(key: String,small: bool=false) -> Texture2D:
 	return texture
 
 func make_face(card: Dictionary) -> Face:
-	if preload("res://CardArt.gd").uses_gx_template(card): return preload("res://PlainCardFace.gd").new()
 	if card.full_art: return preload("res://LayeredFace.gd").new()
 	if card.kind=="能量": return preload("res://EnergyFace.gd").new()
 	return preload("res://PlainCardFace.gd").new()
@@ -555,15 +554,16 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.reverse=card.reverse
 	data.rarity=card.rarity
 	data.full_art=card.full_art
-	data.full_print=card.get("full_print","")
+	if card.has("full_print"): data.full_print=card.full_print
 	data.stage={"1阶进化":"Stage 1","2阶进化":"Stage 2"}.get(card.sub,card.sub)
 	data.uid=card.uid
 	data.tag=card.sub
 	data.card_type="Pokemon" if card.kind=="宝可梦" else ("Basic Energy" if card.sub=="基本能量" else card.kind)
 	data.energy_provides=data.energy_type
 	data.reference="res://print_art/"+str(card.reference)+".bin"
-	if card.has("template_art_bottom"): data.template_art_bottom=card.template_art_bottom
-	if data.full_print=="" and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
+	for key: String in ["cn_original","cn_url"]:
+		if card.has(key): data[key]=card[key]
+	if not data.has("full_print") and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
 	if card.has("foil"):
 		data.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 	var gx:bool=card.kind=="宝可梦" and str(card.name).ends_with("GX")
@@ -574,70 +574,50 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.rule=Face.effect_text(str(data.rule), card.sub)
 	if data.rule!="" and card.kind!="能量" and not (gx and data.rule==GX_PRIZE_RULE):
 		data.attacks.append({"name":"" if card.kind=="训练家" else "规则","cost":"","damage":"","text":data.rule})
-	return preload("res://CardArt.gd").template_record(data)
+	return data
 
 func detail_version(next: Dictionary,previous: Dictionary,reward_view: bool) -> void:
-	if (next.has("full_print") and not preload("res://CardArt.gd").uses_gx_template(next))!=(previous.has("full_print") and not preload("res://CardArt.gd").uses_gx_template(previous)): original=false
+	if next.has("full_print")!=previous.has("full_print"): original=false
 	card_detail(next,reward_view)
 
+func inspect_card(card: Dictionary) -> Control:
+	for child in overlay.get_children():
+		if child.get_script()==preload("res://CardInspect.gd"):
+			overlay.remove_child(child)
+			child.queue_free()
+	var view:=preload("res://CardInspect.gd").new()
+	overlay.add_child(view)
+	view.setup(template_data(card),make_face(card),theme.default_font)
+	return view
+
 func card_detail(card: Dictionary,reward_view:=false) -> void:
-	var body:=dialog(card.name,1054,524)
+	var body:=inspect_card(card)
+	body.dismissed.connect(func(): if detail_return.is_valid(): detail_return.call())
 	var prints: Array=versions[card.group]
 	if adventure_edit or (scene_name=="gallery" and subset=="已收藏"):
 		prints=prints.filter(func(c): return available_copies(c)>0 if adventure_edit else packs.counts().has(c.id))
 	var idx:=prints.find(card)
-	var view:=preload("res://FloatingCard.gd").new()
-	view.layer=make_face(card)
-	place(body,view,6,70,512,727)
-	view.fit_inspector(Vector2(512,727))
-	inspector=view
-	var print_only:=card.has("full_print") and not preload("res://CardArt.gd").uses_gx_template(card)
-	if original and print_only:
-		view.present(print_image(card.reference),false)
-	elif original:
-		view.present(preload("res://assets/back.jpg"),false)
-	else:
-		view.present(preload("res://assets/back.jpg"),false)
-		view.use_layered(template_data(card),theme.default_font)
-	var touch:=Control.new()
-	place(body,touch,6,70,512,727)
-	touch.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
-			view.turn(event.relative)
-	)
-	button(body,preload("res://OriginalPrint.gd").switch_label(card,original),342,18,158,54,func(): original=not original; card_detail(card,reward_view))
-	var prev:=button(body,"‹",24,799,69,54,detail_version.bind(prints[posmod(idx-1,prints.size())],card,reward_view))
-	var next:=button(body,"›",431,799,69,54,detail_version.bind(prints[(idx+1)%prints.size()],card,reward_view))
+	inspector=body.floating
+	body.original.set_pressed_no_signal(original)
+	if original: body.switch_face(true)
+	body.original.toggled.connect(func(value): original=value)
+	var prev:=button(body,"‹",24,925,69,54,detail_version.bind(prints[posmod(idx-1,prints.size())],card,reward_view))
+	var next:=button(body,"›",447,925,69,54,detail_version.bind(prints[(idx+1)%prints.size()],card,reward_view))
 	prev.disabled=prints.size()==1
 	next.disabled=prev.disabled
-	var indicator:=label(body,"版本 %d / %d"%[idx+1,prints.size()],99,799,326,54,21)
+	var indicator:=label(body,"版本 %d / %d"%[idx+1,prints.size()],107,925,326,54,21)
 	indicator.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	var caption:=label(body,str(card.rarity),25,860,480,40,17,TEAL)
-	if print_only:
-		caption.text+="　·　"+("高清英文参考" if original else "简中原版")+"　·　暂无同版无字原画"
-	elif original:
-		caption.text+="　·　载入简中原版…"
-		preload("res://OriginalPrint.gd").show_chinese(body,card,func(tex):
-			view.set_front(tex)
-			caption.text=str(card.rarity)+"　·　简中原版",func():
-			view.set_front(print_image(card.reference))
-			caption.text=str(card.rarity)+"　·　简中暂未载入，显示英文参考")
-	else: caption.text+="　·　模板"
+	label(body,str(card.rarity),25,887,480,35,17,TEAL)
 	var count:=int(working.get(card.id,0))
-	if reward_view:
-		label(body,"本次冒险持有 %d 张"%packs.counts(true).get(card.id,0),25,910,480,42,20)
-	elif route_edit:
-		label(body,"牌组 %d 张　·　本次冒险持有 %d 张"%[count,available_copies(card)],25,910,480,42,20)
-	elif adventure_edit:
-		label(body,"牌组 %d 张   ·   "%count+("基本能量自由添加" if card.sub=="基本能量" else "收藏 %d 张"%available_copies(card)),25,910,480,42,20)
-	elif detail_editable or detail_in_deck:
-		label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,910,480,42,20)
-	elif packs.counts().has(card.id):
-		label(body,"已收藏 %d 张"%int(packs.counts()[card.id]),25,910,480,42,20)
+	if reward_view: label(body,"本次冒险持有 %d 张"%packs.counts(true).get(card.id,0),25,992,480,42,20)
+	elif route_edit: label(body,"牌组 %d 张　·　本次冒险持有 %d 张"%[count,available_copies(card)],25,992,480,42,20)
+	elif adventure_edit: label(body,"牌组 %d 张   ·   "%count+("基本能量自由添加" if card.sub=="基本能量" else "收藏 %d 张"%available_copies(card)),25,992,480,42,20)
+	elif detail_editable or detail_in_deck: label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,992,480,42,20)
+	elif packs.counts().has(card.id): label(body,"已收藏 %d 张"%int(packs.counts()[card.id]),25,992,480,42,20)
 	if detail_editable:
-		button(body,"−",26,971,75,58,change.bind(card,-1)).disabled=count==0
-		button(body,"＋",112,971,75,58,change.bind(card,1),true).disabled=total()>=60 or (adventure_edit and count>=available_copies(card)) or (card.sub!="基本能量" and name_count(card)>=4)
-	button(body,"完成",330,971,170,58,func(): detail_return.call())
+		button(body,"−",26,1064,75,58,change.bind(card,-1)).disabled=count==0
+		button(body,"＋",112,1064,75,58,change.bind(card,1),true).disabled=total()>=60 or (adventure_edit and count>=available_copies(card)) or (card.sub!="基本能量" and name_count(card)>=4)
+	button(body,"完成",346,1064,170,58,body.dismiss)
 
 func change(card: Dictionary,delta: int) -> void:
 	var count:=int(working.get(card.id,0))+delta

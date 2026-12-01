@@ -319,7 +319,7 @@ static func present_alternate(host: Control,card: Dictionary,switch: Button,disp
 		display.call(preload("res://CardArt.gd").read(card.reference))
 		return
 	switch.text="载入中文…"
-	var uid: String=card.set_code+"_"+card.card_index
+	var uid: String=str(card.get("uid",str(card.get("set_code",""))+"_"+str(card.get("card_index",""))))
 	preload("res://OriginalPrint.gd").show_chinese(host,card,func(tex):
 		if switch.button_pressed and switch.get_meta("uid","")==uid:
 			display.call(tex)

@@ -18,13 +18,13 @@ func claim_bundle() -> void:
 	var before: Dictionary=route.counts.duplicate()
 	var personal: Dictionary=lobby.packs.counts().duplicate()
 	var chosen: Dictionary=route.reward_offers[0].cards.duplicate()
-	await tap(find(lobby.page,"查看与领取"))
 	var id: String=chosen.keys()[0]
-	await tap(card_tile(lobby.overlay,id))
-	check(not lobby.overlay.find_children("*","SubViewportContainer",true,false).is_empty(),"reward card opens floating inspection")
+	await tap(card_tile(lobby.page,id))
+	var inspect: Control=lobby.overlay.get_node("CardInspect")
+	check(inspect.record.uid==lobby.by_id[id].uid and inspect.find_children("*","Panel",true,false).is_empty(),"reward opens only the floating card above the reward choices")
 	await snap("reward-floating-card")
-	await tap(find(lobby.overlay,"返回奖励"))
-	await tap(find(lobby.overlay,"领取这组 6 张"))
+	await tap(find(lobby.overlay,"×"))
+	await tap(find(lobby.page,"领取"))
 	var room: Control=lobby.page.get_child(0)
 	room.take_bundle(0)
 	for key: String in chosen: before[key]=int(before.get(key,0))+int(chosen[key])
@@ -129,7 +129,7 @@ func adventure() -> void:
 	lobby.working=route.deck.duplicate()
 	await tap(find(lobby.overlay,"保存"))
 	for step in range(1,4):
-		await tap(find(lobby.page,"开始挑战"))
+		await tap(find(lobby.page,"开始战斗"))
 		var seed_value: int=lobby.board.game.battle_seed
 		check(lobby.board.battle_names[0]=="阿星","saved player name reaches battle")
 		check(lobby.board.battle_portraits[0]=="leaf","selected portrait reaches prebattle VS")
@@ -231,8 +231,7 @@ func check_print(parent: Control,card: Dictionary) -> void:
 		if not child is Face: continue
 		if child.card.get("uid")!=card.uid: continue
 		matched=true
-		if card.has("full_print") and card.rarity not in ["RR","无标记"]: check(child.art_plate.texture==load(card.full_print),"special full-art printing retains original face")
-		elif card.name.ends_with("GX"): check(child.get_script()==preload("res://PlainCardFace.gd"),"ordinary GX uses the shared native-text template")
+		if card.has("full_print"): check(child.art_plate.texture==load(card.full_print),"GX printing retains complete original composition")
 		check(is_equal_approx(child.scale.x,child.scale.y),"GX card keeps uniform scale")
 	check(matched,"expected GX visible")
 
@@ -281,7 +280,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 		var base:=Starters.deck(i,Starters.PARTNERS[i])
 		check(lobby.deck_ready(upgraded) and upgraded[Starters.LEADS[i]]>base[Starters.LEADS[i]],"all rival lineups reinforce the original GX legally")
 	for step in [5,6,7]:
-		await tap(find(lobby.page,"开始挑战"))
+		await tap(find(lobby.page,"开始战斗"))
 		var enemy: Dictionary=lobby.board.game.opponent_deck
 		if step==7:
 			check(enemy[lobby.by_id[rival_lead].uid]>first_enemy[rival_lead],"second rival fields more of the same GX")
@@ -316,7 +315,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	await check_sold("1351")
 	check(lobby.packs.state.adventure.coins==shop_price-2 and lobby.packs.counts(true)["1351"]==before_item+1,"summit shop saves stock, coins and grants while editing")
 	await tap(find(lobby.page,"前往尼比道馆"))
-	await tap(find(lobby.page,"开始挑战"))
+	await tap(find(lobby.page,"开始战斗"))
 	var gym: Dictionary=lobby.board.game.opponent_deck.duplicate()
 	check(lobby.board.battle_names[1]=="小刚","Brock named in battle log")
 	check(gym==lobby.counts_by_uid(Starters.GYM_DECK) and gym.has(lobby.by_id[Starters.GYM_LEAD].uid),"gym matches the scout report")
@@ -328,7 +327,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	check(lobby.packs.state.adventure.step==9 and not lobby.packs.state.adventure.has("badges") and lobby.packs.state.adventure.coins==shop_price-2,"defeat leaves the gym available without a payout")
 	await tap(find(lobby.page,"调整冒险牌组"))
 	await tap(find(lobby.overlay,"保存"))
-	await tap(find(lobby.page,"开始挑战"))
+	await tap(find(lobby.page,"开始战斗"))
 	check(lobby.board.game.opponent_deck==gym,"retry the same leader after editing")
 	var stale: Dictionary=Store.read(Adventure.BATTLE)
 	stale.winner=0
@@ -437,7 +436,7 @@ func restart_checks(completed: Dictionary,free_battle: Dictionary) -> void:
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	await tap(find(lobby.page,"继续冒险"))
-	await tap(find(lobby.page,"开始挑战"))
+	await tap(find(lobby.page,"开始战斗"))
 	check(lobby.board.game.chosen==lobby.counts_by_uid(expected) and lobby.board.battle_names[0]=="晴空","normal battle uses the newly chosen deck")
 	lobby.leave()
 

@@ -115,8 +115,6 @@ func _ready() -> void:
 	add_child(hold)
 	hold.timeout.connect(inspect_held)
 	new_match()
-	if local_game and game.restored and not game.coin_shown and game.journal.is_empty() and not testing:
-		show_match_intro()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--match-check="):
 			testing = true
@@ -145,19 +143,6 @@ func new_match(staged := false) -> void:
 func _exit_tree() -> void:
 	if game: game.dispose()
 
-func show_match_intro() -> void:
-	busy=true
-	ai_timer.stop()
-	clear(modal)
-	var intro:=preload("res://MatchIntro.gd").new()
-	add_child(intro)
-	intro.name="MatchIntro"
-	intro.setup(self)
-	intro.continued.connect(func():
-		intro.queue_free()
-		busy=false
-		refresh())
-
 func clear(layer: Control) -> void:
 	for child in layer.get_children():
 		layer.remove_child(child)
@@ -180,19 +165,6 @@ func caption(parent: Control, value: String, rect: Rect2, px: int, dark := false
 	parent.add_child(node)
 	node.position = rect.position
 	node.size = rect.size
-	return node
-
-func info_rules(parent: Control,value: String,rect: Rect2,px: int) -> RichTextLabel:
-	var node:=RichTextLabel.new()
-	node.name="InfoRules"
-	node.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	node.scroll_active=false
-	node.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	node.add_theme_font_size_override("normal_font_size",px)
-	parent.add_child(node)
-	node.position=rect.position
-	node.size=rect.size
-	node.text=value
 	return node
 
 func button(parent: Control,value: String,rect: Rect2,act: Callable,transparent := false) -> Button:
@@ -248,12 +220,10 @@ func prepare_faces() -> void:
 		record.cn_url=card.cn_url
 		if card.has("cn_original"): record.cn_original=card.cn_original
 		record.reference="res://print_art/"+str(card.reference)+".bin"
-		if card.has("template_art_bottom"): record.template_art_bottom=card.template_art_bottom
 		if not card.has("full_print"): continue
 		record.full_print=card.full_print
 		record.rarity=card.rarity
 		if card.has("foil"): record.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
-	for uid: String in records: records[uid]=preload("res://CardArt.gd").template_record(records[uid])
 
 func thumbnail(card: CardData) -> Texture2D:
 	var uid:=card.get_uid()
@@ -366,7 +336,7 @@ func render_board() -> void:
 		meter.set_meta("prize_owner",1-side)
 		hud.add_child(meter)
 		meter.position=Vector2(prize_x,prize_y)
-		meter.size=Vector2(175,49)
+		meter.size=Vector2(175,30)
 	var enemy := state.players[1]
 	for i in (mini(8,enemy.hand.size()) if dealt else 0):
 		var shift := i-(mini(8,enemy.hand.size())-1)*.5
@@ -485,21 +455,10 @@ func use_stadium() -> void:
 	if not player_input(): return
 	var card:=game.gsm.game_state.stadium_card
 	if card==null: return
-	var layer:=board_ribbon("竞技场 · "+card.get_name(),365,true)
-	caption(layer,("我方" if game.gsm.game_state.stadium_owner_index==0 else "对手")+"打出的竞技场 · 双方适用",Rect2(35,420,470,33),18)
-	var image:=button(layer,"",Rect2(199,465,142,199),preview_card.bind(layer,card.card_data),true)
-	art(image,texture(card.card_data),Rect2(0,0,142,199))
-	info_rules(layer,card.card_data.description,Rect2(35,667,470,197),22)
+	var view:=preview_card(modal,card.card_data)
+	view.dismissed.connect(refresh)
 	if game.gsm.can_use_stadium_effect(0):
-		button(layer,"使用竞技场效果",Rect2(138,905,264,54),func(): game.act("declare_stadium",0); refresh())
-	else:
-		var effect:=game.gsm.effect_processor.get_effect(card.card_data.effect_id)
-		var hint:="持续效果生效中 · 双方适用"
-		if effect!=null and effect.can_use_as_stadium_action(card,game.gsm.game_state):
-			var state:=game.gsm.game_state
-			hint="本回合已使用竞技场效果" if state.stadium_effect_used_turn==state.turn_number and state.stadium_effect_used_player==0 else "当前没有可用目标"
-		caption(layer,hint,Rect2(35,901,470,50),20)
-	button(layer,"返回牌桌",Rect2(180,1007,180,48),refresh)
+		button(view,"使用竞技场效果",Rect2(138,1010,264,54),func(): game.act("declare_stadium",0); refresh())
 
 func draw_stadium() -> void:
 	var card:=game.gsm.game_state.stadium_card
@@ -596,25 +555,26 @@ func draw_slot_badges(slot: PokemonSlot,rect: Rect2,hp: Control) -> void:
 		badge.add_theme_font_size_override("font_size",12)
 		badge.disabled=not player_input()
 
-func show_tools(slot: PokemonSlot) -> void:
+func show_tools(slot: PokemonSlot,index:=0) -> void:
 	if slot==null or not player_input(): return
-	var sheet:=card_sheet("附着道具 · "+slot.get_pokemon_name())
-	for card: CardInstance in slot.get_attached_tools():
-		sheet.add_card(card.card_data,card.get_name(),0,true,sheet.inspect.bind(card.card_data))
-	button(sheet,"返回牌桌",Rect2(170,1050,200,54),refresh)
+	var tools:=slot.get_attached_tools()
+	if tools.is_empty(): return
+	clear(modal)
+	var current: CardInstance=tools[posmod(index,tools.size())]
+	var view:=preview_card(modal,current.card_data)
+	view.dismissed.connect(refresh)
+	if tools.size()>1:
+		button(view,"‹",Rect2(55,1010,75,54),show_tools.bind(slot,index-1))
+		button(view,"›",Rect2(410,1010,75,54),show_tools.bind(slot,index+1))
 
 func show_status(slot: PokemonSlot) -> void:
 	if slot==null or not player_input(): return
-	var layer:=board_ribbon(slot.get_pokemon_name()+" · 特殊状态",335,true)
-	var keys:=Status.active(slot)
-	if keys.is_empty(): keys=Status.NAMES.keys()
+	var view:=preview_card(modal,slot.get_card_data())
 	var text:=PackedStringArray()
-	for key: String in keys: text.append(str(Status.NAMES[key])+"："+str(Status.RULES[key]))
-	info_rules(layer,"\n\n".join(text),Rect2(32,410,476,370),21)
-	caption(layer,"通常进化或退回备战区会解除状态",Rect2(32,801,476,43),18)
-	if game.gsm.effect_processor.preserves_evolution_status(game.gsm.game_state):
-		caption(layer,"虚无之海：进化、退化时仍保留状态",Rect2(32,850,476,43),18)
-	button(layer,"返回牌桌",Rect2(170,922,200,54),refresh)
+	for key: String in Status.active(slot): text.append(str(Status.NAMES[key])+"："+str(Status.RULES[key]))
+	if game.gsm.effect_processor.preserves_evolution_status(game.gsm.game_state): text.append("虚无之海：进化、退化时仍保留状态。")
+	view.notes("\n\n".join(text))
+	view.dismissed.connect(refresh)
 
 func draw_hand(p: PlayerState) -> void:
 	var scroll := ScrollContainer.new()
@@ -879,6 +839,8 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 		for i in cd.attacks.size():
 			var move: Dictionary=record.attacks[i].duplicate()
 			move.merge(game.gsm.rule_validator.attack_energy_display(slot,cd.attacks[i],game.gsm.effect_processor,game.gsm.game_state),true)
+			if own and slot==game.gsm.game_state.players[0].active_pokemon and not str(move.get("damage","")).is_empty():
+				move.preview_damage=game.gsm.get_attack_preview_damage(0,i)
 			displayed.append(move)
 			var active:=slot==game.gsm.game_state.players[0].active_pokemon
 			allowed.append(active and game.gsm.can_use_attack(0,i))
@@ -1780,25 +1742,14 @@ func focus_action(index: int) -> void:
 		game.act("declare_ability",0,action.index,action.slot)
 		refresh()
 
-func preview_card(parent: Control,cd: CardData,action:=Callable()) -> void:
-	var catcher:=Control.new()
-	parent.add_child(catcher)
-	catcher.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var image:=art(catcher,texture(cd),Rect2(48,247,444,621))
-	image.mouse_filter=Control.MOUSE_FILTER_STOP
+func preview_card(parent: Control,cd: CardData,action:=Callable()) -> Control:
+	var view:=preload("res://CardInspect.gd").new()
+	parent.add_child(view)
 	var record: Dictionary=records[cd.get_uid()]
-	var switch:=button(catcher,preload("res://OriginalPrint.gd").switch_label(record,false),Rect2(349,179,143,52),Callable())
-	switch.toggle_mode=true
-	switch.set_meta("uid",cd.get_uid())
-	switch.toggled.connect(func(original: bool):
-		switch.text=preload("res://OriginalPrint.gd").switch_label(record,original)
-		if original: Focus.present_alternate(catcher,record,switch,func(tex): image.texture=tex)
-		else: image.texture=texture(cd))
-	catcher.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT and not e.pressed:
-			catcher.accept_event()
-			catcher.queue_free())
-	if action.is_valid(): button(catcher,"发动复原",Rect2(171,910,198,57),action)
+	var face: Control=preload("res://LayeredFace.gd").new() if record.has("full_print") else (preload("res://EnergyFace.gd").new() if record.card_type=="Basic Energy" else PlainFace.new())
+	view.setup(record,face,typeface)
+	if action.is_valid(): button(view,"发动复原",Rect2(171,1010,198,57),action)
+	return view
 
 func card_sheet(title: String) -> Control:
 	clear(modal)
@@ -1838,7 +1789,18 @@ func show_granted_attacks(slot: PokemonSlot) -> void:
 		var pick:=Button.new()
 		list.add_child(pick)
 		pick.custom_minimum_size=Vector2(470,65)
-		pick.text=str(move.get("display_label",move.name))+"  "+str(move.get("cost",""))+"  "+str(move.get("damage",""))
+		pick.text=str(move.get("display_label",move.name))
+		for state_name in ["font_color","font_hover_color","font_pressed_color","font_disabled_color","font_focus_color"]: pick.add_theme_color_override(state_name,Color.TRANSPARENT)
+		var shown:=move.duplicate(true)
+		shown.name=str(move.get("display_label",move.name))
+		shown.text=""
+		if not str(move.get("damage","")).is_empty(): shown.preview_damage=game.gsm.get_granted_preview_damage(0,move)
+		var row:=preload("res://MoveRow.gd").new()
+		pick.add_child(row)
+		row.position=Vector2(8,8)
+		row.size=Vector2(454,49)
+		row.ruled=false
+		row.bind(shown,false,typeface,preload("res://LayeredFace.gd").ENERGY)
 		pick.add_theme_font_size_override("font_size",18)
 		pick.disabled=not game.gsm.rule_validator.can_use_granted_attack(game.gsm.game_state,0,slot,move,game.gsm.effect_processor)
 		pick.tooltip_text=game.gsm.rule_validator.get_granted_attack_unusable_reason(game.gsm.game_state,0,slot,move,game.gsm.effect_processor)

@@ -88,8 +88,7 @@ void fragment(){
 	art_plate.show_behind_parent=true
 	add_child(art_plate)
 
-# Only illustration-foil prints need an extra draw. Local vertex coordinates
-# keep the light aligned even when the art is an AtlasTexture cut from a scan.
+# Only illustration-foil prints need an extra draw, aligned to the card face.
 func bind_window_finish(kind: int) -> void:
 	if kind not in [Finish.HOLO,Finish.SHINY,Finish.SATIN]:
 		if foil_window: foil_window.hide()
@@ -155,7 +154,7 @@ func bind(value: Dictionary,typeface: Font) -> void:
 			row.ruled=false
 			add_child(row)
 			move_rows.append(row)
-		var bottom:=RULES_BOTTOM-(37. if str(card.name).ends_with("GX") else 0.)
+		var bottom:=RULES_BOTTOM
 		var used:=fit_rows(bottom-RULES_TOP)
 		var extra:=maxf(0.,bottom-RULES_TOP-used)/maxi(1,entries.size())
 		var y:=RULES_TOP
@@ -195,7 +194,5 @@ func _draw() -> void:
 		draw_line(Vector2(51,y),Vector2(789,y),Color(dark,.37),2,true)
 		draw_line(Vector2(51,y+3),Vector2(789,y+3),Color(PEARL,.6),2,true)
 	if card.card_type=="Pokemon":
-		if str(card.name).ends_with("GX"):
-			draw_string(display_font,Vector2(48,1074),"宝可梦GX昏厥时，对手拿取2张奖赏卡。",HORIZONTAL_ALIGNMENT_CENTER,744,21,INK)
 		draw_rect(Rect2(36,1091,768,56),Color(affinity.lightened(.68),.78))
 		draw_footer()

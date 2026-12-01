@@ -71,10 +71,6 @@ func put_hand(p: PlayerState, uid: String) -> CardInstance:
 	return card
 
 func fixture() -> void:
-	if board.has_node("MatchIntro"):
-		var intro:=board.get_node("MatchIntro")
-		board.remove_child(intro)
-		intro.queue_free()
 	if board.game: board.game.dispose()
 	board.game=Match.new(board.spec,false,board.spec.theme_deck)
 	var game: Match=board.game

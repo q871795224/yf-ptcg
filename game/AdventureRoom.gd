@@ -156,7 +156,6 @@ func show_route() -> void:
 			host.button(panel,"查看牌组",224,166,242,52,preview.bind(index))
 		return
 	frame(menu)
-	host.label(self,"起始牌组　"+str(host.by_id[Starters.LEADS[run.starter]].name),35,1120,470,46,19,host.TEAL)
 	var step:=int(run.step)
 	if run.has("reward_offers"):
 		reward_choices()
@@ -175,23 +174,49 @@ func show_route() -> void:
 	if step in [4,8] and not run.has("prize"):
 		shop()
 		return
-	var lead: Dictionary=gym_lead() if step>=8 else host.by_id[Starters.LEADS[run.starter]]
-	if step not in [4,8,9]: lead=host.by_id[Starters.LEADS[enemy_pair(step)[0]]]
-	route_header(lead,"第一章　·　第 %d 关"%step,"岩峰道馆" if legacy_gym(run) else STOPS[step-1],"金币　%d"%int(run.coins))
-	if not host.packs.pending(true).is_empty():
-		host.button(self,"继续查看首胜卡包",35,645,470,74,func(): host.pack_room(true),true)
-	elif run.get("reward_due",false):
-		host.button(self,"领取首胜补充包",35,645,470,74,func(): host.pack_room(true),true)
-	else:
-		portrait(self,"roark" if legacy_gym(run) else TRAINERS[step-1],Rect2(30,512,108,115))
-		var caption: String=trainer_name(run)+"　·　"+str(lead.name)
-		host.label(self,caption,143,564,379,62,21,host.NAVY,true)
-		if step==9:
-			host.label(self,"胜利奖励　徽章与馆主赠卡",33,628,474,43,20,host.TEAL)
-		var action: String="继续挑战" if run.has("battle_seed") else "开始挑战"
-		host.button(self,action,36,681,468,74,battle,true)
-	if not run.has("battle_seed"):
-		deck_buttons(927)
+	var opponent: Dictionary=gym_deck()
+	if step!=9:
+		var pair:=enemy_pair(step)
+		opponent=Starters.rival_rematch(pair[0],pair[1]) if step==7 else Starters.deck(pair[0],pair[1])
+	versus(opponent)
+
+func signature(deck: Dictionary) -> Dictionary:
+	var best: Dictionary={}
+	var rank:=-1
+	for id: String in deck:
+		var card: Dictionary=host.by_id[id]
+		if card.kind!="宝可梦" or int(deck[id])<=0: continue
+		var score:=int(card.rules.hp)+(500 if str(card.name).ends_with("GX") else 0)+int(deck[id])*5
+		if score>rank: best=card; rank=score
+	return best
+
+func versus(opponent: Dictionary) -> void:
+	var enemy:=signature(opponent)
+	var own:=signature(run.deck)
+	var upper: Panel=host.collection_panel(self,23,126,494,316)
+	upper.name="OpponentRegion"
+	display_card(upper,enemy,Rect2(20,23,190,270))
+	host.label(upper,trainer_name(run),233,19,245,50,29,host.NAVY,true)
+	portrait(upper,"roark" if legacy_gym(run) else TRAINERS[int(run.step)-1],Rect2(246,75,210,218))
+	var vs: Label=host.label(self,"VS",180,453,180,76,52,host.TEAL,true)
+	vs.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var lower: Panel=host.collection_panel(self,23,542,494,316)
+	lower.name="PlayerRegion"
+	host.label(lower,str(run.player_name),18,19,242,50,29,host.NAVY,true)
+	portrait(lower,str(run.get("player_portrait","red")),Rect2(32,75,210,218))
+	display_card(lower,own,Rect2(284,23,190,270))
+	var caption:="继续挑战" if run.has("battle_seed") else "开始战斗"
+	var action: Callable=battle
+	if not host.packs.pending(true).is_empty(): caption="继续查看首胜卡包"; action=func(): host.pack_room(true)
+	elif run.get("reward_due",false): caption="领取首胜补充包"; action=func(): host.pack_room(true)
+	host.button(self,caption,36,889,468,69,action,true)
+	if not run.has("battle_seed"): deck_buttons(983)
+	var total:=0
+	for count: int in run.counts.values(): total+=count
+	var resources: Label=host.label(self,"持有 %d 张　　金币 %d"%[total,int(run.coins)],28,1080,484,48,22,host.NAVY,true)
+	resources.name="AdventureResources"
+	resources.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+
 
 func portrait(parent: Control,key: String,rect: Rect2) -> void:
 	var sprite: TextureRect=host.picture(parent,load("res://assets/trainers/"+key+".png"),rect.position.x,rect.position.y,rect.size.x,rect.size.y)
@@ -290,7 +315,7 @@ func deck_panel(title: String,cards: Dictionary,pick:=Callable()) -> Panel:
 	var panel: Panel=host.dialog(title,960,536)
 	var values: Array=[]
 	for id: String in cards: values.append(host.by_id[id])
-	host.card_grid(panel,values,Rect2(12,91,512,709),pick if pick.is_valid() else func(_card): pass,cards)
+	host.card_grid(panel,values,Rect2(12,91,512,709),pick if pick.is_valid() else reward_inspect,cards)
 	modal_back=host.reset.bind(host.overlay)
 	host.button(panel,"返回",18,849,108,65,modal_back)
 	return panel
@@ -300,12 +325,11 @@ func gift_list() -> void:
 	deck_panel("从馆主牌组中选一张",gym_deck(),gift_detail)
 
 func gift_detail(card: Dictionary) -> void:
-	var panel: Panel=host.dialog(card.name,796,510)
-	display_card(panel,card,Rect2(95,86,320,460))
-	host.label(panel,"加入本次冒险收藏　×1",40,589,430,50,24,host.TEAL)
-	modal_back=gift_list
-	host.button(panel,"返回选择",22,700,176,62,modal_back)
-	host.button(panel,"领取这张",215,700,271,62,take_gift.bind(str(card.id)),true)
+	var view: Control=host.inspect_card(card)
+	modal_back=view.dismiss
+	view.dismissed.connect(func(): modal_back=host.reset.bind(host.overlay))
+	host.button(view,"领取这张",250,1010,260,62,take_gift.bind(str(card.id)),true)
+	host.button(view,"返回选择",28,1010,185,62,view.dismiss)
 
 func take_gift(id: String) -> void:
 	if run.step!=10 or run.has("gym_gift") or id not in gym_deck(): return
@@ -413,43 +437,37 @@ func resolve(winner: int) -> void:
 		show_route()
 
 func reward_choices() -> void:
-	host.label(self,"胜利 · 选择一组补强",28,130,490,65,32,host.NAVY,true)
-	host.label(self,"每组 6 张，加入本次冒险，可查看后再选",28,206,490,46,20,host.TEAL)
+	host.label(self,"胜利 · 选择补强",28,130,490,65,32,host.NAVY,true)
 	for i in run.reward_offers.size():
 		var offer: Dictionary=run.reward_offers[i]
-		var panel: Panel=host.collection_panel(self,23,281+i*231,494,207)
+		var panel: Panel=host.collection_panel(self,23,242+i*231,494,207)
 		host.label(panel,offer.title,18,10,460,44,25,host.NAVY,true)
 		var ids: Array=offer.cards.keys()
-		for j in mini(3,ids.size()):
+		var gap:=minf(93.,276./maxi(1,ids.size()))
+		for j in ids.size():
 			var id: String=ids[j]
-			display_card(panel,host.by_id[id],Rect2(16+j*93,60,79,108))
+			var width:=minf(79,gap-4)
+			display_card(panel,host.by_id[id],Rect2(16+j*gap,60,width,108))
 			var inspect:=Button.new()
-			host.place(panel,inspect,16+j*93,60,79,108)
+			host.place(panel,inspect,16+j*gap,60,width,108)
 			inspect.flat=true
+			inspect.set_meta("card_id",id)
 			inspect.pressed.connect(reward_inspect.bind(host.by_id[id],show_route))
-			host.label(panel,"×%d"%int(offer.cards[id]),16+j*93,169,79,28,17)
-		host.button(panel,"查看与领取",303,83,172,66,reward_bundle.bind(i),true)
+			host.label(panel,"×%d"%int(offer.cards[id]),16+j*gap,169,width,28,17)
+		host.button(panel,"领取",321,83,154,66,take_bundle.bind(i),true)
+	host.button(self,"领取金币 × 10",36,1010,468,67,take_reward_coins,true)
 
-func reward_bundle(index: int) -> void:
-	if not run.has("reward_offers") or index<0 or index>=run.reward_offers.size(): return
-	var offer: Dictionary=run.reward_offers[index]
-	var panel:=deck_panel(offer.title,offer.cards,func(card): reward_inspect(card,reward_bundle.bind(index)))
-	host.button(panel,"领取这组 6 张",148,849,368,65,take_bundle.bind(index),true)
+func reward_inspect(card: Dictionary,_back: Callable=Callable()) -> void:
+	var view: Control=host.inspect_card(card)
+	modal_back=view.dismiss
+	view.dismissed.connect(func(): modal_back=Callable())
 
-func reward_inspect(card: Dictionary,back: Callable) -> void:
-	var panel: Panel=host.dialog(card.name,1008,524)
-	var floating:=preload("res://FloatingCard.gd").new()
-	floating.layer=host.make_face(card)
-	host.place(panel,floating,6,78,512,727)
-	floating.fit_inspector(Vector2(512,727))
-	floating.present(preload("res://assets/back.jpg"),false)
-	floating.use_layered(host.template_data(card),host.theme.default_font)
-	var touch:=Control.new()
-	host.place(panel,touch,6,78,512,727)
-	touch.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT: floating.turn(event.relative))
-	modal_back=back
-	host.button(panel,"返回奖励",27,903,470,66,back)
+func take_reward_coins() -> void:
+	if not run.has("reward_offers"): return
+	var next: Dictionary=host.packs.state.duplicate(true)
+	next.adventure.coins+=10
+	next.adventure.erase("reward_offers")
+	if save(next): show_route()
 
 func take_bundle(index: int) -> void:
 	if not run.has("reward_offers") or index<0 or index>=run.reward_offers.size(): return
@@ -539,22 +557,22 @@ func trade_detail(card: Dictionary) -> void:
 	var melting:=shelf=="熔卡"
 	var cost:=price(card)
 	var value:=maxi(1,floori(cost/3.0))
-	var panel: Panel=host.dialog(card.name,820,516)
-	display_card(panel,card,Rect2(85,86,347,488))
-	host.label(panel,"本次持有 %d 张　·　金币 %d"%[int(run.counts.get(card.id,0)),int(run.coins)],28,588,465,47,23)
+	var view: Control=host.inspect_card(card)
+	host.label(view,"本次持有 %d 张　·　金币 %d"%[int(run.counts.get(card.id,0)),int(run.coins)],28,914,484,43,22)
 	var action: Button
 	if melting:
-		host.label(panel,"可熔 %d 张　·　每张得 %d 金币"%[meltable(card.id),value],28,641,465,43,21,host.TEAL)
-		action=host.button(panel,"熔掉 1 张",217,718,272,65,trade.bind(card),true)
+		host.label(view,"可熔 %d 张　·　每张得 %d 金币"%[meltable(card.id),value],28,965,484,43,21,host.TEAL)
+		action=host.button(view,"熔掉 1 张",250,1040,260,65,trade.bind(card),true)
 		action.disabled=meltable(card.id)<=0
 	else:
 		var sold: bool=shelf=="精选" and card.id in run.sold
-		host.label(panel,"价格　%d 金币"%cost,28,641,465,43,21,host.TEAL)
+		host.label(view,"价格　%d 金币"%cost,28,965,484,43,21,host.TEAL)
 		var caption:="已售罄" if sold else ("金币不足" if run.coins<cost else "购买 1 张")
-		action=host.button(panel,caption,217,718,272,65,trade.bind(card),true)
+		action=host.button(view,caption,250,1040,260,65,trade.bind(card),true)
 		action.disabled=sold or run.coins<cost
-	modal_back=host.reset.bind(host.overlay)
-	host.button(panel,"返回",27,718,173,65,modal_back)
+	modal_back=view.dismiss
+	view.dismissed.connect(func(): modal_back=Callable())
+	host.button(view,"返回",28,1040,185,65,view.dismiss)
 
 func trade(card: Dictionary) -> void:
 	if run.step not in [4,8] or run.has("prize"): return

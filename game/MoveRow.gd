@@ -11,6 +11,7 @@ var heading := FontVariation.new()
 var icons: Dictionary
 var ruled := true
 var density := 1.0
+var damage_color:=INK
 func body_only() -> bool:
 	return not ability and str(move.get("name","")).is_empty() and str(move.get("cost","")).is_empty() and str(move.get("damage","")).is_empty()
 
@@ -26,6 +27,10 @@ func bind(value: Dictionary,is_ability: bool,font: Font,symbols: Dictionary) -> 
 	heading.base_font = font
 	heading.variation_embolden = .38
 	icons = symbols
+	damage_color=INK
+	if move.has("preview_damage"):
+		var delta:=int(move.preview_damage)-str(move.get("damage","")).to_int()
+		damage_color=Color("#c7353e") if delta>0 else (Color("#278356") if delta<0 else INK)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	queue_redraw()
 
@@ -80,15 +85,24 @@ func _draw() -> void:
 			else: lettering(body_font,Vector2(x,48),symbol,28,INK)
 			x += 39
 	var damage := str(move.get("damage",""))
+	var printed:=""
+	if move.has("preview_damage"):
+		printed=damage+" → "
+		damage=str(move.preview_damage)
 	var w := heading.get_string_size(damage,HORIZONTAL_ALIGNMENT_LEFT,-1,45).x
+	var original_width:=heading.get_string_size(printed,HORIZONTAL_ALIGNMENT_LEFT,-1,28).x
 	var left := maxi(157,x+12)
 	var px := 41
-	while px>16 and heading.get_string_size(move.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width-28-w-left:
+	while px>16 and heading.get_string_size(move.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width-28-w-original_width-left:
 		px -= 1
 	if gx: draw_string(heading,Vector2(left,50),move.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px,Color.WHITE)
 	else: lettering(heading,Vector2(left,50),move.name,px,Color("922336") if ability else INK)
-	if gx: draw_string(heading,Vector2(width-19-w,50),damage,HORIZONTAL_ALIGNMENT_LEFT,-1,45,Color.WHITE)
-	else: lettering(heading,Vector2(width-14-w,50),damage,45,INK)
+	var right:=width-(19. if gx else 14.)
+	if not printed.is_empty(): lettering(heading,Vector2(right-w-original_width,48),printed,28,Color.WHITE if gx else INK)
+	var ink:=damage_color if move.has("preview_damage") else (Color.WHITE if gx else INK)
+	if gx and (not move.has("preview_damage") or damage_color==INK): ink=Color.WHITE
+	if gx: draw_string(heading,Vector2(right-w,50),damage,HORIZONTAL_ALIGNMENT_LEFT,-1,45,ink)
+	else: lettering(heading,Vector2(right-w,50),damage,45,ink)
 	var body_pos := Vector2(14,65+body_font.get_ascent(BODY))
 	draw_multiline_string_outline(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,1,PAPER,WRAP)
 	draw_multiline_string(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,INK,WRAP)
