@@ -6,8 +6,8 @@
     "identity": "Distinct card names; artwork and print variants are merged. Counts are before ownership filtering.",
     "four_name_policy": "Two natural two-name families mix; three-name families add one distinct Item/Tool/Stadium; natural four-name families stay intact.",
     "large_family_proposal": "Eevee chooses its Basic and three evolution names. Fossils use either complete fossil chain plus one distinct Item/Tool/Stadium.",
-    "gx": "Three different GX names of one printed type plus one Item/Tool/Stadium; all types have equal category probability, no progression gates.",
-    "inventory": "Whether inventory becomes unlock-only is an undecided proposal; counts do not apply either ownership filter yet."
+    "gx": "Four distinct GX names. Prefer one printed type; when no mono-type pool has four names, use the fewest types necessary. No helper slot, no progression gate. Mixed-type counts depend on current unlock state.",
+    "inventory": "Unlock-based inventory, standalone Pokemon rewards and evolution-owned-slot replacement were accepted; runtime migration is deferred. Counts are before ownership filtering."
   },
   "old_a": {
     "summary": {
@@ -40,7 +40,7 @@
       "three_family_plus_filler_bundles": 799,
       "large_family_bundles": 0,
       "evolution_four_name_bundles": 1625,
-      "gx_four_name_bundles": 5499,
+      "gx_same_type_four_name_bundles": 83,
       "item_tool_four_name_bundles": 91390,
       "stadium_four_name_bundles": 35,
       "special_energy_four_name_bundles": 1
@@ -12728,6 +12728,7 @@
         "code": "G",
         "name_count": 5,
         "core_count": 10,
+        "four_gx_count": 5,
         "names": [
           "兰螳花GX",
           "具甲武者GX",
@@ -12741,6 +12742,7 @@
         "code": "R",
         "name_count": 6,
         "core_count": 20,
+        "four_gx_count": 15,
         "names": [
           "凤王GX",
           "喷火龙GX",
@@ -12755,6 +12757,7 @@
         "code": "W",
         "name_count": 5,
         "core_count": 10,
+        "four_gx_count": 5,
         "names": [
           "卡璞・鳍鳍GX",
           "弱丁鱼GX",
@@ -12768,6 +12771,7 @@
         "code": "L",
         "name_count": 4,
         "core_count": 4,
+        "four_gx_count": 1,
         "names": [
           "卡璞・鸣鸣GX",
           "电束木GX",
@@ -12780,6 +12784,7 @@
         "code": "P",
         "name_count": 7,
         "core_count": 35,
+        "four_gx_count": 35,
         "names": [
           "卡璞・蝶蝶GX",
           "太阳伊布GX",
@@ -12795,6 +12800,7 @@
         "code": "F",
         "name_count": 4,
         "core_count": 4,
+        "four_gx_count": 1,
         "names": [
           "怪力GX",
           "爆肌蚊GX",
@@ -12807,6 +12813,7 @@
         "code": "D",
         "name_count": 5,
         "core_count": 10,
+        "four_gx_count": 5,
         "names": [
           "恶食大王GX",
           "月亮伊布GX",
@@ -12820,6 +12827,7 @@
         "code": "M",
         "name_count": 4,
         "core_count": 4,
+        "four_gx_count": 1,
         "names": [
           "巨金怪GX",
           "索尔迦雷欧GX",
@@ -12832,6 +12840,7 @@
         "code": "Y",
         "name_count": 2,
         "core_count": 0,
+        "four_gx_count": 0,
         "names": [
           "仙子伊布GX",
           "沙奈朵GX"
@@ -12842,6 +12851,7 @@
         "code": "N",
         "name_count": 2,
         "core_count": 0,
+        "four_gx_count": 0,
         "names": [
           "阿罗拉 椰蛋树GX",
           "音波龙GX"
@@ -12852,6 +12862,7 @@
         "code": "C",
         "name_count": 6,
         "core_count": 20,
+        "four_gx_count": 15,
         "names": [
           "卡比兽GX",
           "猫鼬探长GX",
@@ -13800,6 +13811,755 @@
         ]
       }
     ],
+    "gx_same_type_four_name_bundles": [
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炎帝GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炎帝GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "锹农炮虫GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "怪力GX",
+          "爆肌蚊GX",
+          "玛夏多GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "老翁龙GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "肯泰罗GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "老翁龙GX",
+          "肯泰罗GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "老翁龙GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "穿着熊GX",
+          "老翁龙GX",
+          "肯泰罗GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "穿着熊GX",
+          "老翁龙GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "穿着熊GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "老翁龙GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "老翁龙GX",
+          "肯泰罗GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "老翁龙GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "猫鼬探长GX",
+          "老翁龙GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "穿着熊GX",
+          "老翁龙GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      }
+    ],
     "multi_type_gx_names": {},
     "standalone_basic_names": [
       "伊裴尔塔尔",
@@ -13938,7 +14698,7 @@
       "three_family_plus_filler_bundles": 4371,
       "large_family_bundles": 219,
       "evolution_four_name_bundles": 7159,
-      "gx_four_name_bundles": 62682,
+      "gx_same_type_four_name_bundles": 959,
       "item_tool_four_name_bundles": 1426425,
       "stadium_four_name_bundles": 1365,
       "special_energy_four_name_bundles": 35
@@ -54100,6 +54860,7 @@
         "code": "G",
         "name_count": 9,
         "core_count": 84,
+        "four_gx_count": 126,
         "names": [
           "兰螳花GX",
           "具甲武者GX",
@@ -54117,6 +54878,7 @@
         "code": "R",
         "name_count": 9,
         "core_count": 84,
+        "four_gx_count": 126,
         "names": [
           "凤王GX",
           "喷火龙GX",
@@ -54134,6 +54896,7 @@
         "code": "W",
         "name_count": 10,
         "core_count": 120,
+        "four_gx_count": 210,
         "names": [
           "冰伊布GX",
           "卡璞・鳍鳍GX",
@@ -54152,6 +54915,7 @@
         "code": "L",
         "name_count": 8,
         "core_count": 56,
+        "four_gx_count": 70,
         "names": [
           "卡璞・鸣鸣GX",
           "捷克罗姆GX",
@@ -54168,6 +54932,7 @@
         "code": "P",
         "name_count": 9,
         "core_count": 84,
+        "four_gx_count": 126,
         "names": [
           "卡璞・蝶蝶GX",
           "四颚针龙GX",
@@ -54185,6 +54950,7 @@
         "code": "F",
         "name_count": 6,
         "core_count": 20,
+        "four_gx_count": 15,
         "names": [
           "基格尔德GX",
           "怪力GX",
@@ -54199,6 +54965,7 @@
         "code": "D",
         "name_count": 8,
         "core_count": 56,
+        "four_gx_count": 70,
         "names": [
           "伊裴尔塔尔GX",
           "恶食大王GX",
@@ -54215,6 +54982,7 @@
         "code": "M",
         "name_count": 9,
         "core_count": 84,
+        "four_gx_count": 126,
         "names": [
           "勾帕路翁GX",
           "垒磊石GX",
@@ -54232,6 +55000,7 @@
         "code": "Y",
         "name_count": 5,
         "core_count": 10,
+        "four_gx_count": 5,
         "names": [
           "仙子伊布GX",
           "哲尔尼亚斯GX",
@@ -54245,6 +55014,7 @@
         "code": "N",
         "name_count": 8,
         "core_count": 56,
+        "four_gx_count": 70,
         "names": [
           "七夕青鸟GX",
           "快龙GX",
@@ -54261,6 +55031,7 @@
         "code": "C",
         "name_count": 6,
         "core_count": 20,
+        "four_gx_count": 15,
         "names": [
           "卡比兽GX",
           "猫鼬探长GX",
@@ -59659,6 +60430,8639 @@
       {
         "type": "无色",
         "names": [
+          "老翁龙GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      }
+    ],
+    "gx_same_type_four_name_bundles": [
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "壶壶GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "叶伊布GX",
+          "壶壶GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "叶伊布GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "叶伊布GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "叶伊布GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "叶伊布GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "壶壶GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "壶壶GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "壶壶GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "壶壶GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "具甲武者GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "壶壶GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "卡璞・哞哞GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "叶伊布GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "壶壶GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "壶壶GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "壶壶GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "兰螳花GX",
+          "狙射树枭GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "壶壶GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "卡璞・哞哞GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "叶伊布GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "壶壶GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "壶壶GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "壶壶GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "具甲武者GX",
+          "狙射树枭GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "毕力吉翁GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "壶壶GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "叶伊布GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "壶壶GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "卡璞・哞哞GX",
+          "狙射树枭GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "狙射树枭GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "壶壶GX",
+          "毕力吉翁GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "壶壶GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "壶壶GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "壶壶GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "叶伊布GX",
+          "狙射树枭GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "壶壶GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "蜥蜴王GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "壶壶GX",
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "壶壶GX",
+          "毕力吉翁GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "壶壶GX",
+          "狙射树枭GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "草",
+        "names": [
+          "毕力吉翁GX",
+          "狙射树枭GX",
+          "蜥蜴王GX",
+          "费洛美螂GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炎帝GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "火焰鸡GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "火焰鸡GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "火焰鸡GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "火焰鸡GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炎帝GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炎帝GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炎帝GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炎帝GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "喷火龙GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "火焰鸡GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炎帝GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "凤王GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炎帝GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "火焰鸡GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炎帝GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "喷火龙GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炎帝GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "火焰鸡GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "炽焰咆哮虎GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炎帝GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炽焰咆哮虎GX",
+          "焰后蜥GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "炽焰咆哮虎GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "火",
+        "names": [
+          "焰后蜥GX",
+          "熔岩蜗牛GX",
+          "爆焰龟兽GX",
+          "莱希拉姆GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "急冻鸟GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "急冻鸟GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "卡璞・鳍鳍GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "急冻鸟GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "帕路奇亚GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "弱丁鱼GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "急冻鸟GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "拉普拉斯GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "水君GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "冰伊布GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "急冻鸟GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "帕路奇亚GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "弱丁鱼GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "急冻鸟GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "拉普拉斯GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "水君GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "卡璞・鳍鳍GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "拉普拉斯GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "弱丁鱼GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "急冻鸟GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "拉普拉斯GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "水君GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "帕路奇亚GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "水君GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "急冻鸟GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "拉普拉斯GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "水君GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "弱丁鱼GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "甲贺忍蛙GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "水君GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "拉普拉斯GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "水君GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "急冻鸟GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "拉普拉斯GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "拉普拉斯GX",
+          "水君GX",
+          "甲贺忍蛙GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "拉普拉斯GX",
+          "水君GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "拉普拉斯GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "水",
+        "names": [
+          "水君GX",
+          "甲贺忍蛙GX",
+          "西狮海壬GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电束木GX",
+          "电龙GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电束木GX",
+          "锹农炮虫GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电束木GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电束木GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电束木GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电龙GX",
+          "锹农炮虫GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电龙GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电龙GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "电龙GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "锹农炮虫GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "锹农炮虫GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "锹农炮虫GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "捷克罗姆GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "电龙GX",
+          "锹农炮虫GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "电龙GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "电龙GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "电龙GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "锹农炮虫GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "锹农炮虫GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "锹农炮虫GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电束木GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电龙GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电龙GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "电龙GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "锹农炮虫GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "锹农炮虫GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "锹农炮虫GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "卡璞・鸣鸣GX",
+          "雷丘GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "电龙GX",
+          "锹农炮虫GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "电龙GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "电龙GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "电龙GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "锹农炮虫GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "锹农炮虫GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "锹农炮虫GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电束木GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电龙GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电龙GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "电龙GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "锹农炮虫GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "锹农炮虫GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "锹农炮虫GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "捷克罗姆GX",
+          "雷丘GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷丘GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "电龙GX",
+          "锹农炮虫GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "电龙GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "电龙GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "电龙GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "锹农炮虫GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "锹农炮虫GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "锹农炮虫GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电束木GX",
+          "雷丘GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷丘GX",
+          "雷公GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷丘GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电龙GX",
+          "锹农炮虫GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "电龙GX",
+          "雷丘GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "雷",
+        "names": [
+          "锹农炮虫GX",
+          "雷丘GX",
+          "雷公GX",
+          "顽皮雷弹GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "虚吾伊德GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "四颚针龙GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "太阳伊布GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "奈克洛兹玛GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "虚吾伊德GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "诅咒娃娃GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "卡璞・蝶蝶GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "太阳伊布GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "奈克洛兹玛GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "虚吾伊德GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "诅咒娃娃GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "四颚针龙GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "奈克洛兹玛GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "虚吾伊德GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "诅咒娃娃GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "太阳伊布GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超坏星GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "虚吾伊德GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "诅咒娃娃GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "奈克洛兹玛GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "超梦GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "虚吾伊德GX",
+          "诅咒娃娃GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "虚吾伊德GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "超",
+        "names": [
+          "诅咒娃娃GX",
+          "超坏星GX",
+          "超梦GX",
+          "露奈雅拉GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "怪力GX",
+          "爆肌蚊GX",
+          "玛夏多GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "怪力GX",
+          "爆肌蚊GX",
+          "路卡利欧GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "怪力GX",
+          "爆肌蚊GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "怪力GX",
+          "玛夏多GX",
+          "路卡利欧GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "怪力GX",
+          "玛夏多GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "怪力GX",
+          "路卡利欧GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "爆肌蚊GX",
+          "玛夏多GX",
+          "路卡利欧GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "爆肌蚊GX",
+          "玛夏多GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "爆肌蚊GX",
+          "路卡利欧GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "基格尔德GX",
+          "玛夏多GX",
+          "路卡利欧GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "怪力GX",
+          "爆肌蚊GX",
+          "玛夏多GX",
+          "路卡利欧GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "怪力GX",
+          "爆肌蚊GX",
+          "玛夏多GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "怪力GX",
+          "爆肌蚊GX",
+          "路卡利欧GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "怪力GX",
+          "玛夏多GX",
+          "路卡利欧GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "斗",
+        "names": [
+          "爆肌蚊GX",
+          "玛夏多GX",
+          "路卡利欧GX",
+          "鬃岩狼人GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "月亮伊布GX",
+          "索罗亚克GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "月亮伊布GX",
+          "胡帕GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "月亮伊布GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "月亮伊布GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "月亮伊布GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "索罗亚克GX",
+          "胡帕GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "索罗亚克GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "索罗亚克GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "索罗亚克GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "胡帕GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "胡帕GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "恶食大王GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "胡帕GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "胡帕GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "胡帕GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "月亮伊布GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "索罗亚克GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "伊裴尔塔尔GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "胡帕GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "胡帕GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "胡帕GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "月亮伊布GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "索罗亚克GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "恶食大王GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "达克莱伊GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "胡帕GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "索罗亚克GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "月亮伊布GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "索罗亚克GX",
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "索罗亚克GX",
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "索罗亚克GX",
+          "胡帕GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "索罗亚克GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "恶",
+        "names": [
+          "胡帕GX",
+          "达克莱伊GX",
+          "阿罗拉 拉达GX",
+          "阿罗拉 臭臭泥GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨金怪GX",
+          "巨钳螳螂GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨金怪GX",
+          "帝牙卢卡GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨金怪GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨金怪GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨金怪GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨金怪GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "垒磊石GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨金怪GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "巨钳螳螂GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "帝牙卢卡GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "盖诺赛克特GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "勾帕路翁GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨金怪GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "巨钳螳螂GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "帝牙卢卡GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "盖诺赛克特GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "垒磊石GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "巨钳螳螂GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "帝牙卢卡GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "盖诺赛克特GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨金怪GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "帝牙卢卡GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "盖诺赛克特GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "巨钳螳螂GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "帝牙卢卡GX",
+          "盖诺赛克特GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "帝牙卢卡GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "钢",
+        "names": [
+          "盖诺赛克特GX",
+          "索尔迦雷欧GX",
+          "纸御剑GX",
+          "铁火辉夜GX"
+        ]
+      },
+      {
+        "type": "妖",
+        "names": [
+          "仙子伊布GX",
+          "哲尔尼亚斯GX",
+          "沙奈朵GX",
+          "谜拟丘GX"
+        ]
+      },
+      {
+        "type": "妖",
+        "names": [
+          "仙子伊布GX",
+          "哲尔尼亚斯GX",
+          "沙奈朵GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "妖",
+        "names": [
+          "仙子伊布GX",
+          "哲尔尼亚斯GX",
+          "谜拟丘GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "妖",
+        "names": [
+          "仙子伊布GX",
+          "沙奈朵GX",
+          "谜拟丘GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "妖",
+        "names": [
+          "哲尔尼亚斯GX",
+          "沙奈朵GX",
+          "谜拟丘GX",
+          "阿罗拉 九尾GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "暴飞龙GX",
+          "烈空坐GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "暴飞龙GX",
+          "焰白酋雷姆GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "暴飞龙GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "暴飞龙GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "暴飞龙GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "烈空坐GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "烈空坐GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "焰白酋雷姆GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "快龙GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "烈空坐GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "烈空坐GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "暴飞龙GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "烈空坐GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "七夕青鸟GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "烈空坐GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "烈空坐GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "暴飞龙GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "烈空坐GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "快龙GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "烈空坐GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "烈空坐GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "暴飞龙GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "烈空坐GX",
+          "焰白酋雷姆GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "烈空坐GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "龙",
+        "names": [
+          "焰白酋雷姆GX",
+          "究极奈克洛兹玛GX",
+          "阿罗拉 椰蛋树GX",
+          "音波龙GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "老翁龙GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "肯泰罗GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "老翁龙GX",
+          "肯泰罗GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "老翁龙GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "猫鼬探长GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "穿着熊GX",
+          "老翁龙GX",
+          "肯泰罗GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "穿着熊GX",
+          "老翁龙GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "穿着熊GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "卡比兽GX",
+          "老翁龙GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "老翁龙GX",
+          "肯泰罗GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "老翁龙GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "猫鼬探长GX",
+          "穿着熊GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "猫鼬探长GX",
+          "老翁龙GX",
+          "肯泰罗GX",
+          "银伴战兽GX"
+        ]
+      },
+      {
+        "type": "无色",
+        "names": [
+          "穿着熊GX",
           "老翁龙GX",
           "肯泰罗GX",
           "银伴战兽GX"

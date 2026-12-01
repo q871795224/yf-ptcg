@@ -1,0 +1,1132 @@
+{
+  "schema": 1,
+  "status": "First curated draft for review; not installed in the runtime reward generator.",
+  "design": {
+    "structure": "One named Supporter anchor plus three different Item/Tool/Stadium helpers.",
+    "priority": "Character identity sets the theme; printed card effects determine preferred helpers and usage conditions.",
+    "replacement_order": [
+      "Keep preferred helper if available",
+      "Replace unavailable helper with an available card sharing its theme/function tags",
+      "Random available Item/Tool/Stadium"
+    ],
+    "excluded_helpers": [
+      "Pokemon",
+      "GX Pokemon",
+      "Supporters",
+      "Basic Energy",
+      "Special Energy",
+      "谜之化石"
+    ],
+    "unavailable": "Already unlocked under the approved unlock design; runtime inventory migration is deferred.",
+    "anchor_rule": "Skip the theme if the Supporter is already unlocked. Never replace the anchor with another character.",
+    "insufficient_helpers": "Skip this theme if fewer than three distinct available helpers remain.",
+    "repetition": "No duplicate names inside one four-name reward. Preferred helpers shared between different characters are allowed."
+  },
+  "role_sets": {
+    "pokemon_search": [
+      "巢穴球",
+      "高级球",
+      "超级球",
+      "精灵球",
+      "计时球",
+      "捕网球",
+      "友友球"
+    ],
+    "deck_information": [
+      "宝可导航",
+      "超级球",
+      "订购平板",
+      "能量签"
+    ],
+    "hand_information": [
+      "窥视红牌"
+    ],
+    "switching": [
+      "宝可梦交替",
+      "离洞绳",
+      "交替泳圈",
+      "逃脱滑板",
+      "冲刺腰包"
+    ],
+    "energy_recycle": [
+      "能量回收",
+      "能量再利用",
+      "能量循环装置"
+    ],
+    "energy_search": [
+      "能量签",
+      "能量指尖陀螺"
+    ],
+    "energy_disruption": [
+      "粉碎之锤",
+      "改造之锤",
+      "能量搬运",
+      "慢出重锤"
+    ],
+    "field_disruption": [
+      "场地吹风机",
+      "弗拉达利研究所"
+    ],
+    "opponent_switching": [
+      "宝可梦捕捉器",
+      "反击捕捉器",
+      "特制捕捉器",
+      "除虫喷雾"
+    ],
+    "pokemon_recovery": [
+      "救援担架",
+      "超级宝可梦回收",
+      "诱饵球"
+    ],
+    "supporter_recovery": [
+      "朋友手册"
+    ],
+    "healing": [
+      "伤药",
+      "大马拉萨达",
+      "哞哞鲜奶",
+      "复活草",
+      "全满药",
+      "混合药草",
+      "绝处逢生药水"
+    ],
+    "damage_boost": [
+      "讲究头带",
+      "干劲腰带"
+    ],
+    "energy_preservation": [
+      "学习装置",
+      "祈愿接力棒",
+      "冲刺腰包"
+    ],
+    "steel_protection": [
+      "钢铁平底锅",
+      "金属护目镜",
+      "日轮祭坛"
+    ],
+    "general_protection": [
+      "讲究头盔",
+      "弱点保险",
+      "天空之柱"
+    ],
+    "fire_theme": [
+      "日轮祭坛",
+      "火力工厂◇",
+      "打火石",
+      "维拉火山公园"
+    ],
+    "water_theme": [
+      "水补丁",
+      "潺潺之丘",
+      "交替泳圈"
+    ],
+    "grass_theme": [
+      "生命之森◇",
+      "捕网球",
+      "复活草"
+    ],
+    "lightning_theme": [
+      "雷霆山◇",
+      "以太乐园保护区"
+    ],
+    "psychic_theme": [
+      "咒术之符",
+      "月轮祭坛",
+      "魄镇"
+    ],
+    "dark_theme": [
+      "黑市◇",
+      "月轮祭坛",
+      "危险钻头"
+    ],
+    "dragon_theme": [
+      "龙之钩爪",
+      "天空之柱"
+    ],
+    "fairy_theme": [
+      "妖精坠饰【草】",
+      "妖精坠饰【超】",
+      "妖精坠饰【龙】"
+    ],
+    "ultra_beast_theme": [
+      "究极空间",
+      "异兽之环",
+      "究极球"
+    ],
+    "counterattack": [
+      "反击捕捉器",
+      "反击增幅器",
+      "干劲腰带"
+    ],
+    "hand_reduction": [
+      "高级球",
+      "放逐搅拌器",
+      "巢穴球"
+    ],
+    "prize_information": [
+      "究极球",
+      "洛托姆图鉴"
+    ],
+    "evolution_support": [
+      "神奇糖果",
+      "计时球",
+      "诱饵球"
+    ],
+    "mobility_theme": [
+      "逃脱滑板",
+      "冲刺腰包",
+      "天空之柱"
+    ]
+  },
+  "helper_pool": [
+    "交替泳圈",
+    "以太乐园保护区",
+    "伤害转移器",
+    "伤药",
+    "全满药",
+    "冒险包包",
+    "冲刺腰包",
+    "危险钻头",
+    "友友球",
+    "反击增幅器",
+    "反击捕捉器",
+    "咒术之符",
+    "哞哞鲜奶",
+    "场地吹风机",
+    "复活草",
+    "多重转换",
+    "大马拉萨达",
+    "天空之柱",
+    "妖精坠饰【草】",
+    "妖精坠饰【超】",
+    "妖精坠饰【龙】",
+    "学习装置",
+    "宝可导航",
+    "宝可梦交替",
+    "宝可梦捕捉器",
+    "巢穴球",
+    "帅哥口哨",
+    "干劲腰带",
+    "异兽之环",
+    "弗拉达利研究所",
+    "弱点保险",
+    "彩虹笔刷",
+    "慢出重锤",
+    "战斗存储碟",
+    "打火石",
+    "拉纳基拉山",
+    "捕网球",
+    "改造之锤",
+    "放逐搅拌器",
+    "救援担架",
+    "无理取闹喷雾",
+    "日轮祭坛",
+    "月轮祭坛",
+    "朋友手册",
+    "毒针",
+    "水补丁",
+    "洛托姆图鉴",
+    "洛托姆图鉴 宝可搜寻镜模式",
+    "混合药草",
+    "清水存储碟",
+    "潺潺之丘",
+    "火力工厂◇",
+    "火焰存储碟",
+    "特制捕捉器",
+    "生命之森◇",
+    "祈愿接力棒",
+    "神奇糖果",
+    "离洞绳",
+    "究极球",
+    "究极空间",
+    "窥视红牌",
+    "粉碎之锤",
+    "精灵球",
+    "精神存储碟",
+    "绝处逢生药水",
+    "维拉火山公园",
+    "肌力哑铃",
+    "能量再利用",
+    "能量回收",
+    "能量循环装置",
+    "能量指尖陀螺",
+    "能量搬运",
+    "能量签",
+    "能量转移",
+    "虚无之海",
+    "计时球",
+    "订购平板",
+    "讲究头带",
+    "讲究头盔",
+    "诱饵球",
+    "超级宝可梦回收",
+    "超级球",
+    "越野自行车",
+    "逃脱滑板",
+    "金属护目镜",
+    "钢铁平底锅",
+    "除虫喷雾",
+    "雷霆山◇",
+    "高级球",
+    "魄镇",
+    "黑市◇",
+    "龙之钩爪"
+  ],
+  "themes": [
+    {
+      "supporter": "丽姿",
+      "persona": "热情稳重的岩石系岛屿女王",
+      "theme": "打磨王牌",
+      "preferred_helpers": [
+        "计时球",
+        "肌力哑铃",
+        "讲究头带"
+      ],
+      "rationale": "GX 检索衔接一阶进化与防护打点，首套偏向稳健的一阶 GX 进攻",
+      "usage_notes": "肌力哑铃仅适用于一阶进化；丽姿本身可检索任意 GX",
+      "supporter_uids": [
+        "CSM1bC_142"
+      ],
+      "printed_effect": "将自己牌库中最多2张「宝可梦GX」，在给对手看过之后，加入手牌。并重洗牌库。"
+    },
+    {
+      "supporter": "伊利马",
+      "persona": "讲究变化与试炼的队长",
+      "theme": "试炼的变招",
+      "preferred_helpers": [
+        "精灵球",
+        "特制捕捉器",
+        "宝可导航"
+      ],
+      "rationale": "检索与选择效果配合双方重整手牌",
+      "usage_notes": "伊利马的抽牌数由硬币决定",
+      "supporter_uids": [
+        "CSM1DC_274"
+      ],
+      "printed_effect": "双方玩家，各将所有手牌放回牌库并重洗牌库。然后，双方玩家各抛掷1次硬币，如果为正面则从牌库上方抽取6张卡牌，如果为反面，则抽取3张卡牌。"
+    },
+    {
+      "supporter": "伙星",
+      "persona": "银河队中主动施压的干部",
+      "theme": "打乱计划",
+      "preferred_helpers": [
+        "窥视红牌",
+        "粉碎之锤",
+        "改造之锤"
+      ],
+      "rationale": "手牌侦查与能量干扰配合抽二弃对方一手牌",
+      "usage_notes": "窥视红牌是否重置手牌需看当时局面",
+      "supporter_uids": [
+        "CSM1DC_303",
+        "CSM1bC_139",
+        "CSM1bC_179"
+      ],
+      "printed_effect": "从自己的牌库上方抽取2张卡牌。然后，在不看正面的前提下，将对手的1张手牌放于弃牌区。"
+    },
+    {
+      "supporter": "北尚与南厦",
+      "persona": "管理上下行路线的地铁双子",
+      "theme": "上下行调度",
+      "preferred_helpers": [
+        "宝可导航",
+        "能量回收",
+        "救援担架"
+      ],
+      "rationale": "查看牌库上方并选择上下方抽牌，回收全手弃牌损失",
+      "usage_notes": "不是所有配套都需同回合使用",
+      "supporter_uids": [
+        "CSM1DC_294",
+        "CSM1aC_141",
+        "CSM1aC_186"
+      ],
+      "printed_effect": "查看自己牌库上方1张卡牌，再放回原处。然后，从2个效果中选择1个效果使用。\n\n◆将自己所有的手牌放于弃牌区后，从牌库上方抽取5张卡牌。\n\n◆将自己所有的手牌放于弃牌区后，从牌库下方抽取5张卡牌。"
+    },
+    {
+      "supporter": "千金小姐",
+      "persona": "富足从容的资源提供者",
+      "theme": "充裕的补给",
+      "preferred_helpers": [
+        "能量签",
+        "能量指尖陀螺",
+        "能量循环装置"
+      ],
+      "rationale": "围绕基本能量检索与循环，体现资源充足",
+      "usage_notes": "适合多属性用能；不把基本能量放进组合",
+      "supporter_uids": [
+        "CSM1aC_136",
+        "CSM1aC_182"
+      ],
+      "printed_effect": "将自己牌库中的最多4张基本能量，在给对手看过之后，加入手牌。并重洗牌库。"
+    },
+    {
+      "supporter": "卡奇",
+      "persona": "火系试炼队长",
+      "theme": "火山的储备",
+      "preferred_helpers": [
+        "能量再利用",
+        "日轮祭坛",
+        "火力工厂◇"
+      ],
+      "rationale": "弃牌能量回库供后续加速，火系场地兼顾弱点与抽牌",
+      "usage_notes": "卡奇使用后结束回合，配套分阶段使用",
+      "supporter_uids": [
+        "CSM1DC_275",
+        "CSM1aC_137",
+        "CSM1aC_183"
+      ],
+      "printed_effect": "如果使用了这张卡牌的话，则自己的回合结束。\n\n将自己牌库中最多4张【火】能量，附着于自己的1只宝可梦身上。并重洗牌库。"
+    },
+    {
+      "supporter": "卡希丽",
+      "persona": "飞行系高手与高尔夫球手",
+      "theme": "轻盈周转",
+      "preferred_helpers": [
+        "逃脱滑板",
+        "冲刺腰包",
+        "天空之柱"
+      ],
+      "rationale": "轻量换位和后排保护贴合飞行与反复使用的补牌",
+      "usage_notes": "卡希丽硬币正面才回手；两种道具按不同宝可梦使用",
+      "supporter_uids": [
+        "CSM1DC_277"
+      ],
+      "printed_effect": "从自己的牌库上方抽取2张卡牌。然后，抛掷1次硬币如果为正面，则不将这张「卡希丽」放于弃牌区，而是放回手牌。"
+    },
+    {
+      "supporter": "卡露妮",
+      "persona": "兼具舞台感与实力的冠军",
+      "theme": "谢幕与返场",
+      "preferred_helpers": [
+        "妖精坠饰【龙】",
+        "救援担架",
+        "反击捕捉器"
+      ],
+      "rationale": "妖系防护与昏厥后的回收反击贴合舞台返场",
+      "usage_notes": "上回合妖宝可梦昏厥才能用卡露妮",
+      "supporter_uids": [
+        "CSM1DC_278",
+        "CSM1DC_327"
+      ],
+      "printed_effect": "这张卡牌，只有在上一个对手的回合，自己的【妖】宝可梦【昏厥】时才可使用。\n\n将自己弃牌区中任意2张卡牌，在给对手看过之后，加入手牌。"
+    },
+    {
+      "supporter": "古兹马",
+      "persona": "骷髅队首领，强行突破",
+      "theme": "破坏与换位",
+      "preferred_helpers": [
+        "宝可梦交替",
+        "反击捕捉器",
+        "讲究头带"
+      ],
+      "rationale": "拉出目标、调整我方战斗位，再提高对 GX 的打点",
+      "usage_notes": "反击捕捉器有奖赏落后条件",
+      "supporter_uids": [
+        "CSM1DC_281",
+        "CSM1aC_138",
+        "CSM1aC_184"
+      ],
+      "printed_effect": "选择1只对手的备战宝可梦，将其与战斗宝可梦互换。然后，将自己的战斗宝可梦与备战宝可梦互换。"
+    },
+    {
+      "supporter": "吉宪",
+      "persona": "水系馆主与摔角手",
+      "theme": "水流反攻",
+      "preferred_helpers": [
+        "水补丁",
+        "能量回收",
+        "冲刺腰包"
+      ],
+      "rationale": "把弃水能量的代价转为后续供能与灵活换位",
+      "usage_notes": "吉宪需从手牌弃两张水能量",
+      "supporter_uids": [
+        "CSM1DC_306"
+      ],
+      "printed_effect": "这张卡牌，只有在将自己手牌中的2张【水】能量放于弃牌区后才可使用。\n\n将自己牌库中任意卡牌最多2张，加入手牌。并重洗牌库。"
+    },
+    {
+      "supporter": "哈乌",
+      "persona": "乐观的同行伙伴",
+      "theme": "轻松上路",
+      "preferred_helpers": [
+        "巢穴球",
+        "伤药",
+        "宝可梦交替"
+      ],
+      "rationale": "稳定抽牌、寻找伙伴与基础回复形成易用补给",
+      "usage_notes": "面向新牌组，减少额外发动条件",
+      "supporter_uids": [
+        "CSM1DC_295"
+      ],
+      "printed_effect": "从自己的牌库上方抽取3张卡牌。"
+    },
+    {
+      "supporter": "哈拉",
+      "persona": "沉稳好战的岛屿之王",
+      "theme": "决胜之后",
+      "preferred_helpers": [
+        "讲究头带",
+        "反击增幅器",
+        "能量回收"
+      ],
+      "rationale": "准备 GX 决胜后的资源恢复和反击",
+      "usage_notes": "已使用 GX 招式时才抽七张",
+      "supporter_uids": [
+        "CSM1DC_296"
+      ],
+      "printed_effect": "将自己的手牌全部放回牌库并重洗牌库。然后，从牌库上方抽取4张卡牌。如果自己已经使用过GX招式的话，则抽取的卡牌张数变为7张。"
+    },
+    {
+      "supporter": "地底探险队",
+      "persona": "寻找地下资源的探索者",
+      "theme": "地底寻宝",
+      "preferred_helpers": [
+        "宝可导航",
+        "诱饵球",
+        "订购平板"
+      ],
+      "rationale": "查看和检索资源，回收进化宝可梦体现发掘主题",
+      "usage_notes": "不拿谜之化石占用配套位，它留给化石进化组合",
+      "supporter_uids": [
+        "CSM1DC_289",
+        "CSM1DC_328"
+      ],
+      "printed_effect": "查看自己牌库下方4张卡牌，将其中2张卡牌，加入手牌。将剩余的卡牌，以任意顺序重新排列后，放回牌库下方。"
+    },
+    {
+      "supporter": "垂钓者",
+      "persona": "耐心回收资源的钓手",
+      "theme": "收线与再出发",
+      "preferred_helpers": [
+        "能量回收",
+        "水补丁",
+        "潺潺之丘"
+      ],
+      "rationale": "把弃牌资源重新投入水系场面",
+      "usage_notes": "垂钓者可回收任意基本能量，水系只是首版主题",
+      "supporter_uids": [
+        "CSM1DC_290"
+      ],
+      "printed_effect": "将自己弃牌区中的4张基本能量，在给对手看过之后，加入手牌。"
+    },
+    {
+      "supporter": "夏伯的孤注一掷",
+      "persona": "敢于一搏的火系馆主",
+      "theme": "孤注一掷",
+      "preferred_helpers": [
+        "高级球",
+        "巢穴球",
+        "放逐搅拌器"
+      ],
+      "rationale": "用物品展开并减少手牌，为最后一张支援者的爆发创造条件",
+      "usage_notes": "抽牌数取决于场上火宝可梦数量，不是弃牌区",
+      "supporter_uids": [
+        "CSM1DC_276"
+      ],
+      "printed_effect": "这张卡牌，只有在自己的手牌只剩这1张时才可使用。\n\n从自己牌库上方抽取相当于自己场上【火】宝可梦数量×2张卡牌。"
+    },
+    {
+      "supporter": "大吾的决断",
+      "persona": "沉着规划的钢系冠军",
+      "theme": "钢铁与决断",
+      "preferred_helpers": [
+        "宝可导航",
+        "订购平板",
+        "钢铁平底锅"
+      ],
+      "rationale": "检索准备关键组件，用钢系防护承受准备回合",
+      "usage_notes": "大吾使用后结束回合；平底锅适用于钢系",
+      "supporter_uids": [
+        "CSM1DC_288",
+        "CSM1aC_140",
+        "CSM1aC_185"
+      ],
+      "printed_effect": "如果使用了这张卡牌的话，则自己的回合结束。\n\n将自己牌库中任意卡牌最多3张，加入手牌。并重洗牌库。"
+    },
+    {
+      "supporter": "宝可梦发烧友俱乐部",
+      "persona": "热爱收集与交流的训练家群体",
+      "theme": "新伙伴集合",
+      "preferred_helpers": [
+        "巢穴球",
+        "精灵球",
+        "救援担架"
+      ],
+      "rationale": "基础宝可梦检索与回收体现结识伙伴",
+      "usage_notes": "不把基础宝可梦本身塞入支援者包",
+      "supporter_uids": [
+        "CSM1DC_301",
+        "CSM1cC_143",
+        "CSM1cC_188"
+      ],
+      "printed_effect": "将自己牌库中最多2张【基础】宝可梦，在给对手看过之后，加入手牌。并重洗牌库。"
+    },
+    {
+      "supporter": "宝可梦培育家",
+      "persona": "照顾成长与健康的培育者",
+      "theme": "细心照料",
+      "preferred_helpers": [
+        "伤药",
+        "混合药草",
+        "学习装置"
+      ],
+      "rationale": "回复与解状态，保留能量交给后续战力",
+      "usage_notes": "学习装置在战斗位昏厥时转接一张基本能量",
+      "supporter_uids": [
+        "CSM1DC_302",
+        "CSM1bC_137",
+        "CSM1bC_177"
+      ],
+      "printed_effect": "从自己的牌库上方抽取2张卡牌。然后，回复自己的战斗宝可梦「20」点HP。"
+    },
+    {
+      "supporter": "小枫与小南",
+      "persona": "配合默契的超能力双子",
+      "theme": "双子变奏",
+      "preferred_helpers": [
+        "月轮祭坛",
+        "宝可梦交替",
+        "特制捕捉器"
+      ],
+      "rationale": "围绕重整手牌与换位的双选效果",
+      "usage_notes": "月轮祭坛需要超或恶能量",
+      "supporter_uids": [
+        "CSM1DC_300",
+        "CSM1aC_142",
+        "CSM1aC_187"
+      ],
+      "printed_effect": "这张卡牌，可以从2个效果中选择1个使用。\n\n◆将自己的所有手牌放回牌库并重洗牌库。然后，从牌库上方抽取5张卡牌。\n\n◆将自己的战斗宝可梦与备战宝可梦互换。"
+    },
+    {
+      "supporter": "小茜",
+      "persona": "活泼的满金馆主与奶牛意象",
+      "theme": "越战越热闹",
+      "preferred_helpers": [
+        "哞哞鲜奶",
+        "高级球",
+        "救援担架"
+      ],
+      "rationale": "高级球可准备弃牌区小茜，补给与回收体现持久作战",
+      "usage_notes": "不要用朋友手册过早清空弃牌区小茜",
+      "supporter_uids": [
+        "CSM1bC_134",
+        "CSM1bC_175"
+      ],
+      "printed_effect": "从自己的牌库上方抽取1张卡牌。如果自己的弃牌区中有「小茜」(不包含这张卡牌）的话，则额外抽取其的张数×2张卡牌。"
+    },
+    {
+      "supporter": "布尔美丽",
+      "persona": "冷静强硬的骷髅队干部",
+      "theme": "能量封锁",
+      "preferred_helpers": [
+        "粉碎之锤",
+        "改造之锤",
+        "能量搬运"
+      ],
+      "rationale": "持续干扰对手的基本与特殊能量配置",
+      "usage_notes": "能量搬运转移特殊能量，不能当作弃能使用",
+      "supporter_uids": [
+        "CSM1aC_143",
+        "CSM1aC_188"
+      ],
+      "printed_effect": "这张卡牌，只有将自己的2张手牌放于弃牌区后才可使用。\n\n将附着于对手场上宝可梦身上的1个能量，放于弃牌区。"
+    },
+    {
+      "supporter": "帅哥",
+      "persona": "善于调查细节的国际警察",
+      "theme": "从底部找线索",
+      "preferred_helpers": [
+        "窥视红牌",
+        "宝可导航",
+        "场地吹风机"
+      ],
+      "rationale": "信息侦查与检查场上设施呼应调查定位",
+      "usage_notes": "帅哥从牌库底部抽三张",
+      "supporter_uids": [
+        "CSM1DC_297"
+      ],
+      "printed_effect": "从自己的牌库下方抽取3张卡牌。"
+    },
+    {
+      "supporter": "希嘉娜",
+      "persona": "守护传承的龙之使者",
+      "theme": "龙的再起",
+      "preferred_helpers": [
+        "龙之钩爪",
+        "能量回收",
+        "反击增幅器"
+      ],
+      "rationale": "昏厥后的能量补充与反击形成龙系续战",
+      "usage_notes": "需要上回合我方昏厥，供能目标必须是龙宝可梦",
+      "supporter_uids": [
+        "CSM1DC_298"
+      ],
+      "printed_effect": "这张卡牌，只有在上一个对手的回合，自己的宝可梦【昏厥】时才可使用。\n\n将自己手牌中最多2张基本能量，附着于自己的1只【龙】宝可梦身上"
+    },
+    {
+      "supporter": "库库伊博士",
+      "persona": "研究招式的战斗博士",
+      "theme": "招式研究",
+      "preferred_helpers": [
+        "讲究头带",
+        "干劲腰带",
+        "高级球"
+      ],
+      "rationale": "补牌加伤与进攻道具配合，准备关键攻击者",
+      "usage_notes": "干劲腰带需要受伤且剩余 HP 不超过三十",
+      "supporter_uids": [
+        "CSM1DC_280",
+        "CSM1cC_139",
+        "CSM1cC_184"
+      ],
+      "printed_effect": "从自己的牌库上方抽取2张卡牌。在这个回合，自己的宝可梦使用的招式，给对手的战斗宝可梦造成的伤害「+20」。"
+    },
+    {
+      "supporter": "成也・大木",
+      "persona": "研究属性与生态的博士",
+      "theme": "属性观察",
+      "preferred_helpers": [
+        "友友球",
+        "多重转换",
+        "宝可导航"
+      ],
+      "rationale": "利用对手属性检索伙伴，并调整能量配置",
+      "usage_notes": "支援者额外抽牌要求双方战斗位属性相同",
+      "supporter_uids": [
+        "CSM1DC_293"
+      ],
+      "printed_effect": "从自己的牌库上方抽取2张卡牌。如果双方的战斗宝可梦为相同属性的话，则额外抽取2张卡牌。"
+    },
+    {
+      "supporter": "扎奥博",
+      "persona": "擅长算计的以太科学家",
+      "theme": "拆解对手装备",
+      "preferred_helpers": [
+        "场地吹风机",
+        "改造之锤",
+        "弗拉达利研究所"
+      ],
+      "rationale": "围绕道具、特殊能量与竞技场的干扰",
+      "usage_notes": "研究所会同时影响我方道具，套内避免自带道具",
+      "supporter_uids": [
+        "CSM1aC_139"
+      ],
+      "printed_effect": "选择放于对手场上宝可梦身上的「宝可梦道具」「特殊能量」以及场上的「竞技场」中的1张卡牌，放于放逐区。"
+    },
+    {
+      "supporter": "松叶",
+      "persona": "研习幽灵的馆主",
+      "theme": "幽影中的反击",
+      "preferred_helpers": [
+        "咒术之符",
+        "反击捕捉器",
+        "魄镇"
+      ],
+      "rationale": "超系昏厥后的手牌干扰，与指示物和反击相配",
+      "usage_notes": "松叶需要上回合超宝可梦昏厥",
+      "supporter_uids": [
+        "CSM1DC_308",
+        "CSM1DC_330"
+      ],
+      "printed_effect": "这张卡牌，只有在上一个对手的回合，自己的【超】宝可梦【昏厥】时才可使用。\n\n查看对手的手牌，将其中2张卡牌，放回对手的牌库并重洗牌库。"
+    },
+    {
+      "supporter": "柚丽嘉",
+      "persona": "与基格尔德关系密切的同伴",
+      "theme": "再一次并肩",
+      "preferred_helpers": [
+        "潺潺之丘",
+        "讲究头带",
+        "能量回收"
+      ],
+      "rationale": "场地提供发动材料，检索基础斗宝可梦并准备再战",
+      "usage_notes": "需要基格尔德 GX 才有核心效果，组合不直接赠送 GX",
+      "supporter_uids": [
+        "CSM1cC_145",
+        "CSM1cC_190"
+      ],
+      "printed_effect": "这张卡牌，只有在场上放有竞技场的时候才可使用。\n\n将场上的竞技场放于弃牌区。在这个回合，自己的「基格尔德GX」，即使自己已经使用过GX招式，仍然可以使用GX招式。"
+    },
+    {
+      "supporter": "格拉吉欧",
+      "persona": "独自追索线索的少年",
+      "theme": "寻找奖赏线索",
+      "preferred_helpers": [
+        "究极球",
+        "反击捕捉器",
+        "反击增幅器"
+      ],
+      "rationale": "奖赏区调查与落后局面的反击工具",
+      "usage_notes": "究极球只取奖赏中的究极异兽；其余反击卡有条件",
+      "supporter_uids": [
+        "CSM1DC_283",
+        "CSM1cC_140",
+        "CSM1cC_185"
+      ],
+      "printed_effect": "查看所有反面朝上的自己的奖赏卡，将其中1张卡牌，与这张「格拉吉欧」互换后，加入手牌。然后，将这张「格拉吉欧」与剩余的奖赏卡反面朝上重洗，作为奖赏卡放置。"
+    },
+    {
+      "supporter": "模仿少女",
+      "persona": "观察对手并模仿的少女",
+      "theme": "随对手变招",
+      "preferred_helpers": [
+        "友友球",
+        "多重转换",
+        "宝可导航"
+      ],
+      "rationale": "属性模仿检索与场上资源调整贴合模仿定位",
+      "usage_notes": "友友球参照对手场上属性；多重转换调整我方能量",
+      "supporter_uids": [
+        "CSM1DC_311",
+        "CSM1bC_141",
+        "CSM1bC_180"
+      ],
+      "printed_effect": "将自己的手牌全部放回牌库并重洗牌库。然后，从自己的牌库上方抽取与对手的手牌相同张数的卡牌。"
+    },
+    {
+      "supporter": "正辉的维修",
+      "persona": "擅长储存与维修的研究者",
+      "theme": "系统维护",
+      "preferred_helpers": [
+        "订购平板",
+        "能量循环装置",
+        "救援担架"
+      ],
+      "rationale": "检索零件、回收资源与整理手牌贴合维修",
+      "usage_notes": "正辉需先把一张手牌放回牌库",
+      "supporter_uids": [
+        "CSM1DC_307"
+      ],
+      "printed_effect": "将自己的1张手牌，放回牌库并重洗牌库。然后，从自己牌库上方抽取3张卡牌。（如果无法将自己的手牌放回牌库的话，则无法使用这张卡牌。）"
+    },
+    {
+      "supporter": "水莲",
+      "persona": "水系试炼队长",
+      "theme": "水面的轮换",
+      "preferred_helpers": [
+        "交替泳圈",
+        "潺潺之丘",
+        "水补丁"
+      ],
+      "rationale": "水系回复搭配换位、检索和弃牌供能",
+      "usage_notes": "水补丁只给备战水宝可梦；泳圈只换水系战斗位",
+      "supporter_uids": [
+        "CSM1DC_286",
+        "CSM1cC_142",
+        "CSM1cC_187"
+      ],
+      "printed_effect": "将身上附有【水】能量的所有自己的宝可梦的HP，各回复「50」点。"
+    },
+    {
+      "supporter": "游客",
+      "persona": "轻装旅行的训练家",
+      "theme": "整理行囊",
+      "preferred_helpers": [
+        "宝可导航",
+        "逃脱滑板",
+        "高级球"
+      ],
+      "rationale": "导航、移动与清理手牌贴合旅行和补到五张的效果",
+      "usage_notes": "先按需要清理手牌再使用游客",
+      "supporter_uids": [
+        "CSM1DC_279",
+        "CSM1cC_138",
+        "CSM1cC_183"
+      ],
+      "printed_effect": "从牌库上方抽取卡牌，直到自己的手牌变为5张为止。若希望，在抽取卡牌前，可将任意数量的自己的手牌放于弃牌区。"
+    },
+    {
+      "supporter": "玛奥",
+      "persona": "擅长准备材料的草系试炼队长",
+      "theme": "备料与上桌",
+      "preferred_helpers": [
+        "宝可导航",
+        "超级球",
+        "订购平板"
+      ],
+      "rationale": "围绕寻找材料与安排牌库上方展开",
+      "usage_notes": "会重洗牌库的物品先用，玛奥最后安排牌序",
+      "supporter_uids": [
+        "CSM1DC_305",
+        "CSM1bC_138",
+        "CSM1bC_178"
+      ],
+      "printed_effect": "选择自己牌库中任意2张卡牌。将剩余的牌库重洗，并将选择的卡牌以任意顺序重新排列，放回牌库上方。"
+    },
+    {
+      "supporter": "电视记者",
+      "persona": "收集信息并快速整理的记者",
+      "theme": "现场取材",
+      "preferred_helpers": [
+        "窥视红牌",
+        "宝可导航",
+        "高级球"
+      ],
+      "rationale": "手牌侦查、牌库查看与取舍对应抽三弃一",
+      "usage_notes": "需要整理的多余资源可作为高级球代价",
+      "supporter_uids": [
+        "CSM1DC_291"
+      ],
+      "printed_effect": "从自己的牌库上方抽取3张卡牌。然后，将自己的1张手牌放于弃牌区。"
+    },
+    {
+      "supporter": "登山男",
+      "persona": "熟悉路线的户外探索者",
+      "theme": "勘察路线",
+      "preferred_helpers": [
+        "宝可导航",
+        "场地吹风机",
+        "逃脱滑板"
+      ],
+      "rationale": "牌库顶查看、地形清理与移动体现路线规划",
+      "usage_notes": "可安排任一方的牌库上方，按局面选择",
+      "supporter_uids": [
+        "CSM1DC_312"
+      ],
+      "printed_effect": "查看自己或者对手牌库上方5张卡牌，选择其中任意1张卡牌。将剩余的卡牌放回牌库并重洗牌库，把选择的卡牌放回牌库上方。"
+    },
+    {
+      "supporter": "碧珂",
+      "persona": "研究宝可梦生态的博士",
+      "theme": "重新检视",
+      "preferred_helpers": [
+        "宝可导航",
+        "洛托姆图鉴",
+        "能量签"
+      ],
+      "rationale": "保留手牌规模的重整，与牌库和奖赏信息调整相配",
+      "usage_notes": "洛托姆图鉴操作奖赏卡，不是普通抽牌物品",
+      "supporter_uids": [
+        "CSM1DC_299",
+        "CSM1DC_329"
+      ],
+      "printed_effect": "双方玩家，在各数过自己的手牌之后，将所有手牌放回牌库并重洗牌库。然后，双方玩家，各从牌库上方抽取与放回牌库的张数相同数量的卡牌。"
+    },
+    {
+      "supporter": "竹兰",
+      "persona": "善于长期规划的冠军",
+      "theme": "冠军的节奏",
+      "preferred_helpers": [
+        "高级球",
+        "救援担架",
+        "讲究头带"
+      ],
+      "rationale": "稳定洗手抽牌，兼顾展开、回收和进攻",
+      "usage_notes": "适合通用运转，不绑定某个宝可梦家族",
+      "supporter_uids": [
+        "CSM1DC_285",
+        "CSM1cC_141",
+        "CSM1cC_186"
+      ],
+      "printed_effect": "将自己的手牌全部放回牌库并重洗牌库。然后，从牌库上方抽取6张卡牌。"
+    },
+    {
+      "supporter": "茉莉",
+      "persona": "以绘画表达色彩的妖系试炼队长",
+      "theme": "妖精的调色盘",
+      "preferred_helpers": [
+        "妖精坠饰【草】",
+        "妖精坠饰【超】",
+        "能量再利用"
+      ],
+      "rationale": "妖系防护与妖能量回库贴合供能效果",
+      "usage_notes": "两种坠饰按对局选择；茉莉从牌库附着妖能量",
+      "supporter_uids": [
+        "CSM1DC_309",
+        "CSM1cC_144",
+        "CSM1cC_189"
+      ],
+      "printed_effect": "将自己牌库中的1张【妖】能量，附着于自己的宝可梦身上。并重洗牌库。"
+    },
+    {
+      "supporter": "莉莉艾",
+      "persona": "守护宝可梦的旅途同伴",
+      "theme": "守护与启程",
+      "preferred_helpers": [
+        "巢穴球",
+        "高级球",
+        "天空之柱"
+      ],
+      "rationale": "先展开与消耗手牌，再用补牌效果启动，保护备战区",
+      "usage_notes": "天空之柱保护后排，不代表所有伤害都免疫",
+      "supporter_uids": [
+        "CSM1DC_313",
+        "CSM1bC_143",
+        "CSM1bC_181"
+      ],
+      "printed_effect": "从牌库上方抽取卡牌，直到自己的手牌变为6张为止。如果是最初的自己的回合使用的话，则直到手牌数量变为8张。"
+    },
+    {
+      "supporter": "菜种",
+      "persona": "热爱草系的馆主",
+      "theme": "草木的疗愈",
+      "preferred_helpers": [
+        "生命之森◇",
+        "捕网球",
+        "复活草"
+      ],
+      "rationale": "草系检索与回复同主题，延续场上资源",
+      "usage_notes": "菜种回复目标需要附有草能量",
+      "supporter_uids": [
+        "CSM1DC_292",
+        "CSM1bC_136",
+        "CSM1bC_176"
+      ],
+      "printed_effect": "回复自己1只身上附有【草】能量的宝可梦「80」点HP。"
+    },
+    {
+      "supporter": "裁判",
+      "persona": "维持对局秩序的人物",
+      "theme": "重整赛场",
+      "preferred_helpers": [
+        "场地吹风机",
+        "改造之锤",
+        "弗拉达利研究所"
+      ],
+      "rationale": "统一双方手牌，清理道具和特殊能量影响",
+      "usage_notes": "研究所会同时使我方道具失效",
+      "supporter_uids": [
+        "CSM1DC_284"
+      ],
+      "printed_effect": "双方玩家，各将所有手牌放回牌库并重洗牌库。然后，各从牌库上方抽取4张卡牌。"
+    },
+    {
+      "supporter": "赤日◇",
+      "persona": "追求秩序的银河队首领",
+      "theme": "压缩战场",
+      "preferred_helpers": [
+        "特制捕捉器",
+        "场地吹风机",
+        "钢铁平底锅"
+      ],
+      "rationale": "压缩备战区并干预场上关键资源，钢系防护提供触发环境",
+      "usage_notes": "赤日需要我方战斗位为水或钢，且有◇限制",
+      "supporter_uids": [
+        "CSM1cC_136"
+      ],
+      "printed_effect": "这张卡牌，只有在自己的战斗场上有【水】或【钢】宝可梦时才可使用。\n\n对手将对手自己的备战宝可梦以及放于宝可梦身上的所有卡牌，放回牌库并重洗牌库，直到备战宝可梦数量为2只为止。"
+    },
+    {
+      "supporter": "阿塞萝拉",
+      "persona": "俏皮的幽灵系试炼队长",
+      "theme": "幽灵的返场",
+      "preferred_helpers": [
+        "超级宝可梦回收",
+        "救援担架",
+        "咒术之符"
+      ],
+      "rationale": "受伤回手、弃牌回收与昏厥反击形成返场工具箱",
+      "usage_notes": "回手和昏厥反击是不同局面的选择",
+      "supporter_uids": [
+        "CSM1cC_137",
+        "CSM1cC_182"
+      ],
+      "printed_effect": "将1只身上放置有伤害指示物的自己的宝可梦，以及放于其身上的所有卡牌，放回手牌。"
+    },
+    {
+      "supporter": "阿蜜",
+      "persona": "温柔而坚韧的钢系馆主",
+      "theme": "钢铁守护",
+      "preferred_helpers": [
+        "钢铁平底锅",
+        "金属护目镜",
+        "日轮祭坛"
+      ],
+      "rationale": "钢系检索搭配减伤、防弱点与防指示物",
+      "usage_notes": "两种道具是不同宝可梦或不同局面的选择，不能叠戴",
+      "supporter_uids": [
+        "CSM1DC_310",
+        "CSM1aC_144",
+        "CSM1aC_189"
+      ],
+      "printed_effect": "将自己牌库中1张【钢】宝可梦，在给对手看过之后，加入手牌。并重洗牌库。如果是后攻玩家在其最初的回合使用的话，则可加入手牌的【钢】宝可梦的张数变为最多5张。"
+    },
+    {
+      "supporter": "露莎米奈",
+      "persona": "调度以太资源的人物",
+      "theme": "以太资源网络",
+      "preferred_helpers": [
+        "以太乐园保护区",
+        "究极空间",
+        "朋友手册"
+      ],
+      "rationale": "围绕竞技场与支援者回收形成资源循环",
+      "usage_notes": "两个场地分别使用；保护区只保护草雷基础宝可梦",
+      "supporter_uids": [
+        "CSM1DC_314",
+        "CSM1bC_144",
+        "CSM1bC_182"
+      ],
+      "printed_effect": "从自己的弃牌区中选择支援者和竞技场共计2张，在给对手看过之后，加入手牌。"
+    },
+    {
+      "supporter": "露莎米奈◇",
+      "persona": "以太与究极异兽的庇护",
+      "theme": "异兽庇护",
+      "preferred_helpers": [
+        "究极空间",
+        "异兽之环",
+        "究极球"
+      ],
+      "rationale": "检索、供能与保护围绕究极异兽展开",
+      "usage_notes": "支援者和异兽之环各自有奖赏条件",
+      "supporter_uids": [
+        "CSM1aC_145"
+      ],
+      "printed_effect": "这张卡牌，只有在对手的剩余奖赏卡为3张时才可使用。\n\n在下一个对手的回合，自己的所有「究极异兽」，不会受到对手宝可梦招式的伤害。"
+    },
+    {
+      "supporter": "马玛内",
+      "persona": "擅长电气与机械的试炼队长",
+      "theme": "机械整理",
+      "preferred_helpers": [
+        "高级球",
+        "能量回收",
+        "雷霆山◇"
+      ],
+      "rationale": "弃牌换取展开，并为雷系进攻准备资源",
+      "usage_notes": "马玛内先需弃两张手牌；雷霆山只减雷能量费用",
+      "supporter_uids": [
+        "CSM1DC_304",
+        "CSM1bC_140"
+      ],
+      "printed_effect": "这张卡牌，只有将自己的2张手牌放于弃牌区后才可使用。\n\n从自己的牌库上方抽取4张卡牌。"
+    },
+    {
+      "supporter": "骷髅队手下",
+      "persona": "擅长捣乱的队员",
+      "theme": "拆掉能量计划",
+      "preferred_helpers": [
+        "粉碎之锤",
+        "改造之锤",
+        "能量搬运"
+      ],
+      "rationale": "针对手牌、场上基本能量和特殊能量进行干扰",
+      "usage_notes": "不同物品对应不同能量对象",
+      "supporter_uids": [
+        "CSM1DC_287"
+      ],
+      "printed_effect": "查看对手的手牌，将其中2张能量，放于弃牌区。"
+    },
+    {
+      "supporter": "默丹",
+      "persona": "老练的恶系警官",
+      "theme": "暗处的接班人",
+      "preferred_helpers": [
+        "高级球",
+        "黑市◇",
+        "反击增幅器"
+      ],
+      "rationale": "准备弃牌中的恶系基础宝可梦，承接已有场上资源",
+      "usage_notes": "默丹的替换目标必须是弃牌区恶系基础宝可梦",
+      "supporter_uids": [
+        "CSM1DC_282",
+        "CSM1bC_135"
+      ],
+      "printed_effect": "将自己弃牌区中的1张【恶】属性的【基础】宝可梦，与自己场上的1只宝可梦互换（继承所有放于其身上的卡牌、伤害指示物、特殊状态、附加于身上的效果等等）。将被互换的宝可梦放于弃牌区。"
+    }
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/ptcg_chs_infos.json",
+    "sha256": "42d8c80eba57d10c1d9d73e5bc42bdfae73e88baded5866d3f48154f5d3614e0"
+  }
+}
