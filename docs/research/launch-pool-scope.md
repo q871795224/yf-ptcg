@@ -1,5 +1,7 @@
 # 首发卡池筛选与进化前置
 
+完整 A＋B 范围现已纳入来源资料库与组合规划，见[旧新范围统计](launch-reward-scope-comparison.md)及[初版奖励方案](../notes/full-launch-reward-proposal.md)。下文“当前收入”指现有对战运行时的 A 子池，B 标对战规则仍按用户要求后续接入。
+
 当前七张进化卡的断链由项目自定义的“首发四商品只取 A 标”造成：五种前置在同批商品中属于 B 标，入库时被排除了。官方商品同时收录 A、B 标；官方“太阳&月亮”限定赛制允许 A、B、C 标和九种基本能量。无需改变进化规则，补入前置即可连上这些家族。
 
 来源为项目最初使用的固定提交 [PTCG-CHS-Datasets](https://github.com/duanxr/PTCG-CHS-Datasets/tree/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94)。本次重新核对原始 JSON，SHA-256 为 `42d8c80eba57d10c1d9d73e5bc42bdfae73e88baded5866d3f48154f5d3614e0`。筛选条件、五张前置的来源条目和卡图地址保存于[来源摘录](launch-pool-exclusions.json)。
