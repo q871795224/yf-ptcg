@@ -98,5 +98,100 @@
     "field": "evolves_from",
     "before": "沙漠奈亚",
     "after": "刺球仙人掌"
-  }
+  },
+  "a_only_scope_totals": {
+    "all_four_products": {
+      "printings": 1332,
+      "product_card_numbers": 972,
+      "names": 656
+    },
+    "included_a_and_basic_energy": {
+      "printings": 604,
+      "product_card_numbers": 461,
+      "names": 305
+    },
+    "excluded_b": {
+      "printings": 728,
+      "product_card_numbers": 511,
+      "names": 384
+    }
+  },
+  "product_scope_counts": [
+    {
+      "code": "CSM1DC",
+      "name": "起始卡组 横空出世GX",
+      "all": {
+        "printings": 345,
+        "product_card_numbers": 345,
+        "names": 325
+      },
+      "included": {
+        "printings": 178,
+        "product_card_numbers": 178,
+        "names": 171
+      },
+      "excluded_b": {
+        "printings": 167,
+        "product_card_numbers": 167,
+        "names": 158
+      }
+    },
+    {
+      "code": "CSM1aC",
+      "name": "补充包 横空出世 赫",
+      "all": {
+        "printings": 331,
+        "product_card_numbers": 211,
+        "names": 149
+      },
+      "included": {
+        "printings": 120,
+        "product_card_numbers": 81,
+        "names": 52
+      },
+      "excluded_b": {
+        "printings": 211,
+        "product_card_numbers": 130,
+        "names": 97
+      }
+    },
+    {
+      "code": "CSM1bC",
+      "name": "补充包 横空出世 苍",
+      "all": {
+        "printings": 324,
+        "product_card_numbers": 204,
+        "names": 152
+      },
+      "included": {
+        "printings": 164,
+        "product_card_numbers": 108,
+        "names": 72
+      },
+      "excluded_b": {
+        "printings": 160,
+        "product_card_numbers": 96,
+        "names": 80
+      }
+    },
+    {
+      "code": "CSM1cC",
+      "name": "补充包 横空出世 泽",
+      "all": {
+        "printings": 332,
+        "product_card_numbers": 212,
+        "names": 150
+      },
+      "included": {
+        "printings": 142,
+        "product_card_numbers": 94,
+        "names": 61
+      },
+      "excluded_b": {
+        "printings": 190,
+        "product_card_numbers": 118,
+        "names": 90
+      }
+    }
+  ]
 }
