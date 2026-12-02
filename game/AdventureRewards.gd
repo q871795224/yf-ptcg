@@ -5,6 +5,22 @@ static var rules: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("re
 static func offers(catalog: Array,run: Dictionary) -> Array:
 	var candidates:=categories(catalog,run)
 	candidates.shuffle()
+	if candidates.size()<3:
+		var represented: Dictionary={}
+		var catalog_by_id: Dictionary={}
+		for card: Dictionary in catalog:
+			catalog_by_id[card.id]=card
+			if int(run.counts.get(card.id,0))>0: represented[card.rule_identity]=true
+		for option: Dictionary in candidates:
+			for id: String in option.cards: represented[catalog_by_id[id].rule_identity]=true
+		var missing:=catalog.filter(func(card: Dictionary):
+			return card.playable and card.sub!="基本能量" and not represented.has(card.rule_identity))
+		missing.shuffle()
+		while candidates.size()<3 and not missing.is_empty():
+			var card: Dictionary=missing.pop_back()
+			if represented.has(card.rule_identity): continue
+			represented[card.rule_identity]=true
+			candidates.append(offer("single","卡牌解锁",[card]))
 	return candidates.slice(0,3)
 
 static func categories(catalog: Array,run: Dictionary) -> Array:
@@ -21,15 +37,12 @@ static func categories(catalog: Array,run: Dictionary) -> Array:
 
 	var owned: Dictionary={}
 	var available: Dictionary={}
-	var basic: Dictionary={}
 	var seen: Dictionary={}
 	# Prefer ordinary printings when the same rules appear several times.
 	for premium in [false,true]:
 		for card: Dictionary in catalog:
 			if not card.playable: continue
-			if card.sub=="基本能量":
-				if not unlocked.has(card.rule_identity) and not basic.has(card.element): basic[card.element]=card.id
-				continue
+			if card.sub=="基本能量": continue
 			if unlocked.has(card.rule_identity):
 				if int(run.counts.get(card.id,0))>0 and not owned.has(card.name): owned[card.name]=card
 				continue
@@ -49,15 +62,15 @@ static func categories(catalog: Array,run: Dictionary) -> Array:
 	var result: Array=[]
 	var evolution:=evolution_bundle(available,owned,items+stadiums,main_type)
 	if not evolution.is_empty():
-		result.append(offer("evolution","进化组合",evolution.cards,basic,{"line":evolution.line,"links":evolution.links}))
-	add_category(result,"gx","GX 组合",gx_bundle(gx,main_type),basic)
-	add_category(result,"items","物品／道具组合",select_four(items),basic)
-	add_category(result,"stadiums","竞技场组合",select_four(stadiums),basic)
-	add_category(result,"energy","特殊能量组合",select_four(special_energy),basic)
-	add_category(result,"standalone","单体宝可梦组合",select_four(singles,preferred),basic)
+		result.append(offer("evolution","进化组合",evolution.cards,{"line":evolution.line,"links":evolution.links}))
+	add_category(result,"gx","GX 组合",gx_bundle(gx,main_type))
+	add_category(result,"items","物品／道具组合",select_four(items))
+	add_category(result,"stadiums","竞技场组合",select_four(stadiums))
+	add_category(result,"energy","特殊能量组合",select_four(special_energy))
+	add_category(result,"standalone","单体宝可梦组合",select_four(singles,preferred))
 	var supporters:=supporter_bundle(trainers)
 	if not supporters.is_empty():
-		result.append(offer("supporter","支援者组合 · "+supporters.title,supporters.cards,basic,{"tiers":supporters.tiers}))
+		result.append(offer("supporter","支援者组合 · "+supporters.title,supporters.cards,{"tiers":supporters.tiers}))
 	return result
 
 static func named_pool(available: Dictionary,names: Array) -> Array:
@@ -85,17 +98,15 @@ static func select_four(pool: Array,preferred: Array=[]) -> Array:
 	fill(result,pool)
 	return result if result.size()==4 else []
 
-static func offer(category: String,title: String,cards: Array,basic: Dictionary,extra: Dictionary={}) -> Dictionary:
-	var result: Dictionary={"category":category,"title":title,"cards":{},"bonus":{}}
+static func offer(category: String,title: String,cards: Array,extra: Dictionary={}) -> Dictionary:
+	var result: Dictionary={"category":category,"title":title,"cards":{}}
 	result.merge(extra)
 	for card: Dictionary in cards:
 		result.cards[card.id]=1
-		if card.kind=="宝可梦" and basic.has(card.element):
-			result.bonus[basic[card.element]]=4
 	return result
 
-static func add_category(result: Array,category: String,title: String,cards: Array,basic: Dictionary) -> void:
-	if not cards.is_empty(): result.append(offer(category,title,cards,basic))
+static func add_category(result: Array,category: String,title: String,cards: Array) -> void:
+	if not cards.is_empty(): result.append(offer(category,title,cards))
 
 static func gx_bundle(pool: Array,main_type: String) -> Array:
 	if select_four(pool).is_empty(): return []

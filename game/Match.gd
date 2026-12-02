@@ -72,8 +72,12 @@ func checkpoint() -> void:
 		if save_path==Store.BATTLE:
 			if FileAccess.file_exists(save_path): save_ok=DirAccess.remove_absolute(save_path)==OK
 			return
-		snapshot.winner=gsm.game_state.winner_index
+		snapshot.merge(result(gsm.game_state))
 	save_ok=Store.write(save_path,snapshot)
+
+static func result(state: GameState) -> Dictionary:
+	return {"winner":state.winner_index,"reason":state.win_reason,
+		"prizes":[state.players[0].prizes.size(),state.players[1].prizes.size()]}
 
 # Store public commands by zone position. The engine seed reproduces both hidden decks.
 func act(kind: String,side: int,value: Variant=0,target: PokemonSlot=null, choices: Array=[]) -> bool:

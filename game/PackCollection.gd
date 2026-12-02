@@ -31,6 +31,7 @@ func _init(cards: Array) -> void:
 		state={"counts":{},"pending":{}}
 	readable=state.get("counts") is Dictionary and state.get("pending") is Dictionary
 	if readable: migrate_adventure()
+	if readable: migrate_adventure_rewards()
 	if readable:
 		var next:=state.duplicate(true)
 		if normalize_inventories(next): readable=commit(next)
@@ -58,6 +59,21 @@ func migrate_adventure() -> void:
 	for id: String in run.deck: owned[id]=maxi(owned.get(id,0),run.deck[id])
 	run.counts=owned
 	readable=commit(next)
+
+func migrate_adventure_rewards() -> void:
+	var run: Dictionary=state.get("adventure",{})
+	if run.is_empty(): return
+	if not run.has("reward_due") and (not run.has("reward_offers") or run.has("coin_due")): return
+	var next:=state.duplicate(true)
+	if run.get("reward_due",false):
+		next.adventure.packs=int(run.get("packs",0))+1
+	next.adventure.erase("reward_due")
+	if run.has("reward_offers") and not run.has("coin_due"):
+		next.adventure.coin_due=true
+	readable=commit(next)
+
+func adventure_packs() -> int:
+	return int(state.get("adventure",{}).get("packs",0))
 
 func is_foil(card: Dictionary) -> bool:
 	return card.reverse or card.rarity=="RR" or card.rarity in SPECIAL
@@ -91,7 +107,7 @@ func grant_print(inventory: Dictionary,card: Dictionary) -> Dictionary:
 func deck_copies(card: Dictionary,adventure:=false) -> int:
 	if not card.playable: return 0
 	var owned:=int(counts(adventure).get(card.id,0))
-	if card.sub=="基本能量": return owned if adventure else 60
+	if card.sub=="基本能量": return 60
 	# An unowned illustration remains unavailable as a deck printing.
 	if owned<=0: return 0
 	return 1 if card.get("prism_star",false) else Economy.COPY_LIMIT
@@ -139,7 +155,7 @@ func normalize_inventory(inventory: Dictionary) -> bool:
 func open(series: int, pack_size:=5, quantity:=1, reward:=false) -> bool:
 	if not readable or not pending(reward).is_empty() or series<0 or series>=pools.size(): return false
 	if pack_size not in [5,25] or quantity not in [1,10]: return false
-	if reward and (not state.get("adventure",{}).get("reward_due",false) or quantity!=1 or pack_size!=5): return false
+	if reward and (adventure_packs()<1 or quantity!=1 or pack_size!=5): return false
 	var pool: Array=pools[series]
 	var plain:=pool.filter(func(c: Dictionary): return not is_foil(c))
 	var regular_foil:=pool.filter(func(c: Dictionary): return is_foil(c) and c.rarity not in SPECIAL)
@@ -148,11 +164,17 @@ func open(series: int, pack_size:=5, quantity:=1, reward:=false) -> bool:
 	var next:=state.duplicate(true)
 	var inventory: Dictionary=next.adventure if reward else next
 	var pulls: Array=[]
-	for i in quantity:
-		if not draw_one(inventory,pulls,pool,plain,regular_foil,high,pack_size): return false
+	if reward:
+		var final_pool:=pool.filter(func(c: Dictionary): return c.reverse or c.rarity=="RR" or c.rarity in SPECIAL)
+		if final_pool.is_empty(): return false
+		for i in 4: pulls.append(grant_print(inventory,pool[rng.randi_range(0,pool.size()-1)]))
+		pulls.append(grant_print(inventory,final_pool[rng.randi_range(0,final_pool.size()-1)]))
+	else:
+		for i in quantity:
+			if not draw_one(inventory,pulls,pool,plain,regular_foil,high,pack_size): return false
 	inventory.pending={"series":series,"pulls":pulls,"seen":0,"pack_size":pack_size,"quantity":quantity}
 	if reward:
-		next.adventure.reward_due=false
+		inventory.packs-=1
 	return commit(next)
 
 func draw_one(next: Dictionary,pulls: Array,pool: Array,plain: Array,regular_foil: Array,high: Array,pack_size: int) -> bool:

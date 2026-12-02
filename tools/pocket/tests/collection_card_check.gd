@@ -14,13 +14,22 @@ func run() -> void:
 	lobby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	lobby.gallery()
 	await settle()
-	var samples:=["CSM1cC_012","CSM1bC_143","CSM1cC_076","CSM1cC_178","CSM1cC_199","CSM1DC_249","CSM1cC_139","CSM1cC_184","CSM1bC_181","CSM1aC_004","CSM1aC_168","CSM1aC_190","CSM1bC_189","CSM1cC_212"]
+	var new_art:={"CSM1aC_113":"sm8-160","CSM1DC_151":"sm9-86","CSM1aC_149":"sm6-111"}
+	var battle: Dictionary={}
+	for card: Dictionary in preload("res://LaunchCatalog.gd").battle_spec().cards:
+		battle[card.set_code+"_"+card.card_index]=card
+	var samples:=["CSM1cC_012","CSM1bC_143","CSM1cC_076","CSM1cC_178","CSM1cC_199","CSM1DC_249","CSM1cC_139","CSM1cC_184","CSM1bC_181","CSM1aC_004","CSM1aC_168","CSM1aC_190","CSM1bC_189","CSM1cC_212","CSM1DC_144","CSM1cC_114"]+new_art.keys()
 	for uid: String in samples:
 		for card: Dictionary in lobby.catalog:
 			if card.uid!=uid: continue
 			lobby.open_detail(card)
 			await settle()
 			await snap("face-"+uid)
+			if new_art.has(uid):
+				var key: String=new_art[uid]
+				var crop: Texture2D=lobby.inspector.layer.artwork
+				check(crop!=null and crop.get_width()>600 and crop.get_height()>370,"rendered Chinese card loads the cropped artwork")
+				check(card.reference==key and battle[uid].illustration=="res://print_art/"+key+"-art.bin","catalog and battle use the same matching printing")
 			if card.has("full_print"):
 				var face: Control=lobby.inspector.layer
 				check(face.art_plate.texture==load(card.full_print),"GX and full-art faces retain the exact complete Chinese print")
@@ -37,20 +46,23 @@ func run() -> void:
 				var face: Control=lobby.inspector.layer
 				check(face.move_rows.size()==1 and face.move_rows[0].body_only(),"supporter has a single body-only effect")
 				check(not str(face.card.attacks[0].text).contains("只可以使用1张"),"rendered supporter hides shared reminder")
-			lobby.original=true
-			lobby.card_detail(card)
-			await settle()
-			if card.has("full_print"):
-				check(lobby.inspector.front.texture.get_image().get_data()==lobby.print_image(card.reference).get_image().get_data(),"explicit English reference uses the full HD print")
-			elif card.has("cn_original"):
-				check(lobby.inspector.front.texture==load(card.cn_original),"ordinary template switches to bundled matching Chinese print")
+			var inspect: Control=lobby.overlay.get_node("CardInspect")
+			if card.has("reference"):
+				check(inspect.original.visible and inspect.original.text=="英文参考","English toggle is enabled for the existing printing")
+				await tap(inspect.original)
+				check(inspect.original.text=="中文卡面" and lobby.inspector.front.texture==preload("res://CardArt.gd").read("res://print_art/"+str(card.reference)+".bin"),"local reference displays without downloading")
+				await tap(inspect.original)
+				check(lobby.inspector.front.texture==lobby.inspector.face_view.get_texture(),"Chinese card face is rendered by the game")
+			else:
+				check(not inspect.original.visible,"printing without an English reference hides the toggle")
 			await snap("reference-"+uid)
 			break
 	# Lillie's ordinary reverse and full-art SR share rules but have different available views.
 	lobby.open_detail(lobby.by_id["750"])
-	await tap(find(lobby.overlay,"简中原版"))
+	await tap(find(lobby.overlay,"英文参考"))
 	await tap(find(lobby.overlay,"›"))
-	check(lobby.inspector.layer.art_plate.texture.get_image().get_data()==lobby.print_image(lobby.by_id["612"].artwork+"-art").get_image().get_data(),"changing from an original to the SR uses its selected artwork")
+	await tap(find(lobby.overlay,"中文卡面"))
+	check(lobby.inspector.layer.art_plate.texture.get_image().get_data()==lobby.print_image(lobby.by_id["612"].artwork+"-art").get_image().get_data(),"changing to the SR uses its selected artwork in the Chinese view")
 	for c: Dictionary in lobby.catalog:
 		if c.sub!="宝可梦道具": continue
 		var record:=preload("res://LayeredFace.gd").display_record(lobby.template_data(c))

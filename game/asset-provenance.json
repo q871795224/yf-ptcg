@@ -1532,6 +1532,19 @@
         "url": "https://images.pokemontcg.io/sm5/94_hires.png",
         "sha256": "6708354b3f2ad953ef5f5d0792bc7dd7a5bb4367683a533d9466f31173ad3b7b"
       },
+      "sm6-111": {
+        "url": "https://images.pokemontcg.io/sm6/111_hires.png",
+        "sha256": "a7dcfdffe2eb856fd87eef79c5259c74185a9e9fba534c50ec70cbdaf1c6022f",
+        "illustrator": "Ryo Ueda",
+        "reference_sha256": "8765b7b82b567dabbe825a65d5abd310d4b372ef098e3cdb348bcb38defc8de6",
+        "artwork_sha256": "f7d1f9384495c7e53be67a3ee631e383b4226c8bce27b662c30bcd37eaa83238",
+        "crop_xyxy": [
+          60,
+          152,
+          674,
+          527
+        ]
+      },
       "sm6-143": {
         "url": "https://images.pokemontcg.io/sm6/143_hires.png",
         "sha256": "de94c6915b4df307bf4d5dc0120b07ea294b101e920917f021a4c9f1899a2af5"
@@ -1551,6 +1564,32 @@
       "sm8-105": {
         "url": "https://images.pokemontcg.io/sm8/105_hires.png",
         "sha256": "ed6e3efb8cf19732f5a8f600a1c024436c7ded76e2c593419117525a1cb1f10c"
+      },
+      "sm8-160": {
+        "url": "https://images.pokemontcg.io/sm8/160_hires.png",
+        "sha256": "4376df846437a7754b435991a58c3f94d7544a1baedaf4f88134f450599e73a3",
+        "illustrator": "Aya Kusube",
+        "reference_sha256": "47dcfa2dc9036d0d10ae0832126f3f64973e03e640ddc9c5a7096b88f32582a9",
+        "artwork_sha256": "74b20205fc0fc9420a82b7e9472a0465f35df543c3641f2e31d0b162bad9ea7d",
+        "crop_xyxy": [
+          59,
+          101,
+          675,
+          478
+        ]
+      },
+      "sm9-86": {
+        "url": "https://images.pokemontcg.io/sm9/86_hires.png",
+        "sha256": "17be925dc5831b9db0ae889e04fda03118ced9d33774695609c09c314d9fba36",
+        "illustrator": "Ken Sugimori",
+        "reference_sha256": "349e3612c4a31cc178040bc0b2220aede8fe11f77447b8f43d315782f9d7dbcb",
+        "artwork_sha256": "71d4bf6b0a996c29b16a77f969d1473b4147fc8b3cd0b7e987e3441c7d57e77e",
+        "crop_xyxy": [
+          61,
+          106,
+          676,
+          478
+        ]
       },
       "sma-SV15": {
         "url": "https://images.pokemontcg.io/sma/SV15_hires.png",

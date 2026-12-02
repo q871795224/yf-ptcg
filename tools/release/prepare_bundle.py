@@ -63,6 +63,15 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
         if sha256(project/spec['file'])!=spec['sha256']:raise ValueError('Reserve effect changed')
     if len(gallery)!=604 or any(c['artwork']not in references for c in gallery):raise ValueError('Public gallery contains an untracked illustration override')
     expected_art={c['reference']+'.bin' for c in gallery}|{c['artwork']+'-art.bin' for c in gallery if c['sub']!='基本能量' and not c.get('full_print')}
+    launch_gallery=json.loads((project/'launch-b.json').read_text())['gallery']
+    for card in launch_gallery:
+        for field,suffix,checksum in [('reference','.bin','reference_sha256'),('artwork','-art.bin','artwork_sha256')]:
+            if field not in card:continue
+            key=card[field];name=key+suffix
+            spec=references.get(key,{})
+            if '/' in key or '\\' in key or checksum not in spec or sha256(project/'print_art'/name)!=spec[checksum]:
+                raise ValueError('Launch B artwork source mismatch: '+key)
+            expected_art.add(name)
     expected_art |= generated_art_files(provenance,lambda name:(project/name).read_bytes())
     if {p.name for p in (project/'print_art').iterdir() if p.is_file() and p.suffix=='.bin'}!=expected_art:raise ValueError('Unexpected card art files in public project')
     out.mkdir(parents=True,exist_ok=True);source_repo.mkdir(parents=True,exist_ok=True)

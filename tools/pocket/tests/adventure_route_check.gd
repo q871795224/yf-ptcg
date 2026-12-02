@@ -39,28 +39,23 @@ func run() -> void:
 				await tap(find(lobby.page,"继续挑战"))
 				live=lobby.board.game
 				check(live.battle_seed==seed_value,"chapter-two match resumes the same seed")
-				live.gsm.game_state.winner_index=1
-				live.gsm.game_state.phase=GameState.GamePhase.GAME_OVER
-				live.checkpoint()
-				lobby.leave()
-				check(lobby.packs.state.adventure.step==1 and lobby.packs.state.adventure.coins==23,"loss preserves progress and payout")
-				await tap(find(lobby.page,"开始战斗"))
-				live=lobby.board.game
 			live.gsm.game_state.winner_index=0
 			live.gsm.game_state.phase=GameState.GamePhase.GAME_OVER
 			live.checkpoint()
 			lobby.leave()
 			await tap(find(lobby.page,"领取金币 × 10"))
+			await tap(find(lobby.page,"解锁"))
 		room_ui=lobby.page.get_child(0)
 		run_data=lobby.packs.state.adventure
 	check(run_data.step==10 and run_data.badges==["灰色徽章","蓝色徽章"],"second badge appends exactly once")
 	check(not run_data.get("reward_due",false),"first-win starter pack is exclusive to chapter one")
 	var badges:=["灰色徽章","蓝色徽章"]
 	for chapter: int in range(3,Route.CHAPTERS.size()+1):
+		var previous_counts: Dictionary=run_data.counts.duplicate()
 		await tap(find(lobby.page,"继续第 %d 章"%chapter))
 		run_data=lobby.packs.state.adventure
 		check(run_data.chapter==chapter and run_data.step==1 and Route.global_step(run_data)==(chapter-1)*9+1,"chapter change opens the next global stop")
-		check(run_data.deck==deck and run_data.counts==deck,"chapter change keeps deck and collection")
+		check(run_data.deck==deck and run_data.counts==previous_counts,"chapter change keeps deck and collection")
 		for step in range(1,Route.LAST_STEP+1):
 			room_ui=lobby.page.get_child(0)
 			check(room_ui.run.step==step,"chapter advances to stop "+str(step))
@@ -85,6 +80,7 @@ func run() -> void:
 			live.checkpoint()
 			lobby.leave()
 			await tap(find(lobby.page,"领取金币 × 10"))
+			await tap(find(lobby.page,"解锁"))
 		run_data=lobby.packs.state.adventure
 		badges.append(["橙色徽章","彩虹徽章","粉红徽章","金色徽章","深红徽章","绿色徽章"][chapter-3])
 		check(run_data.step==10 and run_data.badges==badges,"each badge appends exactly once")
@@ -114,21 +110,26 @@ func champion_fight(badges: Array) -> void:
 	check(lobby.board.game.battle_seed==original_seed,"Champion match resumes the same seed")
 	await end_route_battle(1)
 	var run_data: Dictionary=lobby.packs.state.adventure
-	check(Route.at_champion(run_data) and run_data.badges==badges and run_data.coins==before.coins,"losing the final battle preserves badges and gives no payout")
-	check(not run_data.has("battle_seed") and not run_data.has("reward_offers"),"Champion loss permits deck adjustment before retry")
+	var penalty:=floori(int(before.coins)*.2)
+	check(Route.at_champion(run_data) and run_data.badges==badges and run_data.coins==before.coins-penalty,"losing the final battle preserves badges and deducts 20%")
+	check(run_data.lives==2 and run_data.loss_offers.size()==2,"Champion loss grants two independent choices and leaves two lives")
+	await tap(find(lobby.page,"解锁"))
+	await tap(find(lobby.page,"解锁"))
+	var after_loss: Dictionary=lobby.packs.state.adventure.duplicate(true)
 	await tap(find(lobby.page,"开始战斗"))
 	await end_route_battle(0)
 	run_data=lobby.packs.state.adventure
-	check(Route.is_complete(run_data) and run_data.coins==before.coins+20,"Champion win saves completion and victory payout")
+	check(Route.is_complete(run_data) and run_data.coins==after_loss.coins+20,"Champion win saves completion and victory payout")
 	await tap(find(lobby.page,"领取金币 × 10"))
+	await tap(find(lobby.page,"解锁"))
 	run_data=lobby.packs.state.adventure
-	check(run_data.coins==before.coins+30 and not run_data.has("reward_offers"),"final reward is claimable once")
+	check(run_data.coins==after_loss.coins+30 and not run_data.has("reward_offers"),"final reward is claimable once")
 	var saved:=Store.read(Packs.PATH)
 	check(saved.adventure==run_data,"Champion completion persists on disk")
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	await tap(find(lobby.page,"继续冒险"))
 	run_data=lobby.packs.state.adventure
-	check(Route.is_complete(run_data) and run_data.badges==badges and run_data.coins==before.coins+30,"reopening completion preserves all badges and wallet")
+	check(Route.is_complete(run_data) and run_data.badges==badges and run_data.coins==after_loss.coins+30,"reopening completion preserves all badges and wallet")
 	var buttons: Array=lobby.page.find_children("*","Button",true,false)
 	check(not buttons.any(func(b: Button): return b.is_visible_in_tree() and b.text in ["开始战斗","挑战联盟冠军"]),"completed route has no repeat payout action")

@@ -132,12 +132,13 @@ static func at_champion(run: Dictionary) -> bool:
 static func is_complete(run: Dictionary) -> bool:
 	return number(run)==CHAPTERS.size() and int(run.step)==CHAMPION_CLEAR
 
-static func has_all_badges(run: Dictionary) -> bool:
+static func has_badge(run: Dictionary,chapter_number: int) -> bool:
 	var badges: Array=run.get("badges",[])
-	if badges.size()!=CHAPTERS.size(): return false
-	if badges[0] not in [CHAPTERS[0].badge,"岩峰徽章"]: return false
-	for index in range(1,CHAPTERS.size()):
-		if badges[index]!=CHAPTERS[index].badge: return false
+	return CHAPTERS[chapter_number-1].badge in badges or (chapter_number==1 and "岩峰徽章" in badges)
+
+static func has_all_badges(run: Dictionary) -> bool:
+	for chapter_number in range(1,CHAPTERS.size()+1):
+		if not has_badge(run,chapter_number): return false
 	return true
 
 static func chapter_opponent(chapter_number: int,step: int) -> Dictionary:

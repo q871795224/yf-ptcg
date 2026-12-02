@@ -61,7 +61,7 @@ func run() -> void:
 	replace(own,"CSM1DC_198")
 	attach(own,"CSM1DC_FAI"); attach(own,"CSM1DC_324")
 	state.players[1].active_pokemon.damage_counters=20
-	board.refresh(); await settle(); await tap(find(board.hud,"攻击"))
+	board.refresh(); await settle(); await tap(board.board_buttons[board.game.gsm.game_state.players[0].active_pokemon])
 	check(board.focus.record.attached_energy.size()==3,"focus displays all three real Energy units including Double Colorless")
 	await snap("advanced-02-fairy-attacks")
 	await tap(board.focus.unused_skill)
@@ -95,14 +95,14 @@ func run() -> void:
 	fixture(); state=board.game.gsm.game_state; own=state.players[0].active_pokemon
 	replace(own,"CSM1cC_065"); discard("CSM1DC_042")
 	attach(own,"CSM1DC_FIG"); attach(own,"CSM1DC_FIG")
-	board.refresh(); await settle(); await tap(find(board.hud,"攻击")); await tap(board.focus.detail_attack)
+	board.refresh(); await settle(); await tap(board.board_buttons[own]); await tap(board.focus.detail_attack)
 	await snap("advanced-06-shadow-hunt")
 	await tap(contains_button(board.modal,"逆鳞")); await wait_idle()
 	check(state.current_player_index==1,"Shadow Hunt menu executes borrowed attack through normal touch")
 	fixture(); state=board.game.gsm.game_state; own=state.players[0].active_pokemon
 	replace(own,"CSM1DC_078"); replace(state.players[0].bench[0],"CSM1aC_022")
 	attach(own,"CSM1DC_LIG")
-	board.refresh(); await settle(); await tap(find(board.hud,"攻击")); await tap(board.focus.detail_attack)
+	board.refresh(); await settle(); await tap(find(board.hud,board.game.gsm.game_state.players[0].active_pokemon.get_card_data().attacks[0].name))
 	check(board.game.interaction!=null and board.game.interaction.current_step().id=="a_victory_choice","coin attack opens Victory Star through normal touch")
 	await snap("advanced-07-victory-star")
 	await tap(find(board.modal,"使用胜利之星重抛")); await snap("advanced-08-reroll-result")
@@ -140,9 +140,9 @@ func run() -> void:
 	board.game.gsm.coin_flipper.install([true,false])
 	board.refresh()
 	await settle()
-	await tap(find(board.hud,"攻击"))
+	await tap(board.board_buttons[board.game.gsm.game_state.players[0].active_pokemon])
 	await tap(board.focus.detail_attack)
-	var result: GridContainer=null
+	var result: Control
 	for frame in 85:
 		result=board.modal.find_child("CoinResults",true,false)
 		if result!=null and result.get_child_count()==2: break
@@ -162,7 +162,7 @@ func run() -> void:
 	check(selected.rarity=="SR" and board.focus.floating.layer.surface.get_shader_parameter("finish")==preload("res://LayeredFace.gd").Finish.ETCHED,"generated battle art keeps the original SR foil finish")
 	check(board.focus.floating.layer.art_plate.texture==preload("res://CardArt.gd").read(selected.illustration) and board.focus.floating.front.texture is ViewportTexture,"battle SR GX uses its complete selected artwork under live foil")
 	await tap(board.focus.face_switch)
-	check(board.focus.floating.front.texture==load(selected.cn_original),"switch opens the matching Chinese original")
+	check(board.focus.face_switch.text=="中文卡面" and board.focus.floating.front.texture==preload("res://CardArt.gd").read(selected.reference),"switch opens the matching local English reference")
 	await tap(board.focus.face_switch)
 	check(board.focus.floating.front.texture is ViewportTexture,"switch returns to the generated Chinese template")
 	board.focus.floating.turn(Vector2(9999,9999))

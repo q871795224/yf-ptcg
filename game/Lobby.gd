@@ -163,6 +163,25 @@ func resume_match() -> void:
 		return
 	launch(saved,true)
 
+const HOME_ART:=[
+	preload("res://assets/CSM1DC_028-art.png"),
+	preload("res://assets/CSM1DC_022-art.png"),
+	preload("res://assets/CSM1DC_001-art.png"),
+	preload("res://assets/CSM1DC_043-art.png"),
+]
+const HOME_ART_FOCUS:=[.50,.50,.63,.38]
+var home_intro_played:=false
+
+func home_crop(index: int) -> Texture2D:
+	var art: Texture2D=HOME_ART[index]
+	var extent:=Vector2(float(art.get_height())*540./656.,art.get_height())
+	var left:=clampf(art.get_width()*HOME_ART_FOCUS[index]-extent.x*.5,0.,art.get_width()-extent.x)
+	var crop:=AtlasTexture.new()
+	crop.atlas=art
+	crop.region=Rect2(Vector2(left,0),extent)
+	crop.filter_clip=true
+	return crop
+
 func home() -> void:
 	scene_name="home"
 	route_edit=false
@@ -170,22 +189,56 @@ func home() -> void:
 	gallery_editing=false
 	reset(page)
 	reset(overlay)
-	surface(page,PAPER,0,0,540,1200)
-	picture(page,preload("res://assets/CSM1DC_043-art.png"),0,0,540,540,true)
-	surface(page,TEAL,0,535,540,6)
-	label(page,"宝可梦卡牌对战",34,558,480,79,47,NAVY,true)
-	label(page,"简体中文首发  /  横空出世",38,644,465,40,20,TEAL)
-	button(page,"训练家冒险",36,742,468,74,adventure_room.bind(true),true)
-	button(page,"自由对战",36,830,468,69,free_battle_menu)
-	button(page,"卡牌图鉴",36,918,224,69,gallery)
-	button(page,"开包",280,918,224,69,pack_room,true)
-	button(page,"检查更新",36,1036,224,60,func():
+	var background:=Color("#edf5ef")
+	surface(page,background,0,0,540,1200)
+	var hero:=picture(page,home_crop(0),0,0,540,656,true)
+	var incoming:=picture(page,home_crop(1),0,0,540,656,true)
+	incoming.modulate.a=0.
+	var fade:=Gradient.new()
+	fade.offsets=PackedFloat32Array([0.,.57,1.])
+	fade.colors=PackedColorArray([Color(background,0.),Color(background,.38),background])
+	var gradient:=GradientTexture2D.new()
+	gradient.gradient=fade
+	gradient.fill_to=Vector2(0,1)
+	var blend:=picture(page,gradient,0,492,540,165)
+	blend.stretch_mode=TextureRect.STRETCH_SCALE
+	var carousel:=Timer.new()
+	carousel.wait_time=6.5
+	hero.add_child(carousel)
+	carousel.timeout.connect(func():
+		var current:=int(hero.get_meta("slide",0))
+		var next:=posmod(current+1,HOME_ART.size())
+		incoming.texture=home_crop(next)
+		var transition:=hero.create_tween()
+		transition.tween_property(incoming,"modulate:a",1.,.68).set_trans(Tween.TRANS_SINE)
+		transition.tween_callback(func():
+			hero.texture=incoming.texture
+			hero.set_meta("slide",next)
+			incoming.modulate.a=0.))
+	carousel.start()
+	label(page,"宝可梦卡牌对战",34,639,480,72,47,Color("#203e3b"),true)
+	var actions: Array[Button]=[]
+	var adventure:=button(page,"训练家冒险",36,745,468,80,adventure_room.bind(true),true)
+	for state in ["normal","hover","pressed"]:
+		var color:=Color("#266855") if state=="normal" else Color("#215b4a")
+		adventure.add_theme_stylebox_override(state,skin(color,18))
+	adventure.add_theme_font_size_override("font_size",28)
+	actions.append(adventure)
+	actions.append(button(page,"自由对战",36,844,468,64,free_battle_menu))
+	actions.append(button(page,"卡牌图鉴",36,925,224,64,gallery))
+	actions.append(button(page,"开包",280,925,224,64,pack_room))
+	actions.append(button(page,"检查更新",36,1029,224,55,func():
 		update_visible=true
 		show_update()
 		updater.check_update()
-	)
-	button(page,"退出游戏",280,1036,224,60,func(): get_tree().quit())
-	label(page,"版本 "+str(updater.config.get("version_name","")),38,1110,462,34,16,TEAL)
+	))
+	actions.append(button(page,"退出游戏",280,1029,224,55,func(): get_tree().quit()))
+	label(page,"版本 "+str(updater.config.get("version_name","")),38,1112,462,34,16,TEAL)
+	if not home_intro_played:
+		home_intro_played=true
+		for i in actions.size():
+			actions[i].modulate.a=0.
+			actions[i].create_tween().tween_property(actions[i],"modulate:a",1.,.29).set_delay(.07*i).set_trans(Tween.TRANS_SINE)
 
 func free_battle_menu() -> void:
 	scene_name="free_battle"
@@ -200,7 +253,7 @@ func free_battle_menu() -> void:
 	last.disabled=not FileAccess.file_exists(Store.BATTLE)
 	button(page,"开始新对战",32,496,476,63,begin)
 
-func adventure_room(from_home:=false) -> void:
+func adventure_room(from_home:=false, pack_coins:=0, pack_cards:=false) -> void:
 	reset(page)
 	reset(overlay)
 	scene_name="adventure"
@@ -210,6 +263,8 @@ func adventure_room(from_home:=false) -> void:
 	var room:=Adventure.new()
 	place(page,room,0,0,540,1200)
 	room.setup(self,from_home)
+	if pack_coins>0 or pack_cards:
+		room.credit(0,pack_coins,preload("res://assets/back.jpg") if pack_cards else null)
 
 func edit_route_deck() -> void:
 	route_edit=true
@@ -587,8 +642,8 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 		data.attacks.append({"name":"" if card.kind=="训练家" else "规则","cost":"","damage":"","text":data.rule})
 	return data
 
-func detail_version(next: Dictionary,previous: Dictionary,reward_view: bool) -> void:
-	if next.has("full_print")!=previous.has("full_print") or next.get("full_art",false)!=previous.get("full_art",false): original=false
+func detail_version(next: Dictionary,reward_view: bool) -> void:
+	original=original and next.has("reference")
 	card_detail(next,reward_view)
 
 func inspect_card(card: Dictionary) -> Control:
@@ -610,22 +665,25 @@ func card_detail(card: Dictionary,reward_view:=false) -> void:
 		if card not in prints: prints.append(card)
 	var idx:=prints.find(card)
 	inspector=body.floating
+	original=original and body.original.visible
 	body.original.set_pressed_no_signal(original)
 	if original: body.switch_face(true)
 	body.original.toggled.connect(func(value): original=value)
-	var prev:=button(body,"‹",24,925,69,54,detail_version.bind(prints[posmod(idx-1,prints.size())],card,reward_view))
-	var next:=button(body,"›",447,925,69,54,detail_version.bind(prints[(idx+1)%prints.size()],card,reward_view))
+	var prev:=button(body,"‹",24,925,69,54,detail_version.bind(prints[posmod(idx-1,prints.size())],reward_view))
+	var next:=button(body,"›",447,925,69,54,detail_version.bind(prints[(idx+1)%prints.size()],reward_view))
 	prev.disabled=prints.size()==1
 	next.disabled=prev.disabled
 	var indicator:=label(body,"版本 %d / %d"%[idx+1,prints.size()],107,925,326,54,21)
 	indicator.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	label(body,str(card.rarity) if card.playable else str(card.rarity)+" · 对战效果待接入",25,887,480,35,17,TEAL)
 	var count:=int(working.get(card.id,0))
-	if reward_view: label(body,"本次冒险持有 %d 张"%packs.counts(true).get(card.id,0),25,992,480,42,20)
+	if reward_view:
+		var ownership: String="基本能量自由添加" if card.sub=="基本能量" else ("已解锁此版本" if packs.deck_copies(card,true)>0 else "此版本未解锁")
+		label(body,ownership,25,992,480,42,20)
 	elif adventure_edit:
 		var ownership: String
 		if card.sub=="基本能量":
-			ownership="本次冒险持有 %d 张"%available_copies(card) if route_edit else "基本能量自由添加"
+			ownership="基本能量自由添加"
 		else:
 			ownership="已解锁此版本" if available_copies(card)>0 else "此版本未解锁"
 		label(body,"牌组 %d 张　·　%s"%[count,ownership],25,992,480,42,20)

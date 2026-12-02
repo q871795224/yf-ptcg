@@ -30,11 +30,18 @@ var cut_prompt: Label
 var cut_back: Button
 var dim: ColorRect
 var guide: ColorRect
+var adventure_credit_coins:=0
+var adventure_credit_cards:=false
+var previous_quit_on_back:=true
 
 func setup(lobby: Control,collection: Packs, adventure_reward:=false) -> void:
 	host=lobby
 	packs=collection
 	reward=adventure_reward
+	if reward:
+		previous_quit_on_back=get_tree().quit_on_go_back
+		get_tree().quit_on_go_back=false
+		get_window().go_back_requested.connect(back_to_route,CONNECT_DEFERRED)
 	add_child(audio)
 	add_child(stage)
 	stage.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -46,6 +53,22 @@ func setup(lobby: Control,collection: Packs, adventure_reward:=false) -> void:
 		quantity=int(saved.get("quantity",1))
 		if int(saved.seen)==saved.pulls.size() and not saved.has("cursor"): results()
 		else: view_card(int(saved.get("cursor",maxi(0,int(saved.seen)-1))))
+
+func _exit_tree() -> void:
+	if not reward: return
+	get_tree().quit_on_go_back=previous_quit_on_back
+	if get_window().go_back_requested.is_connected(back_to_route):
+		get_window().go_back_requested.disconnect(back_to_route)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if reward and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		back_to_route()
+
+func back_to_route() -> void:
+	if not is_inside_tree(): return
+	if host.overlay.get_child_count()>0: host.reset(host.overlay)
+	else: return_to_adventure()
 
 func clear_stage(next: String) -> void:
 	if animation and animation.is_valid(): animation.kill()
@@ -93,8 +116,8 @@ func cover(index: int,large:=false) -> Texture2D:
 func shop() -> void:
 	clear_stage("shop")
 	studio()
-	soft_button(stage,"‹ 返回",16,27,86,48,host.adventure_room if reward else host.home)
-	text(stage,"首胜奖励" if reward else "补充包",138,21,264,62,30,host.NAVY,true)
+	soft_button(stage,"‹ 返回",16,27,86,48,return_to_adventure if reward else host.home)
+	text(stage,"开包 · %d 包"%packs.adventure_packs() if reward else "补充包",138,21,264,62,30,host.NAVY,true)
 	if not reward: soft_button(stage,"收藏",435,27,86,48,host.open_owned_gallery)
 	if not packs.readable:
 		text(stage,"收藏存档读取失败",20,480,500,50,25)
@@ -122,6 +145,9 @@ func shop() -> void:
 			pack_size=25 if value>0 else 5
 			thumb.create_tween().tween_property(thumb,"position:x",4+int(value)*163,.13).set_trans(Tween.TRANS_SINE)
 			for i in fronts.size(): fronts[i].texture=cover(i,pack_size==25))
+	elif packs.adventure_packs()==0:
+		text(stage,"没有待开的补充包",30,270,480,80,25)
+		return
 	for i in Packs.SERIES.size():
 		var cfg: Dictionary=Packs.SERIES[i]
 		var y:=217+i*247
@@ -137,7 +163,7 @@ func shop() -> void:
 		var owned:=0
 		for c: Dictionary in packs.pools[i]:
 			if packs.counts(reward).has(c.id): owned+=1
-		text(tile,("本次持有  %d / %d" if reward else "已收藏  %d / %d")%[owned,packs.pools[i].size()],150,143,280,34,17)
+		text(tile,("已解锁  %d / %d" if reward else "已收藏  %d / %d")%[owned,packs.pools[i].size()],150,143,280,34,17)
 	soft_button(stage,"商品与收录",52 if not reward else 163,1048,214,58,rates)
 	if not reward: soft_button(stage,"一次 %d 包　⌄"%quantity,294,1048,190,58,change_quantity)
 
@@ -154,6 +180,7 @@ func select_series(index: int) -> void:
 func rates() -> void:
 	var body: Panel=host.dialog("横空出世 · 配包",700)
 	var message:="5 张装至少一闪；25 张装至少五闪。每个实体包推进一次保底，十连逐包结算。\n\nRR 最长 5 包，S 10 包，SR 15 包，SSR 20 包，UR 25 包。三系列共用进度，抽中单独重置。\n\n保底外，5 张装以 1/30、25 张装以 1/6 尝试抽取编外卡。以上为游戏模拟配率。"
+	if reward: message="每包 5 张，前 4 张从该系列收录随机抽取。第 5 张为反闪或 RR 及以上稀有度。包装系列可自由选择。"
 	var info: Label=host.label(body,message,27,78,396,337,20)
 	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	for i in 3:
@@ -256,6 +283,10 @@ func open_pack() -> void:
 	batch_rank=0
 	for pull: Dictionary in packs.pending(reward).pulls:
 		batch_rank=maxi(batch_rank,rank_of(host.by_id[pull.id]))
+		if reward:
+			var converted:=int(pull.get("converted_coins",0))
+			adventure_credit_coins+=converted
+			adventure_credit_cards=adventure_credit_cards or converted==0
 	show_aura(batch_rank,false)
 	var back: TextureRect=host.picture(stage,preload("res://assets/back.jpg"),94,662,352,493)
 	stage.move_child(back,wrapper.get_index())
@@ -328,6 +359,7 @@ func view_card(index: int,first:=false) -> void:
 		badge(stage,CARD_POS.x-4,CARD_POS.y-37,false,pull.get("new_art",false))
 	if int(pull.get("converted_coins",0))>0: text(stage,"重复卡已折为 %d 金币"%int(pull.converted_coins),60,944,420,38,21)
 	rarity_marks(card)
+	if reward: soft_button(stage,"‹ 返回冒险",16,27,152,48,return_to_adventure)
 	if quantity>1:
 		text(stage,"第 %d / %d 包"%[floori(float(cursor)/pack_size)+1,quantity],324,898,150,42,18)
 	arrow("‹",1,-1)
@@ -443,8 +475,8 @@ func results() -> void:
 		text(stage,"%d / %d"%[result_page+1,pages],185,965,170,52,20)
 		soft_button(stage,"下页 ›",365,965,115,52,turn_page.bind(1)).disabled=result_page+1==pages
 	if reward:
-		var step: int=packs.state.adventure.step
-		soft_button(stage,"返回冒险 · 第 %d 关"%step,44,1090,452,65,finish.bind(false))
+		soft_button(stage,"返回冒险",44,1090,205,65,finish.bind(false))
+		soft_button(stage,"继续开包",270,1090,225,65,finish_adventure_pack).disabled=packs.adventure_packs()==0
 		return
 	soft_button(stage,"查看收藏",44,1090,165,65,finish.bind(true))
 	soft_button(stage,"继续",239,1090,257,65,finish.bind(false))
@@ -459,5 +491,15 @@ func finish(collection: bool) -> void:
 		return
 	result_page=0
 	if collection: host.open_owned_gallery()
-	elif reward: host.adventure_room()
+	elif reward: return_to_adventure()
 	else: shop()
+
+func finish_adventure_pack() -> void:
+	if not packs.finish(true):
+		error_note()
+		return
+	result_page=0
+	shop()
+
+func return_to_adventure() -> void:
+	host.adventure_room(false,adventure_credit_coins,adventure_credit_cards)

@@ -39,7 +39,6 @@ func starter_chapters(catalog: Array,by_id: Dictionary) -> void:
 			check(types.size()==3,"starter choices use different categories")
 			var chosen: Dictionary=options[battle%options.size()]
 			for id: String in chosen.cards: current.counts[id]=chosen.cards[id]
-			for id: String in chosen.bonus: current.counts[id]=chosen.bonus[id]
 
 func run() -> void:
 	seed(11202)
@@ -64,9 +63,7 @@ func run() -> void:
 				"energy": check(card.sub=="特殊能量","special energy only")
 				"standalone": check(card.name in Rewards.rules.standalone,"full launch singleton only")
 		check(names.size()==4,"distinct names")
-		for id: String in option.bonus:
-			check(by_id[id].sub=="基本能量" and option.bonus[id]==4,"four matching basic energy")
-			check(option.cards.keys().any(func(key): return by_id[key].kind=="宝可梦" and by_id[key].element==by_id[id].element),"gift matches rewarded Pokémon")
+		check(not option.has("bonus"),"no basic energy bonus")
 		if option.category=="supporter":
 			check(option.cards.keys().any(func(id): return by_id[id].sub=="支援者"),"at least one supporter")
 			check("core" in option.tiers.values(),"at least one thematic core")
@@ -84,9 +81,7 @@ func run() -> void:
 		var evolution: Dictionary=mixed[0]
 		check(evolution.line.has("妙蛙种子") and not evolution.cards.has("1088"),"owned ancestor remains in displayed chain only")
 		check(evolution.cards.has("1089") and evolution.cards.has("1090") and evolution.cards.size()==4,"available descendants and helper cards fill four slots")
-		check(evolution.bonus=={"1":4},"missing basic energy granted separately")
-		var again:=Rewards.categories(eligible,{"deck":{},"counts":{"1088":1,"1":1}})
-		check(not again.is_empty() and again[0].bonus.is_empty(),"existing basic energy suppresses the gift")
+		check(not evolution.has("bonus"),"missing basic energy requires no inventory grant")
 
 	var gx: Array=[
 		{"name":"A GX","element":"火"},{"name":"B GX","element":"火"},

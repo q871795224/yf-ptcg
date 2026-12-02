@@ -26,8 +26,14 @@ func run() -> void:
 	await snap("feedback-hand-inspection")
 	board.focus.close_card(); await settle()
 	var at: Vector2=board.hand_buttons[card].get_global_rect().get_center()
-	board.pointer(at,true); await create_timer(.48).timeout; board.pointer(at,false); await settle()
-	check(board.focus.visible and not board.focus.skill_mode,"hand long press uses the same floating inspection")
+	board.pointer(at,true)
+	for i in 45:
+		if board.focus.visible: break
+		await create_timer(.025).timeout
+	check(board.focus.visible and board.held and not board.focus.skill_mode,"hand long press opens the same inspection before release")
+	board.pointer(at,false)
+	await settle()
+	check(board.focus.visible,"releasing the long press leaves the card open")
 	board.focus.close_card(); await settle()
 	var record: Dictionary=board.records.CSM1DC_077
 	check(record.get("full_art",false) or record.has("full_print"),"Primarina GX retains complete full-card composition")
@@ -48,7 +54,7 @@ func run() -> void:
 	attach(state.players[0].active_pokemon,"CSM1DC_WAT")
 	board.refresh(); await settle()
 	var turn:=state.turn_number
-	await tap(find(board.hud,"攻击")); await tap(board.focus.detail_attack)
+	await tap(find(board.hud,state.players[0].active_pokemon.get_card_data().attacks[0].name))
 	check(state.turn_number==turn and board.game.interaction==null,"empty public recovery warns before spending turn")
 	check(find(board.modal,"仍然使用").is_visible_in_tree(),"legal empty attack remains an explicit option")
 	await snap("feedback-empty-target")
@@ -110,21 +116,85 @@ func run() -> void:
 		await wait_idle()
 		check(victim.get_top_card() in state.players[side].discard_pile,"knockout finishes in actual discard")
 	fixture()
-	board.busy=true
-	board.show_attack_coins([true,false,true])
-	var results: GridContainer
-	for frame in 150:
+	state=board.game.gsm.game_state
+	var active:=state.players[0].active_pokemon
+	replace(active,"CSM1DC_117")
+	replace(state.players[1].active_pokemon,"CSM1DC_028")
+	board.refresh()
+	await settle()
+	check(find(board.hud,"啄").disabled and find(board.hud,"飞弹针").disabled,"actual attack buttons are individually disabled without energy")
+	attach(active,"CSM1DC_PSY"); attach(active,"CSM1DC_WAT")
+	board.refresh()
+	await settle()
+	var expected: Array[bool]=[true,false,true,false]
+	board.game.gsm.coin_flipper.install(expected)
+	await tap(find(board.hud,"飞弹针"))
+	var results: Control
+	for frame in 230:
 		results=board.modal.find_child("CoinResults",true,false)
-		if results!=null and results.get_child_count()==3: break
+		if results!=null and results.get_child_count()==4: break
 		await create_timer(.02).timeout
-	check(results!=null and results.get_child_count()==3,"all actual coin faces remain together after the last toss")
-	check(results.get_child(0).get_meta("heads") and not results.get_child(1).get_meta("heads"),"face icons preserve ordered outcomes")
-	await create_timer(.5).timeout
-	check(is_instance_valid(results) and results.is_visible_in_tree(),"results stay visible long enough to read")
-	await snap("feedback-coins")
-	await create_timer(1.).timeout
-	board.busy=false
+	check(results!=null and results.get_child_count()==4,"all four actual coin faces remain together")
+	check(board.planes[0].visible and not board.has_node("AttackIntro"),"attacker is visible while coin results are shown")
+	for i in expected.size():
+		var result_icon:=results.get_child(i) as TextureRect
+		check(result_icon.get_meta("heads")==expected[i] and result_icon.material!=null,"ordered result uses a round mask")
+	await create_timer(.3).timeout
+	await snap("feedback-pin-missile-coins")
+	await wait_idle()
+	check(state.players[1].active_pokemon.damage_counters==20 and board.game.gsm.coin_flipper.consumed==expected,"two heads deal 20 damage with no presentation reroll")
+	var pile: Sprite3D=board.piles[3]
+	var bounds: Rect2=board.table.bounds(pile)
+	board.table.pile_face(pile,ImageTexture.create_from_image(Image.create_empty(602,831,false,Image.FORMAT_RGB8)))
+	var resized: Rect2=board.table.bounds(pile)
+	check(bounds.position.distance_to(resized.position)<.01 and bounds.size.distance_to(resized.size)<.01,"new discard face keeps its displayed and clickable bounds")
+
+	fixture()
+	state=board.game.gsm.game_state
+	active=state.players[0].active_pokemon
+	replace(active,"CSM1DC_040")
+	attach(active,"CSM1DC_PSY"); attach(active,"CSM1DC_WAT"); attach(active,"CSM1DC_324")
+	board.refresh()
+	await settle()
+	await tap(board.board_buttons[active])
+	var focus: Control=board.focus
+	var attached: Rect2=focus.attached.get_global_rect()
+	var retreat: Rect2=focus.retreat_cost.get_global_rect()
+	var energy_first: Rect2=focus.attached.get_child(0).get_global_rect()
+	var energy_last: Rect2=focus.attached.get_child(-1).get_global_rect()
+	check(focus.retreat_cost.get_child_count()==3 and retreat.position.x>focus.retreat.global_position.x+50,"three retreat icons have their own space after the label")
+	check(absf(energy_first.merge(energy_last).get_center().x-attached.get_center().x)<2.,"four attached energy icons sit in the center of their frame")
+	await snap("feedback-retreat-energy")
+	board.focus.close_card()
+	await opening_case(1)
+	await opening_case(2)
 	board.game.chosen.clear()
 	check(not board.has_node("MatchIntro"),"battle has no extra prebattle confirmation page")
 	if not failed: print("BATTLE_FEEDBACK_PASS checks=",checks)
 	board.queue_free(); await settle(); quit(1 if failed else 0)
+
+
+func opening_case(wanted: int) -> void:
+	var selected_seed:=-1
+	for seed_value in range(250):
+		var spec: Dictionary=board.spec
+		var match_game:=Match.new(spec,false,{},{"seed":seed_value,"deck":spec.theme_deck,"opponent":spec.theme_deck})
+		for i in 10:
+			var pending:=match_game.gsm.get_pending_decision_snapshot()
+			if pending.get("kind")=="choose_starting_player": match_game.act("first",pending.owner_player_index,pending.owner_player_index==0)
+			elif pending.get("kind")=="mulligan_extra_draw": match_game.act("bonus",pending.owner_player_index,0)
+			else: break
+		var hand:=match_game.gsm.game_state.players[0].hand
+		if hand.filter(func(card: CardInstance): return match_game.gsm.can_setup_card(0,card)).size()==wanted:
+			selected_seed=seed_value
+			board.resume_data={"seed":seed_value,"deck":spec.theme_deck,"opponent":spec.theme_deck,"actions":match_game.journal}
+		match_game.dispose()
+		if selected_seed>=0: break
+	check(selected_seed>=0,"find a normal shuffled setup with %d legal cards"%wanted)
+	board.new_match()
+	await wait_idle()
+	var state: GameState=board.game.gsm.game_state
+	if wanted==1:
+		check(state.phase==GameState.GamePhase.MAIN and state.players[0].active_pokemon!=null and state.players[0].bench.is_empty(),"single legal starter automatically starts battle without bench placement")
+	else:
+		check(board.opening_ready() and state.players[0].active_pokemon==null,"two legal starters wait for manual placement")

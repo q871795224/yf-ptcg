@@ -115,19 +115,30 @@ func layout() -> void:
 		place(move_row,11,6,row_width,row_height)
 		move_top += row_height+20
 	place(retreat,322,1040,188,44)
-	place(energy_badge,45,1040,10+38*mini(7,attached.get_child_count()),44)
-	energy_badge.clip_contents=true
-	attached.position = Vector2(4,2)*k
-	attached.size = Vector2(38*attached.get_child_count(),36)*k
-	for row in [retreat_cost,attached]:
-		row.add_theme_constant_override("separation",roundi(3*fs))
-		for icon in row.get_children():
-			if icon is TextureRect: icon.custom_minimum_size = Vector2.ONE*(32 if row == attached else 21)*fs
-			if icon is Label: icon.add_theme_font_size_override("font_size",roundi(18*fs))
-	retreat_cost.position = Vector2(16,13)*k
+	var energy_count:=attached.get_child_count()
+	var badge_width:=minf(256.,20.+35.*energy_count)
+	place(energy_badge,45,1040,badge_width,44)
+	layout_energy(attached,Vector2(badge_width,44)*k,32.*fs)
+	layout_energy(retreat_cost,Vector2(118,44)*k,21.*fs)
+	retreat_cost.position.x+=66.*k.x
 	retreat.add_theme_font_size_override("font_size",roundi(18*fs))
+	for state in ["normal","hover","pressed","disabled"]:
+		retreat.get_theme_stylebox(state).content_margin_left=17.*k.x
 	refresh_glows()
 	queue_redraw()
+
+func layout_energy(row: HBoxContainer,area: Vector2,max_icon: float) -> void:
+	var count:=row.get_child_count()
+	if count==0: return
+	var gap:=mini(roundi(3*size.x/540.),floori(area.x/(count*3.)))
+	var diameter:=maxf(1.,minf(max_icon,(area.x-12.-gap*(count-1))/count))
+	row.add_theme_constant_override("separation",gap)
+	row.alignment=BoxContainer.ALIGNMENT_CENTER
+	for icon: TextureRect in row.get_children():
+		icon.custom_minimum_size=Vector2.ONE*diameter
+		icon.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	row.size=area
+	row.position=Vector2.ZERO
 
 func build_detail() -> void:
 	detail = ColorRect.new()
@@ -204,6 +215,9 @@ void fragment(){
 	gx_row.ruled = false
 	gx_skill.add_child(gx_row)
 	retreat = button("撤退",func(): close_card(); chose_retreat.emit(),detail)
+	retreat.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	for state_name in ["normal","hover","pressed"]:
+		retreat.add_theme_stylebox_override(state_name,retreat.get_theme_stylebox(state_name).duplicate())
 	retreat.disabled = true
 	retreat.add_theme_stylebox_override("disabled",style(Color("c9d3db")))
 	retreat.add_theme_color_override("font_disabled_color",Color("4c5f70"))
@@ -314,26 +328,11 @@ func _input(event: InputEvent) -> void:
 		close_card()
 		get_viewport().set_input_as_handled()
 
-static func present_alternate(host: Control,card: Dictionary,switch: Button,display: Callable) -> void:
-	if card.has("full_print"):
-		display.call(preload("res://CardArt.gd").read(card.reference))
-		return
-	switch.text="载入中文…"
-	var uid: String=str(card.get("uid",str(card.get("set_code",""))+"_"+str(card.get("card_index",""))))
-	preload("res://OriginalPrint.gd").show_chinese(host,card,func(tex):
-		if switch.button_pressed and switch.get_meta("uid","")==uid:
-			display.call(tex)
-			switch.text="模板",func():
-		if switch.button_pressed and switch.get_meta("uid","")==uid:
-			if card.has("reference"):
-				display.call(preload("res://CardArt.gd").read(card.reference))
-				switch.text="英文参考 · 返回"
-			else:
-				switch.text="原版加载失败 · 返回")
-
 func switch_face(original: bool) -> void:
-	face_switch.text=preload("res://OriginalPrint.gd").switch_label(record,original)
-	if original: present_alternate(self,record,face_switch,floating.set_front)
+	face_switch.text=preload("res://OriginalPrint.gd").switch_label(original)
+	if original:
+		var image:=preload("res://OriginalPrint.gd").reference_texture(record)
+		if image!=null: floating.set_front(image)
 	else: floating.use_layered(record,font)
 
 func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
@@ -344,9 +343,8 @@ func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 	status_card.visible=not str(value.get("status_text","")).is_empty()
 	record=value
 	face_switch.set_pressed_no_signal(false)
-	face_switch.set_meta("uid",str(value.get("set_code",""))+"_"+str(value.get("card_index","")))
-	face_switch.text=preload("res://OriginalPrint.gd").switch_label(value,false)
-	face_switch.visible=value.has("reference") or value.has("cn_url")
+	face_switch.text=preload("res://OriginalPrint.gd").switch_label(false)
+	face_switch.visible=preload("res://OriginalPrint.gd").has_reference(value)
 	skill_mode=not allowed.is_empty()
 	var skill := skill_mode
 	dragging=false

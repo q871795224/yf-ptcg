@@ -92,7 +92,7 @@ func reward_conversion() -> void:
 	var route_ui: Control=lobby.page.get_child(0)
 	check(route_ui.get_children().size()>0,"old pending reward still opens")
 	route_ui.take_bundle(0)
-	check(route_ui.run.counts["1115"]==4 and route_ui.run.counts["1"]==69 and route_ui.run.coins==41,"grant keeps one needed Pokemon, converts eleven, and keeps all energy")
+	check(route_ui.run.counts["1115"]==4 and route_ui.run.counts["1"]==57 and route_ui.run.coins==41,"grant keeps one needed Pokémon and converts eleven without granting basic energy")
 	route_ui.take_bundle(0)
 	check(route_ui.run.coins==41 and not route_ui.run.has("reward_offers"),"reward cannot be converted twice")
 	check(lobby.packs.counts()==personal and int(lobby.packs.state.get("coins",0))==personal_coins,"adventure grant leaves collection wallet and cards intact")

@@ -90,3 +90,16 @@ void fragment(){
 	body.material_override = material
 	top.add_child(body)
 	return top
+
+
+func pile_face(top: Sprite3D,image: Texture2D) -> void:
+	if top.texture==image: return
+	# Keep the face and the stack body in the same world-space rectangle.
+	var dimensions:=Vector2(top.texture.get_size())*top.pixel_size
+	top.texture=image
+	top.scale.x*=dimensions.x/image.get_width()
+	top.scale.y*=dimensions.y/image.get_height()
+	var body:=top.get_child(0) as MeshInstance3D
+	var box:=body.mesh as BoxMesh
+	body.scale.x=float(image.get_width())*.985/box.size.x
+	body.scale.y=float(image.get_height())*.985/box.size.y

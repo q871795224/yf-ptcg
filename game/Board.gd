@@ -325,7 +325,7 @@ func render_board() -> void:
 			var plane := piles[offset+pile]
 			var count := p.deck.size() if pile==0 else p.discard_pile.size()
 			plane.visible = count>0
-			if pile==1 and count>0: plane.texture=texture(p.discard_pile.back().card_data)
+			if pile==1 and count>0: table.pile_face(plane,texture(p.discard_pile.back().card_data))
 			var rect := table.bounds(plane)
 			if state.phase==GameState.GamePhase.SETUP and count==0: continue
 			if pile==1 and player_input(): button(hud,"",rect,show_discard.bind(side),true)
@@ -380,7 +380,7 @@ func render_board() -> void:
 		var loser: String="对手" if state.winner_index==0 else "我方"
 		var reason:=state.win_reason
 		match reason:
-			"对手无宝可梦": reason=loser+"没有可上场的宝可梦"
+			"对手无宝可梦","对手无宝可梦可派出": reason=loser+"没有可上场的宝可梦"
 			"拿完奖赏卡": reason=winner+"领取了全部奖赏卡"
 			"deck_out": reason=loser+"在回合开始时无法抽牌"
 		caption(layer,reason,Rect2(24,475,492,53),21)
@@ -401,7 +401,14 @@ func render_board() -> void:
 		elif selected_energy:
 			button(hud,"取消附能",Rect2(389,609,135,48),cancel_energy)
 		else:
-			button(hud,"攻击",Rect2(32,628,118,46),show_moves)
+			var active: PokemonSlot=state.players[0].active_pokemon
+			if active!=null:
+				for i in active.get_card_data().attacks.size():
+					var move: Dictionary=active.get_card_data().attacks[i]
+					var pick:=button(hud,move.name,Rect2(18,628+i*49,157,44),attack.bind(0,i))
+					pick.disabled=not game.gsm.can_use_attack(0,i)
+					pick.tooltip_text=game.gsm.get_attack_unusable_reason(0,i)
+					pick.clip_text=true
 			button(hud,"结束回合",Rect2(390,628,118,46),confirm_end)
 	elif not testing and not busy and ai_timer.is_stopped():
 		ai_timer.start(.68)
@@ -1057,7 +1064,7 @@ func animate_attack(visual: Dictionary) -> void:
 	if visual.get("was_confused",false) and visual.slot.damage_counters>=int(visual.get("attacker_damage",0))+30 and not game.gsm.attack_completed(int(visual.side),int(visual.get("log_start",0))):
 		busy=true
 		var results: Array=game.gsm.coin_flipper.consumed.slice(visual.coin_start,coin_end)
-		if not results.is_empty(): await show_attack_coins(results,"混乱判定")
+		if not results.is_empty(): await show_attack_coins(results,"混乱判定",int(visual.side))
 		presentation.coin_cursor=coin_end
 		await play_impact({"plane":6*int(visual.side),"amount":30},visual.slots[6*int(visual.side)],str(visual.card.energy_type))
 		message="混乱判定失败，受到 30 点伤害，本次招式未使出"
@@ -1077,7 +1084,7 @@ func animate_attack(visual: Dictionary) -> void:
 	for i in range(int(visual.coin_start),coin_end):
 		if game.gsm.coin_flipper.details[i].get("effect_phase")=="confusion_check": confusion.append(game.gsm.coin_flipper.consumed[i])
 		else: outcomes.append(game.gsm.coin_flipper.consumed[i])
-	if not confusion.is_empty(): await show_attack_coins(confusion,"混乱判定")
+	if not confusion.is_empty(): await show_attack_coins(confusion,"混乱判定",side)
 	var attacker := planes[6*side]
 	var origin_rect:=table.bounds(attacker)
 	var hidden: Array[Control]=[]
@@ -1099,10 +1106,10 @@ func animate_attack(visual: Dictionary) -> void:
 	await lift.finished
 	remove_child(intro)
 	intro.queue_free()
-	if not outcomes.is_empty(): await show_attack_coins(outcomes)
-	presentation.coin_cursor=coin_end
 	attacker.show()
 	for child in hidden: child.show()
+	if not outcomes.is_empty(): await show_attack_coins(outcomes,"",side)
+	presentation.coin_cursor=coin_end
 	var hits:=attack_hits(visual,outcomes)
 	var total:=0
 	for hit: Dictionary in hits:
@@ -1183,39 +1190,64 @@ func play_impact(hit: Dictionary,saved: Dictionary,element: String) -> void:
 	number.queue_free()
 	burst.queue_free()
 
-func show_attack_coins(outcomes: Array,context: String="") -> void:
+func show_attack_coins(outcomes: Array,context: String="",side: int=-1) -> void:
 	var layer:=Control.new()
 	modal.add_child(layer)
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	if not context.is_empty(): caption(layer,context,Rect2(24,297,492,50),25,true)
+	var cloth:=Panel.new()
+	cloth.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var style:=box(Color("#f3f5e7"),32)
+	style.border_color=Color("#c8d5c5")
+	style.set_border_width_all(3)
+	style.shadow_color=Color("#324b585e")
+	style.shadow_size=12
+	cloth.add_theme_stylebox_override("panel",style)
+	var top:=465.
+	if side in [0,1]:
+		var attacker_rect:=table.bounds(planes[6*side])
+		top=roundf(attacker_rect.position.y-218. if side==0 else attacker_rect.end.y+12.)
+	cloth.position=Vector2(28,top)
+	cloth.size=Vector2(484,206)
+	layer.add_child(cloth)
+	if not context.is_empty(): caption(layer,context,Rect2(25,top+4,490,38),21,true)
 	var coin:=Coin.new()
 	coin.winner=0 if outcomes[0] else 1
 	layer.add_child(coin)
-	coin.position=Vector2(90,352)
-	coin.size=Vector2(360,352)
+	coin.z_index=1
+	var coin_view:=coin.get_child(0) as SubViewport
+	coin_view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	coin.position=Vector2(152,top+18)
+	coin.size=Vector2(236,118)
 	coin.toss(1.)
 	await coin.landed
-	var row:=GridContainer.new()
+	var row:=Control.new()
 	row.name="CoinResults"
-	row.columns=mini(8,outcomes.size())
-	row.position=Vector2((540-row.columns*54)*.5,712)
-	row.add_theme_constant_override("h_separation",6)
-	row.add_theme_constant_override("v_separation",6)
+	row.position=Vector2(44,top+139)
+	row.size=Vector2(452,53)
+	row.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	row.z_index=2
 	layer.add_child(row)
+	var columns:=mini(12,outcomes.size())
+	var rows:=ceili(float(outcomes.size())/columns)
+	var gap:=minf(53.,minf(452./columns,53./rows))
+	var mask:=ShaderMaterial.new()
+	mask.shader=preload("res://RoundIcon.gdshader")
 	for i in outcomes.size():
 		if i>0:
 			var target_angle:=PI*.5+(0. if outcomes[i] else PI)
 			var settle_coin:=coin.create_tween()
 			settle_coin.tween_property(coin.disk,"rotation:x",coin.disk.rotation.x+TAU*2+wrapf(target_angle-coin.disk.rotation.x,-PI,PI),.30)
 			await settle_coin.finished
-		var result:=TextureRect.new()
+		var target:=Vector2((452-columns*gap)*.5+(i%columns)*gap,floorf(float(i)/columns)*gap)
+		var extent:=Vector2.ONE*maxf(1.,gap-4)
+		var result:=art(row,load("res://assets/coin-heads.png" if outcomes[i] else "res://assets/coin-tails.png"),Rect2(Vector2(199,-76),Vector2(54,54)))
 		result.name="CoinResult%d"%i
-		result.texture=load("res://assets/coin-heads.png" if outcomes[i] else "res://assets/coin-tails.png")
-		result.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-		result.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		result.custom_minimum_size=Vector2(48,48)
+		result.material=mask
 		result.set_meta("heads",outcomes[i])
-		row.add_child(result)
+		var land:=result.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		land.tween_property(result,"position",target,.22)
+		land.tween_property(result,"size",extent,.22)
+		await land.finished
 	await get_tree().create_timer(1.35).timeout
 	layer.queue_free()
 
@@ -1253,6 +1285,7 @@ func opening_panel(pending: Dictionary) -> void:
 			if not dealt:
 				deal_opening()
 				return
+			if auto_opening(): return
 			var active:=game.gsm.game_state.players[0].active_pokemon
 			caption(hud,"将基础宝可梦放入战斗位" if not active else "可继续放入备战区",Rect2(22,538,496,40),19,true)
 			if game.gsm.game_state.players[0].bench.size()<5:
@@ -1267,6 +1300,20 @@ func opening_panel(pending: Dictionary) -> void:
 				region.color=Color(.1,.28,1.,.05)
 				hud.add_child(region)
 			if active: button(hud,"开始对战",Rect2(383,627,137,48),finish_opening)
+
+func auto_opening() -> bool:
+	var own:=game.gsm.game_state.players[0]
+	if own.active_pokemon:
+		if own.bench.is_empty():
+			var lead_only:=not own.hand.any(func(card: CardInstance): return game.gsm.can_setup_card(0,card))
+			if lead_only:
+				finish_opening()
+				return true
+		return false
+	var legal:=own.hand.filter(func(card: CardInstance): return game.gsm.can_setup_card(0,card))
+	if legal.size()!=1 or not game.act("lead",0,legal[0]): return false
+	finish_opening()
+	return true
 
 func deal_opening() -> void:
 	busy=true
