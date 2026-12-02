@@ -121,10 +121,11 @@ func run() -> void:
 	await snap("collection-05-editor-scrolled")
 	for c: Dictionary in lobby.catalog:
 		if c.sub=="支援者":
+			var source_rule:=str(c.rules.rule)
 			var data: Dictionary=lobby.template_data(c)
 			check(not str(data.rule).contains("只可以使用1张支援者卡"),"supporter display omits shared once-per-turn reminder")
 			check(data.attacks.back().name=="","trainer effects have no synthetic Rule heading")
-			check(str(c.rules.rule).contains("支援者卡"),"source rule text is retained")
+			check(str(c.rules.rule)==source_rule,"source rule text is retained verbatim, including B texts without the reminder")
 	lobby.queue_free(); await settle()
 	lobby=Lobby.new();root.add_child(lobby);await settle()
 	check(lobby.library.lists.size()==3 and lobby.library.active=="喷火龙改名","all decks and active choice survive restart")
