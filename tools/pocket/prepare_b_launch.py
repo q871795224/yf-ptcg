@@ -443,7 +443,7 @@ def main():
         else:
             rows = [json.dumps(name) + ": " + json.dumps(value, ensure_ascii=False) for name, value in values.items()]
             start, end = "{", "}"
-        items.append(f'  "{key}": {start}\n    ' + ",\n    ".join(rows) + f"\n  {end}")
+        items.append(f'  "{key}": {start}\n    ' + ",\n    ".join(rows) + f"\n  {end}" if rows else f'  "{key}": {start}{end}')
     output = "{\n" + ",\n".join(items) + "\n}\n"
     if args.check:
         if path.read_text() != output:

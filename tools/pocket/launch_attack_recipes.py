@@ -776,4 +776,3 @@ def attack_recipe(move):
             groups.append(dict(kind='fixed',count=1))
     recipe['coin_plan']=groups
     return recipe
-
