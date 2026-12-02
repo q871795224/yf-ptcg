@@ -92,6 +92,29 @@ void fragment(){
 	return top
 
 
+func animate_shuffle(top: Sprite3D,count: int,tween: Tween) -> void:
+	var lift:=mini(4,count)
+	var direction:=1. if top.position.x<0. else -1.
+	for i in lift:
+		var card:=Sprite3D.new()
+		card.texture=top.texture
+		card.pixel_size=top.pixel_size
+		card.texture_filter=top.texture_filter
+		card.render_priority=2
+		card.transform=top.transform
+		add_child(card)
+		card.hide()
+		var delay:=i*.055
+		var offset:=Vector3(direction*(38.+i*13.),68.+i*13.,88.+i*9.)
+		var tilt:=Vector3(-(.82+i*.12),0.,direction*(.14+i*.07))
+		tween.tween_callback(card.show).set_delay(delay)
+		tween.tween_method(func(progress: float):
+			var arc:=sin(progress*PI)
+			card.position=top.position+offset*arc
+			card.rotation=top.rotation+tilt*arc
+		,0.,1.,.36).set_delay(delay)
+		tween.tween_callback(card.queue_free).set_delay(delay+.36)
+
 func pile_face(top: Sprite3D,image: Texture2D) -> void:
 	if top.texture==image: return
 	# Keep the face and the stack body in the same world-space rectangle.

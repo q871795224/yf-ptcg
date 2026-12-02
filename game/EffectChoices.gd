@@ -6,6 +6,7 @@ var session_id:=-1
 var selected: Array=[]
 var source_index:=-1
 var scroll_offset:=0
+var transfer_source: PokemonSlot
 var evolution_source: CardInstance
 var evolution_target: PokemonSlot
 
@@ -38,6 +39,12 @@ func step() -> Dictionary:
 func field_targets() -> Array:
 	var current:=step()
 	if board.game.interaction==null or board.game.interaction.chooser()!=0: return []
+	if is_energy_transfer():
+		if transfer_source==null:
+			return current.source_groups.map(func(group: Dictionary): return group.slot)
+		if source_index>=0:
+			return current.target_items.filter(func(slot: PokemonSlot): return slot!=transfer_source)
+		return []
 	var pairs:=evolution_pairs()
 	if not pairs.is_empty():
 		var targets: Array=[]
@@ -61,6 +68,7 @@ func sync() -> void:
 		selected.clear()
 		source_index=-1
 		scroll_offset=0
+		transfer_source=null
 		evolution_source=null
 		evolution_target=null
 
@@ -74,9 +82,67 @@ func on_hand() -> bool:
 		if not card in hand: return false
 	return true
 
+func is_energy_transfer() -> bool:
+	if board.game.interaction==null or board.game.interaction.kind!="trainer": return false
+	var current:=step()
+	return current.get("id","")=="energy_assignment" and current.has("source_groups")
+
+func transfer_candidates() -> Array:
+	for group: Dictionary in step().get("source_groups",[]):
+		if group.slot==transfer_source: return group.energy_indices
+	return []
+
+func reserved_energy(slot: PokemonSlot) -> CardInstance:
+	if slot==transfer_source and source_index>=0 and is_energy_transfer():
+		return step().source_items[source_index]
+	return null
+
+func choose_transfer_source(slot: PokemonSlot) -> void:
+	transfer_source=slot
+	var current:=step()
+	var candidates:=transfer_candidates()
+	if board.game.equivalent_basic_energy(candidates.map(func(index: int): return current.source_items[index])):
+		choose_transfer_energy(candidates[0])
+	else:
+		board.refresh()
+
+func choose_transfer_energy(index: int) -> void:
+	if index not in transfer_candidates(): return
+	source_index=index
+	board.lift_transfer_energy(transfer_source,reserved_energy(transfer_source))
+
+func show_energy_transfer() -> void:
+	var energy:=reserved_energy(transfer_source)
+	if transfer_source!=null and energy==null:
+		var sheet: Control=board.card_sheet("从%s移出哪张能量？"%transfer_source.get_pokemon_name(),true)
+		var current:=step()
+		var shown: Dictionary={}
+		for index: int in transfer_candidates():
+			var card: CardInstance=current.source_items[index]
+			var uid:=card.card_data.get_uid()
+			if shown.has(uid): continue
+			shown[uid]=true
+			sheet.add_card(card.card_data,card.get_name(),0,true,choose_transfer_energy.bind(index))
+		board.button(sheet,"返回选来源",Rect2(36,711,178,48),reset_energy_transfer)
+		board.button(sheet,"取消",Rect2(332,711,171,48),cancel)
+		return
+	var title: String="点选拥有基本能量的宝可梦" if energy==null else "点选接收%s的宝可梦"%energy.get_name()
+	board.caption(board.hud,title,Rect2(15,175,510,54),21,true)
+	board.button(board.hud,"取消",Rect2(394,608,125,48),cancel)
+	if energy!=null:
+		board.button(board.hud,"重选来源",Rect2(23,608,125,48),reset_energy_transfer)
+
+func reset_energy_transfer() -> void:
+	source_index=-1
+	transfer_source=null
+	board.refresh()
+
 func show() -> void:
 	var session: RefCounted=board.game.interaction
 	if session==null or session.chooser()!=0: return
+	if is_energy_transfer():
+		show_energy_transfer()
+		return
 	var current:=step()
 	var targets:=field_targets()
 	var on_field:=not targets.is_empty()
@@ -211,6 +277,11 @@ func pick(index: int) -> void:
 	else: board.refresh()
 
 func pick_slot(slot: PokemonSlot) -> void:
+	if is_energy_transfer():
+		if slot not in field_targets(): return
+		if transfer_source==null: choose_transfer_source(slot)
+		else: board.finish_effect_choice(token,[[source_index,step().target_items.find(slot)]])
+		return
 	var pairs:=evolution_pairs()
 	if not pairs.is_empty():
 		if slot not in field_targets(): return

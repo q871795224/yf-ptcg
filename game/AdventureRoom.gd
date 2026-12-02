@@ -274,8 +274,11 @@ func versus(opponent: Dictionary) -> void:
 	var own:=signature(run.deck)
 	var upper: Panel=host.collection_panel(self,ROUTE_LEFT,126,ROUTE_WIDTH,316)
 	upper.name="OpponentRegion"
-	display_card(upper,enemy,Rect2(20,23,190,270))
-	host.label(upper,trainer_name(run),233,19,245,50,29,host.NAVY,true)
+	var card_rect:=Rect2(20,23,190,270)
+	display_card(upper,enemy,card_rect)
+	var signature_card:=picture_button(upper,"OpponentSignature",card_rect,reward_inspect.bind(enemy))
+	signature_card.tooltip_text=enemy.name
+	var trainer: Label=host.label(upper,trainer_name(run),233,19,245,50,29,host.NAVY,true)
 	var progress: String="第 %d 关"%int(run.step)
 	if Route.number(run)>1:
 		progress="第 %d 章 · 第 %d 关"%[Route.number(run),Route.global_step(run)]
@@ -283,8 +286,12 @@ func versus(opponent: Dictionary) -> void:
 	if run.has("makeup"): progress="补打 · "+str(Route.CHAPTERS[int(run.makeup)-1].gym)
 	host.label(upper,progress,233,69,245,32,19,host.TEAL)
 	var sprite:=trainer_portrait(run)
-	if not sprite.is_empty(): portrait(upper,sprite,Rect2(246,105,210,188))
-	npc_dialogue(upper,sprite)
+	var portrait_rect:=Rect2(246,105,210,188)
+	var talk_rect:=Rect2(trainer.position,trainer.size)
+	if not sprite.is_empty():
+		portrait(upper,sprite,portrait_rect)
+		talk_rect=portrait_rect
+	npc_dialogue(upper,sprite,talk_rect)
 	var vs: Label=host.label(self,"VS",180,453,180,76,52,host.TEAL,true)
 	vs.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	var lower: Panel=host.collection_panel(self,ROUTE_LEFT,542,ROUTE_WIDTH,316)
@@ -296,37 +303,38 @@ func versus(opponent: Dictionary) -> void:
 	host.button(self,caption,ROUTE_LEFT,889,ROUTE_WIDTH,69,battle,true)
 	if not run.has("battle_seed"): deck_buttons(983)
 
-func npc_dialogue(panel: Panel,sprite: String) -> void:
+func picture_button(parent: Control,node_name: String,rect: Rect2,action: Callable) -> Button:
+	var target:=Button.new()
+	target.name=node_name
+	target.flat=true
+	target.focus_mode=Control.FOCUS_NONE
+	target.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	host.place(parent,target,rect.position.x,rect.position.y,rect.size.x,rect.size.y)
+	target.pressed.connect(action)
+	return target
+
+func npc_dialogue(panel: Panel,sprite: String,talk_rect: Rect2) -> void:
 	var key:=trainer_name(run) if sprite in ["","brock","roark"] else sprite
 	if Route.at_champion(run): key="champion"
 	elif sprite=="blue" and int(run.step)==7: key="rematch"
 	var lines: Array=DIALOGUE.get(key,DIALOGUE.acetrainer)
-	var bubble:=Button.new()
-	bubble.text="对话 ›"
-	host.style_button(bubble)
-	host.place(panel,bubble,367,266,108,37)
-	var speech: Label=host.label(bubble,"",13,7,210,92,17,host.NAVY)
+	var bubble:=Panel.new()
+	bubble.name="OpponentSpeech"
+	bubble.mouse_filter=MOUSE_FILTER_IGNORE
+	bubble.add_theme_stylebox_override("panel",host.skin(Color("#ffffffef")))
+	host.place(panel,bubble,242,194,238,106)
+	var speech: Label=host.label(bubble,"",12,7,214,92,17,host.NAVY)
 	speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	speech.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	speech.mouse_filter=MOUSE_FILTER_IGNORE
-	speech.hide()
-	var pointer:=Polygon2D.new()
-	pointer.polygon=PackedVector2Array([Vector2(0,0),Vector2(20,0),Vector2(13,-12)])
-	pointer.position=Vector2(84,1)
-	pointer.color=Color("ffffffd9")
-	bubble.add_child(pointer)
-	pointer.hide()
+	bubble.hide()
 	var dialogue:={"index":0,"tween":null}
-	bubble.pressed.connect(func():
+	picture_button(panel,"OpponentTalk",talk_rect,func():
 		if dialogue.tween!=null and dialogue.tween.is_running():
 			dialogue.tween.kill()
 			speech.visible_characters=-1
 			return
-		bubble.text=""
-		bubble.position=Vector2(245,162)
-		bubble.size=Vector2(236,103)
-		speech.show()
-		pointer.show()
+		bubble.show()
 		speech.text=lines[dialogue.index]
 		speech.visible_characters=0
 		dialogue.index=(dialogue.index+1)%lines.size()

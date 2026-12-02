@@ -5,7 +5,7 @@ var grid:=GridContainer.new()
 var scroll:=preload("res://CollectionScroll.gd").new()
 var preview:=Control.new()
 
-func setup(owner_board: Control,title: String) -> void:
+func setup(owner_board: Control,title: String,compact:=false) -> void:
 	board=owner_board
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	color=Color("#102c425f")
@@ -13,13 +13,13 @@ func setup(owner_board: Control,title: String) -> void:
 	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	panel.add_theme_stylebox_override("panel",board.box(Color("#edf4f6"),24))
 	add_child(panel)
-	panel.position=Vector2(12,174)
-	panel.size=Vector2(516,967)
-	var heading: Label=board.caption(self,title,Rect2(32,188,476,76),24,true)
+	panel.position=Vector2(12,349 if compact else 174)
+	panel.size=Vector2(516,435 if compact else 967)
+	var heading: Label=board.caption(self,title,Rect2(32,362 if compact else 188,476,66 if compact else 76),24,true)
 	heading.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	add_child(scroll)
-	scroll.position=Vector2(29,280)
-	scroll.size=Vector2(482,705)
+	scroll.position=Vector2(29,436 if compact else 280)
+	scroll.size=Vector2(482,258 if compact else 705)
 	scroll.add_child(grid)
 	grid.columns=3
 	grid.add_theme_constant_override("h_separation",10)

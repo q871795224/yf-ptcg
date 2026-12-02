@@ -25,6 +25,7 @@ const PRINT_FINISH := {"RR":Finish.HOLO, "SR":Finish.ETCHED,
 	"S":Finish.SHINY, "SSR":Finish.SHINY, "UR":Finish.GOLD}
 var move_rows: Array[Control] = []
 var battle_focus := false
+var white_rules := false
 var card: Dictionary
 var font: Font
 var display_font := FontVariation.new()
@@ -69,6 +70,7 @@ uniform float angle;
 uniform vec4 affinity : source_color;
 uniform bool battle_focus;
 uniform float rules_top;
+uniform bool pale_rules = false;
 uniform bool engraved = false;
 uniform bool printed = false;
 
@@ -112,6 +114,9 @@ void fragment() {
 		COLOR=vec4(printed_ink,texture(TEXTURE,UV).a);
 	} else {
 	float bottom = smoothstep(rules_top-.14,rules_top+.02,UV.y)*(battle_focus ? .08 : .22);
+	if (pale_rules) {
+		bottom = .83*smoothstep(rules_top-.14,rules_top,UV.y);
+	}
 	vec3 face = mix(art,mix(vec3(.96,.94,.97),affinity.rgb,.32),bottom);
 	float glint = max(0.,1.-abs(UV.x + .32*UV.y-.67-.58*sin(angle))*13.);
 	if (engraved) {
@@ -137,6 +142,7 @@ void fragment() {
 
 func bind(value: Dictionary, typeface: Font) -> void:
 	card = display_record(value)
+	white_rules=card.get("uid","")=="CSM1bC_043"
 	font = typeface
 	display_font.base_font = font
 	surface.set_shader_parameter("affinity",Color(str(TINT.get(card.energy_type,"beb9b3"))))
@@ -160,8 +166,10 @@ func bind(value: Dictionary, typeface: Font) -> void:
 	if not battle_focus and not printed:
 		var entries: Array = card.abilities + card.attacks
 		for i in entries.size():
+			var rule: Dictionary=entries[i]
+			if white_rules: rule.text=str(rule.get("text","")).replace("\\n","\n").strip_edges()
 			var row := MoveRow.new()
-			row.bind(entries[i],i<card.abilities.size(),font,symbols)
+			row.bind(rule,i<card.abilities.size(),font,symbols,white_rules)
 			add_child(row)
 			move_rows.append(row)
 		top -= fit_rows(550.)
@@ -171,6 +179,7 @@ func bind(value: Dictionary, typeface: Font) -> void:
 			row.size = Vector2(MoveRow.WIDTH,row.content_height())
 			y += row.size.y
 	surface.set_shader_parameter("rules_top",top/FACE.y)
+	surface.set_shader_parameter("pale_rules",card.get("uid","")=="CSM1DC_179" and not battle_focus)
 	queue_redraw()
 
 # Reflow Chinese rules across the entire column before reducing their type size.
@@ -189,8 +198,8 @@ func set_tilt(value: Vector2) -> void:
 	surface.set_shader_parameter("angle",value.x+value.y*.4)
 	surface.set_shader_parameter("tilt",value)
 
-func ink(type: Font, at: Vector2, value: String, px: int, color := INK, outline := 2) -> void:
-	draw_string_outline(type,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,outline,PEARL)
+func ink(type: Font, at: Vector2, value: String, px: int, color := INK, outline := 2, outline_color:=PEARL) -> void:
+	draw_string_outline(type,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,outline,outline_color)
 	draw_string(type,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
 
 func _draw() -> void:
@@ -253,20 +262,22 @@ func energy_icon(code: String,pos: Vector2,width: float) -> void:
 		ink(font,pos+Vector2(0,width*.8),code,roundi(width*.7))
 
 func draw_footer() -> void:
+	var color:=Color.WHITE if white_rules else INK
+	var outline:=INK if white_rules else PEARL
 	draw_line(Vector2(52,1093),Vector2(786,1093),Color(1,1,1,.42),1.5,true)
 	draw_line(Vector2(52,1091),Vector2(786,1091),Color(.25,.23,.31,.35),1.5,true)
 	for pair in [["弱点","weakness",52],["抗性","resistance",312]]:
 		var x: int = pair[2]
-		ink(font,Vector2(x,1130),pair[0],26,INK,1)
+		ink(font,Vector2(x,1130),pair[0],26,color,2 if white_rules else 1,outline)
 		var code := str(card[pair[1]+"_energy"])
 		if code.is_empty():
-			ink(font,Vector2(x+85,1131),"—",29)
+			ink(font,Vector2(x+85,1131),"—",29,color,2,outline)
 		else:
 			energy_icon(code,Vector2(x+70,1102),35)
-			ink(display_font,Vector2(x+113,1131),str(card[pair[1]+"_value"]),31)
-	ink(font,Vector2(553,1130),"撤退",26,INK,1)
+			ink(display_font,Vector2(x+113,1131),str(card[pair[1]+"_value"]),31,color,2,outline)
+	ink(font,Vector2(553,1130),"撤退",26,color,2 if white_rules else 1,outline)
 	var cost := int(card.retreat_cost)
 	if cost == 0:
-		ink(font,Vector2(630,1131),"0",30)
+		ink(font,Vector2(630,1131),"0",30,color,2,outline)
 	for i in cost:
 		energy_icon("C",Vector2(626+i*34,1103),33)

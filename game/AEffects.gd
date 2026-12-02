@@ -400,8 +400,16 @@ class RetreatAura extends BaseEffect:
 		return 0
 
 class Lillie extends BaseEffect:
+	const NORMAL_HAND_LIMIT := 6
+
 	func hand_limit(state: GameState) -> int:
-		return 8 if state.turn_number <= 2 else 6
+		return 8 if state.turn_number <= 2 else NORMAL_HAND_LIMIT
+
+	func bonus_draws(card: CardInstance,state: GameState) -> bool:
+		var player:=state.players[card.owner_index]
+		var hand_after_play:=player.hand.size()-1
+		var normal_draws:=maxi(0,NORMAL_HAND_LIMIT-hand_after_play)
+		return hand_limit(state)>NORMAL_HAND_LIMIT and player.deck.size()>normal_draws
 
 	func can_execute(card: CardInstance, state: GameState) -> bool:
 		return state.players[card.owner_index].hand.size() - 1 < hand_limit(state)

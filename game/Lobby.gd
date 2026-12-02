@@ -34,6 +34,7 @@ var term:=""
 var kind:="全部类别"
 var element:="全部属性"
 var subset:="全部卡牌"
+var card_tag:="全部标签"
 var matches_list: Array=[]
 var entries: Control
 var status: Label
@@ -470,8 +471,7 @@ func gallery() -> void:
 	collection_background(page,"添加卡牌" if gallery_editing else ("我的收藏" if collected else "自己的卡牌"),edit_deck if gallery_editing else home,action,edit_deck if gallery_editing else edit_adventure_deck)
 	if gallery_editing:
 		var summary:=collection_panel(page,14,114,512,76)
-		label(summary,editing if not editing.is_empty() else "新牌组",17,9,331,27,20,NAVY,true)
-		label(summary,"%d / 60"%total(),17,39,235,27,17,TEAL)
+		label(summary,editing if not editing.is_empty() else "新牌组",17,14,331,48,20,NAVY,true)
 		button(summary,"查看牌组",356,13,142,49,edit_deck)
 	else: collection_tabs(page,false)
 	var search:=LineEdit.new()
@@ -483,11 +483,15 @@ func gallery() -> void:
 	search.text_changed.connect(func(value: String): term=value.strip_edges(); filter_cards())
 	choose(page,["全部类别","宝可梦","训练家","物品","宝可梦道具","支援者","竞技场","能量"],kind,18,155,func(v): kind=v)
 	choose(page,["全部属性","草","火","水","雷","超","斗","恶","钢","妖","龙","无"],element,182,148,func(v): element=v)
-	var filters:=["可用卡牌","牌组内"] if adventure_edit else ["全部卡牌","已收藏","已接入对战","牌组内"]
-	choose(page,filters,subset,339,183,func(v): subset=v)
-	status=label(page,"",22,330,496,31,17,TEAL)
+	if gallery_editing:
+		choose(page,["全部标签","GX 卡"],card_tag,339,183,func(v): card_tag=v)
+		status=null
+	else:
+		choose(page,["全部卡牌","已收藏","已接入对战","牌组内"],subset,339,183,func(v): subset=v)
+		status=label(page,"",22,330,496,31,17,TEAL)
 	entries=Control.new()
-	place(page,entries,14,373,512,792)
+	var top:=336 if gallery_editing else 373
+	place(page,entries,14,top,512,1165-top)
 	filter_cards()
 
 func card_grid(parent: Control, values: Array, area: Rect2, pick: Callable, counts: Dictionary={}, caption:=Callable()) -> ScrollContainer:
@@ -567,6 +571,7 @@ func filter_cards() -> void:
 			if c.sub!=kind: continue
 		elif kind!="全部类别" and c.kind!=kind: continue
 		if element!="全部属性" and c.element!=element: continue
+		if gallery_editing and card_tag=="GX 卡" and (c.kind!="宝可梦" or not str(c.name).ends_with("GX")): continue
 		if subset=="已接入对战" and not c.playable: continue
 		if subset=="牌组内" and not working.has(c.id): continue
 		if not term.is_empty() and not term.to_lower() in (str(c.name)+" "+str(c.uid)).to_lower(): continue
@@ -575,20 +580,13 @@ func filter_cards() -> void:
 		if not route_edit and subset!="已收藏" and seen.has(c.group): continue
 		seen[c.group]=true
 		matches_list.append(c)
-	status.text=("%d 个已收藏版本" if subset=="已收藏" else "%d 种卡牌")%matches_list.size()
 	var counts: Dictionary={}
-	if route_edit:
-		status.text="本次持有　%d 个版本"%matches_list.size() if subset!="牌组内" else "出战牌组　%d 个版本"%matches_list.size()
-		counts=working if subset=="牌组内" else packs.counts(true)
-	elif gallery_editing:
-		for c: Dictionary in matches_list:
-			var count:=0
-			for version: Dictionary in versions[c.group]: count+=int(working.get(version.id,0))
-			counts[c.id]=count
-	elif subset=="已收藏":
-		counts=packs.counts()
-		status.text+="　金币 %d"%int(packs.state.get("coins",0))
-	gallery_scroll=card_grid(entries,matches_list,Rect2(0,0,512,792),open_detail,counts)
+	if status!=null:
+		status.text=("%d 个已收藏版本" if subset=="已收藏" else "%d 种卡牌")%matches_list.size()
+		if subset=="已收藏":
+			counts=packs.counts()
+			status.text+="　金币 %d"%int(packs.state.get("coins",0))
+	gallery_scroll=card_grid(entries,matches_list,Rect2(Vector2.ZERO,entries.size),open_detail,counts)
 	gallery_scroll.blocked_by_overlay=overlay
 	if matches_list.is_empty():
 		label(entries,"还没有开过卡包" if subset=="已收藏" and packs.counts().is_empty() else "没有符合条件的卡",106,247,320,80,23)
@@ -704,9 +702,9 @@ func card_detail(card: Dictionary,reward_view:=false) -> void:
 			ownership="基本能量自由添加"
 		else:
 			ownership="已解锁此版本" if available_copies(card)>0 else "此版本未解锁"
-		label(body,"牌组 %d 张　·　%s"%[count,ownership],25,992,480,42,20)
-	elif detail_editable or detail_in_deck: label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,992,480,42,20)
-	elif packs.counts().has(card.id): label(body,"已收藏 %d 张"%int(packs.counts()[card.id]),25,992,480,42,20)
+		label(body,ownership if gallery_editing else "牌组 %d 张　·　%s"%[count,ownership],25,992,480,42,20)
+	elif not gallery_editing and (detail_editable or detail_in_deck): label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,992,480,42,20)
+	elif not gallery_editing and packs.counts().has(card.id): label(body,"已收藏 %d 张"%int(packs.counts()[card.id]),25,992,480,42,20)
 	if detail_editable:
 		button(body,"−",26,1064,75,58,change.bind(card,-1)).disabled=count==0
 		button(body,"＋",112,1064,75,58,change.bind(card,1),true).disabled=not card.playable or total()>=60 or (adventure_edit and count>=available_copies(card)) or (card.sub!="基本能量" and name_count(card)>=4)
@@ -813,7 +811,11 @@ func deck_contents(edit: bool=false) -> void:
 	if edit:
 		button(overlay,"添加卡牌",20,1094,500,65,func():
 			gallery_editing=true
-			term="";kind="全部类别";element="全部属性";subset="可用卡牌" if adventure_edit else "全部卡牌"
+			term=""
+			kind="全部类别"
+			element="全部属性"
+			subset="全部卡牌"
+			card_tag="全部标签"
 			gallery()
 		,true)
 	else:

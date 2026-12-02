@@ -9,6 +9,7 @@ const Practice = preload("res://Match.gd")
 const Coin = preload("res://OpeningCoin.gd")
 const Table = preload("res://Table3D.gd")
 const Glow = preload("res://SelectionGlow.gd")
+const LillieEffect = preload("res://AEffects.gd").Lillie
 const Health = preload("res://BoardHealth.gd")
 const Focus = preload("res://CardFocus.gd")
 const Arrival = preload("res://CardArrival.gd")
@@ -200,6 +201,7 @@ func prepare_faces() -> void:
 	for record: Dictionary in spec.cards:
 		var uid: String=record.set_code+"_"+record.card_index
 		records[uid]=record.duplicate(true)
+		records[uid].uid=uid
 		if record.card_type in ["Item","Supporter","Tool","Stadium","Special Energy"]:
 			records[uid].attacks=[{"name":record.tag,"text":record.description,"cost":"","damage":""}]
 
@@ -275,6 +277,7 @@ func player_input() -> bool:
 var draw_game: Practice
 var draw_cursor:=0
 var pending_draws: Array[Dictionary]=[]
+var shuffle_counts: Array[int]=[0,0]
 
 var automatic_energy_token: Array=[]
 
@@ -294,11 +297,21 @@ func refresh() -> void:
 		draw_game=game
 		draw_cursor=log_.size()
 		pending_draws.clear()
+		for side in 2: shuffle_counts[side]=game.gsm.game_state.players[side].shuffle_count
 	for entry: GameAction in log_.slice(draw_cursor):
 		if entry.action_type==GameAction.ActionType.DRAW_CARD and entry.turn_number>0:
 			pending_draws.append({"side":entry.player_index,"ids":entry.data.get("card_instance_ids",[])})
 	draw_cursor=log_.size()
 	if not busy:
+		var shuffled: Array[int]=[]
+		for side in 2:
+			var player:=game.gsm.game_state.players[side]
+			if player.shuffle_count>shuffle_counts[side] and player.deck.size()>1:
+				shuffled.append(side)
+			shuffle_counts[side]=player.shuffle_count
+		if not shuffled.is_empty():
+			animate_shuffles(shuffled)
+			return
 		while not pending_draws.is_empty():
 			var batch: Dictionary=pending_draws.pop_front()
 			var drawn: Array=game.gsm.game_state.players[batch.side].hand.filter(func(c): return c.instance_id in batch.ids)
@@ -546,15 +559,16 @@ func draw_slot(side: int,slot: PokemonSlot,index: int,center: Vector2,width: flo
 	hp.position = rect.position+Vector2(rect.size.x*.56,-3)
 	hp.size = Vector2(rect.size.x*.43,rect.size.y*.15)
 	hp.update_value(remaining_hp(slot),game.gsm.effect_processor.get_effective_max_hp(slot,game.gsm.game_state))
-	var amount := slot.attached_energy.size()-int(slot==arrival_slot and arrival_energy)
-	if amount>0:
+	var attached:=slot.attached_energy.duplicate()
+	if slot==arrival_slot and arrival_energy: attached.pop_back()
+	attached.erase(effect_choices.reserved_energy(slot))
+	if not attached.is_empty():
 		var badge:=Panel.new()
 		hud.add_child(badge)
 		badge.mouse_filter=MOUSE_FILTER_IGNORE
 		badge.position=Vector2(rect.position.x,rect.end.y-16)
 		var types: Dictionary={}
-		for i in amount:
-			var energy:=slot.attached_energy[i]
+		for energy: CardInstance in attached:
 			var code:=game.gsm.effect_processor.get_energy_type(energy,game.gsm.game_state)
 			types[code]=int(types.get(code,0))+game.gsm.effect_processor.get_energy_colorless_count(energy,game.gsm.game_state)
 		var badge_width:=34 if rect.size.x<100 else 46
@@ -579,33 +593,62 @@ func draw_slot(side: int,slot: PokemonSlot,index: int,center: Vector2,width: flo
 		var inspect:=open_focus.bind(slot.get_card_data(),slot,false,false)
 		card_gesture(pick,inspect,select_slot.bind(slot) if side==0 else open_focus.bind(slot.get_card_data(),slot,false,true))
 		board_buttons[slot]=pick
-	draw_slot_badges(slot,rect,hp)
+	draw_slot_badges(slot,rect,index%6==0)
 
-func draw_slot_badges(slot: PokemonSlot,rect: Rect2,hp: Control) -> void:
-	if not Status.active(slot).is_empty():
-		var where:=Rect2(hp.position+Vector2(-5,hp.size.y+3),Vector2(maxf(50,hp.size.x+5),24))
-		var status_button:=button(hud,"",where,show_status.bind(slot),true)
+func draw_slot_badges(slot: PokemonSlot,rect: Rect2,active_slot: bool) -> void:
+	var side_y:=minf(rect.position.y+6,600.)
+	var conditions:=Status.active(slot)
+	if not conditions.is_empty():
+		var confused: bool=slot.status_conditions.get("confused",false)
+		var words:=PackedStringArray()
+		for key: String in conditions:
+			if key!="confused": words.append(Status.BADGES[key])
+		var text_width:=float(words.size()*20+4) if not words.is_empty() else 0.
+		var width:=text_width+(32. if confused else 0.)
+		var at:=Vector2(rect.position.x-width-5,side_y) if active_slot else rect.position-Vector2(0,25)
+		var status_button:=button(hud,"",Rect2(at,Vector2(width,23)),show_status.bind(slot),true)
 		status_button.name="StatusBadge%d"%slot.get_instance_id()
 		status_button.set_meta("slot_id",slot.get_instance_id())
+		status_button.tooltip_text=Status.names(slot)
 		status_button.disabled=not player_input()
-		if slot.status_conditions.get("confused",false):
+		if confused:
 			var dizzy:=preload("res://ConfusionIcon.gd").new()
 			status_button.add_child(dizzy)
 			dizzy.name="ConfusionIcon"
-			dizzy.size=Vector2(32,24)
-		var others:=Status.active(slot).filter(func(key): return key!="confused")
-		if not others.is_empty():
-			var words:=PackedStringArray()
-			for key: String in others: words.append(str(Status.NAMES[key]).left(1))
-			var label:=caption(status_button," ".join(words),Rect2(32 if slot.status_conditions.get("confused",false) else 0,0,where.size.x,24),13)
+			dizzy.size=Vector2(32,23)
+		if not words.is_empty():
+			var label:=caption(status_button," ".join(words),Rect2(32 if confused else 0,0,text_width,23),13)
 			label.add_theme_stylebox_override("normal",box(Color("#4b3659ed"),7))
 	var tools:=slot.get_attached_tools()
 	if not tools.is_empty():
-		var badge:=button(hud,"道具"+("×%d"%tools.size() if tools.size()>1 else ""),Rect2(rect.end-Vector2(45,43),Vector2(55,25)),show_tools.bind(slot))
+		var tool: CardInstance=tools[0]
+		var suffix: String=" +%d"%(tools.size()-1) if tools.size()>1 else ""
+		var at:=Vector2(rect.end.x+5,side_y) if active_slot else Vector2(rect.position.x,rect.end.y+3)
+		var width:=minf(128.,532.-at.x) if active_slot else rect.size.x
+		var badge:=button(hud,"",Rect2(at,Vector2(width,25)),show_tools.bind(slot))
 		badge.name="ToolBadge%d"%slot.get_instance_id()
 		badge.set_meta("slot_id",slot.get_instance_id())
-		badge.add_theme_font_size_override("font_size",12)
+		badge.tooltip_text=tool.get_name()+suffix
 		badge.disabled=not player_input()
+		var crop:=tool_thumbnail(tool.card_data)
+		if crop: art(badge,crop,Rect2(3,3,19,19)).name="ToolThumbnail"
+		var left:=25 if crop else 4
+		var label:=caption(badge,tool.get_name()+suffix,Rect2(left,0,width-left-3,25),12,true)
+		label.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+		label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+
+func tool_thumbnail(card: CardData) -> AtlasTexture:
+	var record: Dictionary=records[card.get_uid()]
+	var path:=str(record.get("full_print",record.get("illustration","")))
+	if path.is_empty(): return null
+	var source:=preload("res://CardArt.gd").read(path)
+	if source==null: return null
+	var square:=Vector2.ONE*minf(source.get_width(),source.get_height())*.62
+	var crop:=AtlasTexture.new()
+	crop.atlas=source
+	crop.region=Rect2((source.get_size()-square)*.5,square)
+	crop.filter_clip=true
+	return crop
 
 func show_tools(slot: PokemonSlot,index:=0) -> void:
 	if slot==null or not player_input(): return
@@ -688,7 +731,7 @@ func draw_hand(p: PlayerState) -> void:
 			continue
 		if player_input() and hand_playable(card) and not (selected_energy==card or field_choice.get("card")==card):
 			var glow:=Glow.new()
-			glow.attach(pick,1.,7)
+			glow.attach(pick,1.,7,Glow.BONUS if hand_has_bonus(card) else Glow.PLAYABLE)
 			pick.position.y-=4
 		var inspect:=open_focus.bind(card.card_data,null,true,false,card)
 		card_gesture(pick,inspect,select_hand.bind(card),card)
@@ -777,6 +820,12 @@ func hand_playable(card: CardInstance) -> bool:
 	if card.card_data.card_type=="Stadium": return game.gsm.rule_validator.can_play_stadium(game.gsm.game_state,0,card,game.gsm.effect_processor)
 	return game.can_train(0,card)
 
+# Yellow means a playable card can gain an extra effect in the current state.
+func hand_has_bonus(card: CardInstance) -> bool:
+	if card.card_data.card_type!="Supporter": return false
+	var effect:=game.gsm.effect_processor.get_effect(card.card_data.effect_id)
+	return effect is LillieEffect and effect.bonus_draws(card,game.gsm.game_state)
+
 func start_drag(card: CardInstance,at: Vector2) -> void:
 	var p:=game.gsm.game_state.players[0]
 	if opening_ready() and not busy and game.gsm.can_setup_card(0,card) and (not p.active_pokemon or p.bench.size()<5):
@@ -841,8 +890,8 @@ func finish_drag(at: Vector2) -> void:
 	if target:
 		hand_origin=drop
 		if card.card_data.card_type in ["Item","Supporter","Tool"]:
-			play_trainer(card)
-			if game.interaction!=null: effect_choices.pick_slot(target)
+			play_trainer(card,target)
+			if game.interaction!=null and not effect_choices.is_energy_transfer(): effect_choices.pick_slot(target)
 			return
 		if card.is_energy(): selected_energy=card
 		else: field_choice={"kind":"evolve", "card":card, "slots":game.field_targets(0,card)}
@@ -1328,7 +1377,13 @@ func auto_opening() -> bool:
 
 func deal_opening() -> void:
 	busy=true
+	var opening_game:=game
 	var parties:=game.gsm.game_state.players
+	var shuffling:=create_tween().set_parallel()
+	for side in 2:
+		table.animate_shuffle(piles[(1-side)*2],parties[side].deck.size(),shuffling)
+	await shuffling.finished
+	if game!=opening_game: return
 	var t:=create_tween()
 	for i in maxi(parties[0].hand.size(),parties[1].hand.size()):
 		for side in 2:
@@ -1344,6 +1399,7 @@ func deal_opening() -> void:
 			t.tween_property(card,"position",dest-extent*.5,.12).set_trans(Tween.TRANS_SINE)
 			t.parallel().tween_property(card,"size",extent,.12)
 	await t.finished
+	if game!=opening_game: return
 	dealt=true
 	busy=false
 	refresh()
@@ -1733,12 +1789,44 @@ func selfcheck(folder: String) -> void:
 	print("MIDGAME_CHECK ",JSON.stringify(checks)," player_turns=",own_turns," ai_attacks=",ai_attacks)
 	get_tree().quit(1 if checks.values().has(false) else 0)
 
-func play_trainer(card: CardInstance) -> void:
+func play_trainer(card: CardInstance,source: PokemonSlot=null) -> void:
 	var kind: String={"Tool":"tool","Stadium":"play_stadium"}.get(card.card_data.card_type,"trainer")
 	if not game.act("declare_"+kind,0,card):
 		message="当前无法使用这张牌，请检查回合限制、费用和合法目标"
+	elif effect_choices.is_energy_transfer():
+		message=""
+		if source!=null:
+			effect_choices.sync()
+			effect_choices.pick_slot(source)
+			return
 	else:
 		message="使用"+card.get_name()
+	refresh()
+
+func transfer_origin(slot: PokemonSlot) -> Rect2:
+	var rect:=table.bounds(planes[slot_index(slot,0)])
+	return Rect2(rect.position.x+2,rect.end.y-18,27,27)
+
+func lift_transfer_energy(slot: PokemonSlot,energy: CardInstance) -> void:
+	refresh()
+	var rect:=transfer_origin(slot)
+	var icon:=art(hud,energy_icons.get(energy.card_data.energy_provides,energy_icons["C"]),rect)
+	icon.name="TransferEnergy"
+	var tween:=icon.create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	tween.tween_property(icon,"position",rect.position-Vector2(0,31),.31)
+	tween.tween_property(icon,"modulate:a",0.,.31).set_delay(.14)
+	tween.chain().tween_callback(icon.queue_free)
+
+func animate_shuffles(sides: Array[int]) -> void:
+	busy=true
+	var shuffled_game:=game
+	render_board()
+	var shuffle:=create_tween().set_parallel()
+	for side in sides:
+		table.animate_shuffle(piles[(1-side)*2],game.gsm.game_state.players[side].deck.size(),shuffle)
+	await shuffle.finished
+	if game!=shuffled_game: return
+	busy=false
 	refresh()
 
 func animate_draws(drawn: Array,side: int) -> void:
@@ -1760,8 +1848,10 @@ func animate_draws(drawn: Array,side: int) -> void:
 		sprite.set_meta("draw_side",side)
 		sprite.hide()
 		flight.tween_callback(sprite.show)
-		flight.tween_property(sprite,"position",target.position,.31).set_trans(Tween.TRANS_SINE)
-		flight.parallel().tween_property(sprite,"size",target.size,.31)
+		var lifted:=source.position-Vector2(0,30)
+		flight.tween_property(sprite,"position",lifted,.085).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		flight.tween_property(sprite,"position",target.position,.225).set_trans(Tween.TRANS_SINE)
+		flight.parallel().tween_property(sprite,"size",target.size,.225)
 		flight.tween_callback(sprite.hide)
 		if landing: flight.tween_callback(landing.set_modulate.bind(Color.WHITE))
 	flight.tween_callback(func(): busy=false; refresh())
@@ -1846,11 +1936,11 @@ func preview_card(parent: Control,cd: CardData,action:=Callable()) -> Control:
 	if action.is_valid(): button(view,"发动复原",Rect2(171,1010,198,57),action)
 	return view
 
-func card_sheet(title: String) -> Control:
+func card_sheet(title: String,compact:=false) -> Control:
 	clear(modal)
 	var sheet:=preload("res://CardSheet.gd").new()
 	modal.add_child(sheet)
-	sheet.setup(self,title)
+	sheet.setup(self,title,compact)
 	return sheet
 
 func show_discard(side: int) -> void:
@@ -1858,7 +1948,7 @@ func show_discard(side: int) -> void:
 	var sheet:=card_sheet("我方弃牌区" if side==0 else "对手弃牌区")
 	var cards:=game.gsm.game_state.players[side].discard_pile
 	if cards.is_empty(): caption(sheet,"弃牌区为空",Rect2(25,520,490,60),20,true)
-	for i in cards.size():
+	for i in range(cards.size()-1,-1,-1):
 		var card: CardInstance=cards[i]
 		var effect:=game.gsm.effect_processor.get_effect(card.card_data.effect_id)
 		var usable: bool=side==0 and effect!=null and effect.has_method("can_use_from_discard") and effect.can_use_from_discard(card,game.gsm.game_state)
@@ -1904,10 +1994,21 @@ func show_granted_attacks(slot: PokemonSlot) -> void:
 
 func finish_effect_choice(token: int,indices: Array,side:=0) -> void:
 	var previous: RefCounted=game.interaction
+	var transfer: Dictionary=effect_choices.step() if side==0 and effect_choices.is_energy_transfer() else {}
+	var source: PokemonSlot=effect_choices.transfer_source
 	if not game.act("effect_choice",side,token,null,indices):
 		message="选择已失效，请重新选择"
 		refresh()
 		return
+	if source!=null and not transfer.is_empty():
+		var pair: Array=indices[0]
+		var energy: CardInstance=transfer.source_items[pair[0]]
+		var recipient: PokemonSlot=transfer.target_items[pair[1]]
+		if energy in recipient.attached_energy:
+			message="能量已转移"
+			hand_origin=transfer_origin(source)
+			fly_to_slot(energy,recipient,0)
+			return
 	if previous!=null and previous.kind in ["attack","granted_attack"] and previous!=game.interaction and not pending_attack_visual.is_empty():
 		var visual:=pending_attack_visual.duplicate()
 		pending_attack_visual.clear()

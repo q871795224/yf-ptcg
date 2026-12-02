@@ -2,6 +2,8 @@ extends ColorRect
 ## A common edge profile for screen-space controls and perspective card planes.
 static var shader: Shader
 static var spatial_shader: Shader
+const PLAYABLE := Color(.055,.72,.99)
+const BONUS := Color("#ffd34d")
 const PROFILE := """
 uniform vec4 ink : source_color = vec4(.055,.72,.99,1.);
 vec4 glow(vec2 p, vec2 halfsize, float r, float unit, float gain, float time){
@@ -42,7 +44,7 @@ void fragment(){
 	card.add_child(ring)
 	return ring
 
-func attach(target: Control, strength: float, radius: float) -> void:
+func attach(target: Control, strength: float, radius: float, ink:=PLAYABLE) -> void:
 	if not shader:
 		shader = Shader.new()
 		shader.code = "shader_type canvas_item;\nuniform vec2 extent; uniform float strength; uniform float radius; uniform float margin;\n"+PROFILE+"""
@@ -53,6 +55,7 @@ void fragment(){
 	var mat := ShaderMaterial.new()
 	mat.shader = shader
 	mat.set_shader_parameter("strength",strength)
+	mat.set_shader_parameter("ink",ink)
 	material = mat
 	mouse_filter = MOUSE_FILTER_IGNORE
 	target.add_child(self)

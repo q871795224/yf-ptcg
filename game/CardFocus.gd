@@ -365,7 +365,7 @@ func switch_face(original: bool) -> void:
 	else: floating.use_layered(record,font)
 
 func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
-	tools_card.text="附着道具 · "+str(value.get("tools_text",""))
+	tools_card.text=str(value.get("tools_text",""))
 	tools_card.visible=not str(value.get("tools_text","")).is_empty()
 	status_card.text="状态 · "+str(value.get("status_text",""))
 	status_card.visible=not str(value.get("status_text","")).is_empty()

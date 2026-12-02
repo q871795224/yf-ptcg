@@ -425,6 +425,12 @@ func field_targets(side: int, card: CardInstance) -> Array[PokemonSlot]:
 	var result: Array[PokemonSlot] = []
 	var p := gsm.game_state.players[side]
 	var effect:=gsm.effect_processor.get_effect(card.card_data.effect_id)
+	if effect is EffectEnergySwitch:
+		if not can_train(side,card): return result
+		for slot: PokemonSlot in p.get_all_pokemon():
+			if slot.attached_energy.any(func(energy: CardInstance): return energy.card_data.card_type=="Basic Energy"):
+				result.append(slot)
+		return result
 	if effect is EffectRareCandy:
 		for step: Dictionary in effect.get_interaction_steps(card,gsm.game_state):
 			for pair: Dictionary in step.get("items",[]):
@@ -516,20 +522,14 @@ func automatic_energy_choice() -> Array:
 	if not step.get("remove_energy",false): return []
 	var items: Array=step.get("items",[])
 	if items.is_empty() or not items[0] is CardInstance: return []
+	if not equivalent_basic_energy(items): return []
 	var first: CardInstance=items[0]
-	if first.card_data.card_type!="Basic Energy": return []
-	var state:=gsm.game_state
 	var source: PokemonSlot
-	for p: PlayerState in state.players:
+	for p: PlayerState in gsm.game_state.players:
 		for spot: PokemonSlot in p.get_all_pokemon():
 			if first in spot.attached_energy: source=spot
-	if source==null: return []
-	var units:=gsm.effect_processor.get_energy_colorless_count(first,state)
-	for card: Variant in items:
-		if not card is CardInstance or card not in source.attached_energy or card.card_data.card_type!="Basic Energy":
-			return []
-		if card.card_data.energy_provides!=first.card_data.energy_provides or gsm.effect_processor.get_energy_colorless_count(card,state)!=units:
-			return []
+	if source==null or not items.all(func(card: CardInstance): return card in source.attached_energy): return []
+	var units:=gsm.effect_processor.get_energy_colorless_count(first,gsm.game_state)
 	var minimum:=int(step.get("min_select",0))
 	var maximum:=int(step.get("max_select",0))
 	if step.has("energy_units_required") and units>0:
@@ -537,6 +537,19 @@ func automatic_energy_choice() -> Array:
 		if count>=minimum and count<=maximum: return range(count)
 	if minimum==maximum and minimum>0 and minimum<=items.size(): return range(minimum)
 	return []
+
+func equivalent_basic_energy(items: Array) -> bool:
+	if items.is_empty() or not items[0] is CardInstance: return false
+	var first: CardInstance=items[0]
+	var processor:=gsm.effect_processor
+	var state:=gsm.game_state
+	var types:=processor.get_energy_types(first,state)
+	var units:=processor.get_energy_colorless_count(first,state)
+	for card: Variant in items:
+		if not card is CardInstance or card.card_data.card_type!="Basic Energy": return false
+		if card.card_data.energy_provides!=first.card_data.energy_provides or processor.get_energy_types(card,state)!=types: return false
+		if processor.get_energy_colorless_count(card,state)!=units: return false
+	return true
 
 func ai_choices() -> Array:
 	var step:=interaction.current_step()

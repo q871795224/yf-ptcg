@@ -12,6 +12,8 @@ var icons: Dictionary
 var ruled := true
 var density := 1.0
 var damage_color:=INK
+var rules_ink:=INK
+var rules_outline:=PAPER
 func body_only() -> bool:
 	return not ability and str(move.get("name","")).is_empty() and str(move.get("cost","")).is_empty() and str(move.get("damage","")).is_empty()
 
@@ -20,13 +22,15 @@ const WRAP := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextSer
 func body_width() -> float:
 	return WIDTH / density - 30
 
-func bind(value: Dictionary,is_ability: bool,font: Font,symbols: Dictionary) -> void:
+func bind(value: Dictionary,is_ability: bool,font: Font,symbols: Dictionary,light_rules:=false) -> void:
 	move = value
 	ability = is_ability
 	body_font = font
 	heading.base_font = font
 	heading.variation_embolden = .38
 	icons = symbols
+	rules_ink=Color.WHITE if light_rules else INK
+	rules_outline=INK if light_rules else PAPER
 	damage_color=INK
 	if move.has("preview_damage"):
 		var delta:=int(move.preview_damage)-str(move.get("damage","")).to_int()
@@ -43,7 +47,7 @@ func content_height() -> float:
 	return density * (74 + body_font.get_multiline_string_size(move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,WRAP).y)
 
 func lettering(type: Font,at: Vector2,text: String,px: int,color: Color) -> void:
-	draw_string_outline(type,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,2,PAPER)
+	draw_string_outline(type,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,2,rules_outline)
 	draw_string(type,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
 
 func _draw() -> void:
@@ -57,8 +61,8 @@ func _draw() -> void:
 		return
 	if body_only():
 		var at:=Vector2(14,12+body_font.get_ascent(BODY))
-		draw_multiline_string_outline(body_font,at,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,1,PAPER,WRAP)
-		draw_multiline_string(body_font,at,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,INK,WRAP)
+		draw_multiline_string_outline(body_font,at,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,2 if rules_ink==Color.WHITE else 1,rules_outline,WRAP)
+		draw_multiline_string(body_font,at,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,rules_ink,WRAP)
 		return
 	if ruled:
 		draw_polyline(PackedVector2Array([Vector2(0,4),Vector2(18,0),Vector2(width,3)]),Color(.27,.22,.34,.54),3,true)
@@ -87,7 +91,7 @@ func _draw() -> void:
 			var symbol:=cost.substr(i,1)
 			var tint:=Color.WHITE if paid.is_empty() or paid[i]!=0 else Color(.30,.32,.35,.65)
 			if icons.has(symbol): draw_texture_rect(icons[symbol],Rect2(x,11,38,38),false,tint)
-			else: lettering(body_font,Vector2(x,48),symbol,28,INK)
+			else: lettering(body_font,Vector2(x,48),symbol,28,rules_ink)
 			x += 39
 	var damage := str(move.get("damage",""))
 	var printed:=""
@@ -101,13 +105,13 @@ func _draw() -> void:
 	while px>16 and heading.get_string_size(move.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width-28-w-original_width-left:
 		px -= 1
 	if gx: draw_string(heading,Vector2(left,50),move.name,HORIZONTAL_ALIGNMENT_LEFT,-1,px,Color.WHITE)
-	else: lettering(heading,Vector2(left,50),move.name,px,Color("922336") if ability else INK)
+	else: lettering(heading,Vector2(left,50),move.name,px,Color("922336") if ability else rules_ink)
 	var right:=width-(19. if gx else 14.)
-	if not printed.is_empty(): lettering(heading,Vector2(right-w-original_width,48),printed,28,Color.WHITE if gx else INK)
-	var ink:=damage_color if move.has("preview_damage") else (Color.WHITE if gx else INK)
+	if not printed.is_empty(): lettering(heading,Vector2(right-w-original_width,48),printed,28,Color.WHITE if gx else rules_ink)
+	var ink:=damage_color if move.has("preview_damage") else (Color.WHITE if gx else rules_ink)
 	if gx and (not move.has("preview_damage") or damage_color==INK): ink=Color.WHITE
 	if gx: draw_string(heading,Vector2(right-w,50),damage,HORIZONTAL_ALIGNMENT_LEFT,-1,45,ink)
 	else: lettering(heading,Vector2(right-w,50),damage,45,ink)
 	var body_pos := Vector2(14,65+body_font.get_ascent(BODY))
-	draw_multiline_string_outline(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,1,PAPER,WRAP)
-	draw_multiline_string(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,INK,WRAP)
+	draw_multiline_string_outline(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,2 if rules_ink==Color.WHITE else 1,rules_outline,WRAP)
+	draw_multiline_string(body_font,body_pos,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,rules_ink,WRAP)
