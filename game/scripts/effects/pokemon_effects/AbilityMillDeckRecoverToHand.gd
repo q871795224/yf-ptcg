@@ -66,7 +66,7 @@ func execute_ability(
 	for _i: int in mini(mill_count, player.deck.size()):
 		var milled_card: CardInstance = player.deck.pop_front()
 		milled_card.face_up = true
-		player.discard_pile.append(milled_card)
+		player.discard_card(milled_card)
 		milled.append(milled_card)
 
 	var ctx: Dictionary = get_interaction_context(targets)

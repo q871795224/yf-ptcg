@@ -52,7 +52,11 @@ func begin(machine: GameStateMachine, action: String, side: int, source: CardIns
 		if kind=="ability":
 			if not processor.can_use_ability(slot,state,index): return false
 			effect=processor.get_ability_effect(slot,index,state)
+		elif kind=="hand_ability":
+			if not gsm.can_use_hand_ability(owner,card): return false
+			effect=processor.get_effect(card.card_data.effect_id)
 		elif kind=="discard_ability":
+			if processor.is_card_ability_disabled(card,state): return false
 			effect=processor.get_effect(card.card_data.effect_id)
 			if effect==null or not effect.has_method("can_use_from_discard") or not effect.can_use_from_discard(card,state): return false
 		else:
@@ -166,6 +170,10 @@ func choose(side: int, indices: Array) -> bool:
 				var name: String=items[index].card_data.name
 				names[name]=int(names.get(name,0))+1
 				if names[name]>int(step.max_per_name): return false
+			if step.has("max_per_card_type") and items[index] is CardInstance:
+				var type_key: String="type:"+items[index].card_data.card_type
+				names[type_key]=int(names.get(type_key,0))+1
+				if names[type_key]>int(step.max_per_card_type): return false
 			selected.append(items[index])
 		amount=selected.size()
 	var minimum:=int(step.get("min_select",step.get("total_counters",1)))
@@ -223,6 +231,7 @@ func commit() -> bool:
 	match kind:
 		"trainer": accepted=gsm.play_trainer(owner,card,[context])
 		"ability": accepted=gsm.use_ability(owner,slot,action_index,[context])
+		"hand_ability": accepted=gsm.use_b_hand_ability(owner,card,[context])
 		"discard_ability": accepted=gsm.call("use_a_discard_ability",owner,card,[context])
 		"attack": accepted=gsm.use_attack(owner,action_index,[context])
 		"granted_attack": accepted=gsm.use_granted_attack(owner,slot,granted,[context])
@@ -232,8 +241,12 @@ func commit() -> bool:
 		"exp_share_target":
 			var energy: Array=context.get("exp_share_energy",[])
 			accepted=gsm.resolve_exp_share_choice(owner,null if energy.is_empty() else context.exp_share_target[0],null if energy.is_empty() else energy[0])
+		"amulet_of_hope_knockout": accepted=gsm.resolve_amulet_of_hope_choice(owner,[context])
 		"bench_limit_cleanup": accepted=gsm.enforce_current_bench_limits("bench_limit_cleanup",owner,"",-1,[context])
+		"tool_limit_cleanup": accepted=gsm.resolve_tool_limit_cleanup(owner,[context])
 		"powerglass_end_turn": accepted=gsm.resolve_powerglass_end_turn_choice(owner,[context])
+		"b_jirachi_prize": accepted=gsm.resolve_b_jirachi_prize(owner,context)
+		"b_harmony": accepted=gsm.resolve_b_harmony(owner,context.get("b_harmony_energy",[]))
 		"warp_energy": accepted=gsm.call("resolve_a_warp_choice",owner,context.a_warp_target[0])
 		"heavy_baton_target":
 			var energies: Array[CardInstance]=[]
@@ -252,7 +265,15 @@ func begin_pending(machine: GameStateMachine,pending: Dictionary) -> bool:
 	owner=int(pending.get("effect_player_index",pending.owner_player_index))
 	context={BaseEffect.INTERACTION_SOURCE_KEY:BaseEffect.INTERACTION_SOURCE_BATTLE_UI,
 		BaseEffect.INTERACTION_INTENTS_KEY:{}}
-	if kind=="warp_energy":
+	if kind=="b_harmony":
+		var legal: Array=[]
+		var state:=gsm.game_state
+		state.energy_attached_this_turn=false
+		for energy: CardInstance in state.players[owner].hand:
+			if energy.is_energy() and gsm.rule_validator.can_attach_energy(state,owner,energy,gsm.effect_processor): legal.append(energy)
+		state.energy_attached_this_turn=true
+		steps.append({"id":"b_harmony_energy","title":"和声 · 可再为同一只宝可梦附着1张能量","items":legal,"min_select":0,"max_select":mini(1,legal.size()),"force_confirm":true,"allow_cancel":false})
+	elif kind=="warp_energy":
 		steps.append({"id":"a_warp_target","title":"瞬移能量 · 选择换上战斗场的宝可梦","items":gsm.game_state.players[owner].bench.duplicate(),"min_select":1,"max_select":1,"allow_cancel":false})
 	elif kind=="heavy_baton_target":
 		slot=pending.source_slot

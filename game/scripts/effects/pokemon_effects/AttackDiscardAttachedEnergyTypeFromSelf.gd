@@ -71,7 +71,7 @@ func execute_attack(
 	var kept: Array[CardInstance] = []
 	for attached: CardInstance in attacker.attached_energy:
 		if attached in selected:
-			player.discard_pile.append(attached)
+			player.discard_card(attached)
 			_record_attack_effect_discarded_attached_energy(attacker, attached, state)
 		else:
 			kept.append(attached)

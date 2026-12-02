@@ -35,13 +35,13 @@ func before_attack_damage(attacker: PokemonSlot,_defender: PokemonSlot,index: in
 		for tool: CardInstance in context.get("a_power_cost",[]):
 			if tool not in legal: continue
 			for target: PokemonSlot in state.players[attacker.get_top_card().owner_index].get_all_pokemon():
-				if tool in target.get_attached_tools(): target.remove_attached_tool(tool); state.players[tool.owner_index].discard_pile.append(tool); units+=1
+				if tool in target.get_attached_tools(): target.remove_attached_tool(tool); state.players[tool.owner_index].discard_card(tool); units+=1
 	elif kind=="typed_energy" or context.get("a_power_cost",[])==[true]:
 		var cards:=energy_cards(attacker,state)
 		units=cards.size() if kind=="typed_energy" else 1
 		for energy: CardInstance in cards:
 			attacker.attached_energy.erase(energy)
-			state.players[energy.owner_index].discard_pile.append(energy)
+			state.players[energy.owner_index].discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(attacker,energy,state)
 	paid[attacker.get_top_card().instance_id]=units
 

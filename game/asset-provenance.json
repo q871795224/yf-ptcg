@@ -2077,7 +2077,7 @@
         "sha256": "e4a6985ef1c793449a1d6128b862b1b6d3071b40e22a15f4aa2542b8812968f2"
       }
     },
-    "derived_layout": "GX prints preserve their complete Simplified Chinese composition with live foil. Ordinary non-GX cards use native Chinese templates and standalone illustrations. Original references remain separately available.",
+    "derived_layout": "134 generated full-composition illustrations supply native Chinese templates for 137 matching printings. Other GX prints retain their complete Simplified Chinese composition. Original Chinese and English references remain separately available.",
     "complete_chinese_prints": {
       "1112": {
         "url": "https://tcg.mik.moe/static/img/CSM1DC/025.png",
@@ -2711,6 +2711,13 @@
         "url": "https://tcg.mik.moe/static/img/CSM1cC/212.png",
         "sha256": "42bf272bb72abbc4af6cb23917ff1b8ab04c99a8120647cac90da3eb0d897356"
       }
+    },
+    "generated_illustrations": {
+      "manifest": "generated-art.json",
+      "manifest_sha256": "fbe07d6a341d69d75f8554efe7c52cca6e376715cab942cce02f44345c36bc61",
+      "artworks": 134,
+      "source": "Personal image generation and local FLUX candidates; repaired artworks selected by maintainer, other candidates retained",
+      "rights": "Derived Pokémon card imagery; excluded from Apache code license"
     }
   },
   "other_assets": {

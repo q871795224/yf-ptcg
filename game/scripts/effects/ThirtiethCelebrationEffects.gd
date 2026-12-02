@@ -680,7 +680,7 @@ class AttackPickSnack extends BaseEffect:
 		for i in mini(3, player.deck.size()):
 			var card: CardInstance = player.deck.pop_front()
 			card.face_up = true
-			player.discard_pile.append(card)
+			player.discard_card(card)
 			milled.append(card)
 		var chosen: Array[CardInstance] = []
 		for raw: Variant in get_attack_interaction_context().get(STEP_ID, []):
@@ -751,7 +751,7 @@ class AttackThunderCrash extends AttackAnyTargetFixed:
 			var types := processor.get_energy_types(energy, state)
 			if "L" in types or "ANY" in types:
 				attacker.attached_energy.erase(energy)
-				state.players[attacker.get_top_card().owner_index].discard_pile.append(energy)
+				state.players[attacker.get_top_card().owner_index].discard_card(energy)
 				_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 		super.execute_attack(attacker, defender, index, state)
 

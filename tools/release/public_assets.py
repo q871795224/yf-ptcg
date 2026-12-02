@@ -86,4 +86,13 @@ def write_provenance(project: Path, authored: dict, gallery: list, art_index: di
                             'pack_effects':'gl-transitions: Hewlett-Packard InvertedPageCurl (BSD-3-Clause), hjm1fb GlowDissolve (MIT); see assets/pack-effects-license.txt',
                             'symbols_and_card_back':'PtcgDeckAgent upstream card UI assets; third-party Pokémon imagery is not covered by the code license.'},
             'printing_records':len(gallery)}
+    generated=project/'generated-art.json'
+    if generated.exists():
+        entries=json.loads(generated.read_text())['artworks']
+        printings=sum(len(entry['printing_ids']) for entry in entries.values())
+        record['card_images']['derived_layout']=f'{len(entries)} generated full-composition illustrations supply native Chinese templates for {printings} matching printings. Other GX prints retain their complete Simplified Chinese composition. Original Chinese and English references remain separately available.'
+        record['card_images']['generated_illustrations']={
+            'manifest':'generated-art.json','manifest_sha256':hashlib.sha256(generated.read_bytes()).hexdigest(),
+            'artworks':len(entries),'source':'Personal image generation and local FLUX candidates; repaired artworks selected by maintainer, other candidates retained',
+            'rights':'Derived Pokémon card imagery; excluded from Apache code license'}
     (project/'asset-provenance.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')

@@ -33,5 +33,5 @@ static func apply_selection(state: GameState, processor: EffectProcessor, owner:
 		if tool not in keep:
 			slot.remove_attached_tool(tool)
 			tool.face_up = true
-			state.players[owner].discard_pile.append(tool)
+			state.players[owner].discard_card(tool)
 	return true

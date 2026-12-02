@@ -2,10 +2,13 @@ extends BaseEffect
 ## Damage-counter placement shares field selection while retaining its own protections.
 var count: int
 var distributed: bool
-func _init(counters:=2,distribute:=false) -> void: count=counters; distributed=distribute
+var full_field: bool
+func _init(counters:=2,distribute:=false,all_opponents:=false) -> void:
+	count=counters; distributed=distribute; full_field=all_opponents
 
 func total(card: CardInstance,state: GameState) -> int:
 	if count>=0: return count
+	if count==-2: return state.players[1-card.owner_index].get_all_pokemon().size()
 	var amount:=0
 	for other: CardInstance in state.players[1-card.owner_index].discard_pile:
 		if other.card_data.is_pokemon(): amount+=1
@@ -15,6 +18,7 @@ func can_execute(card: CardInstance,state: GameState) -> bool:
 	return not state.players[1-card.owner_index].get_all_pokemon().is_empty()
 
 func build_steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
+	if full_field: return []
 	var items: Array=state.players[1-card.owner_index].get_all_pokemon()
 	if items.is_empty() or total(card,state)==0: return []
 	if distributed:
@@ -33,7 +37,8 @@ func resolve(card: CardInstance,state: GameState,ctx: Dictionary,is_attack: bool
 	var entries: Array=ctx.get("a_counters",[])
 	if not distributed:
 		entries=[]
-		for target: PokemonSlot in ctx.get("a_counter_target",[]): entries.append({"target":target,"amount":count*10})
+		var targets: Array=state.players[1-card.owner_index].get_all_pokemon() if full_field else ctx.get("a_counter_target",[])
+		for target: PokemonSlot in targets: entries.append({"target":target,"amount":count*10})
 	for entry: Dictionary in entries:
 		var target: PokemonSlot=entry.get("target")
 		if target==null or target not in state.players[1-card.owner_index].get_all_pokemon(): continue

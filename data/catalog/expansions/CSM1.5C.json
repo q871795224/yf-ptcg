@@ -1,0 +1,4968 @@
+{
+  "product": "CSM1.5C",
+  "date": "2022-12-16",
+  "official": "https://www.pokemon.cn/tcg/product/16350.html",
+  "source": {
+    "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/ptcg_chs_infos.json",
+    "sha256": "42d8c80eba57d10c1d9d73e5bc42bdfae73e88baded5866d3f48154f5d3614e0"
+  },
+  "cards": {
+    "CSM1.5C_001": {
+      "set_code": "CSM1.5C",
+      "card_index": "001",
+      "name": "火斑喵",
+      "card_type": "Pokemon",
+      "hp": 70,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "a:CSM1DC_043",
+      "rule_identity": "CSM1DC_043",
+      "attacks": [
+        {
+          "name": "咬住",
+          "text": "",
+          "damage": "10",
+          "cost": "R",
+          "is_gx_attack": false
+        },
+        {
+          "name": "火焰",
+          "text": "",
+          "damage": "20",
+          "cost": "RC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "R",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "W",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_002": {
+      "set_code": "CSM1.5C",
+      "card_index": "002",
+      "name": "炎热喵",
+      "card_type": "Pokemon",
+      "hp": 90,
+      "stage": "Stage 1",
+      "evolves_from": "火斑喵",
+      "mechanic": "",
+      "effect_id": "expansion:cae8146ea7d048f3097d",
+      "rule_identity": "launch:cae8146ea7d048f3097d",
+      "attacks": [
+        {
+          "name": "虚张声势",
+          "text": "抛掷1次硬币如果为正面，则将附着于对手战斗宝可梦身上的1个能量，放于弃牌区。",
+          "damage": "",
+          "cost": "C",
+          "is_gx_attack": false
+        },
+        {
+          "name": "火焰爪",
+          "text": "",
+          "damage": "30",
+          "cost": "RC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "R",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "W",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "1阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_003": {
+      "set_code": "CSM1.5C",
+      "card_index": "003",
+      "name": "砰头小丑GX",
+      "card_type": "Pokemon",
+      "hp": 180,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:94810db9f58f3e549f83",
+      "rule_identity": "launch:94810db9f58f3e549f83",
+      "attacks": [
+        {
+          "name": "炸裂燃烧",
+          "text": "使对手的战斗宝可梦陷入【灼伤】和【混乱】状态。",
+          "damage": "",
+          "cost": "R",
+          "is_gx_attack": false
+        },
+        {
+          "name": "惊爆大头",
+          "text": "将附着于自己场上宝可梦身上的任意数量的【火】能量放于放逐区，造成其张数×50点伤害。",
+          "damage": "50×",
+          "cost": "RR",
+          "is_gx_attack": false
+        },
+        {
+          "name": "爆破GX",
+          "text": "将自己的1张奖赏卡放于弃牌区，如果该奖赏卡是能量的话，则将其附着于自己的宝可梦身上。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "R",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "R",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "W",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_004": {
+      "set_code": "CSM1.5C",
+      "card_index": "004",
+      "name": "墨海马",
+      "card_type": "Pokemon",
+      "hp": 60,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:faea86e699537e84b05a",
+      "rule_identity": "launch:faea86e699537e84b05a",
+      "attacks": [
+        {
+          "name": "水之矢",
+          "text": "给对手的1只宝可梦，造成10点伤害。[备战宝可梦不计算弱点、抗性。]",
+          "damage": "",
+          "cost": "W",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "W",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "G",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_005": {
+      "set_code": "CSM1.5C",
+      "card_index": "005",
+      "name": "海刺龙",
+      "card_type": "Pokemon",
+      "hp": 80,
+      "stage": "Stage 1",
+      "evolves_from": "墨海马",
+      "mechanic": "",
+      "effect_id": "expansion:f9c3df05e7969f1bca94",
+      "rule_identity": "launch:f9c3df05e7969f1bca94",
+      "attacks": [
+        {
+          "name": "水之矢",
+          "text": "给对手的1只宝可梦，造成30点伤害。[备战宝可梦不计算弱点、抗性。]",
+          "damage": "",
+          "cost": "W",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "W",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "G",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "1阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_006": {
+      "set_code": "CSM1.5C",
+      "card_index": "006",
+      "name": "刺龙王GX",
+      "card_type": "Pokemon",
+      "hp": 230,
+      "stage": "Stage 2",
+      "evolves_from": "海刺龙",
+      "mechanic": "GX",
+      "effect_id": "expansion:be127c1a9e83983bf300",
+      "rule_identity": "launch:be127c1a9e83983bf300",
+      "attacks": [
+        {
+          "name": "水炮",
+          "text": "追加造成这只宝可梦身上附有的【水】能量数量×50点伤害。",
+          "damage": "10+",
+          "cost": "C",
+          "is_gx_attack": false
+        },
+        {
+          "name": "逆向喷射",
+          "text": "将这只宝可梦与备战宝可梦互换。",
+          "damage": "30",
+          "cost": "W",
+          "is_gx_attack": false
+        },
+        {
+          "name": "大漩涡GX",
+          "text": "给对手的所有宝可梦，各造成40点伤害。[备战宝可梦不计算弱点、抗性。][对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "W",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "W",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "G",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "2阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_007": {
+      "set_code": "CSM1.5C",
+      "card_index": "007",
+      "name": "帕奇利兹",
+      "card_type": "Pokemon",
+      "hp": 70,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:401af75a90a059fbaf96",
+      "rule_identity": "launch:401af75a90a059fbaf96",
+      "attacks": [
+        {
+          "name": "超频短路",
+          "text": "在造成伤害前，将放于对手战斗宝可梦身上的「宝可梦道具」放于弃牌区。如果成功放于弃牌区的话，则追加造成40点伤害，并使对手的战斗宝可梦陷入【麻痹】状态。",
+          "damage": "20+",
+          "cost": "L",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "L",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "M",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_008": {
+      "set_code": "CSM1.5C",
+      "card_index": "008",
+      "name": "电飞鼠",
+      "card_type": "Pokemon",
+      "hp": 60,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:bb049af151148c83d05c",
+      "rule_identity": "launch:bb049af151148c83d05c",
+      "attacks": [
+        {
+          "name": "蹭蹭脸颊",
+          "text": "抛掷1次硬币如果为正面，则使对手的战斗宝可梦陷入【麻痹】状态。",
+          "damage": "",
+          "cost": "L",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "蹭脸集会",
+          "text": "在自己的回合可以使用1次。将自己牌库中1张拥有「蹭蹭脸颊」招式的宝可梦，在给对手看过之后，加入手牌。并重洗牌库。"
+        }
+      ],
+      "energy_type": "L",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "L",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_009": {
+      "set_code": "CSM1.5C",
+      "card_index": "009",
+      "name": "卡璞・鸣鸣◇",
+      "card_type": "Pokemon",
+      "hp": 130,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:5af6374f54fa41d0a97a",
+      "rule_identity": "launch:5af6374f54fa41d0a97a",
+      "attacks": [
+        {
+          "name": "音速伏特",
+          "text": "",
+          "damage": "120",
+          "cost": "LLC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "战阵之舞",
+          "text": "如果这只宝可梦在备战区的话，则在自己的回合可以使用1次。给自己的2只备战宝可梦，各附着1张弃牌区中的【雷】能量。然后，将这张卡牌放于放逐区。（将放于其身上的卡牌，全部放于弃牌区。）"
+        }
+      ],
+      "energy_type": "L",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "M",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "在1副卡组中只能放入1张同名的◇（棱镜之星）卡。这张卡牌不会被放入弃牌区，而会被放入放逐区。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_010": {
+      "set_code": "CSM1.5C",
+      "card_index": "010",
+      "name": "捷拉奥拉GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:e7acaa1b3bd882c5a9fb",
+      "rule_identity": "launch:e7acaa1b3bd882c5a9fb",
+      "attacks": [
+        {
+          "name": "等离子闪电拳",
+          "text": "在下一个自己的回合，这只宝可梦无法使用招式。",
+          "damage": "160",
+          "cost": "LLC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "满溢电压GX",
+          "text": "将自己弃牌区中的5张基本能量，以任意方式附着于自己的宝可梦身上。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "L",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "迅雷领域",
+          "text": "只要这只宝可梦在场上，身上附有【雷】能量的自己的所有宝可梦【撤退】所需能量，全部消除。"
+        }
+      ],
+      "energy_type": "L",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "M",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_011": {
+      "set_code": "CSM1.5C",
+      "card_index": "011",
+      "name": "阿罗拉 臭泥",
+      "card_type": "Pokemon",
+      "hp": 80,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:8c337c485bfe672d3265",
+      "rule_identity": "launch:8c337c485bfe672d3265",
+      "attacks": [
+        {
+          "name": "毒液气息",
+          "text": "抛掷1次硬币如果为正面，则使对手的战斗宝可梦陷入【中毒】状态。",
+          "damage": "",
+          "cost": "",
+          "is_gx_attack": false
+        },
+        {
+          "name": "拍击",
+          "text": "",
+          "damage": "40",
+          "cost": "PCC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "P",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_012": {
+      "set_code": "CSM1.5C",
+      "card_index": "012",
+      "name": "阿罗拉 臭臭泥",
+      "card_type": "Pokemon",
+      "hp": 120,
+      "stage": "Stage 1",
+      "evolves_from": "阿罗拉 臭泥",
+      "mechanic": "",
+      "effect_id": "expansion:7f56aa2d4eb2b5b5222e",
+      "rule_identity": "launch:7f56aa2d4eb2b5b5222e",
+      "attacks": [
+        {
+          "name": "咬碎",
+          "text": "抛掷1次硬币如果为正面，则将附着于对手战斗宝可梦身上的1个能量，放于弃牌区。",
+          "damage": "90",
+          "cost": "PPCC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "化学之力",
+          "text": "只要这只宝可梦在场上，双方场上、手牌中、弃牌区中的【基础】宝可梦的特性，全部消除。"
+        }
+      ],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 4,
+      "weakness_energy": "P",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "1阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_013": {
+      "set_code": "CSM1.5C",
+      "card_index": "013",
+      "name": "骑拉帝纳",
+      "card_type": "Pokemon",
+      "hp": 130,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:7664a07da0879c2dd19c",
+      "rule_identity": "launch:7664a07da0879c2dd19c",
+      "attacks": [
+        {
+          "name": "暗影冲击",
+          "text": "给自己的1只宝可梦身上，放置4个伤害指示物。",
+          "damage": "130",
+          "cost": "PPC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "毁坏之门",
+          "text": "如果这张卡牌在弃牌区的话，则在自己的回合可以使用1次。将这张卡牌放于备战区。然后，给对手2只备战宝可梦身上，各放置1个伤害指示物。"
+        }
+      ],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "D",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_014": {
+      "set_code": "CSM1.5C",
+      "card_index": "014",
+      "name": "谜拟丘",
+      "card_type": "Pokemon",
+      "hp": 70,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:33519cd7c5ee63daceeb",
+      "rule_identity": "launch:33519cd7c5ee63daceeb",
+      "attacks": [
+        {
+          "name": "骗取",
+          "text": "从自己的牌库上方抽取2张卡牌。",
+          "damage": "",
+          "cost": "C",
+          "is_gx_attack": false
+        },
+        {
+          "name": "仿效",
+          "text": "在上一个对手的回合，如果对手的宝可梦使用了招式（除GX招式外）的话，则将该招式作为这个招式使用。",
+          "damage": "",
+          "cost": "PC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_015": {
+      "set_code": "CSM1.5C",
+      "card_index": "015",
+      "name": "破破舵轮",
+      "card_type": "Pokemon",
+      "hp": 120,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:c18dab48b1980f506d6f",
+      "rule_identity": "launch:c18dab48b1980f506d6f",
+      "attacks": [
+        {
+          "name": "掷锚",
+          "text": "在下一个对手的回合，受到这个招式影响的宝可梦，无法撤退。",
+          "damage": "70",
+          "cost": "PCC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "钢能力者",
+          "text": "只要这只宝可梦在场上，自己的【钢】宝可梦使用的招式，给对手战斗宝可梦造成的伤害「+10」。"
+        }
+      ],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "D",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_016": {
+      "set_code": "CSM1.5C",
+      "card_index": "016",
+      "name": "卡璞・蝶蝶",
+      "card_type": "Pokemon",
+      "hp": 110,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:155ff0fb48fb1c99b570",
+      "rule_identity": "launch:155ff0fb48fb1c99b570",
+      "attacks": [
+        {
+          "name": "精神波",
+          "text": "造成对手战斗宝可梦身上附有的能量数量×20点伤害。",
+          "damage": "20×",
+          "cost": "P",
+          "is_gx_attack": false
+        },
+        {
+          "name": "魔法互换",
+          "text": "选择对手场上宝可梦身上放置的任意数量的伤害指示物，以任意方式转放于对手的场上宝可梦身上。",
+          "damage": "",
+          "cost": "PC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "P",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_017": {
+      "set_code": "CSM1.5C",
+      "card_index": "017",
+      "name": "科斯莫古",
+      "card_type": "Pokemon",
+      "hp": 60,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "a:CSM1aC_055",
+      "rule_identity": "CSM1aC_055",
+      "attacks": [
+        {
+          "name": "集尘",
+          "text": "从自己的牌库上方抽取1张卡牌。",
+          "damage": "",
+          "cost": "C",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "P",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_018": {
+      "set_code": "CSM1.5C",
+      "card_index": "018",
+      "name": "科斯莫姆",
+      "card_type": "Pokemon",
+      "hp": 90,
+      "stage": "Stage 1",
+      "evolves_from": "科斯莫古",
+      "mechanic": "",
+      "effect_id": "expansion:13e0a3c8a32379ca4ae2",
+      "rule_identity": "launch:13e0a3c8a32379ca4ae2",
+      "attacks": [
+        {
+          "name": "瞬间移动",
+          "text": "将这只宝可梦与备战宝可梦互换。",
+          "damage": "",
+          "cost": "C",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "P",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "1阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_019": {
+      "set_code": "CSM1.5C",
+      "card_index": "019",
+      "name": "露奈雅拉◇",
+      "card_type": "Pokemon",
+      "hp": 160,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:11e5d20893e682542902",
+      "rule_identity": "launch:11e5d20893e682542902",
+      "attacks": [
+        {
+          "name": "满月星辰",
+          "text": "将自己弃牌区中，与对手场上宝可梦数量相同个数的【超】能量，以任意方式附着于自己的宝可梦身上。",
+          "damage": "",
+          "cost": "P",
+          "is_gx_attack": false
+        },
+        {
+          "name": "精神风暴",
+          "text": "造成双方场上宝可梦身上附有的能量数量×20点伤害。",
+          "damage": "20×",
+          "cost": "PPPP",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "D",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "在1副卡组中只能放入1张同名的◇（棱镜之星）卡。这张卡牌不会被放入弃牌区，而会被放入放逐区。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_020": {
+      "set_code": "CSM1.5C",
+      "card_index": "020",
+      "name": "奈克洛兹玛 拂晓之翼",
+      "card_type": "Pokemon",
+      "hp": 130,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:091575560bc310d4ba75",
+      "rule_identity": "launch:091575560bc310d4ba75",
+      "attacks": [
+        {
+          "name": "深渊光流",
+          "text": "如果自己的剩余奖赏卡为6张的话，则追加造成放置于这只宝可梦身上的伤害指示物数量×20点伤害。",
+          "damage": "20+",
+          "cost": "P",
+          "is_gx_attack": false
+        },
+        {
+          "name": "拂晓之刃",
+          "text": "将附着于这只宝可梦身上的2个能量，放于弃牌区。",
+          "damage": "130",
+          "cost": "PPP",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "D",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_021": {
+      "set_code": "CSM1.5C",
+      "card_index": "021",
+      "name": "奈克洛兹玛 拂晓之翼GX",
+      "card_type": "Pokemon",
+      "hp": 180,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:237a42b25dea96ca0b51",
+      "rule_identity": "launch:237a42b25dea96ca0b51",
+      "attacks": [
+        {
+          "name": "暗之闪光",
+          "text": "这个招式的伤害不计算抗性。",
+          "damage": "120",
+          "cost": "PPP",
+          "is_gx_attack": false
+        },
+        {
+          "name": "暗月GX",
+          "text": "这个招式，只有在自己的剩余奖赏卡张数，比对手多的时候才可使用。在下一个对手的回合，这只宝可梦不会受到招式的伤害和效果影响。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "180",
+          "cost": "PPP",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "入侵",
+          "text": "如果这只宝可梦在备战区的话，则在自己的回合可以使用1次。将这只宝可梦与自己的战斗宝可梦互换。"
+        }
+      ],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "D",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_022": {
+      "set_code": "CSM1.5C",
+      "card_index": "022",
+      "name": "岩狗狗",
+      "card_type": "Pokemon",
+      "hp": 50,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:7477420e26b01a0479a1",
+      "rule_identity": "launch:7477420e26b01a0479a1",
+      "attacks": [
+        {
+          "name": "咬住",
+          "text": "",
+          "damage": "30",
+          "cost": "CC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "F",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "G",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_023": {
+      "set_code": "CSM1.5C",
+      "card_index": "023",
+      "name": "鬃岩狼人GX",
+      "card_type": "Pokemon",
+      "hp": 200,
+      "stage": "Stage 1",
+      "evolves_from": "岩狗狗",
+      "mechanic": "GX",
+      "effect_id": "expansion:92d394fa643b61317e5c",
+      "rule_identity": "launch:92d394fa643b61317e5c",
+      "attacks": [
+        {
+          "name": "冲岩",
+          "text": "",
+          "damage": "120",
+          "cost": "FCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "狼啸石牙GX",
+          "text": "造成对手弃牌区中的能量张数×30点伤害。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "30×",
+          "cost": "F",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "暮光之眼",
+          "text": "在自己的回合，当将这张卡牌从手牌使出并进行进化时，可使用1次。将附着于对手战斗宝可梦身上的1个能量，放于弃牌区。"
+        }
+      ],
+      "energy_type": "F",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "G",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "1阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_024": {
+      "set_code": "CSM1.5C",
+      "card_index": "024",
+      "name": "投掷猴",
+      "card_type": "Pokemon",
+      "hp": 110,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:483992a6c7d33f33c7ef",
+      "rule_identity": "launch:483992a6c7d33f33c7ef",
+      "attacks": [
+        {
+          "name": "岩石投射",
+          "text": "这个招式的伤害不计算抗性。",
+          "damage": "40",
+          "cost": "FC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "协作力量",
+          "text": "只要这只宝可梦在备战区，自己的「投掷猴」使用的招式，给对手战斗场上的进化宝可梦造成的伤害「+30」。"
+        }
+      ],
+      "energy_type": "F",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "P",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_025": {
+      "set_code": "CSM1.5C",
+      "card_index": "025",
+      "name": "狃拉",
+      "card_type": "Pokemon",
+      "hp": 70,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:5dc05fd98d6e3c309312",
+      "rule_identity": "launch:5dc05fd98d6e3c309312",
+      "attacks": [
+        {
+          "name": "暗中破坏",
+          "text": "这个招式，只有在后攻玩家的最初回合才可使用。将附着于对手场上宝可梦身上的1个能量，放于弃牌区。",
+          "damage": "",
+          "cost": "C",
+          "is_gx_attack": false
+        },
+        {
+          "name": "猛袭",
+          "text": "抛掷1次硬币如果为正面，则追加造成20点伤害。",
+          "damage": "10+",
+          "cost": "D",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "D",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_026": {
+      "set_code": "CSM1.5C",
+      "card_index": "026",
+      "name": "玛狃拉",
+      "card_type": "Pokemon",
+      "hp": 90,
+      "stage": "Stage 1",
+      "evolves_from": "狃拉",
+      "mechanic": "",
+      "effect_id": "expansion:de5c02d93ced64178b38",
+      "rule_identity": "launch:de5c02d93ced64178b38",
+      "attacks": [
+        {
+          "name": "冰冻之风",
+          "text": "使对手的战斗宝可梦陷入【睡眠】状态。",
+          "damage": "10",
+          "cost": "C",
+          "is_gx_attack": false
+        },
+        {
+          "name": "恶之惩戒",
+          "text": "造成对手场上拥有特性的宝可梦数量×50点伤害。",
+          "damage": "50×",
+          "cost": "D",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "D",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "1阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_027": {
+      "set_code": "CSM1.5C",
+      "card_index": "027",
+      "name": "阿勃梭鲁",
+      "card_type": "Pokemon",
+      "hp": 100,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:4dca28ce9519de619bcb",
+      "rule_identity": "launch:4dca28ce9519de619bcb",
+      "attacks": [
+        {
+          "name": "暗影搜索",
+          "text": "追加造成对手战斗宝可梦的【撤退】所需能量数量×30点伤害。",
+          "damage": "30+",
+          "cost": "DCC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "恶之霸气",
+          "text": "只要这只宝可梦在场上，对手战斗场上的【基础】宝可梦【撤退】所需能量，就会增加1个。"
+        }
+      ],
+      "energy_type": "D",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_028": {
+      "set_code": "CSM1.5C",
+      "card_index": "028",
+      "name": "胡帕",
+      "card_type": "Pokemon",
+      "hp": 120,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:47905272394cd76828a7",
+      "rule_identity": "launch:47905272394cd76828a7",
+      "attacks": [
+        {
+          "name": "超念力",
+          "text": "",
+          "damage": "80",
+          "cost": "DCC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "狂徒防守",
+          "text": "这只宝可梦，不会受到对手「宝可梦GX・EX」的招式的伤害和效果影响。"
+        }
+      ],
+      "energy_type": "D",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "A",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_029": {
+      "set_code": "CSM1.5C",
+      "card_index": "029",
+      "name": "炽焰咆哮虎GX",
+      "card_type": "Pokemon",
+      "hp": 250,
+      "stage": "Stage 2",
+      "evolves_from": "炎热喵",
+      "mechanic": "GX",
+      "effect_id": "expansion:2eb3246b0e0ac4fc36c8",
+      "rule_identity": "launch:2eb3246b0e0ac4fc36c8",
+      "attacks": [
+        {
+          "name": "粉碎重拳",
+          "text": "将附着于对手战斗宝可梦身上的1个特殊能量，放于弃牌区。",
+          "damage": "130",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "DD龙卷风GX",
+          "text": "追加造成放置于这只宝可梦身上的伤害指示物数量×50点伤害。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "10+",
+          "cost": "CCC",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "伤疤充能",
+          "text": "在自己的回合可以使用1次。给这只宝可梦身上放置3个伤害指示物。然后，将自己牌库中最多3张【恶】能量，附着于这只宝可梦身上。并重洗牌库。"
+        }
+      ],
+      "energy_type": "D",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "2阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_030": {
+      "set_code": "CSM1.5C",
+      "card_index": "030",
+      "name": "阿罗拉 地鼠",
+      "card_type": "Pokemon",
+      "hp": 50,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:2a672423b308d7bad230",
+      "rule_identity": "launch:2a672423b308d7bad230",
+      "attacks": [
+        {
+          "name": "铁头",
+          "text": "抛掷硬币直到出现反面，造成正面次数×10点伤害。",
+          "damage": "10×",
+          "cost": "",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_031": {
+      "set_code": "CSM1.5C",
+      "card_index": "031",
+      "name": "阿罗拉 三地鼠",
+      "card_type": "Pokemon",
+      "hp": 60,
+      "stage": "Stage 1",
+      "evolves_from": "阿罗拉 地鼠",
+      "mechanic": "",
+      "effect_id": "expansion:f357aae5ed66b9a79b6b",
+      "rule_identity": "launch:f357aae5ed66b9a79b6b",
+      "attacks": [
+        {
+          "name": "黄金冲锋",
+          "text": "将自己手牌中任意数量的【钢】能量放于弃牌区，造成其张数×30点伤害。",
+          "damage": "30×",
+          "cost": "",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "1阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_032": {
+      "set_code": "CSM1.5C",
+      "card_index": "032",
+      "name": "索尔迦雷欧GX",
+      "card_type": "Pokemon",
+      "hp": 250,
+      "stage": "Stage 2",
+      "evolves_from": "科斯莫姆",
+      "mechanic": "GX",
+      "effect_id": "expansion:5b860b40fc83effb2022",
+      "rule_identity": "launch:5b860b40fc83effb2022",
+      "attacks": [
+        {
+          "name": "涡轮打击",
+          "text": "将自己弃牌区中2张基本能量，附着于1只备战宝可梦身上。",
+          "damage": "120",
+          "cost": "CC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "杰出GX",
+          "text": "将自己所有宝可梦的HP，全部回复。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "CC",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "辉煌之鬃",
+          "text": "只要这只宝可梦在场上，自己所有宝可梦的弱点，全部消除。"
+        }
+      ],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "2阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_033": {
+      "set_code": "CSM1.5C",
+      "card_index": "033",
+      "name": "索尔迦雷欧◇",
+      "card_type": "Pokemon",
+      "hp": 160,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:7383163a206a7cfba0aa",
+      "rule_identity": "launch:7383163a206a7cfba0aa",
+      "attacks": [
+        {
+          "name": "璀璨星辰",
+          "text": "将自己弃牌区中，与对手场上宝可梦数量相同个数的【钢】能量，以任意方式附着于自己的宝可梦身上。",
+          "damage": "",
+          "cost": "M",
+          "is_gx_attack": false
+        },
+        {
+          "name": "日冕冲击",
+          "text": "在下一个自己的回合，这只宝可梦无法使用招式。",
+          "damage": "160",
+          "cost": "MMMM",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "在1副卡组中只能放入1张同名的◇（棱镜之星）卡。这张卡牌不会被放入弃牌区，而会被放入放逐区。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_034": {
+      "set_code": "CSM1.5C",
+      "card_index": "034",
+      "name": "奈克洛兹玛 黄昏之鬃",
+      "card_type": "Pokemon",
+      "hp": 130,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:8f38fd387162d2ca38f8",
+      "rule_identity": "launch:8f38fd387162d2ca38f8",
+      "attacks": [
+        {
+          "name": "黄昏枪弹",
+          "text": "给对手的1只「宝可梦GX・EX」，造成60点伤害。这个招式的伤害不计算弱点、抗性。",
+          "damage": "",
+          "cost": "M",
+          "is_gx_attack": false
+        },
+        {
+          "name": "锈迹锐爪",
+          "text": "如果对手的剩余奖赏卡张数为1张的话，则追加造成100点伤害。",
+          "damage": "100+",
+          "cost": "MMC",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_035": {
+      "set_code": "CSM1.5C",
+      "card_index": "035",
+      "name": "奈克洛兹玛 黄昏之鬃GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:df0484dd23586c46015c",
+      "rule_identity": "launch:df0484dd23586c46015c",
+      "attacks": [
+        {
+          "name": "利爪劈开",
+          "text": "",
+          "damage": "60",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "流星风暴",
+          "text": "将附着于这只宝可梦身上的3个能量，放于弃牌区。",
+          "damage": "220",
+          "cost": "MMMC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "日食GX",
+          "text": "这个招式，只有在自己的剩余奖赏卡张数，比对手多的时候才可使用。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "250",
+          "cost": "MMM",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_036": {
+      "set_code": "CSM1.5C",
+      "card_index": "036",
+      "name": "拉帝亚斯◇",
+      "card_type": "Pokemon",
+      "hp": 130,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:04c0de5183c4069c4a95",
+      "rule_identity": "launch:04c0de5183c4069c4a95",
+      "attacks": [
+        {
+          "name": "梦境薄雾",
+          "text": "给自己备战区中所有的【龙】属性【基础】宝可梦，各附着1张弃牌区中的基本能量。",
+          "damage": "30",
+          "cost": "C",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [],
+      "energy_type": "N",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "Y",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "在1副卡组中只能放入1张同名的◇（棱镜之星）卡。这张卡牌不会被放入弃牌区，而会被放入放逐区。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_037": {
+      "set_code": "CSM1.5C",
+      "card_index": "037",
+      "name": "百变怪◇",
+      "card_type": "Pokemon",
+      "hp": 40,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:d1374a347ac3c1055b4b",
+      "rule_identity": "launch:d1374a347ac3c1055b4b",
+      "attacks": [
+        {
+          "name": "none",
+          "text": "",
+          "damage": "",
+          "cost": "",
+          "is_gx_attack": false
+        }
+      ],
+      "abilities": [
+        {
+          "name": "万能进化",
+          "text": "在自己的回合，可以从手牌中使出【1阶进化】宝可梦，放于这只宝可梦身上进行进化。（在自己最初的回合，以及这只宝可梦刚出场的回合除外。）"
+        }
+      ],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 1,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "在1副卡组中只能放入1张同名的◇（棱镜之星）卡。这张卡牌不会被放入弃牌区，而会被放入放逐区。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_038": {
+      "set_code": "CSM1.5C",
+      "card_index": "038",
+      "name": "洛奇亚GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:567f0cf6f27d94f3fec2",
+      "rule_identity": "launch:567f0cf6f27d94f3fec2",
+      "attacks": [
+        {
+          "name": "精神强念",
+          "text": "追加造成对手战斗宝可梦身上附有的能量数量×30点伤害。",
+          "damage": "30+",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "海神之刃",
+          "text": "在下一个自己的回合，这只宝可梦无法使用「海神之刃」。",
+          "damage": "170",
+          "cost": "CCCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "放逐净化GX",
+          "text": "将对手的战斗宝可梦，以及放于其身上的所有卡牌，放于放逐区。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "CCC",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "L",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_039": {
+      "set_code": "CSM1.5C",
+      "card_index": "039",
+      "name": "电气能量管",
+      "card_type": "Item",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:addf10c78670d2052737",
+      "rule_identity": "launch:addf10c78670d2052737",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "在这个回合，自己的【雷】宝可梦所使用的招式，给对手战斗宝可梦造成的伤害「+30」。",
+      "tag": "物品",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_040": {
+      "set_code": "CSM1.5C",
+      "card_index": "040",
+      "name": "神秘宝藏",
+      "card_type": "Item",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:d042dfd3566b7e3b46a1",
+      "rule_identity": "launch:d042dfd3566b7e3b46a1",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有将自己的1张手牌放于弃牌区后才可使用。\n\n将自己牌库中的1张【超】或【龙】宝可梦，在给对手看过之后，加入手牌。并重洗牌库。",
+      "tag": "物品",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_041": {
+      "set_code": "CSM1.5C",
+      "card_index": "041",
+      "name": "迷失四叶草",
+      "card_type": "Item",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:f3ab8245d045c10f0a7e",
+      "rule_identity": "launch:f3ab8245d045c10f0a7e",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "「迷失四叶草」可以使用1张或者同时使用4张，根据使用的张数不同效果也不同。\n\n◆如果使用1张，则查看自己牌库上方1张卡牌后，放回原处。\n\n◆如果同时使用4张，则拿取1张自己的奖赏卡。（这个效果，4张卡牌发动1次。）",
+      "tag": "物品",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_042": {
+      "set_code": "CSM1.5C",
+      "card_index": "042",
+      "name": "妖精坠饰 究极异兽",
+      "card_type": "Tool",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:18b94aeb41470a792b71",
+      "rule_identity": "launch:18b94aeb41470a792b71",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "身上放有这张卡牌的【妖】宝可梦，不会受到对手「究极异兽」的「宝可梦GX・EX」的招式的伤害。",
+      "tag": "宝可梦道具",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_043": {
+      "set_code": "CSM1.5C",
+      "card_index": "043",
+      "name": "妖精坠饰【斗】",
+      "card_type": "Tool",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:4bc4b81811c3a3f26843",
+      "rule_identity": "launch:4bc4b81811c3a3f26843",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "身上放有这张卡牌的【妖】宝可梦，不会受到对手【斗】属性的「宝可梦GX・EX」的招式的伤害。",
+      "tag": "宝可梦道具",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_044": {
+      "set_code": "CSM1.5C",
+      "card_index": "044",
+      "name": "空木博士的指导",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:bdc94a1a5465e56b0595",
+      "rule_identity": "launch:bdc94a1a5465e56b0595",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "将自己牌库中，最多3张HP在「60」以下（包含60）的宝可梦，在给对手看过之后，加入手牌。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_045": {
+      "set_code": "CSM1.5C",
+      "card_index": "045",
+      "name": "电次",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:34166170f1aa2a5751a2",
+      "rule_identity": "launch:34166170f1aa2a5751a2",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "将自己牌库中的物品和【雷】能量各1张，在给对手看过之后，加入手牌。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_046": {
+      "set_code": "CSM1.5C",
+      "card_index": "046",
+      "name": "弗拉达利◇",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:42621f79e12b3e54539e",
+      "rule_identity": "launch:42621f79e12b3e54539e",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "将对手弃牌区中与自己场上【火】宝可梦数量相同张数的任意卡牌，放于放逐区。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_047": {
+      "set_code": "CSM1.5C",
+      "card_index": "047",
+      "name": "球果匠人",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:d02b8cf3448f088330ed",
+      "rule_identity": "launch:d02b8cf3448f088330ed",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "将自己牌库中最多2张，名字中带有「球」的物品，在给对手看过之后，加入手牌。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_048": {
+      "set_code": "CSM1.5C",
+      "card_index": "048",
+      "name": "琉琪亚",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:1f47e3b8220064f048a9",
+      "rule_identity": "launch:1f47e3b8220064f048a9",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "将自己牌库中最多2张◇（棱镜之星）卡，在给对手看过之后，加入手牌。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_049": {
+      "set_code": "CSM1.5C",
+      "card_index": "049",
+      "name": "阿渡◇",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:6cfa2620aa8618e7babe",
+      "rule_identity": "launch:6cfa2620aa8618e7babe",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有在上一个对手的回合，自己的宝可梦【昏厥】时才可使用。\n\n将自己牌库中最多2张【龙】宝可梦，放于备战区。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_050": {
+      "set_code": "CSM1.5C",
+      "card_index": "050",
+      "name": "朝蜜",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:408783f2787c241e1706",
+      "rule_identity": "launch:408783f2787c241e1706",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有将自己手牌中的「昼珠」「夕丝」「夜妮」各1张放于弃牌区后才可使用。\n\n查看自己牌库上方12张卡牌，将其中任意数量的能量，以任意方式附着于自己的宝可梦身上。将剩余的卡牌放回牌库并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_051": {
+      "set_code": "CSM1.5C",
+      "card_index": "051",
+      "name": "昼珠",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:99f2aa6a4d39336506f5",
+      "rule_identity": "launch:99f2aa6a4d39336506f5",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有在对手的战斗场上有【2阶进化】宝可梦时才可使用。\n\n将自己牌库中任意卡牌最多2张，加入手牌。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_052": {
+      "set_code": "CSM1.5C",
+      "card_index": "052",
+      "name": "夕丝",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:bf781e4c21dfcca21b68",
+      "rule_identity": "launch:bf781e4c21dfcca21b68",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有在对手的战斗场上有【1阶进化】宝可梦时才可使用。\n\n从自己的牌库上方抽取4张卡牌。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_053": {
+      "set_code": "CSM1.5C",
+      "card_index": "053",
+      "name": "夜妮",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:2870be22db12e0a13ffb",
+      "rule_identity": "launch:2870be22db12e0a13ffb",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有在对手的战斗场上有【基础】宝可梦时才可使用。\n\n将附着于对手战斗宝可梦身上的1个能量，放回对手的牌库上方。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_054": {
+      "set_code": "CSM1.5C",
+      "card_index": "054",
+      "name": "惩戒祠堂",
+      "card_type": "Stadium",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:0d7afbaf0d8378aa86de",
+      "rule_identity": "launch:0d7afbaf0d8378aa86de",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "每当宝可梦检查时，给双方的所有「宝可梦GX・EX」身上，各放置1个伤害指示物。",
+      "tag": "竞技场",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_055": {
+      "set_code": "CSM1.5C",
+      "card_index": "055",
+      "name": "被破坏殆尽的原野",
+      "card_type": "Stadium",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:5197cc72905539ab99a8",
+      "rule_identity": "launch:5197cc72905539ab99a8",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "A",
+      "description": "双方的【恶】或【龙】宝可梦使用的招式，给对手战斗宝可梦造成的伤害「+10」。",
+      "tag": "竞技场",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_056": {
+      "set_code": "CSM1.5C",
+      "card_index": "056",
+      "name": "天冠山",
+      "card_type": "Stadium",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:12cb81fca8d5300f9ae2",
+      "rule_identity": "launch:12cb81fca8d5300f9ae2",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "双方玩家，在自己的回合有1次机会，将自己弃牌区中的2张【钢】能量，在给对手看过之后，加入手牌。",
+      "tag": "竞技场",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_057": {
+      "set_code": "CSM1.5C",
+      "card_index": "057",
+      "name": "奇迹迷宫◇",
+      "card_type": "Stadium",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:0a3af21a5a19ef1b172a",
+      "rule_identity": "launch:0a3af21a5a19ef1b172a",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "双方场上宝可梦（除【妖】宝可梦外）使用招式所需能量，各增加1个【无】能量。\n\n只要这张竞技场在场上，双方玩家从手牌使出物品或支援者时，不受其效果影响。",
+      "tag": "竞技场",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_058": {
+      "set_code": "CSM1.5C",
+      "card_index": "058",
+      "name": "组合能量【草】【火】【水】",
+      "card_type": "Special Energy",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:6ee28f807533a40293a4",
+      "rule_identity": "launch:6ee28f807533a40293a4",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "只要这张卡牌，被附着于宝可梦身上，就可被视作1个【草】【火】【水】3种属性的能量。\n\n如果没有被附着于宝可梦身上，则被视作1个【无】能量。",
+      "tag": "特殊能量",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_059": {
+      "set_code": "CSM1.5C",
+      "card_index": "059",
+      "name": "组合能量【雷】【超】【钢】",
+      "card_type": "Special Energy",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:a45d37a2b15f29646401",
+      "rule_identity": "launch:a45d37a2b15f29646401",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "只要这张卡牌，被附着于宝可梦身上，就可被视作1个【雷】【超】【钢】3种属性的能量。\n\n如果没有被附着于宝可梦身上，则被视作1个【无】能量。",
+      "tag": "特殊能量",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_060": {
+      "set_code": "CSM1.5C",
+      "card_index": "060",
+      "name": "组合能量【斗】【恶】【妖】",
+      "card_type": "Special Energy",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:c8e3737eb0353383d755",
+      "rule_identity": "launch:c8e3737eb0353383d755",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "只要这张卡牌，被附着于宝可梦身上，就可被视作1个【斗】【恶】【妖】3种属性的能量。\n\n如果没有被附着于宝可梦身上，则被视作1个【无】能量。",
+      "tag": "特殊能量",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_061": {
+      "set_code": "CSM1.5C",
+      "card_index": "061",
+      "name": "砰头小丑GX",
+      "card_type": "Pokemon",
+      "hp": 180,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:94810db9f58f3e549f83",
+      "rule_identity": "launch:94810db9f58f3e549f83",
+      "attacks": [
+        {
+          "name": "炸裂燃烧",
+          "text": "使对手的战斗宝可梦陷入【灼伤】和【混乱】状态。",
+          "damage": "",
+          "cost": "R",
+          "is_gx_attack": false
+        },
+        {
+          "name": "惊爆大头",
+          "text": "将附着于自己场上宝可梦身上的任意数量的【火】能量放于放逐区，造成其张数×50点伤害。",
+          "damage": "50×",
+          "cost": "RR",
+          "is_gx_attack": false
+        },
+        {
+          "name": "爆破GX",
+          "text": "将自己的1张奖赏卡放于弃牌区，如果该奖赏卡是能量的话，则将其附着于自己的宝可梦身上。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "R",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "R",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "W",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_062": {
+      "set_code": "CSM1.5C",
+      "card_index": "062",
+      "name": "刺龙王GX",
+      "card_type": "Pokemon",
+      "hp": 230,
+      "stage": "Stage 2",
+      "evolves_from": "海刺龙",
+      "mechanic": "GX",
+      "effect_id": "expansion:be127c1a9e83983bf300",
+      "rule_identity": "launch:be127c1a9e83983bf300",
+      "attacks": [
+        {
+          "name": "水炮",
+          "text": "追加造成这只宝可梦身上附有的【水】能量数量×50点伤害。",
+          "damage": "10+",
+          "cost": "C",
+          "is_gx_attack": false
+        },
+        {
+          "name": "逆向喷射",
+          "text": "将这只宝可梦与备战宝可梦互换。",
+          "damage": "30",
+          "cost": "W",
+          "is_gx_attack": false
+        },
+        {
+          "name": "大漩涡GX",
+          "text": "给对手的所有宝可梦，各造成40点伤害。[备战宝可梦不计算弱点、抗性。][对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "W",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "W",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "G",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "2阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_063": {
+      "set_code": "CSM1.5C",
+      "card_index": "063",
+      "name": "捷拉奥拉GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:e7acaa1b3bd882c5a9fb",
+      "rule_identity": "launch:e7acaa1b3bd882c5a9fb",
+      "attacks": [
+        {
+          "name": "等离子闪电拳",
+          "text": "在下一个自己的回合，这只宝可梦无法使用招式。",
+          "damage": "160",
+          "cost": "LLC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "满溢电压GX",
+          "text": "将自己弃牌区中的5张基本能量，以任意方式附着于自己的宝可梦身上。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "L",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "迅雷领域",
+          "text": "只要这只宝可梦在场上，身上附有【雷】能量的自己的所有宝可梦【撤退】所需能量，全部消除。"
+        }
+      ],
+      "energy_type": "L",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "M",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_064": {
+      "set_code": "CSM1.5C",
+      "card_index": "064",
+      "name": "奈克洛兹玛 拂晓之翼GX",
+      "card_type": "Pokemon",
+      "hp": 180,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:237a42b25dea96ca0b51",
+      "rule_identity": "launch:237a42b25dea96ca0b51",
+      "attacks": [
+        {
+          "name": "暗之闪光",
+          "text": "这个招式的伤害不计算抗性。",
+          "damage": "120",
+          "cost": "PPP",
+          "is_gx_attack": false
+        },
+        {
+          "name": "暗月GX",
+          "text": "这个招式，只有在自己的剩余奖赏卡张数，比对手多的时候才可使用。在下一个对手的回合，这只宝可梦不会受到招式的伤害和效果影响。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "180",
+          "cost": "PPP",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "入侵",
+          "text": "如果这只宝可梦在备战区的话，则在自己的回合可以使用1次。将这只宝可梦与自己的战斗宝可梦互换。"
+        }
+      ],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "D",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_065": {
+      "set_code": "CSM1.5C",
+      "card_index": "065",
+      "name": "炽焰咆哮虎GX",
+      "card_type": "Pokemon",
+      "hp": 250,
+      "stage": "Stage 2",
+      "evolves_from": "炎热喵",
+      "mechanic": "GX",
+      "effect_id": "expansion:2eb3246b0e0ac4fc36c8",
+      "rule_identity": "launch:2eb3246b0e0ac4fc36c8",
+      "attacks": [
+        {
+          "name": "粉碎重拳",
+          "text": "将附着于对手战斗宝可梦身上的1个特殊能量，放于弃牌区。",
+          "damage": "130",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "DD龙卷风GX",
+          "text": "追加造成放置于这只宝可梦身上的伤害指示物数量×50点伤害。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "10+",
+          "cost": "CCC",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "伤疤充能",
+          "text": "在自己的回合可以使用1次。给这只宝可梦身上放置3个伤害指示物。然后，将自己牌库中最多3张【恶】能量，附着于这只宝可梦身上。并重洗牌库。"
+        }
+      ],
+      "energy_type": "D",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "2阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_066": {
+      "set_code": "CSM1.5C",
+      "card_index": "066",
+      "name": "奈克洛兹玛 黄昏之鬃GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:df0484dd23586c46015c",
+      "rule_identity": "launch:df0484dd23586c46015c",
+      "attacks": [
+        {
+          "name": "利爪劈开",
+          "text": "",
+          "damage": "60",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "流星风暴",
+          "text": "将附着于这只宝可梦身上的3个能量，放于弃牌区。",
+          "damage": "220",
+          "cost": "MMMC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "日食GX",
+          "text": "这个招式，只有在自己的剩余奖赏卡张数，比对手多的时候才可使用。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "250",
+          "cost": "MMM",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_067": {
+      "set_code": "CSM1.5C",
+      "card_index": "067",
+      "name": "洛奇亚GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:567f0cf6f27d94f3fec2",
+      "rule_identity": "launch:567f0cf6f27d94f3fec2",
+      "attacks": [
+        {
+          "name": "精神强念",
+          "text": "追加造成对手战斗宝可梦身上附有的能量数量×30点伤害。",
+          "damage": "30+",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "海神之刃",
+          "text": "在下一个自己的回合，这只宝可梦无法使用「海神之刃」。",
+          "damage": "170",
+          "cost": "CCCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "放逐净化GX",
+          "text": "将对手的战斗宝可梦，以及放于其身上的所有卡牌，放于放逐区。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "CCC",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "L",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_068": {
+      "set_code": "CSM1.5C",
+      "card_index": "068",
+      "name": "电次",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:34166170f1aa2a5751a2",
+      "rule_identity": "launch:34166170f1aa2a5751a2",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "将自己牌库中的物品和【雷】能量各1张，在给对手看过之后，加入手牌。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_069": {
+      "set_code": "CSM1.5C",
+      "card_index": "069",
+      "name": "琉琪亚",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:1f47e3b8220064f048a9",
+      "rule_identity": "launch:1f47e3b8220064f048a9",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "将自己牌库中最多2张◇（棱镜之星）卡，在给对手看过之后，加入手牌。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_070": {
+      "set_code": "CSM1.5C",
+      "card_index": "070",
+      "name": "朝蜜",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:408783f2787c241e1706",
+      "rule_identity": "launch:408783f2787c241e1706",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有将自己手牌中的「昼珠」「夕丝」「夜妮」各1张放于弃牌区后才可使用。\n\n查看自己牌库上方12张卡牌，将其中任意数量的能量，以任意方式附着于自己的宝可梦身上。将剩余的卡牌放回牌库并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_071": {
+      "set_code": "CSM1.5C",
+      "card_index": "071",
+      "name": "昼珠",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:99f2aa6a4d39336506f5",
+      "rule_identity": "launch:99f2aa6a4d39336506f5",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有在对手的战斗场上有【2阶进化】宝可梦时才可使用。\n\n将自己牌库中任意卡牌最多2张，加入手牌。并重洗牌库。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_072": {
+      "set_code": "CSM1.5C",
+      "card_index": "072",
+      "name": "夕丝",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:bf781e4c21dfcca21b68",
+      "rule_identity": "launch:bf781e4c21dfcca21b68",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有在对手的战斗场上有【1阶进化】宝可梦时才可使用。\n\n从自己的牌库上方抽取4张卡牌。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_073": {
+      "set_code": "CSM1.5C",
+      "card_index": "073",
+      "name": "夜妮",
+      "card_type": "Supporter",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:2870be22db12e0a13ffb",
+      "rule_identity": "launch:2870be22db12e0a13ffb",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有在对手的战斗场上有【基础】宝可梦时才可使用。\n\n将附着于对手战斗宝可梦身上的1个能量，放回对手的牌库上方。",
+      "tag": "支援者",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_074": {
+      "set_code": "CSM1.5C",
+      "card_index": "074",
+      "name": "砰头小丑GX",
+      "card_type": "Pokemon",
+      "hp": 180,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:94810db9f58f3e549f83",
+      "rule_identity": "launch:94810db9f58f3e549f83",
+      "attacks": [
+        {
+          "name": "炸裂燃烧",
+          "text": "使对手的战斗宝可梦陷入【灼伤】和【混乱】状态。",
+          "damage": "",
+          "cost": "R",
+          "is_gx_attack": false
+        },
+        {
+          "name": "惊爆大头",
+          "text": "将附着于自己场上宝可梦身上的任意数量的【火】能量放于放逐区，造成其张数×50点伤害。",
+          "damage": "50×",
+          "cost": "RR",
+          "is_gx_attack": false
+        },
+        {
+          "name": "爆破GX",
+          "text": "将自己的1张奖赏卡放于弃牌区，如果该奖赏卡是能量的话，则将其附着于自己的宝可梦身上。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "R",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "R",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "W",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_075": {
+      "set_code": "CSM1.5C",
+      "card_index": "075",
+      "name": "刺龙王GX",
+      "card_type": "Pokemon",
+      "hp": 230,
+      "stage": "Stage 2",
+      "evolves_from": "海刺龙",
+      "mechanic": "GX",
+      "effect_id": "expansion:be127c1a9e83983bf300",
+      "rule_identity": "launch:be127c1a9e83983bf300",
+      "attacks": [
+        {
+          "name": "水炮",
+          "text": "追加造成这只宝可梦身上附有的【水】能量数量×50点伤害。",
+          "damage": "10+",
+          "cost": "C",
+          "is_gx_attack": false
+        },
+        {
+          "name": "逆向喷射",
+          "text": "将这只宝可梦与备战宝可梦互换。",
+          "damage": "30",
+          "cost": "W",
+          "is_gx_attack": false
+        },
+        {
+          "name": "大漩涡GX",
+          "text": "给对手的所有宝可梦，各造成40点伤害。[备战宝可梦不计算弱点、抗性。][对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "W",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "W",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "G",
+      "weakness_value": "×2",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "2阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_076": {
+      "set_code": "CSM1.5C",
+      "card_index": "076",
+      "name": "捷拉奥拉GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:e7acaa1b3bd882c5a9fb",
+      "rule_identity": "launch:e7acaa1b3bd882c5a9fb",
+      "attacks": [
+        {
+          "name": "等离子闪电拳",
+          "text": "在下一个自己的回合，这只宝可梦无法使用招式。",
+          "damage": "160",
+          "cost": "LLC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "满溢电压GX",
+          "text": "将自己弃牌区中的5张基本能量，以任意方式附着于自己的宝可梦身上。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "L",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "迅雷领域",
+          "text": "只要这只宝可梦在场上，身上附有【雷】能量的自己的所有宝可梦【撤退】所需能量，全部消除。"
+        }
+      ],
+      "energy_type": "L",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "M",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_077": {
+      "set_code": "CSM1.5C",
+      "card_index": "077",
+      "name": "奈克洛兹玛 拂晓之翼GX",
+      "card_type": "Pokemon",
+      "hp": 180,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:237a42b25dea96ca0b51",
+      "rule_identity": "launch:237a42b25dea96ca0b51",
+      "attacks": [
+        {
+          "name": "暗之闪光",
+          "text": "这个招式的伤害不计算抗性。",
+          "damage": "120",
+          "cost": "PPP",
+          "is_gx_attack": false
+        },
+        {
+          "name": "暗月GX",
+          "text": "这个招式，只有在自己的剩余奖赏卡张数，比对手多的时候才可使用。在下一个对手的回合，这只宝可梦不会受到招式的伤害和效果影响。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "180",
+          "cost": "PPP",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "入侵",
+          "text": "如果这只宝可梦在备战区的话，则在自己的回合可以使用1次。将这只宝可梦与自己的战斗宝可梦互换。"
+        }
+      ],
+      "energy_type": "P",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "D",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_078": {
+      "set_code": "CSM1.5C",
+      "card_index": "078",
+      "name": "炽焰咆哮虎GX",
+      "card_type": "Pokemon",
+      "hp": 250,
+      "stage": "Stage 2",
+      "evolves_from": "炎热喵",
+      "mechanic": "GX",
+      "effect_id": "expansion:2eb3246b0e0ac4fc36c8",
+      "rule_identity": "launch:2eb3246b0e0ac4fc36c8",
+      "attacks": [
+        {
+          "name": "粉碎重拳",
+          "text": "将附着于对手战斗宝可梦身上的1个特殊能量，放于弃牌区。",
+          "damage": "130",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "DD龙卷风GX",
+          "text": "追加造成放置于这只宝可梦身上的伤害指示物数量×50点伤害。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "10+",
+          "cost": "CCC",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "伤疤充能",
+          "text": "在自己的回合可以使用1次。给这只宝可梦身上放置3个伤害指示物。然后，将自己牌库中最多3张【恶】能量，附着于这只宝可梦身上。并重洗牌库。"
+        }
+      ],
+      "energy_type": "D",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "F",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "2阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_079": {
+      "set_code": "CSM1.5C",
+      "card_index": "079",
+      "name": "奈克洛兹玛 黄昏之鬃GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:df0484dd23586c46015c",
+      "rule_identity": "launch:df0484dd23586c46015c",
+      "attacks": [
+        {
+          "name": "利爪劈开",
+          "text": "",
+          "damage": "60",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "流星风暴",
+          "text": "将附着于这只宝可梦身上的3个能量，放于弃牌区。",
+          "damage": "220",
+          "cost": "MMMC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "日食GX",
+          "text": "这个招式，只有在自己的剩余奖赏卡张数，比对手多的时候才可使用。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "250",
+          "cost": "MMM",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 3,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_080": {
+      "set_code": "CSM1.5C",
+      "card_index": "080",
+      "name": "洛奇亚GX",
+      "card_type": "Pokemon",
+      "hp": 190,
+      "stage": "Basic",
+      "evolves_from": "",
+      "mechanic": "GX",
+      "effect_id": "expansion:567f0cf6f27d94f3fec2",
+      "rule_identity": "launch:567f0cf6f27d94f3fec2",
+      "attacks": [
+        {
+          "name": "精神强念",
+          "text": "追加造成对手战斗宝可梦身上附有的能量数量×30点伤害。",
+          "damage": "30+",
+          "cost": "CCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "海神之刃",
+          "text": "在下一个自己的回合，这只宝可梦无法使用「海神之刃」。",
+          "damage": "170",
+          "cost": "CCCC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "放逐净化GX",
+          "text": "将对手的战斗宝可梦，以及放于其身上的所有卡牌，放于放逐区。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "CCC",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "L",
+      "weakness_value": "×2",
+      "resistance_energy": "F",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "基础",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_081": {
+      "set_code": "CSM1.5C",
+      "card_index": "081",
+      "name": "索尔迦雷欧GX",
+      "card_type": "Pokemon",
+      "hp": 250,
+      "stage": "Stage 2",
+      "evolves_from": "科斯莫姆",
+      "mechanic": "GX",
+      "effect_id": "expansion:5b860b40fc83effb2022",
+      "rule_identity": "launch:5b860b40fc83effb2022",
+      "attacks": [
+        {
+          "name": "涡轮打击",
+          "text": "将自己弃牌区中2张基本能量，附着于1只备战宝可梦身上。",
+          "damage": "120",
+          "cost": "CC",
+          "is_gx_attack": false
+        },
+        {
+          "name": "杰出GX",
+          "text": "将自己所有宝可梦的HP，全部回复。[对战中，己方的GX招式只能使用1次。]",
+          "damage": "",
+          "cost": "CC",
+          "is_gx_attack": true
+        }
+      ],
+      "abilities": [
+        {
+          "name": "辉煌之鬃",
+          "text": "只要这只宝可梦在场上，自己所有宝可梦的弱点，全部消除。"
+        }
+      ],
+      "energy_type": "M",
+      "energy_provides": "",
+      "retreat_cost": 2,
+      "weakness_energy": "R",
+      "weakness_value": "×2",
+      "resistance_energy": "P",
+      "resistance_value": "-20",
+      "regulation_mark": "B",
+      "description": "当宝可梦GX【昏厥】时，对手将拿取2张奖赏卡。",
+      "tag": "2阶进化",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_082": {
+      "set_code": "CSM1.5C",
+      "card_index": "082",
+      "name": "电气能量管",
+      "card_type": "Item",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:addf10c78670d2052737",
+      "rule_identity": "launch:addf10c78670d2052737",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "在这个回合，自己的【雷】宝可梦所使用的招式，给对手战斗宝可梦造成的伤害「+30」。",
+      "tag": "物品",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_083": {
+      "set_code": "CSM1.5C",
+      "card_index": "083",
+      "name": "神秘宝藏",
+      "card_type": "Item",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:d042dfd3566b7e3b46a1",
+      "rule_identity": "launch:d042dfd3566b7e3b46a1",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "这张卡牌，只有将自己的1张手牌放于弃牌区后才可使用。\n\n将自己牌库中的1张【超】或【龙】宝可梦，在给对手看过之后，加入手牌。并重洗牌库。",
+      "tag": "物品",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_084": {
+      "set_code": "CSM1.5C",
+      "card_index": "084",
+      "name": "迷失四叶草",
+      "card_type": "Item",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:5d211d91ec98950052a9",
+      "rule_identity": "launch:5d211d91ec98950052a9",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "「迷失四叶草」可以使用1张或者同时使用4张，根据使用的张数不同效果也不同。\n\n◆如果使用1张，则查看自己牌库上方1张卡牌后，放回原处。\n\n◆如果同时使用4张，则拿取1张自己的奖赏卡。（这个效果，4张卡牌发动1次。）\n",
+      "tag": "物品",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_085": {
+      "set_code": "CSM1.5C",
+      "card_index": "085",
+      "name": "惩戒祠堂",
+      "card_type": "Stadium",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:0d7afbaf0d8378aa86de",
+      "rule_identity": "launch:0d7afbaf0d8378aa86de",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "每当宝可梦检查时，给双方的所有「宝可梦GX・EX」身上，各放置1个伤害指示物。",
+      "tag": "竞技场",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_086": {
+      "set_code": "CSM1.5C",
+      "card_index": "086",
+      "name": "组合能量【草】【火】【水】",
+      "card_type": "Special Energy",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:6ee28f807533a40293a4",
+      "rule_identity": "launch:6ee28f807533a40293a4",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "只要这张卡牌，被附着于宝可梦身上，就可被视作1个【草】【火】【水】3种属性的能量。\n\n如果没有被附着于宝可梦身上，则被视作1个【无】能量。",
+      "tag": "特殊能量",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_087": {
+      "set_code": "CSM1.5C",
+      "card_index": "087",
+      "name": "组合能量【雷】【超】【钢】",
+      "card_type": "Special Energy",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:a45d37a2b15f29646401",
+      "rule_identity": "launch:a45d37a2b15f29646401",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "只要这张卡牌，被附着于宝可梦身上，就可被视作1个【雷】【超】【钢】3种属性的能量。\n\n如果没有被附着于宝可梦身上，则被视作1个【无】能量。",
+      "tag": "特殊能量",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    },
+    "CSM1.5C_088": {
+      "set_code": "CSM1.5C",
+      "card_index": "088",
+      "name": "组合能量【斗】【恶】【妖】",
+      "card_type": "Special Energy",
+      "hp": 0,
+      "stage": "",
+      "evolves_from": "",
+      "mechanic": "",
+      "effect_id": "expansion:c8e3737eb0353383d755",
+      "rule_identity": "launch:c8e3737eb0353383d755",
+      "attacks": [],
+      "abilities": [],
+      "energy_type": "C",
+      "energy_provides": "",
+      "retreat_cost": 0,
+      "weakness_energy": "",
+      "weakness_value": "",
+      "resistance_energy": "",
+      "resistance_value": "",
+      "regulation_mark": "B",
+      "description": "只要这张卡牌，被附着于宝可梦身上，就可被视作1个【斗】【恶】【妖】3种属性的能量。\n\n如果没有被附着于宝可梦身上，则被视作1个【无】能量。",
+      "tag": "特殊能量",
+      "source_language": "zh-Hans",
+      "source_provider": "PTCG-CHS-Datasets"
+    }
+  },
+  "printings": [
+    {
+      "id": "1444",
+      "uid": "CSM1.5C_001",
+      "image": "img/7/0.png",
+      "rarity": "C",
+      "source_rules_key": "87b8df2c00e70b67d15d"
+    },
+    {
+      "id": "1445",
+      "uid": "CSM1.5C_002",
+      "image": "img/7/2.png",
+      "rarity": "C",
+      "source_rules_key": "cae8146ea7d048f3097d"
+    },
+    {
+      "id": "1446",
+      "uid": "CSM1.5C_003",
+      "image": "img/7/4.png",
+      "rarity": "RR",
+      "source_rules_key": "94810db9f58f3e549f83"
+    },
+    {
+      "id": "1447",
+      "uid": "CSM1.5C_004",
+      "image": "img/7/5.png",
+      "rarity": "C",
+      "source_rules_key": "faea86e699537e84b05a"
+    },
+    {
+      "id": "1448",
+      "uid": "CSM1.5C_005",
+      "image": "img/7/7.png",
+      "rarity": "C",
+      "source_rules_key": "f9c3df05e7969f1bca94"
+    },
+    {
+      "id": "1449",
+      "uid": "CSM1.5C_006",
+      "image": "img/7/9.png",
+      "rarity": "RR",
+      "source_rules_key": "be127c1a9e83983bf300"
+    },
+    {
+      "id": "1450",
+      "uid": "CSM1.5C_007",
+      "image": "img/7/10.png",
+      "rarity": "C",
+      "source_rules_key": "401af75a90a059fbaf96"
+    },
+    {
+      "id": "1451",
+      "uid": "CSM1.5C_008",
+      "image": "img/7/12.png",
+      "rarity": "C",
+      "source_rules_key": "bb049af151148c83d05c"
+    },
+    {
+      "id": "1452",
+      "uid": "CSM1.5C_009",
+      "image": "img/7/14.png",
+      "rarity": "PR",
+      "source_rules_key": "5af6374f54fa41d0a97a"
+    },
+    {
+      "id": "1453",
+      "uid": "CSM1.5C_010",
+      "image": "img/7/15.png",
+      "rarity": "RR",
+      "source_rules_key": "e7acaa1b3bd882c5a9fb"
+    },
+    {
+      "id": "1454",
+      "uid": "CSM1.5C_011",
+      "image": "img/7/16.png",
+      "rarity": "C",
+      "source_rules_key": "8c337c485bfe672d3265"
+    },
+    {
+      "id": "1455",
+      "uid": "CSM1.5C_012",
+      "image": "img/7/18.png",
+      "rarity": "R",
+      "source_rules_key": "7f56aa2d4eb2b5b5222e"
+    },
+    {
+      "id": "1456",
+      "uid": "CSM1.5C_013",
+      "image": "img/7/20.png",
+      "rarity": "R",
+      "source_rules_key": "7664a07da0879c2dd19c"
+    },
+    {
+      "id": "1457",
+      "uid": "CSM1.5C_014",
+      "image": "img/7/22.png",
+      "rarity": "R",
+      "source_rules_key": "33519cd7c5ee63daceeb"
+    },
+    {
+      "id": "1458",
+      "uid": "CSM1.5C_015",
+      "image": "img/7/24.png",
+      "rarity": "R",
+      "source_rules_key": "c18dab48b1980f506d6f"
+    },
+    {
+      "id": "1459",
+      "uid": "CSM1.5C_016",
+      "image": "img/7/26.png",
+      "rarity": "R",
+      "source_rules_key": "155ff0fb48fb1c99b570"
+    },
+    {
+      "id": "1460",
+      "uid": "CSM1.5C_017",
+      "image": "img/7/28.png",
+      "rarity": "C",
+      "source_rules_key": "728476435b6dfa46e168"
+    },
+    {
+      "id": "1461",
+      "uid": "CSM1.5C_018",
+      "image": "img/7/30.png",
+      "rarity": "C",
+      "source_rules_key": "13e0a3c8a32379ca4ae2"
+    },
+    {
+      "id": "1462",
+      "uid": "CSM1.5C_019",
+      "image": "img/7/32.png",
+      "rarity": "PR",
+      "source_rules_key": "11e5d20893e682542902"
+    },
+    {
+      "id": "1463",
+      "uid": "CSM1.5C_020",
+      "image": "img/7/33.png",
+      "rarity": "R",
+      "source_rules_key": "091575560bc310d4ba75"
+    },
+    {
+      "id": "1464",
+      "uid": "CSM1.5C_021",
+      "image": "img/7/35.png",
+      "rarity": "RR",
+      "source_rules_key": "237a42b25dea96ca0b51"
+    },
+    {
+      "id": "1465",
+      "uid": "CSM1.5C_022",
+      "image": "img/7/36.png",
+      "rarity": "C",
+      "source_rules_key": "7477420e26b01a0479a1"
+    },
+    {
+      "id": "1466",
+      "uid": "CSM1.5C_023",
+      "image": "img/7/38.png",
+      "rarity": "RR",
+      "source_rules_key": "92d394fa643b61317e5c"
+    },
+    {
+      "id": "1467",
+      "uid": "CSM1.5C_024",
+      "image": "img/7/39.png",
+      "rarity": "C",
+      "source_rules_key": "483992a6c7d33f33c7ef"
+    },
+    {
+      "id": "1468",
+      "uid": "CSM1.5C_025",
+      "image": "img/7/41.png",
+      "rarity": "C",
+      "source_rules_key": "5dc05fd98d6e3c309312"
+    },
+    {
+      "id": "1469",
+      "uid": "CSM1.5C_026",
+      "image": "img/7/43.png",
+      "rarity": "R",
+      "source_rules_key": "de5c02d93ced64178b38"
+    },
+    {
+      "id": "1470",
+      "uid": "CSM1.5C_027",
+      "image": "img/7/45.png",
+      "rarity": "R",
+      "source_rules_key": "4dca28ce9519de619bcb"
+    },
+    {
+      "id": "1471",
+      "uid": "CSM1.5C_028",
+      "image": "img/7/47.png",
+      "rarity": "R",
+      "source_rules_key": "47905272394cd76828a7"
+    },
+    {
+      "id": "1472",
+      "uid": "CSM1.5C_029",
+      "image": "img/7/49.png",
+      "rarity": "RR",
+      "source_rules_key": "2eb3246b0e0ac4fc36c8"
+    },
+    {
+      "id": "1473",
+      "uid": "CSM1.5C_030",
+      "image": "img/7/50.png",
+      "rarity": "C",
+      "source_rules_key": "2a672423b308d7bad230"
+    },
+    {
+      "id": "1474",
+      "uid": "CSM1.5C_031",
+      "image": "img/7/52.png",
+      "rarity": "C",
+      "source_rules_key": "f357aae5ed66b9a79b6b"
+    },
+    {
+      "id": "1475",
+      "uid": "CSM1.5C_032",
+      "image": "img/7/54.png",
+      "rarity": "RR",
+      "source_rules_key": "5b860b40fc83effb2022"
+    },
+    {
+      "id": "1476",
+      "uid": "CSM1.5C_033",
+      "image": "img/7/55.png",
+      "rarity": "PR",
+      "source_rules_key": "7383163a206a7cfba0aa"
+    },
+    {
+      "id": "1477",
+      "uid": "CSM1.5C_034",
+      "image": "img/7/56.png",
+      "rarity": "R",
+      "source_rules_key": "8f38fd387162d2ca38f8"
+    },
+    {
+      "id": "1478",
+      "uid": "CSM1.5C_035",
+      "image": "img/7/58.png",
+      "rarity": "RR",
+      "source_rules_key": "df0484dd23586c46015c"
+    },
+    {
+      "id": "1479",
+      "uid": "CSM1.5C_036",
+      "image": "img/7/59.png",
+      "rarity": "PR",
+      "source_rules_key": "04c0de5183c4069c4a95"
+    },
+    {
+      "id": "1480",
+      "uid": "CSM1.5C_037",
+      "image": "img/7/60.png",
+      "rarity": "PR",
+      "source_rules_key": "d1374a347ac3c1055b4b"
+    },
+    {
+      "id": "1481",
+      "uid": "CSM1.5C_038",
+      "image": "img/7/61.png",
+      "rarity": "RR",
+      "source_rules_key": "567f0cf6f27d94f3fec2"
+    },
+    {
+      "id": "1482",
+      "uid": "CSM1.5C_039",
+      "image": "img/7/62.png",
+      "rarity": "U",
+      "source_rules_key": "addf10c78670d2052737"
+    },
+    {
+      "id": "1483",
+      "uid": "CSM1.5C_040",
+      "image": "img/7/64.png",
+      "rarity": "U",
+      "source_rules_key": "d042dfd3566b7e3b46a1"
+    },
+    {
+      "id": "1484",
+      "uid": "CSM1.5C_041",
+      "image": "img/7/66.png",
+      "rarity": "C",
+      "source_rules_key": "f3ab8245d045c10f0a7e"
+    },
+    {
+      "id": "1485",
+      "uid": "CSM1.5C_042",
+      "image": "img/7/68.png",
+      "rarity": "U",
+      "source_rules_key": "18b94aeb41470a792b71"
+    },
+    {
+      "id": "1486",
+      "uid": "CSM1.5C_043",
+      "image": "img/7/70.png",
+      "rarity": "U",
+      "source_rules_key": "4bc4b81811c3a3f26843"
+    },
+    {
+      "id": "1487",
+      "uid": "CSM1.5C_044",
+      "image": "img/7/72.png",
+      "rarity": "U",
+      "source_rules_key": "bdc94a1a5465e56b0595"
+    },
+    {
+      "id": "1488",
+      "uid": "CSM1.5C_045",
+      "image": "img/7/74.png",
+      "rarity": "U",
+      "source_rules_key": "34166170f1aa2a5751a2"
+    },
+    {
+      "id": "1489",
+      "uid": "CSM1.5C_046",
+      "image": "img/7/76.png",
+      "rarity": "PR",
+      "source_rules_key": "42621f79e12b3e54539e"
+    },
+    {
+      "id": "1490",
+      "uid": "CSM1.5C_047",
+      "image": "img/7/77.png",
+      "rarity": "U",
+      "source_rules_key": "d02b8cf3448f088330ed"
+    },
+    {
+      "id": "1491",
+      "uid": "CSM1.5C_048",
+      "image": "img/7/79.png",
+      "rarity": "U",
+      "source_rules_key": "1f47e3b8220064f048a9"
+    },
+    {
+      "id": "1492",
+      "uid": "CSM1.5C_049",
+      "image": "img/7/81.png",
+      "rarity": "PR",
+      "source_rules_key": "6cfa2620aa8618e7babe"
+    },
+    {
+      "id": "1493",
+      "uid": "CSM1.5C_050",
+      "image": "img/7/82.png",
+      "rarity": "U",
+      "source_rules_key": "408783f2787c241e1706"
+    },
+    {
+      "id": "1494",
+      "uid": "CSM1.5C_051",
+      "image": "img/7/84.png",
+      "rarity": "U",
+      "source_rules_key": "99f2aa6a4d39336506f5"
+    },
+    {
+      "id": "1495",
+      "uid": "CSM1.5C_052",
+      "image": "img/7/86.png",
+      "rarity": "U",
+      "source_rules_key": "bf781e4c21dfcca21b68"
+    },
+    {
+      "id": "1496",
+      "uid": "CSM1.5C_053",
+      "image": "img/7/88.png",
+      "rarity": "U",
+      "source_rules_key": "2870be22db12e0a13ffb"
+    },
+    {
+      "id": "1497",
+      "uid": "CSM1.5C_054",
+      "image": "img/7/90.png",
+      "rarity": "U",
+      "source_rules_key": "0d7afbaf0d8378aa86de"
+    },
+    {
+      "id": "1498",
+      "uid": "CSM1.5C_055",
+      "image": "img/7/92.png",
+      "rarity": "U",
+      "source_rules_key": "5197cc72905539ab99a8"
+    },
+    {
+      "id": "1499",
+      "uid": "CSM1.5C_056",
+      "image": "img/7/94.png",
+      "rarity": "U",
+      "source_rules_key": "12cb81fca8d5300f9ae2"
+    },
+    {
+      "id": "1500",
+      "uid": "CSM1.5C_057",
+      "image": "img/7/96.png",
+      "rarity": "PR",
+      "source_rules_key": "0a3af21a5a19ef1b172a"
+    },
+    {
+      "id": "1501",
+      "uid": "CSM1.5C_058",
+      "image": "img/7/97.png",
+      "rarity": "U",
+      "source_rules_key": "6ee28f807533a40293a4"
+    },
+    {
+      "id": "1502",
+      "uid": "CSM1.5C_059",
+      "image": "img/7/99.png",
+      "rarity": "U",
+      "source_rules_key": "a45d37a2b15f29646401"
+    },
+    {
+      "id": "1503",
+      "uid": "CSM1.5C_060",
+      "image": "img/7/101.png",
+      "rarity": "U",
+      "source_rules_key": "c8e3737eb0353383d755"
+    },
+    {
+      "id": "1504",
+      "uid": "CSM1.5C_061",
+      "image": "img/7/103.png",
+      "rarity": "SR",
+      "source_rules_key": "94810db9f58f3e549f83"
+    },
+    {
+      "id": "1505",
+      "uid": "CSM1.5C_062",
+      "image": "img/7/104.png",
+      "rarity": "SR",
+      "source_rules_key": "be127c1a9e83983bf300"
+    },
+    {
+      "id": "1506",
+      "uid": "CSM1.5C_063",
+      "image": "img/7/105.png",
+      "rarity": "SR",
+      "source_rules_key": "e7acaa1b3bd882c5a9fb"
+    },
+    {
+      "id": "1507",
+      "uid": "CSM1.5C_064",
+      "image": "img/7/106.png",
+      "rarity": "SR",
+      "source_rules_key": "237a42b25dea96ca0b51"
+    },
+    {
+      "id": "1508",
+      "uid": "CSM1.5C_065",
+      "image": "img/7/107.png",
+      "rarity": "SR",
+      "source_rules_key": "2eb3246b0e0ac4fc36c8"
+    },
+    {
+      "id": "1509",
+      "uid": "CSM1.5C_066",
+      "image": "img/7/108.png",
+      "rarity": "SR",
+      "source_rules_key": "df0484dd23586c46015c"
+    },
+    {
+      "id": "1510",
+      "uid": "CSM1.5C_067",
+      "image": "img/7/109.png",
+      "rarity": "SR",
+      "source_rules_key": "567f0cf6f27d94f3fec2"
+    },
+    {
+      "id": "1511",
+      "uid": "CSM1.5C_068",
+      "image": "img/7/110.png",
+      "rarity": "SR",
+      "source_rules_key": "34166170f1aa2a5751a2"
+    },
+    {
+      "id": "1512",
+      "uid": "CSM1.5C_069",
+      "image": "img/7/111.png",
+      "rarity": "SR",
+      "source_rules_key": "1f47e3b8220064f048a9"
+    },
+    {
+      "id": "1513",
+      "uid": "CSM1.5C_070",
+      "image": "img/7/112.png",
+      "rarity": "SR",
+      "source_rules_key": "408783f2787c241e1706"
+    },
+    {
+      "id": "1514",
+      "uid": "CSM1.5C_071",
+      "image": "img/7/113.png",
+      "rarity": "SR",
+      "source_rules_key": "99f2aa6a4d39336506f5"
+    },
+    {
+      "id": "1515",
+      "uid": "CSM1.5C_072",
+      "image": "img/7/114.png",
+      "rarity": "SR",
+      "source_rules_key": "bf781e4c21dfcca21b68"
+    },
+    {
+      "id": "1516",
+      "uid": "CSM1.5C_073",
+      "image": "img/7/115.png",
+      "rarity": "SR",
+      "source_rules_key": "2870be22db12e0a13ffb"
+    },
+    {
+      "id": "1517",
+      "uid": "CSM1.5C_074",
+      "image": "img/7/116.png",
+      "rarity": "HR",
+      "source_rules_key": "94810db9f58f3e549f83"
+    },
+    {
+      "id": "1518",
+      "uid": "CSM1.5C_075",
+      "image": "img/7/117.png",
+      "rarity": "HR",
+      "source_rules_key": "be127c1a9e83983bf300"
+    },
+    {
+      "id": "1519",
+      "uid": "CSM1.5C_076",
+      "image": "img/7/118.png",
+      "rarity": "HR",
+      "source_rules_key": "e7acaa1b3bd882c5a9fb"
+    },
+    {
+      "id": "1520",
+      "uid": "CSM1.5C_077",
+      "image": "img/7/119.png",
+      "rarity": "HR",
+      "source_rules_key": "237a42b25dea96ca0b51"
+    },
+    {
+      "id": "1521",
+      "uid": "CSM1.5C_078",
+      "image": "img/7/120.png",
+      "rarity": "HR",
+      "source_rules_key": "2eb3246b0e0ac4fc36c8"
+    },
+    {
+      "id": "1522",
+      "uid": "CSM1.5C_079",
+      "image": "img/7/121.png",
+      "rarity": "HR",
+      "source_rules_key": "df0484dd23586c46015c"
+    },
+    {
+      "id": "1523",
+      "uid": "CSM1.5C_080",
+      "image": "img/7/122.png",
+      "rarity": "HR",
+      "source_rules_key": "567f0cf6f27d94f3fec2"
+    },
+    {
+      "id": "1524",
+      "uid": "CSM1.5C_081",
+      "image": "img/7/123.png",
+      "rarity": "UR",
+      "source_rules_key": "5b860b40fc83effb2022"
+    },
+    {
+      "id": "1525",
+      "uid": "CSM1.5C_082",
+      "image": "img/7/124.png",
+      "rarity": "UR",
+      "source_rules_key": "addf10c78670d2052737"
+    },
+    {
+      "id": "1526",
+      "uid": "CSM1.5C_083",
+      "image": "img/7/125.png",
+      "rarity": "UR",
+      "source_rules_key": "d042dfd3566b7e3b46a1"
+    },
+    {
+      "id": "1527",
+      "uid": "CSM1.5C_084",
+      "image": "img/7/126.png",
+      "rarity": "UR",
+      "source_rules_key": "5d211d91ec98950052a9"
+    },
+    {
+      "id": "1528",
+      "uid": "CSM1.5C_085",
+      "image": "img/7/127.png",
+      "rarity": "UR",
+      "source_rules_key": "0d7afbaf0d8378aa86de"
+    },
+    {
+      "id": "1529",
+      "uid": "CSM1.5C_086",
+      "image": "img/7/128.png",
+      "rarity": "UR",
+      "source_rules_key": "6ee28f807533a40293a4"
+    },
+    {
+      "id": "1530",
+      "uid": "CSM1.5C_087",
+      "image": "img/7/129.png",
+      "rarity": "UR",
+      "source_rules_key": "a45d37a2b15f29646401"
+    },
+    {
+      "id": "1531",
+      "uid": "CSM1.5C_088",
+      "image": "img/7/130.png",
+      "rarity": "UR",
+      "source_rules_key": "c8e3737eb0353383d755"
+    },
+    {
+      "id": "1532",
+      "uid": "CSM1.5C_001",
+      "image": "img/7/1.png",
+      "rarity": "C★",
+      "source_rules_key": "87b8df2c00e70b67d15d"
+    },
+    {
+      "id": "1533",
+      "uid": "CSM1.5C_002",
+      "image": "img/7/3.png",
+      "rarity": "C★",
+      "source_rules_key": "cae8146ea7d048f3097d"
+    },
+    {
+      "id": "1534",
+      "uid": "CSM1.5C_004",
+      "image": "img/7/6.png",
+      "rarity": "C★",
+      "source_rules_key": "faea86e699537e84b05a"
+    },
+    {
+      "id": "1535",
+      "uid": "CSM1.5C_005",
+      "image": "img/7/8.png",
+      "rarity": "C★",
+      "source_rules_key": "f9c3df05e7969f1bca94"
+    },
+    {
+      "id": "1536",
+      "uid": "CSM1.5C_007",
+      "image": "img/7/11.png",
+      "rarity": "C★",
+      "source_rules_key": "401af75a90a059fbaf96"
+    },
+    {
+      "id": "1537",
+      "uid": "CSM1.5C_008",
+      "image": "img/7/13.png",
+      "rarity": "C★",
+      "source_rules_key": "bb049af151148c83d05c"
+    },
+    {
+      "id": "1538",
+      "uid": "CSM1.5C_011",
+      "image": "img/7/17.png",
+      "rarity": "C★",
+      "source_rules_key": "8c337c485bfe672d3265"
+    },
+    {
+      "id": "1539",
+      "uid": "CSM1.5C_012",
+      "image": "img/7/19.png",
+      "rarity": "R★",
+      "source_rules_key": "7f56aa2d4eb2b5b5222e"
+    },
+    {
+      "id": "1540",
+      "uid": "CSM1.5C_013",
+      "image": "img/7/21.png",
+      "rarity": "R★",
+      "source_rules_key": "7664a07da0879c2dd19c"
+    },
+    {
+      "id": "1541",
+      "uid": "CSM1.5C_014",
+      "image": "img/7/23.png",
+      "rarity": "R★",
+      "source_rules_key": "33519cd7c5ee63daceeb"
+    },
+    {
+      "id": "1542",
+      "uid": "CSM1.5C_015",
+      "image": "img/7/25.png",
+      "rarity": "R★",
+      "source_rules_key": "c18dab48b1980f506d6f"
+    },
+    {
+      "id": "1543",
+      "uid": "CSM1.5C_016",
+      "image": "img/7/27.png",
+      "rarity": "R★",
+      "source_rules_key": "155ff0fb48fb1c99b570"
+    },
+    {
+      "id": "1544",
+      "uid": "CSM1.5C_017",
+      "image": "img/7/29.png",
+      "rarity": "C★",
+      "source_rules_key": "728476435b6dfa46e168"
+    },
+    {
+      "id": "1545",
+      "uid": "CSM1.5C_018",
+      "image": "img/7/31.png",
+      "rarity": "C★",
+      "source_rules_key": "13e0a3c8a32379ca4ae2"
+    },
+    {
+      "id": "1546",
+      "uid": "CSM1.5C_020",
+      "image": "img/7/34.png",
+      "rarity": "R★",
+      "source_rules_key": "091575560bc310d4ba75"
+    },
+    {
+      "id": "1547",
+      "uid": "CSM1.5C_022",
+      "image": "img/7/37.png",
+      "rarity": "C★",
+      "source_rules_key": "7477420e26b01a0479a1"
+    },
+    {
+      "id": "1548",
+      "uid": "CSM1.5C_024",
+      "image": "img/7/40.png",
+      "rarity": "C★",
+      "source_rules_key": "483992a6c7d33f33c7ef"
+    },
+    {
+      "id": "1549",
+      "uid": "CSM1.5C_025",
+      "image": "img/7/42.png",
+      "rarity": "C★",
+      "source_rules_key": "5dc05fd98d6e3c309312"
+    },
+    {
+      "id": "1550",
+      "uid": "CSM1.5C_026",
+      "image": "img/7/44.png",
+      "rarity": "R★",
+      "source_rules_key": "de5c02d93ced64178b38"
+    },
+    {
+      "id": "1551",
+      "uid": "CSM1.5C_027",
+      "image": "img/7/46.png",
+      "rarity": "R★",
+      "source_rules_key": "4dca28ce9519de619bcb"
+    },
+    {
+      "id": "1552",
+      "uid": "CSM1.5C_028",
+      "image": "img/7/48.png",
+      "rarity": "R★",
+      "source_rules_key": "47905272394cd76828a7"
+    },
+    {
+      "id": "1553",
+      "uid": "CSM1.5C_030",
+      "image": "img/7/51.png",
+      "rarity": "C★",
+      "source_rules_key": "2a672423b308d7bad230"
+    },
+    {
+      "id": "1554",
+      "uid": "CSM1.5C_031",
+      "image": "img/7/53.png",
+      "rarity": "C★",
+      "source_rules_key": "f357aae5ed66b9a79b6b"
+    },
+    {
+      "id": "1555",
+      "uid": "CSM1.5C_034",
+      "image": "img/7/57.png",
+      "rarity": "R★",
+      "source_rules_key": "8f38fd387162d2ca38f8"
+    },
+    {
+      "id": "1556",
+      "uid": "CSM1.5C_039",
+      "image": "img/7/63.png",
+      "rarity": "U★",
+      "source_rules_key": "addf10c78670d2052737"
+    },
+    {
+      "id": "1557",
+      "uid": "CSM1.5C_040",
+      "image": "img/7/65.png",
+      "rarity": "U★",
+      "source_rules_key": "d042dfd3566b7e3b46a1"
+    },
+    {
+      "id": "1558",
+      "uid": "CSM1.5C_041",
+      "image": "img/7/67.png",
+      "rarity": "C★",
+      "source_rules_key": "f3ab8245d045c10f0a7e"
+    },
+    {
+      "id": "1559",
+      "uid": "CSM1.5C_042",
+      "image": "img/7/69.png",
+      "rarity": "U★",
+      "source_rules_key": "18b94aeb41470a792b71"
+    },
+    {
+      "id": "1560",
+      "uid": "CSM1.5C_043",
+      "image": "img/7/71.png",
+      "rarity": "U★",
+      "source_rules_key": "4bc4b81811c3a3f26843"
+    },
+    {
+      "id": "1561",
+      "uid": "CSM1.5C_044",
+      "image": "img/7/73.png",
+      "rarity": "U★",
+      "source_rules_key": "bdc94a1a5465e56b0595"
+    },
+    {
+      "id": "1562",
+      "uid": "CSM1.5C_045",
+      "image": "img/7/75.png",
+      "rarity": "U★",
+      "source_rules_key": "34166170f1aa2a5751a2"
+    },
+    {
+      "id": "1563",
+      "uid": "CSM1.5C_047",
+      "image": "img/7/78.png",
+      "rarity": "U★",
+      "source_rules_key": "d02b8cf3448f088330ed"
+    },
+    {
+      "id": "1564",
+      "uid": "CSM1.5C_048",
+      "image": "img/7/80.png",
+      "rarity": "U★",
+      "source_rules_key": "1f47e3b8220064f048a9"
+    },
+    {
+      "id": "1565",
+      "uid": "CSM1.5C_050",
+      "image": "img/7/83.png",
+      "rarity": "U★",
+      "source_rules_key": "408783f2787c241e1706"
+    },
+    {
+      "id": "1566",
+      "uid": "CSM1.5C_051",
+      "image": "img/7/85.png",
+      "rarity": "U★",
+      "source_rules_key": "99f2aa6a4d39336506f5"
+    },
+    {
+      "id": "1567",
+      "uid": "CSM1.5C_052",
+      "image": "img/7/87.png",
+      "rarity": "U★",
+      "source_rules_key": "bf781e4c21dfcca21b68"
+    },
+    {
+      "id": "1568",
+      "uid": "CSM1.5C_053",
+      "image": "img/7/89.png",
+      "rarity": "U★",
+      "source_rules_key": "2870be22db12e0a13ffb"
+    },
+    {
+      "id": "1569",
+      "uid": "CSM1.5C_054",
+      "image": "img/7/91.png",
+      "rarity": "U★",
+      "source_rules_key": "0d7afbaf0d8378aa86de"
+    },
+    {
+      "id": "1570",
+      "uid": "CSM1.5C_055",
+      "image": "img/7/93.png",
+      "rarity": "U★",
+      "source_rules_key": "5197cc72905539ab99a8"
+    },
+    {
+      "id": "1571",
+      "uid": "CSM1.5C_056",
+      "image": "img/7/95.png",
+      "rarity": "U★",
+      "source_rules_key": "12cb81fca8d5300f9ae2"
+    },
+    {
+      "id": "1572",
+      "uid": "CSM1.5C_058",
+      "image": "img/7/98.png",
+      "rarity": "U★",
+      "source_rules_key": "6ee28f807533a40293a4"
+    },
+    {
+      "id": "1573",
+      "uid": "CSM1.5C_059",
+      "image": "img/7/100.png",
+      "rarity": "U★",
+      "source_rules_key": "a45d37a2b15f29646401"
+    },
+    {
+      "id": "1574",
+      "uid": "CSM1.5C_060",
+      "image": "img/7/102.png",
+      "rarity": "U★",
+      "source_rules_key": "c8e3737eb0353383d755"
+    }
+  ],
+  "coverage": {
+    "87b8df2c00e70b67d15d": {
+      "reuse": "CSM1DC_043"
+    },
+    "cae8146ea7d048f3097d": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://scripts/effects/pokemon_effects/AttackCoinFlipDiscardOpponentActiveEnergy.gd",
+                "args": [
+                  -1,
+                  "$coin"
+                ]
+              }
+            ],
+            "coin_plan": [
+              {
+                "kind": "fixed",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 30
+            },
+            "effects": [],
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "94810db9f58f3e549f83": {
+      "pending": [
+        "惊爆大头 将附着于自己场上宝可梦身上的任意数量的【火】能量放于放逐区，造成其张数×50点伤害。",
+        "爆破GX 将自己的1张奖赏卡放于弃牌区，如果该奖赏卡是能量的话，则将其附着于自己的宝可梦身上。[对战中，己方的GX招式只能使用1次。]"
+      ]
+    },
+    "faea86e699537e84b05a": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://AEffects.gd",
+                "class": "TargetDamage",
+                "args": [
+                  "opponent_any",
+                  10,
+                  1
+                ]
+              }
+            ],
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "f9c3df05e7969f1bca94": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://AEffects.gd",
+                "class": "TargetDamage",
+                "args": [
+                  "opponent_any",
+                  30,
+                  1
+                ]
+              }
+            ],
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "be127c1a9e83983bf300": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "energy_count",
+              "scope": "self",
+              "type": "W",
+              "base": 10,
+              "per_unit": 50
+            },
+            "effects": [],
+            "coin_plan": []
+          },
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 30
+            },
+            "effects": [
+              {
+                "script": "res://scripts/effects/pokemon_effects/AttackSwitchSelfToBench.gd",
+                "args": []
+              }
+            ],
+            "coin_plan": []
+          },
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://AEffects.gd",
+                "class": "TargetDamage",
+                "args": [
+                  "opponent_field_all",
+                  40
+                ]
+              }
+            ],
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "401af75a90a059fbaf96": {
+      "pending": [
+        "超频短路 在造成伤害前，将放于对手战斗宝可梦身上的「宝可梦道具」放于弃牌区。如果成功放于弃牌区的话，则追加造成40点伤害，并使对手的战斗宝可梦陷入【麻痹】状态。"
+      ]
+    },
+    "bb049af151148c83d05c": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://scripts/effects/pokemon_effects/EffectApplyStatus.gd",
+                "args": [
+                  "paralyzed",
+                  true
+                ]
+              }
+            ],
+            "coin_plan": [
+              {
+                "kind": "fixed",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "ability": {
+          "ability_effect": {
+            "script": "res://AZoneEffect.gd",
+            "args": [
+              "deck",
+              "hand",
+              1,
+              {
+                "card_type": [
+                  "Pokemon"
+                ],
+                "attack_name": "蹭蹭脸颊"
+              },
+              "field"
+            ]
+          },
+          "once": true,
+          "trigger": "normal"
+        },
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "5af6374f54fa41d0a97a": {
+      "pending": [
+        "棱镜之星"
+      ]
+    },
+    "e7acaa1b3bd882c5a9fb": {
+      "pending": [
+        "迅雷领域 只要这只宝可梦在场上，身上附有【雷】能量的自己的所有宝可梦【撤退】所需能量，全部消除。"
+      ]
+    },
+    "8c337c485bfe672d3265": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://scripts/effects/pokemon_effects/EffectApplyStatus.gd",
+                "args": [
+                  "poisoned",
+                  true
+                ]
+              }
+            ],
+            "coin_plan": [
+              {
+                "kind": "fixed",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 40
+            },
+            "effects": [],
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "7f56aa2d4eb2b5b5222e": {
+      "pending": [
+        "化学之力 只要这只宝可梦在场上，双方场上、手牌中、弃牌区中的【基础】宝可梦的特性，全部消除。"
+      ]
+    },
+    "7664a07da0879c2dd19c": {
+      "pending": [
+        "暗影冲击 给自己的1只宝可梦身上，放置4个伤害指示物。",
+        "毁坏之门 如果这张卡牌在弃牌区的话，则在自己的回合可以使用1次。将这张卡牌放于备战区。然后，给对手2只备战宝可梦身上，各放置1个伤害指示物。"
+      ]
+    },
+    "33519cd7c5ee63daceeb": {
+      "pending": [
+        "仿效 在上一个对手的回合，如果对手的宝可梦使用了招式（除GX招式外）的话，则将该招式作为这个招式使用。"
+      ]
+    },
+    "c18dab48b1980f506d6f": {
+      "pending": [
+        "钢能力者 只要这只宝可梦在场上，自己的【钢】宝可梦使用的招式，给对手战斗宝可梦造成的伤害「+10」。"
+      ]
+    },
+    "155ff0fb48fb1c99b570": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "defender_energy",
+              "per_energy": 20,
+              "base": 0
+            },
+            "effects": [],
+            "coin_plan": []
+          },
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://ACounterMove.gd",
+                "args": []
+              }
+            ],
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "728476435b6dfa46e168": {
+      "reuse": "CSM1aC_055"
+    },
+    "13e0a3c8a32379ca4ae2": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://scripts/effects/pokemon_effects/AttackSwitchSelfToBench.gd",
+                "args": []
+              }
+            ],
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "11e5d20893e682542902": {
+      "pending": [
+        "棱镜之星"
+      ]
+    },
+    "091575560bc310d4ba75": {
+      "pending": [
+        "深渊光流 如果自己的剩余奖赏卡为6张的话，则追加造成放置于这只宝可梦身上的伤害指示物数量×20点伤害。"
+      ]
+    },
+    "237a42b25dea96ca0b51": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 120
+            },
+            "effects": [
+              {
+                "script": "res://scripts/effects/pokemon_effects/AttackIgnoreResistance.gd",
+                "args": []
+              }
+            ],
+            "coin_plan": []
+          },
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 180
+            },
+            "effects": [
+              {
+                "script": "res://AEffects.gd",
+                "class": "Protection",
+                "args": [
+                  false,
+                  true
+                ]
+              }
+            ],
+            "requires_more_prizes": true,
+            "coin_plan": []
+          }
+        ],
+        "ability": {
+          "ability_effect": {
+            "script": "res://AGust.gd",
+            "args": [
+              "source"
+            ]
+          },
+          "once": true,
+          "trigger": "normal"
+        },
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "7477420e26b01a0479a1": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 30
+            },
+            "effects": [],
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "92d394fa643b61317e5c": {
+      "pending": [
+        "狼啸石牙GX 造成对手弃牌区中的能量张数×30点伤害。[对战中，己方的GX招式只能使用1次。]",
+        "暮光之眼 在自己的回合，当将这张卡牌从手牌使出并进行进化时，可使用1次。将附着于对手战斗宝可梦身上的1个能量，放于弃牌区。"
+      ]
+    },
+    "483992a6c7d33f33c7ef": {
+      "pending": [
+        "协作力量 只要这只宝可梦在备战区，自己的「投掷猴」使用的招式，给对手战斗场上的进化宝可梦造成的伤害「+30」。"
+      ]
+    },
+    "5dc05fd98d6e3c309312": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 0
+            },
+            "effects": [
+              {
+                "script": "res://AAttachedCards.gd",
+                "args": [
+                  "opponent",
+                  "Energy",
+                  1
+                ]
+              }
+            ],
+            "only_second_player_first_turn": true,
+            "coin_plan": []
+          },
+          {
+            "damage": {
+              "kind": "coin",
+              "count": 1,
+              "per_heads": 20,
+              "base": 10
+            },
+            "effects": [],
+            "coin_plan": [
+              {
+                "kind": "fixed",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "de5c02d93ced64178b38": {
+      "pending": [
+        "恶之惩戒 造成对手场上拥有特性的宝可梦数量×50点伤害。"
+      ]
+    },
+    "4dca28ce9519de619bcb": {
+      "pending": [
+        "恶之霸气 只要这只宝可梦在场上，对手战斗场上的【基础】宝可梦【撤退】所需能量，就会增加1个。"
+      ]
+    },
+    "47905272394cd76828a7": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 80
+            },
+            "effects": [],
+            "coin_plan": []
+          }
+        ],
+        "ability": {
+          "script": "res://AEffects.gd",
+          "class": "DamageShield",
+          "args": [
+            "gx"
+          ]
+        },
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "2eb3246b0e0ac4fc36c8": {
+      "pending": [
+        "伤疤充能 在自己的回合可以使用1次。给这只宝可梦身上放置3个伤害指示物。然后，将自己牌库中最多3张【恶】能量，附着于这只宝可梦身上。并重洗牌库。"
+      ]
+    },
+    "2a672423b308d7bad230": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "coin_until_tails",
+              "per_heads": 10,
+              "base": 0
+            },
+            "effects": [],
+            "coin_plan": [
+              {
+                "kind": "until_tails"
+              }
+            ]
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "f357aae5ed66b9a79b6b": {
+      "pending": [
+        "黄金冲锋 将自己手牌中任意数量的【钢】能量放于弃牌区，造成其张数×30点伤害。"
+      ]
+    },
+    "5b860b40fc83effb2022": {
+      "pending": [
+        "涡轮打击 将自己弃牌区中2张基本能量，附着于1只备战宝可梦身上。",
+        "辉煌之鬃 只要这只宝可梦在场上，自己所有宝可梦的弱点，全部消除。"
+      ]
+    },
+    "7383163a206a7cfba0aa": {
+      "pending": [
+        "棱镜之星"
+      ]
+    },
+    "8f38fd387162d2ca38f8": {
+      "pending": [
+        "黄昏枪弹 给对手的1只「宝可梦GX・EX」，造成60点伤害。这个招式的伤害不计算弱点、抗性。"
+      ]
+    },
+    "df0484dd23586c46015c": {
+      "recipe": {
+        "attacks": [
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 60
+            },
+            "effects": [],
+            "coin_plan": []
+          },
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 220
+            },
+            "effects": [
+              {
+                "script": "res://AEffects.gd",
+                "class": "DiscardEnergy",
+                "args": [
+                  3,
+                  "",
+                  false
+                ]
+              }
+            ],
+            "coin_plan": []
+          },
+          {
+            "damage": {
+              "kind": "fixed",
+              "base": 250
+            },
+            "effects": [],
+            "requires_more_prizes": true,
+            "coin_plan": []
+          }
+        ],
+        "ability": null,
+        "card_effect": null,
+        "pending": []
+      }
+    },
+    "04c0de5183c4069c4a95": {
+      "pending": [
+        "棱镜之星"
+      ]
+    },
+    "d1374a347ac3c1055b4b": {
+      "pending": [
+        "棱镜之星"
+      ]
+    },
+    "567f0cf6f27d94f3fec2": {
+      "pending": [
+        "放逐净化GX 将对手的战斗宝可梦，以及放于其身上的所有卡牌，放于放逐区。[对战中，己方的GX招式只能使用1次。]"
+      ]
+    },
+    "addf10c78670d2052737": {
+      "pending": [
+        "在这个回合，自己的【雷】宝可梦所使用的招式，给对手战斗宝可梦造成的伤害「+30」。"
+      ]
+    },
+    "d042dfd3566b7e3b46a1": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "discard_cost": 1,
+          "effect": {
+            "script": "res://AZoneEffect.gd",
+            "args": [
+              "deck",
+              "hand",
+              1,
+              {
+                "card_type": [
+                  "Pokemon"
+                ],
+                "types": [
+                  "P",
+                  "N"
+                ]
+              },
+              "field"
+            ]
+          }
+        },
+        "pending": []
+      }
+    },
+    "f3ab8245d045c10f0a7e": {
+      "pending": [
+        "「迷失四叶草」可以使用1张或者同时使用4张，根据使用的张数不同效果也不同。\n\n◆如果使用1张，则查看自己牌库上方1张卡牌后，放回原处。\n\n◆如果同时使用4张，则拿取1张自己的奖赏卡。（这个效果，4张卡牌发动1次。）"
+      ]
+    },
+    "18b94aeb41470a792b71": {
+      "pending": [
+        "身上放有这张卡牌的【妖】宝可梦，不会受到对手「究极异兽」的「宝可梦GX・EX」的招式的伤害。"
+      ]
+    },
+    "4bc4b81811c3a3f26843": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://BEffects.gd",
+          "class": "FairyCharm",
+          "args": [
+            "F"
+          ]
+        },
+        "pending": []
+      }
+    },
+    "bdc94a1a5465e56b0595": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://AZoneEffect.gd",
+          "args": [
+            "deck",
+            "hand",
+            3,
+            {
+              "card_type": [
+                "Pokemon"
+              ],
+              "max_hp": 60
+            },
+            "field"
+          ]
+        },
+        "pending": []
+      }
+    },
+    "34166170f1aa2a5751a2": {
+      "pending": [
+        "将自己牌库中的物品和【雷】能量各1张，在给对手看过之后，加入手牌。并重洗牌库。"
+      ]
+    },
+    "42621f79e12b3e54539e": {
+      "pending": [
+        "棱镜之星"
+      ]
+    },
+    "d02b8cf3448f088330ed": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://AZoneEffect.gd",
+          "args": [
+            "deck",
+            "hand",
+            2,
+            {
+              "card_type": [
+                "Item"
+              ],
+              "name_contains": "球"
+            },
+            "field"
+          ]
+        },
+        "pending": []
+      }
+    },
+    "1f47e3b8220064f048a9": {
+      "pending": [
+        "将自己牌库中最多2张◇（棱镜之星）卡，在给对手看过之后，加入手牌。并重洗牌库。"
+      ]
+    },
+    "6cfa2620aa8618e7babe": {
+      "pending": [
+        "棱镜之星"
+      ]
+    },
+    "408783f2787c241e1706": {
+      "pending": [
+        "这张卡牌，只有将自己手牌中的「昼珠」「夕丝」「夜妮」各1张放于弃牌区后才可使用。\n\n查看自己牌库上方12张卡牌，将其中任意数量的能量，以任意方式附着于自己的宝可梦身上。将剩余的卡牌放回牌库并重洗牌库。"
+      ]
+    },
+    "99f2aa6a4d39336506f5": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://AZoneEffect.gd",
+          "args": [
+            "deck",
+            "hand",
+            2,
+            {
+              "opponent_active_stage": "Stage 2"
+            },
+            "field"
+          ]
+        },
+        "pending": []
+      }
+    },
+    "bf781e4c21dfcca21b68": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://ATrainer.gd",
+          "args": [
+            "draw_four",
+            "Stage 1"
+          ]
+        },
+        "pending": []
+      }
+    },
+    "2870be22db12e0a13ffb": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://AAttachedCards.gd",
+          "args": [
+            "opponent_active",
+            "Energy",
+            1,
+            "deck_top",
+            "Basic"
+          ]
+        },
+        "pending": []
+      }
+    },
+    "0d7afbaf0d8378aa86de": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://BEffects.gd",
+          "class": "StadiumGXCheckup",
+          "args": []
+        },
+        "pending": []
+      }
+    },
+    "5197cc72905539ab99a8": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://BEffects.gd",
+          "class": "StadiumActiveBonus",
+          "args": [
+            [
+              "D",
+              "N"
+            ],
+            10
+          ]
+        },
+        "pending": []
+      }
+    },
+    "12cb81fca8d5300f9ae2": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://AZoneEffect.gd",
+          "args": [
+            "discard",
+            "hand",
+            2,
+            {
+              "card_type": [
+                "Basic Energy"
+              ],
+              "type": "M"
+            },
+            "field"
+          ]
+        },
+        "pending": []
+      }
+    },
+    "0a3af21a5a19ef1b172a": {
+      "pending": [
+        "棱镜之星"
+      ]
+    },
+    "6ee28f807533a40293a4": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://AEffects.gd",
+          "class": "TypedEnergy",
+          "args": [
+            [
+              "G",
+              "R",
+              "W"
+            ]
+          ]
+        },
+        "pending": []
+      }
+    },
+    "a45d37a2b15f29646401": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://AEffects.gd",
+          "class": "TypedEnergy",
+          "args": [
+            [
+              "L",
+              "P",
+              "M"
+            ]
+          ]
+        },
+        "pending": []
+      }
+    },
+    "c8e3737eb0353383d755": {
+      "recipe": {
+        "attacks": [],
+        "ability": null,
+        "card_effect": {
+          "script": "res://AEffects.gd",
+          "class": "TypedEnergy",
+          "args": [
+            [
+              "F",
+              "D",
+              "Y"
+            ]
+          ]
+        },
+        "pending": []
+      }
+    },
+    "5d211d91ec98950052a9": {
+      "pending": [
+        "「迷失四叶草」可以使用1张或者同时使用4张，根据使用的张数不同效果也不同。\n\n◆如果使用1张，则查看自己牌库上方1张卡牌后，放回原处。\n\n◆如果同时使用4张，则拿取1张自己的奖赏卡。（这个效果，4张卡牌发动1次。）\n"
+      ]
+    }
+  }
+}

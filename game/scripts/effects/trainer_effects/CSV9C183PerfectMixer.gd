@@ -46,7 +46,7 @@ func execute(card: CardInstance, targets: Array, state: GameState) -> void:
 	for deck_card: CardInstance in selected:
 		player.deck.erase(deck_card)
 		deck_card.face_up = true
-		player.discard_pile.append(deck_card)
+		player.discard_card(deck_card)
 	player.shuffle_deck()
 
 

@@ -7,7 +7,7 @@ func play(record: Dictionary,font: Font,front: Texture2D) -> Tween:
 	color=Color(.04,.09,.16,0.)
 	mouse_filter=MOUSE_FILTER_STOP
 	var card:=Floating.new()
-	card.layer=preload("res://LayeredFace.gd").new() if record.has("full_print") else preload("res://PlainCardFace.gd").new()
+	card.layer=preload("res://LayeredFace.gd").new() if record.has("full_print") or record.get("full_art",false) else preload("res://PlainCardFace.gd").new()
 	add_child(card)
 	card.position=Vector2(60,235)
 	card.size=Vector2(420,590)

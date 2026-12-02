@@ -371,7 +371,7 @@ class AttackLookTopOptionalDiscard extends BaseEffect:
 		if not raw.is_empty() and _is_true_or_token(raw[0], "discard"):
 			var discarded: CardInstance = player.deck.pop_front()
 			discarded.face_up = true
-			player.discard_pile.append(discarded)
+			player.discard_card(discarded)
 
 	func _resolve_index(card: CardInstance, attack: Dictionary) -> int:
 		if attack.has("_override_attack_index"):
@@ -914,10 +914,10 @@ class AttackOptionalReturnPokemonStackToHand extends BaseEffect:
 			player.hand.append(pokemon_card)
 		for energy: CardInstance in attacker.attached_energy:
 			energy.face_up = true
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 		for tool: CardInstance in attacker.get_attached_tools():
 			tool.face_up = true
-			player.discard_pile.append(tool)
+			player.discard_card(tool)
 		attacker.pokemon_stack.clear()
 		attacker.attached_energy.clear()
 		attacker.attached_tool = null
@@ -1557,7 +1557,7 @@ class AttackDiscardSelectedSelfEnergy extends BaseEffect:
 		var player := state.players[attacker.get_top_card().owner_index]
 		for energy: CardInstance in selected:
 			attacker.attached_energy.erase(energy)
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 
 	func _resolve_attack_index(card: CardInstance, attack: Dictionary) -> int:
@@ -1907,7 +1907,7 @@ class AttackBothPlayersDiscardSelectedHandCard extends BaseEffect:
 			selected = player.hand[0]
 		if selected != null:
 			player.hand.erase(selected)
-			player.discard_pile.append(selected)
+			player.discard_card(selected)
 
 	func _resolve_attack_index(card: CardInstance, attack: Dictionary) -> int:
 		if attack.has("_override_attack_index"):

@@ -5,13 +5,13 @@ const Store=preload("res://LocalStore.gd")
 const Rewards=preload("res://AdventureRewards.gd")
 const Economy=preload("res://CardEconomy.gd")
 const BATTLE:="user://a-adventure-match-v1.save"
-const STOPS:=["劲敌","捕虫少年","精英训练家","林间商店","登山客","遗迹调查员","劲敌再战","山麓补给站","尼比道馆"]
+const Route=preload("res://AdventureRoute.gd")
+const STOPS=Route.CHAPTERS[0].stops
 const GOODS:=["1334","1356","1340"]
 const SUMMIT_GOODS:=["1344","1351","1367"]
 const PRIZES:={2:"1334",3:"1356",5:"1336",6:"1344",7:"1367"}
 const BADGE:="灰色徽章"
-const TRAINERS:=["blue","bugcatcher","acetrainer","","hiker","ruinmaniac","blue","","brock"]
-const NAMES:=["青绿","捕虫少年","精英训练家","","登山客","遗迹调查员","青绿","","小刚"]
+const TRAINERS=Route.CHAPTERS[0].portraits
 const GIVEN_NAMES:=["晴川","小枫","千夏","小遥","阿澈","朝阳","小葵","星野"]
 var host: Control
 var run: Dictionary
@@ -89,15 +89,17 @@ func menu() -> void:
 	run=host.packs.state.adventure
 	frame(host.home)
 	var step:=int(run.step)
-	var progress: String="第一章　·　已通关"
-	if step<=STOPS.size(): progress="第 %d 关　·　%s"%[step,"岩峰道馆" if legacy_gym(run) else STOPS[step-1]]
-	var lead: Dictionary=host.by_id[Starters.LEADS[run.starter]]
+	var progress: String="第 %d 章　·　已通关"%Route.number(run)
+	if step<=Route.LAST_STEP:
+		progress="第 %d 关　·　%s"%[Route.global_step(run),"岩峰道馆" if legacy_gym(run) else Route.chapter(run).stops[step-1]]
+	elif Route.at_champion(run): progress="最终挑战　·　冠军青绿"
+	elif Route.is_complete(run): progress="冒险通关　·　联盟冠军"
+	var lead:=signature(run.deck)
 	var panel: Panel=host.collection_panel(self,24,156,492,426)
 	display_card(panel,lead,Rect2(16,37,203,315))
 	host.label(panel,str(run.get("player_name","训练家")),239,49,233,56,27,host.NAVY,true)
 	host.label(panel,progress,239,123,243,52,20,host.TEAL)
-	host.label(panel,"起始牌组",239,201,235,40,18,host.TEAL)
-	host.label(panel,lead.name,239,239,238,55,23,host.NAVY,true)
+	host.label(panel,lead.name,239,207,238,55,23,host.NAVY,true)
 	host.button(panel,"查看出战牌组",233,321,229,57,current_deck)
 	host.button(self,"继续冒险",32,639,476,73,continue_run,true)
 	host.button(self,"重新开始冒险",32,747,476,63,begin_restart)
@@ -128,17 +130,34 @@ func has_current_battle(saved: Dictionary) -> bool:
 	return run.has("battle_seed") and saved.get("seed",-1)==run.battle_seed
 
 static func legacy_gym(data: Dictionary) -> bool:
-	return data.get("gym_leader","")=="roark" or "岩峰徽章" in data.get("badges",[]) or (data.step==9 and data.has("battle_seed") and not data.has("gym_leader"))
+	return Route.number(data)==1 and (data.get("gym_leader","")=="roark" or "岩峰徽章" in data.get("badges",[]) or (data.step==9 and data.has("battle_seed") and not data.has("gym_leader")))
 
 static func trainer_name(data: Dictionary) -> String:
+	if Route.at_champion(data): return Route.CHAMPION_NAME
 	if legacy_gym(data) and data.step==9: return "瓢太"
-	return NAMES[int(data.step)-1]
+	return Route.chapter(data).trainers[int(data.step)-1]
+
+static func trainer_portrait(data: Dictionary) -> String:
+	if Route.at_champion(data): return "blue"
+	return "roark" if legacy_gym(data) and data.step==9 else Route.chapter(data).portraits[int(data.step)-1]
 
 func gym_deck() -> Dictionary:
+	if Route.number(run)>1: return Route.chapter(run).gym_deck
 	return Starters.ROARK_DECK if legacy_gym(run) else Starters.GYM_DECK
 
 func gym_lead() -> Dictionary:
-	return host.by_id[Starters.ROARK_LEAD if legacy_gym(run) else Starters.GYM_LEAD]
+	var lead: String=Route.chapter(run).get("lead",Starters.ROARK_LEAD if legacy_gym(run) else Starters.GYM_LEAD)
+	return host.by_id[lead]
+
+func gym_name() -> String:
+	return "岩峰道馆" if legacy_gym(run) else Route.chapter(run).gym
+
+func opponent_deck(step: int) -> Dictionary:
+	if step==Route.CHAMPION_STEP and Route.at_champion(run): return Route.CHAMPION_DECK
+	if Route.number(run)>1: return Route.chapter_opponent(Route.number(run),step)
+	if step==Route.LAST_STEP: return gym_deck()
+	var pair:=enemy_pair(step)
+	return Starters.rival_rematch(pair[0],pair[1]) if step==7 else Starters.deck(pair[0],pair[1])
 
 func show_route() -> void:
 	if not run.has("player_name"):
@@ -169,17 +188,19 @@ func show_route() -> void:
 		host.button(self,"领取 "+str(prize.name),35,806,470,66,claim.bind(true),true)
 		host.button(self,"领取 3 枚金币",35,911,470,66,claim.bind(false))
 		return
-	if step>STOPS.size():
+	if Route.is_complete(run):
+		champion_complete()
+		return
+	if Route.at_champion(run):
+		versus(Route.CHAMPION_DECK)
+		return
+	if step>Route.LAST_STEP:
 		chapter_complete()
 		return
-	if step in [4,8] and not run.has("prize"):
+	if step in Route.SHOP_STEPS and not run.has("prize"):
 		shop()
 		return
-	var opponent: Dictionary=gym_deck()
-	if step!=9:
-		var pair:=enemy_pair(step)
-		opponent=Starters.rival_rematch(pair[0],pair[1]) if step==7 else Starters.deck(pair[0],pair[1])
-	versus(opponent)
+	versus(opponent_deck(step))
 
 func signature(deck: Dictionary) -> Dictionary:
 	var best: Dictionary={}
@@ -198,7 +219,13 @@ func versus(opponent: Dictionary) -> void:
 	upper.name="OpponentRegion"
 	display_card(upper,enemy,Rect2(20,23,190,270))
 	host.label(upper,trainer_name(run),233,19,245,50,29,host.NAVY,true)
-	portrait(upper,"roark" if legacy_gym(run) else TRAINERS[int(run.step)-1],Rect2(246,75,210,218))
+	var progress: String="第 %d 关 / %d"%[run.step,STOPS.size()]
+	if Route.number(run)>1:
+		progress="第 %d 章 · 第 %d 关"%[Route.number(run),Route.global_step(run)]
+	if Route.at_champion(run): progress="最终挑战 · 第 57 场"
+	host.label(upper,progress,233,69,245,32,19,host.TEAL)
+	var sprite:=trainer_portrait(run)
+	if not sprite.is_empty(): portrait(upper,sprite,Rect2(246,105,210,188))
 	var vs: Label=host.label(self,"VS",180,453,180,76,52,host.TEAL,true)
 	vs.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	var lower: Panel=host.collection_panel(self,23,542,494,316)
@@ -208,9 +235,13 @@ func versus(opponent: Dictionary) -> void:
 	display_card(lower,own,Rect2(284,23,190,270))
 	var caption:="继续挑战" if run.has("battle_seed") else "开始战斗"
 	var action: Callable=battle
-	if not host.packs.pending(true).is_empty(): caption="继续查看首胜卡包"; action=func(): host.pack_room(true)
-	elif run.get("reward_due",false): caption="领取首胜补充包"; action=func(): host.pack_room(true)
-	host.button(self,caption,36,889,468,69,action,true)
+	var has_unopened_pack: bool=not host.packs.pending(true).is_empty()
+	var first_win_pack: bool=has_unopened_pack or run.get("reward_due",false)
+	if first_win_pack:
+		caption="继续查看首胜卡包" if has_unopened_pack else "领取首胜补充包"
+		action=func(): host.pack_room(true)
+		host.label(self,"完成首胜奖励后，即可挑战第 %d 关"%run.step,36,858,468,35,19,host.TEAL)
+	host.button(self,caption,36,901 if first_win_pack else 889,468,69,action,true)
 	if not run.has("battle_seed"): deck_buttons(983)
 	var total:=0
 	for count: int in run.counts.values(): total+=count
@@ -290,21 +321,66 @@ func enemy_pair(step: int) -> Array:
 	return run.enemies[step-1 if step<=3 else step-2]
 
 func chapter_complete() -> void:
-	route_header(gym_lead(),"第一章　·　通关","岩峰道馆" if legacy_gym(run) else "尼比道馆","馆主已击败")
+	var number:=Route.number(run)
+	route_header(gym_lead(),"第 %d 章　·　通关"%number,gym_name(),"馆主已击败")
 	var panel: Panel=host.collection_panel(self,26,550,488,280)
 	# An enamel mountain pin with a gold rim and two rock faces.
 	badge_shape(panel,[Vector2(95,36),Vector2(149,66),Vector2(144,142),Vector2(95,178),Vector2(46,142),Vector2(41,66)],Color("#bc934e"))
 	badge_shape(panel,[Vector2(95,44),Vector2(140,71),Vector2(135,138),Vector2(95,167),Vector2(55,138),Vector2(50,71)],Color("#2b5358"))
 	badge_shape(panel,[Vector2(53,131),Vector2(97,69),Vector2(137,131)],Color("#eadbb5"))
 	badge_shape(panel,[Vector2(97,69),Vector2(137,131),Vector2(103,131),Vector2(88,109)],Color("#b59566"))
-	host.label(panel,run.badges[0],170,53,302,65,36,host.NAVY,true)
-	host.label(panel,"第 1 枚道馆徽章",170,121,299,54,22,host.TEAL)
+	host.label(panel,run.badges[number-1],170,53,302,65,36,host.NAVY,true)
+	host.label(panel,"第 %d 枚道馆徽章"%number,170,121,299,54,22,host.TEAL)
 	if run.has("gym_gift"):
-		host.label(panel,"已领取　"+str(host.by_id[run.gym_gift].name),24,211,447,55,22)
+		var claim_label: String="已领取　"+str(host.by_id[run.gym_gift].name)
+		if run.get("gym_gift_coins",0)>0: claim_label+=" · 折合 %d 金币"%int(run.gym_gift_coins)
+		host.label(panel,claim_label,24,211,447,55,22)
 	else:
 		host.button(panel,"选择馆主赠卡",24,203,440,58,gift_list,true)
 	deck_buttons(877)
-	host.button(self,"返回首页",32,988,476,64,host.home)
+	if number<Route.CHAPTERS.size():
+		host.button(self,"继续第 %d 章"%(number+1),32,988,476,64,advance_chapter,true)
+		host.button(self,"返回首页",32,1071,476,48,host.home)
+	elif Route.has_all_badges(run):
+		host.button(self,"挑战联盟冠军",32,988,476,64,begin_champion,true)
+		host.button(self,"返回首页",32,1071,476,48,host.home)
+	else:
+		host.button(self,"返回首页",32,988,476,64,host.home)
+		host.label(self,"当前开放章节已通关",32,1071,476,40,19,host.TEAL)
+
+func advance_chapter() -> void:
+	if run.step!=Route.LAST_STEP+1 or run.has("reward_offers") or run.has("prize"): return
+	var number:=Route.number(run)
+	if number>=Route.CHAPTERS.size() or run.get("badges",[]).size()!=number: return
+	var next: Dictionary=host.packs.state.duplicate(true)
+	if run.has("gym_gift"):
+		var gifts: Dictionary=next.adventure.get("gym_gifts",{})
+		gifts[str(number)]=run.gym_gift
+		next.adventure.gym_gifts=gifts
+		next.adventure.erase("gym_gift")
+		next.adventure.erase("gym_gift_coins")
+	next.adventure.chapter=number+1
+	next.adventure.step=1
+	next.adventure.sold=[]
+	if save(next): show_route()
+
+func begin_champion() -> void:
+	if Route.number(run)!=Route.CHAPTERS.size() or run.step!=Route.LAST_STEP+1: return
+	if not Route.has_all_badges(run) or run.has("battle_seed") or run.has("reward_offers") or run.has("prize"): return
+	var next: Dictionary=host.packs.state.duplicate(true)
+	next.adventure.step=Route.CHAMPION_STEP
+	if save(next): show_route()
+
+func champion_complete() -> void:
+	route_header(host.by_id["1245"],"训练家冒险 · 通关","联盟冠军",str(run.player_name))
+	var panel: Panel=host.collection_panel(self,26,550,488,280)
+	host.label(panel,"八枚道馆徽章",30,27,428,46,28,host.NAVY,true)
+	var badges: Array=run.badges
+	host.label(panel,"　".join(badges.slice(0,4)),30,93,428,55,19,host.TEAL)
+	host.label(panel,"　".join(badges.slice(4)),30,148,428,55,19,host.TEAL)
+	host.label(panel,"已赢得 57 场路线对战",30,215,428,40,22,host.NAVY)
+	deck_buttons(877)
+	host.button(self,"返回首页",32,988,476,64,host.home,true)
 
 func badge_shape(panel: Panel,points: PackedVector2Array,tint: Color) -> void:
 	var shape:=Polygon2D.new()
@@ -329,14 +405,17 @@ func gift_detail(card: Dictionary) -> void:
 	var view: Control=host.inspect_card(card)
 	modal_back=view.dismiss
 	view.dismissed.connect(func(): modal_back=host.reset.bind(host.overlay))
-	host.button(view,"领取这张",250,1010,260,62,take_gift.bind(str(card.id)),true)
+	var owned:=Economy.is_duplicate_print(card,int(run.counts.get(card.id,0)))
+	var action: String="兑换 %d 金币"%Economy.melt_value(card) if owned else "领取这张"
+	host.button(view,action,250,1010,260,62,take_gift.bind(str(card.id)),true)
 	host.button(view,"返回选择",28,1010,185,62,view.dismiss)
 
 func take_gift(id: String) -> void:
 	if run.step!=10 or run.has("gym_gift") or id not in gym_deck(): return
 	var next: Dictionary=host.packs.state.duplicate(true)
 	next.adventure.gym_gift=id
-	next.adventure.counts[id]=int(run.counts.get(id,0))+1
+	var pull: Dictionary=host.packs.grant_print(next.adventure,host.by_id[id])
+	if pull.has("converted_coins"): next.adventure.gym_gift_coins=pull.converted_coins
 	if save(next): show_route()
 
 func deck_buttons(y: int) -> void:
@@ -393,7 +472,7 @@ func choose(index: int) -> void:
 		var candidates:=range(Starters.FRONTS.size())
 		if i==0: candidates=candidates.filter(func(n: int): return Starters.LEADS[n]!=Starters.LEADS[index])
 		var front: int=candidates.pick_random()
-		enemies.append([front,Starters.PARTNERS[front] if i==0 else randi_range(0,19)])
+		enemies.append(new_enemy_pair(front,Starters.PARTNERS[front] if i==0 else -1))
 	next.adventure=run.duplicate(true)
 	next.adventure.merge({"starter":index,"step":1,"deck":deck,"counts":deck.duplicate(),"enemies":enemies},true)
 	if save(next):
@@ -402,22 +481,31 @@ func choose(index: int) -> void:
 		host.reset(host.overlay)
 		show_route()
 
+func new_enemy_pair(front: int,preferred_back: int=-1) -> Array:
+	if preferred_back>=0 and has_evolved_pokemon(Starters.deck(front,preferred_back)):
+		return [front,preferred_back]
+	var backs:=range(Starters.BACKS.size()).filter(func(back: int): return has_evolved_pokemon(Starters.deck(front,back)))
+	return [front,backs.pick_random()]
+
+func has_evolved_pokemon(deck: Dictionary) -> bool:
+	for id: String in deck:
+		if host.by_id[id].sub in ["1阶进化","2阶进化"]: return true
+	return false
+
 func battle() -> void:
-	if run.step not in [1,2,3,5,6,7,9] or run.get("reward_due",false) or run.has("prize") or run.has("reward_offers") or not host.packs.pending(true).is_empty(): return
+	var battle_stop:=Route.is_battle(run.step) or (Route.at_champion(run) and Route.has_all_badges(run))
+	if not battle_stop or run.get("reward_due",false) or run.has("prize") or run.has("reward_offers") or not host.packs.pending(true).is_empty(): return
 	if not host.deck_ready(run.deck) or not host.owns_route_deck(run.deck):
 		host.deck_notice("冒险牌组需满 60 张")
 		return
 	if not run.has("battle_seed"):
 		var next: Dictionary=host.packs.state.duplicate(true)
 		next.adventure.battle_seed=randi()
-		if run.step==9: next.adventure.gym_leader="roark" if legacy_gym(run) else "brock"
+		if Route.number(run)==1 and run.step==9: next.adventure.gym_leader="roark" if legacy_gym(run) else "brock"
 		if not save(next): return
 	var snapshot:=Store.read(BATTLE)
 	if not has_current_battle(snapshot):
-		var opponent: Dictionary=gym_deck()
-		if run.step!=9:
-			var pair:=enemy_pair(run.step)
-			opponent=Starters.rival_rematch(pair[0],pair[1]) if run.step==7 else Starters.deck(pair[0],pair[1])
+		var opponent:=opponent_deck(run.step)
 		snapshot={"seed":run.battle_seed,"deck":host.counts_by_uid(run.deck),"opponent":host.counts_by_uid(opponent)}
 	host.launch(snapshot,true,BATTLE)
 
@@ -429,16 +517,22 @@ func resolve(winner: int) -> void:
 	if winner==0:
 		var step:=int(run.step)
 		next.adventure.step=step+1
-		next.adventure.coins+=12 if step==9 else (8 if step in [1,7] else 6)
+		var payout:=20 if Route.at_champion(run) else (12 if step==Route.LAST_STEP else (8 if step in [1,7] else 6))
+		next.adventure.coins+=payout
 		next.adventure.reward_offers=Rewards.offers(host.catalog,run)
-		if step==1: next.adventure.reward_due=true
-		elif step==9: next.adventure.badges=["岩峰徽章" if legacy_gym(run) else BADGE]
+		if step==1 and Route.number(run)==1: next.adventure.reward_due=true
+		elif step==Route.LAST_STEP:
+			var badges: Array=next.adventure.get("badges",[])
+			var badge: String="岩峰徽章" if legacy_gym(run) else Route.chapter(run).badge
+			if badge not in badges: badges.append(badge)
+			next.adventure.badges=badges
 	if save(next):
 		if FileAccess.file_exists(BATTLE): DirAccess.remove_absolute(BATTLE)
 		show_route()
 
 func reward_choices() -> void:
-	host.label(self,"胜利 · 选择卡牌组合",28,130,490,65,32,host.NAVY,true)
+	var heading: String="胜利 · 选择卡牌组合" if not run.reward_offers.is_empty() else "胜利 · 领取金币"
+	host.label(self,heading,28,130,490,65,32,host.NAVY,true)
 	for i in run.reward_offers.size():
 		var offer: Dictionary=run.reward_offers[i]
 		var panel: Panel=host.collection_panel(self,23,242+i*231,494,207)
@@ -454,7 +548,20 @@ func reward_choices() -> void:
 			inspect.flat=true
 			inspect.set_meta("card_id",id)
 			inspect.pressed.connect(reward_inspect.bind(host.by_id[id],show_route))
-			host.label(panel,"×%d"%int(offer.cards[id]),16+j*gap,169,width,28,17)
+			if not offer.has("category"):
+				host.label(panel,"×%d"%int(offer.cards[id]),16+j*gap,169,width,28,17)
+			elif offer.get("tiers",{}).has(id):
+				var role: String={"core":"核心","related":"关联","general":"补位"}[offer.tiers[id]]
+				host.label(panel,role,16+j*gap,169,width,28,16)
+		if offer.has("links"):
+			var edges: Array=[]
+			for link: Array in offer.links: edges.append(" → ".join(link))
+			var chain: Label=host.label(panel,"　".join(edges),16,169,460,35,15,host.TEAL)
+			chain.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		var bonus: Array=[]
+		for id: String in offer.get("bonus",{}): bonus.append(host.by_id[id].element+" × 4")
+		if not bonus.is_empty():
+			host.label(panel,"赠基本能量\n"+"  ".join(bonus),321,146,154,54,15,host.TEAL).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		host.button(panel,"领取",321,83,154,66,take_bundle.bind(i),true)
 	host.button(self,"领取金币 × 10",36,1010,468,67,take_reward_coins,true)
 
@@ -473,8 +580,12 @@ func take_reward_coins() -> void:
 func take_bundle(index: int) -> void:
 	if not run.has("reward_offers") or index<0 or index>=run.reward_offers.size(): return
 	var next: Dictionary=host.packs.state.duplicate(true)
-	for id: String in run.reward_offers[index].cards:
-		next.adventure.counts[id]=int(run.counts.get(id,0))+int(run.reward_offers[index].cards[id])
+	var offer: Dictionary=run.reward_offers[index]
+	for id: String in offer.cards:
+		if offer.has("category"): host.packs.grant_print(next.adventure,host.by_id[id])
+		else: next.adventure.counts[id]=int(run.counts.get(id,0))+int(offer.cards[id])
+	for id: String in offer.get("bonus",{}):
+		next.adventure.counts[id]=int(run.counts.get(id,0))+int(offer.bonus[id])
 	next.adventure.erase("reward_offers")
 	if save(next): show_route()
 
@@ -491,11 +602,12 @@ func shop() -> void:
 	var panel: Panel=host.collection_panel(self,16,117,508,188)
 	if summit:
 		display_card(panel,gym_lead(),Rect2(14,10,108,165))
-		host.label(panel,"山麓补给站",139,20,350,55,32,host.NAVY,true)
-		host.label(panel,"小刚的主力 · 阿罗拉隆隆岩",139,118,357,40,19,host.TEAL)
+		host.label(panel,Route.chapter(run).stops[7],139,20,350,55,32,host.NAVY,true)
+		var details: String="小刚的主力 · 阿罗拉隆隆岩" if Route.number(run)==1 else "%s的主力 · %s"%[Route.chapter(run).leader,gym_lead().name]
+		host.label(panel,details,139,118,357,40,19,host.TEAL)
 	else:
-		host.label(panel,"林间商店",20,20,464,55,32,host.NAVY,true)
-		host.label(panel,"第 4 关",20,123,460,40,19,host.TEAL)
+		host.label(panel,Route.chapter(run).stops[3],20,20,464,55,32,host.NAVY,true)
+		host.label(panel,"第 %d 关"%Route.global_step(run),20,123,460,40,19,host.TEAL)
 	host.label(panel,"金币　%d"%int(run.coins),139 if summit else 20,76,350,38,23,host.NAVY,true)
 	var tabs:=["精选","能量","道具","高稀","熔卡"]
 	for i in tabs.size():
@@ -514,7 +626,7 @@ func shop() -> void:
 					spare[card.id]=amount
 			elif on_shelf(card): goods.append(card)
 	if shelf in ["高稀","能量"]: goods.sort_custom(func(a,b): return price(a)<price(b) or (price(a)==price(b) and int(a.id)<int(b.id)))
-	var hint: String={"精选":"每种限购一张","能量":"基本能量 1 金币，特殊能量按印刷定价","道具":"物品与宝可梦道具，每张 2 金币","高稀":"RR 起售 · 6 金币起" if summit else "RR 专柜 · 每张 6 金币","熔卡":"可熔张数已扣除各牌组用量，并保留最后一张"}[shelf]
+	var hint: String={"精选":"每种限购一张","能量":"基本能量 1 金币，特殊能量按印刷定价","道具":"物品与宝可梦道具，每张 2 金币","高稀":"RR 起售 · 6 金币起" if summit else "RR 专柜 · 每张 6 金币","熔卡":"保留每种印刷的最后一张及牌组所需基本能量"}[shelf]
 	host.label(self,hint,20,393,504,40,19,host.TEAL)
 	if goods.is_empty(): host.label(self,"目前没有可熔的重复卡",105,585,365,60,23)
 	else:
@@ -522,20 +634,23 @@ func shop() -> void:
 		var grid: ScrollContainer=host.card_grid(self,goods,Rect2(14,449,512,423),trade_detail,spare,caption)
 		grid.set("blocked_by_overlay",host.overlay)
 	deck_buttons(904)
-	host.button(self,"前往尼比道馆" if summit else "前往第 5 关",20,1005,497,66,leave_shop.bind(int(run.step)),true)
+	host.button(self,"前往"+gym_name() if summit else "前往第 %d 关"%(Route.global_step(run)+1),20,1005,497,66,leave_shop.bind(int(run.step)),true)
 
 func shop_caption(card: Dictionary) -> String:
 	if shelf=="精选" and card.id in run.sold: return "售罄"
+	if Economy.is_duplicate_print(card,int(run.counts.get(card.id,0))): return "已收藏"
 	return "%d 金币"%price(card)
 
 func featured() -> Array:
-	return SUMMIT_GOODS if run.step==8 else GOODS
+	var inventory: Dictionary=Route.chapter(run).get("shop_goods",{})
+	return inventory.get(int(run.step),SUMMIT_GOODS if run.step==8 else GOODS)
 
 func select_shelf(value: String) -> void:
 	shelf=value
 	show_route()
 
 func on_shelf(card: Dictionary) -> bool:
+	if not card.playable: return false
 	match shelf:
 		"精选": return card.id in featured()
 		"能量": return card.kind=="能量" and (not PREMIUM.has(card.rarity) or run.step==8)
@@ -547,8 +662,10 @@ func price(card: Dictionary) -> int:
 	return Economy.price(card)
 
 func meltable(id: String) -> int:
-	var reserved:=maxi(1,int(run.deck.get(id,0)))
-	for deck: Dictionary in run.get("other_decks",{}).values(): reserved=maxi(reserved,int(deck.get(id,0)))
+	var reserved:=1
+	if host.by_id[id].sub=="基本能量":
+		reserved=maxi(reserved,int(run.deck.get(id,0)))
+		for deck: Dictionary in run.get("other_decks",{}).values(): reserved=maxi(reserved,int(deck.get(id,0)))
 	return maxi(0,int(run.counts.get(id,0))-reserved)
 
 func trade_detail(card: Dictionary) -> void:
@@ -564,12 +681,12 @@ func trade_detail(card: Dictionary) -> void:
 		action.disabled=meltable(card.id)<=0
 	else:
 		var sold: bool=shelf=="精选" and card.id in run.sold
-		var full:=Economy.capped(card) and int(run.counts.get(card.id,0))>=Economy.COPY_LIMIT
+		var owned:=Economy.is_duplicate_print(card,int(run.counts.get(card.id,0)))
 		host.label(view,"价格　%d 金币"%cost,28,965,484,43,21,host.TEAL)
 		var caption:="已售罄" if sold else ("金币不足" if run.coins<cost else "购买 1 张")
-		if full and not sold: caption="已满 4 张"
+		if owned and not sold: caption="已收藏此印刷"
 		action=host.button(view,caption,250,1040,260,65,trade.bind(card),true)
-		action.disabled=sold or full or run.coins<cost
+		action.disabled=sold or owned or run.coins<cost
 	modal_back=view.dismiss
 	view.dismissed.connect(func(): modal_back=Callable())
 	host.button(view,"返回",28,1040,185,65,view.dismiss)
@@ -585,7 +702,7 @@ func trade(card: Dictionary) -> void:
 		next.adventure.coins+=Economy.melt_value(card)
 	else:
 		if not on_shelf(card) or run.coins<cost: return
-		if Economy.capped(card) and int(run.counts.get(id,0))>=Economy.COPY_LIMIT: return
+		if Economy.is_duplicate_print(card,int(run.counts.get(id,0))): return
 		if shelf=="精选":
 			if id in run.sold: return
 			next.adventure.sold.append(id)
@@ -596,9 +713,9 @@ func trade(card: Dictionary) -> void:
 func leave_shop(step: int) -> void:
 	if run.step!=step or step not in [4,8] or run.has("prize"): return
 	var next: Dictionary=host.packs.state.duplicate(true)
-	if step==4:
+	if step==4 and Route.number(run)==1:
 		# 0.19.5 saves already contain the original rival and the first two trainers.
 		for i in 2:
-			next.adventure.enemies.append([randi_range(0,Starters.FRONTS.size()-1),randi_range(0,Starters.BACKS.size()-1)])
+			next.adventure.enemies.append(new_enemy_pair(randi_range(0,Starters.FRONTS.size()-1)))
 	next.adventure.step=step+1
 	if save(next): show_route()

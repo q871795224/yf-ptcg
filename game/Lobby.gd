@@ -63,7 +63,7 @@ func _ready() -> void:
 	panel_title=FontVariation.new()
 	panel_title.base_font=theme_local.default_font
 	panel_title.variation_embolden=.65
-	catalog=JSON.parse_string(FileAccess.get_file_as_string("res://gallery.json"))
+	catalog=preload("res://LaunchCatalog.gd").gallery()
 	for c: Dictionary in catalog:
 		by_id[c.id]=c
 		if not versions.has(c.group): versions[c.group]=[]
@@ -159,7 +159,7 @@ func resume_match() -> void:
 	var saved:=Store.read(Store.BATTLE)
 	if not saved.has("seed") or not saved.get("actions") is Array or not saved.get("deck") is Dictionary:
 		var body:=dialog("存档无法读取",310)
-		button(body,"返回主菜单",28,155,395,58,home)
+		button(body,"返回自由对战",28,155,395,58,free_battle_menu)
 		return
 	launch(saved,true)
 
@@ -174,11 +174,9 @@ func home() -> void:
 	picture(page,preload("res://assets/CSM1DC_043-art.png"),0,0,540,540,true)
 	surface(page,TEAL,0,535,540,6)
 	label(page,"宝可梦卡牌对战",34,558,480,79,47,NAVY,true)
-	label(page,"简体中文首发  /  A 标卡池",38,644,465,40,20,TEAL)
-	button(page,"开始对战",36,742,224,74,begin)
-	button(page,"训练家冒险",280,742,224,74,adventure_room.bind(true),true)
-	var last:=button(page,"继续对战",36,830,468,69,resume_match)
-	last.disabled=not FileAccess.file_exists(Store.BATTLE)
+	label(page,"简体中文首发  /  横空出世",38,644,465,40,20,TEAL)
+	button(page,"训练家冒险",36,742,468,74,adventure_room.bind(true),true)
+	button(page,"自由对战",36,830,468,69,free_battle_menu)
 	button(page,"卡牌图鉴",36,918,224,69,gallery)
 	button(page,"开包",280,918,224,69,pack_room,true)
 	button(page,"检查更新",36,1036,224,60,func():
@@ -188,8 +186,19 @@ func home() -> void:
 	)
 	button(page,"退出游戏",280,1036,224,60,func(): get_tree().quit())
 	label(page,"版本 "+str(updater.config.get("version_name","")),38,1110,462,34,16,TEAL)
+
+func free_battle_menu() -> void:
+	scene_name="free_battle"
+	reset(page)
+	reset(overlay)
+	collection_background(page,"自由对战",home)
+	var panel:=collection_panel(page,24,156,492,172)
 	var active:=str(library.active)
-	label(page,"当前牌组　"+("火草练习牌组" if active.is_empty() else active),38,694,462,34,17,TEAL)
+	label(panel,"当前出战牌组",27,29,438,40,20,TEAL)
+	label(panel,"火草练习牌组" if active.is_empty() else active,27,77,438,56,27,NAVY,true)
+	var last:=button(page,"继续对战",32,388,476,73,resume_match,true)
+	last.disabled=not FileAccess.file_exists(Store.BATTLE)
+	button(page,"开始新对战",32,496,476,63,begin)
 
 func adventure_room(from_home:=false) -> void:
 	reset(page)
@@ -239,15 +248,12 @@ func edit_adventure_deck() -> void:
 	edit_deck()
 
 func owns_route_deck(deck: Dictionary) -> bool:
-	var owned:=packs.counts(true)
 	for id: String in deck:
-		if deck[id]>int(owned.get(id,0)): return false
+		if not by_id.has(id) or deck[id]>packs.deck_copies(by_id[id],true): return false
 	return true
 
 func available_copies(card: Dictionary) -> int:
-	if route_edit: return int(packs.counts(true).get(card.id,0))
-	if card.sub=="基本能量": return 60
-	return int(packs.counts().get(card.id,0))
+	return packs.deck_copies(card,route_edit)
 
 func begin() -> void:
 	if FileAccess.file_exists(Store.BATTLE):
@@ -271,7 +277,7 @@ func launch(saved: Dictionary,persist: bool,save_path:=Store.BATTLE) -> void:
 	if save_path==Adventure.BATTLE:
 		var run: Dictionary=packs.state.adventure
 		board.battle_names=[run.player_name,Adventure.trainer_name(run)]
-		board.battle_portraits=[str(run.get("player_portrait","red")),"roark" if Adventure.legacy_gym(run) else Adventure.TRAINERS[int(run.step)-1]]
+		board.battle_portraits=[str(run.get("player_portrait","red")),Adventure.trainer_portrait(run)]
 	board.local_game=persist
 	board.resume_data=saved
 	if library.lists.has(library.active): board.chosen_deck=counts_by_uid(library.lists[library.active])
@@ -564,10 +570,11 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.tag=card.sub
 	data.card_type="Pokemon" if card.kind=="宝可梦" else ("Basic Energy" if card.sub=="基本能量" else card.kind)
 	data.energy_provides=data.energy_type
-	data.reference="res://print_art/"+str(card.reference)+".bin"
+	if card.has("reference"): data.reference="res://print_art/"+str(card.reference)+".bin"
 	for key: String in ["cn_original","cn_url"]:
 		if card.has(key): data[key]=card[key]
-	if not data.has("full_print") and card.sub!="基本能量": data.artwork_texture=print_image(card.artwork+"-art",small)
+	if not data.has("full_print") and card.sub!="基本能量" and card.has("artwork"):
+		data.artwork_texture=print_image(card.artwork+"-art",small)
 	if card.has("foil"):
 		data.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 	var gx:bool=card.kind=="宝可梦" and str(card.name).ends_with("GX")
@@ -576,12 +583,12 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 			if str(move.name).ends_with("GX"):
 				move.text=str(move.text).trim_suffix(GX_ATTACK_REMINDER).strip_edges()
 	data.rule=Face.effect_text(str(data.rule), card.sub)
-	if data.rule!="" and card.kind!="能量" and not (gx and data.rule==GX_PRIZE_RULE):
+	if data.rule!="" and (card.kind!="能量" or data.full_art) and not (gx and data.rule==GX_PRIZE_RULE):
 		data.attacks.append({"name":"" if card.kind=="训练家" else "规则","cost":"","damage":"","text":data.rule})
 	return data
 
 func detail_version(next: Dictionary,previous: Dictionary,reward_view: bool) -> void:
-	if next.has("full_print")!=previous.has("full_print"): original=false
+	if next.has("full_print")!=previous.has("full_print") or next.get("full_art",false)!=previous.get("full_art",false): original=false
 	card_detail(next,reward_view)
 
 func inspect_card(card: Dictionary) -> Control:
@@ -600,6 +607,7 @@ func card_detail(card: Dictionary,reward_view:=false) -> void:
 	var prints: Array=versions[card.group]
 	if adventure_edit or (scene_name=="gallery" and subset=="已收藏"):
 		prints=prints.filter(func(c): return available_copies(c)>0 if adventure_edit else packs.counts().has(c.id))
+		if card not in prints: prints.append(card)
 	var idx:=prints.find(card)
 	inspector=body.floating
 	body.original.set_pressed_no_signal(original)
@@ -611,21 +619,27 @@ func card_detail(card: Dictionary,reward_view:=false) -> void:
 	next.disabled=prev.disabled
 	var indicator:=label(body,"版本 %d / %d"%[idx+1,prints.size()],107,925,326,54,21)
 	indicator.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	label(body,str(card.rarity),25,887,480,35,17,TEAL)
+	label(body,str(card.rarity) if card.playable else str(card.rarity)+" · 对战效果待接入",25,887,480,35,17,TEAL)
 	var count:=int(working.get(card.id,0))
 	if reward_view: label(body,"本次冒险持有 %d 张"%packs.counts(true).get(card.id,0),25,992,480,42,20)
-	elif route_edit: label(body,"牌组 %d 张　·　本次冒险持有 %d 张"%[count,available_copies(card)],25,992,480,42,20)
-	elif adventure_edit: label(body,"牌组 %d 张   ·   "%count+("基本能量自由添加" if card.sub=="基本能量" else "收藏 %d 张"%available_copies(card)),25,992,480,42,20)
+	elif adventure_edit:
+		var ownership: String
+		if card.sub=="基本能量":
+			ownership="本次冒险持有 %d 张"%available_copies(card) if route_edit else "基本能量自由添加"
+		else:
+			ownership="已解锁此版本" if available_copies(card)>0 else "此版本未解锁"
+		label(body,"牌组 %d 张　·　%s"%[count,ownership],25,992,480,42,20)
 	elif detail_editable or detail_in_deck: label(body,"本版本 %d 张　·　牌组 %d / 60"%[count,total()],25,992,480,42,20)
 	elif packs.counts().has(card.id): label(body,"已收藏 %d 张"%int(packs.counts()[card.id]),25,992,480,42,20)
 	if detail_editable:
 		button(body,"−",26,1064,75,58,change.bind(card,-1)).disabled=count==0
-		button(body,"＋",112,1064,75,58,change.bind(card,1),true).disabled=total()>=60 or (adventure_edit and count>=available_copies(card)) or (card.sub!="基本能量" and name_count(card)>=4)
+		button(body,"＋",112,1064,75,58,change.bind(card,1),true).disabled=not card.playable or total()>=60 or (adventure_edit and count>=available_copies(card)) or (card.sub!="基本能量" and name_count(card)>=4)
 	button(body,"完成",346,1064,170,58,body.dismiss)
 
 func change(card: Dictionary,delta: int) -> void:
+	if delta>0 and not card.playable: return
 	var count:=int(working.get(card.id,0))+delta
-	if adventure_edit and count>available_copies(card): return
+	if delta>0 and adventure_edit and count>available_copies(card): return
 	if count<0 or (delta>0 and (total()>=60 or (card.sub!="基本能量" and name_count(card)>=4))): return
 	if count==0: working.erase(card.id)
 	else: working[card.id]=count
@@ -818,7 +832,7 @@ func deck_notice(message: String) -> void:
 func save_list(activate: bool) -> void:
 	if route_edit:
 		if not owns_route_deck(working):
-			deck_notice("卡牌数量超过本次冒险持有量")
+			deck_notice("含未解锁的卡牌或基本能量不足")
 			return
 		if not deck_ready(working):
 			deck_notice("出战牌组需满 60 张并符合规则")
@@ -877,7 +891,7 @@ func deck_ready(deck: Dictionary) -> bool:
 		if card.kind=="宝可梦" and card.sub=="基础": basics += deck[id]
 		if card.sub!="基本能量":
 			names[card.name]=int(names.get(card.name,0))+deck[id]
-			if names[card.name]>4: return false
+			if names[card.name]>(1 if card.get("prism_star",false) else 4): return false
 	return count==60 and basics>0
 
 func close_update() -> void:

@@ -10,6 +10,7 @@ func run() -> void:
 	lobby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await settle()
 	legacy_conversion()
+	single_print_conversion()
 	batch_conversion()
 	await reward_conversion()
 	await trainer_filters()
@@ -40,6 +41,21 @@ func legacy_conversion() -> void:
 	packs.readable=false
 	check(not packs.commit(failed_input) and packs.state==before and Store.read(Packs.PATH)==before,"failed save does not change counts or wallets")
 
+func single_print_conversion() -> void:
+	var next: Dictionary={"coins":10,"counts":{"1336":1,"1":3},"pending":{}}
+	var packs:=Packs.new(lobby.catalog)
+	var base: Dictionary=lobby.by_id["1336"]
+	var gold: Dictionary=lobby.by_id["964"]
+	var duplicate:=packs.grant_print(next,base)
+	check(duplicate.copies==1 and duplicate.converted_coins==1 and next.coins==11,"duplicate of one ordinary print converts immediately")
+	var new_art:=packs.grant_print(next,gold)
+	check(new_art.new_art and new_art.copies==1 and next.coins==11,"same rules with new artwork is awarded")
+	duplicate=packs.grant_print(next,gold)
+	check(duplicate.copies==1 and duplicate.converted_coins==4 and next.coins==15,"duplicate of premium artwork converts at its existing rate")
+	var energy:=packs.grant_print(next,lobby.by_id["1"])
+	check(energy.copies==4 and not energy.has("converted_coins"),"basic Energy still accumulates")
+	check(packs.commit(next) and Packs.new(lobby.catalog).state==next,"conversion and new printings persist once")
+
 func batch_conversion() -> void:
 	var packs:=Packs.new(lobby.catalog)
 	var counts: Dictionary={}
@@ -56,7 +72,7 @@ func batch_conversion() -> void:
 			check(int(pull.get("converted_coins",0))==0 and int(pull.copies)==99+int(added_energy[pull.id]),"basic energy accumulates normally during batch")
 		else:
 			var expected: int={"RR":2,"S":2,"SR":3,"SSR":4,"UR":4}.get(card.rarity,1)
-			check(pull.copies==4 and int(pull.converted_coins)==expected,"each fifth copy converts at its existing melt price")
+			check(pull.copies==4 and int(pull.converted_coins)==expected,"duplicates convert at their existing melt price and preserve legacy copies")
 			sum+=expected
 	check(sum>0 and packs.state.coins==7+sum,"batch wallet matches all converted cards")
 	for id: String in packs.counts():
@@ -88,10 +104,10 @@ func reward_conversion() -> void:
 	check(lobby.packs.commit(next),"shop at fourth copy")
 	route_ui.run=lobby.packs.state.adventure; route_ui.shelf="精选"; route_ui.show_route()
 	route_ui.trade_detail(lobby.by_id["1334"]); await settle()
-	check(find(lobby.overlay,"已满 4 张").disabled,"shop disables buying an already-full printing")
+	check(find(lobby.overlay,"已收藏此印刷").disabled,"shop disables buying an owned printing")
 	var before: Dictionary=lobby.packs.state.duplicate(true)
 	route_ui.trade(lobby.by_id["1334"])
-	check(lobby.packs.state==before,"stale shop action cannot waste coins on a fifth copy")
+	check(lobby.packs.state==before,"stale shop action cannot waste coins on a duplicate")
 	lobby.reset(lobby.overlay)
 
 func trainer_filters() -> void:
@@ -111,16 +127,18 @@ func trainer_filters() -> void:
 
 func conversion_feedback() -> void:
 	var next: Dictionary=lobby.packs.state.duplicate(true)
-	next.counts["1115"]=4
-	next.pending={"series":0,"seen":0,"pulls":[{"id":"1115","copies":4,"converted_coins":1}]}
+	next.counts["1115"]=1
+	next.pending={"series":0,"seen":0,"pulls":[{"id":"1115","copies":1,"converted_coins":1},{"id":"964","copies":1,"new_art":true}]}
 	check(lobby.packs.commit(next),"pending converted card for UI")
 	lobby.pack_room(); await settle()
 	room=lobby.page.get_child(0)
 	check(room.stage.find_children("*","Label",true,false).any(func(item): return item.text=="重复卡已折为 1 金币"),"card reveal identifies converted duplicate")
+	check(not room.stage.find_children("*","Label",true,false).any(func(item): return item.text=="NEW"),"converted single-copy card does not show a new badge")
 	if DisplayServer.get_name()!="headless":
 		await create_timer(.4).timeout
 		for i in 3: RenderingServer.force_draw(false)
 	await snap("collection-duplicate-converted")
 	room.skip(); await settle()
 	check(room.stage.find_children("*","Label",true,false).any(func(item): return item.text=="重复卡折合 +1 金币"),"results summarize duplicate coin income")
+	check(room.stage.find_children("*","Label",true,false).any(func(item): return item.text=="新外观"),"results distinguish a newly collected alternate illustration")
 	await snap("collection-duplicate-results")

@@ -90,6 +90,8 @@ func act(kind: String,side: int,value: Variant=0,target: PokemonSlot=null, choic
 
 func apply(step: Array) -> bool:
 	var previous: Dictionary={}
+	var active_before: Array=[]
+	for player: PlayerState in gsm.game_state.players: active_before.append(player.active_pokemon)
 	var hands: Dictionary={}
 	for player: PlayerState in gsm.game_state.players:
 		for target: PokemonSlot in player.get_all_pokemon(): previous[target.get_top_card().instance_id]=true
@@ -109,6 +111,10 @@ func apply(step: Array) -> bool:
 			if effect is Activated and effect.condition!="normal":
 				state.shared_turn_flags["a_trigger_source"]=top.instance_id
 				if not gsm.effect_processor.can_use_ability(source,state,0): state.shared_turn_flags.erase("a_trigger_source")
+		var active:=state.players[state.current_player_index].active_pokemon
+		if active!=null and active!=active_before[state.current_player_index] and active.get_top_card().instance_id in previous:
+			var effect:=gsm.effect_processor.get_ability_effect(active,0,state)
+			if effect is Activated and effect.condition=="promote" and not gsm.effect_processor.is_ability_disabled(active,state): state.shared_turn_flags.a_trigger_source=active.get_top_card().instance_id
 	return true
 
 func apply_command(step: Array) -> bool:
@@ -133,7 +139,7 @@ func apply_command(step: Array) -> bool:
 		var serial_before:=scene_choice_serial
 		if not interaction.choose(side,step[4] if step.size()==5 else []): return false
 		if interaction.finished:
-			if interaction.kind=="bench_limit_cleanup" and serial_before==scene_choice_serial: pending_scene_choice.clear()
+			if interaction.kind in ["bench_limit_cleanup","amulet_of_hope_knockout","b_jirachi_prize"] and serial_before==scene_choice_serial: pending_scene_choice.clear()
 			interaction=null
 		else: interaction.token=journal.size()+1
 		return true
@@ -203,7 +209,7 @@ func setup_regression_fixture(spec: Dictionary) -> void:
 		for cd: CardData in [energy,support,energy,energy]:
 			prizes.append(CardInstance.create(cd,side))
 		p.set_prizes(prizes)
-		for i in 4: p.discard_pile.append(CardInstance.create(energy,side))
+		for i in 4: p.discard_card(CardInstance.create(energy,side))
 		# Both decks use four copies per Pokémon name and unlimited basic energy.
 		for cd: CardData in [support,lead,energy,lead,support]:
 			p.deck.append(CardInstance.create(cd,side))
@@ -258,7 +264,7 @@ func record_action(action: GameAction) -> void:
 	if not links.is_empty(): action.data.card_links=links
 
 func record_choice(kind: String,data: Dictionary) -> void:
-	if kind!="bench_limit_cleanup": return
+	if kind not in ["bench_limit_cleanup","amulet_of_hope_knockout","b_jirachi_prize"]: return
 	var steps: Array=data.get("steps",[])
 	if steps.is_empty(): return
 	var owner:=int(steps[0].get("chooser_player_index",data.get("player",0)))
@@ -301,6 +307,7 @@ func opponent_action(side:=1) -> Dictionary:
 		var effect:=gsm.effect_processor.get_effect(p.discard_pile[i].card_data.effect_id)
 		if effect!=null and effect.has_method("can_use_from_discard") and effect.can_use_from_discard(p.discard_pile[i],state): return {"kind":"declare","action":"discard_ability","index":i}
 	for card in p.hand:
+		if gsm.can_use_hand_ability(side,card): return {"kind":"declare","action":"hand_ability","card":card}
 		if card.is_basic_pokemon() and can_bench(side,card): return {"kind":"bench","card":card}
 	for card: CardInstance in p.hand:
 		for slot: PokemonSlot in field_targets(side, card):
@@ -441,6 +448,8 @@ func declare(kind: String,side: int,card: CardInstance,slot: PokemonSlot,index: 
 	var state:=gsm.game_state
 	if not gsm.get_pending_decision_snapshot().is_empty() or state.current_player_index!=side or state.phase!=GameState.GamePhase.MAIN: return false
 	match kind:
+		"hand_ability":
+			if not gsm.can_use_hand_ability(side,card): return false
 		"discard_ability":
 			if card==null or card not in state.players[side].discard_pile: return false
 		"trainer":
@@ -491,12 +500,16 @@ func ai_choices() -> Array:
 		return choices
 	if mode=="card_assignment":
 		var pairs: Array=[]
+		var counts: Dictionary={}
 		var targets: Array=step.get("target_items",[])
 		if targets.is_empty(): return pairs
 		for i in mini(int(step.get("max_select",1)),step.get("source_items",[]).size()):
 			var excluded: Array=step.get("exclude_target_indices_by_source",{}).get(i,[])
 			for j in targets.size():
-				if j not in excluded: pairs.append([i,j]); break
+				if j not in excluded and (int(step.get("max_per_target",0))<=0 or int(counts.get(j,0))<int(step.max_per_target)):
+					pairs.append([i,j])
+					counts[j]=int(counts.get(j,0))+1
+					break
 		return pairs
 	var items: Array=step.get("items",[])
 	if str(step.get("visible_scope","")).ends_with("hidden"):
@@ -543,6 +556,10 @@ func ai_choices() -> Array:
 			var name: String=item.card_data.name
 			if int(names.get(name,0))>=int(step.max_per_name): continue
 			names[name]=int(names.get(name,0))+1
+		if step.has("max_per_card_type") and item is CardInstance:
+			var type_key: String="type:"+item.card_data.card_type
+			if int(names.get(type_key,0))>=int(step.max_per_card_type): continue
+			names[type_key]=int(names.get(type_key,0))+1
 		result.append(entry.index)
 	return result
 
@@ -552,17 +569,25 @@ func ensure_pending_interaction() -> void:
 	if state.shared_turn_flags.has("a_end_turn_after_effect") and gsm.get_pending_decision_snapshot().is_empty():
 		var ending: Dictionary=state.shared_turn_flags.a_end_turn_after_effect
 		state.shared_turn_flags.erase("a_end_turn_after_effect")
-		if ending.owner==state.current_player_index and ending.turn==state.turn_number: gsm.end_turn(int(ending.owner))
+		if ending.owner==state.current_player_index and ending.turn==state.turn_number:
+			var extended:=false
+			for source: PokemonSlot in state.players[state.current_player_index].get_all_pokemon():
+				if gsm.effect_processor.is_ability_disabled(source,state): continue
+				var effect:=gsm.effect_processor.get_effect(source.get_card_data().effect_id)
+				if ending.get("name","")=="大吾的决断" and effect!=null and effect.has_method("preserves_steven_turn") and effect.preserves_steven_turn(source,state): extended=true
+			if not extended: gsm.end_turn(int(ending.owner))
 	if state.shared_turn_flags.has("a_trigger_source") and gsm.get_pending_decision_snapshot().is_empty():
 		for source: PokemonSlot in state.players[state.current_player_index].get_all_pokemon():
 			if source.get_top_card().instance_id==state.shared_turn_flags.a_trigger_source:
 				declare("ability",state.current_player_index,source.get_top_card(),source,0)
 				return
 	var pending:=gsm.get_pending_decision_snapshot()
-	if pending.is_empty() and not pending_scene_choice.is_empty(): pending=pending_scene_choice
+	if not pending_scene_choice.is_empty() and (pending.is_empty() or pending_scene_choice.kind=="b_jirachi_prize"): pending=pending_scene_choice
 	if pending.is_empty() and state.shared_turn_flags.has("a_warp_energy"):
 		pending={"kind":"warp_energy","owner_player_index":int(state.shared_turn_flags.a_warp_energy.owner)}
-	if str(pending.get("kind","")) not in ["exp_share_target","bench_limit_cleanup","powerglass_end_turn","heavy_baton_target","warp_energy"]: return
+	if pending.is_empty() and state.shared_turn_flags.has("b_harmony"):
+		pending={"kind":"b_harmony","owner_player_index":int(state.shared_turn_flags.b_harmony.owner)}
+	if str(pending.get("kind","")) not in ["b_jirachi_prize","amulet_of_hope_knockout","b_harmony","exp_share_target","bench_limit_cleanup","tool_limit_cleanup","powerglass_end_turn","heavy_baton_target","warp_energy"]: return
 	var session:=Interaction.new()
 	if session.begin_pending(gsm,pending):
 		interaction=session

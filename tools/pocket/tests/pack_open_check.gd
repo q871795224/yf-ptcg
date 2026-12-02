@@ -160,20 +160,21 @@ func run() -> void:
 	check(lobby.subset=="已收藏","result opens owned printings")
 	var copies:=0
 	for value: int in lobby.packs.counts().values(): copies+=value
-	check(copies==5 and lobby.matches_list.size()==lobby.packs.counts().size(),"reveals and restarts do not award twice")
+	var granted:=opened.filter(func(p: Dictionary): return not p.has("converted_coins")).size()
+	check(copies==granted and lobby.matches_list.size()==lobby.packs.counts().size(),"reveals and restarts preserve acquisition and conversion")
 	await tap(find(lobby.page,"组牌"))
 	await tap(find(lobby.overlay,"添加卡牌"))
-	var card: Dictionary=lobby.by_id[opened[0].id]
+	var card: Dictionary=lobby.by_id[opened.filter(func(p: Dictionary): return lobby.by_id[p.id].sub!="基本能量")[0].id]
 	for c: Dictionary in lobby.matches_list:
 		check(lobby.available_copies(c)>0,"adventure picker contains only owned or basic energy")
 	lobby.open_detail(card)
 	await settle()
-	for i in int(lobby.packs.counts()[card.id]): await tap(find(lobby.overlay,"＋"))
-	check(find(lobby.overlay,"＋").disabled,"owned count caps copies in adventure deck")
+	for i in 4: await tap(find(lobby.overlay,"＋"))
+	check(find(lobby.overlay,"＋").disabled,"one unlocked print can fill the four-copy limit")
 	await tap(find(lobby.overlay,"完成"))
 	await tap(find(lobby.page,"查看牌组"))
 	await tap(find(lobby.overlay,"保存"))
-	check(Store.read(Lobby.ADVENTURE_DECK).cards[card.id]==lobby.packs.counts()[card.id],"owned printing saved in adventure deck")
+	check(Store.read(Lobby.ADVENTURE_DECK).cards[card.id]==4,"four deck copies save independently of ownership")
 	check(Store.read(Store.DECKS)==before,"free battle deck store independent of collection")
 	lobby.queue_free()
 	await settle()

@@ -1,0 +1,303 @@
+{
+  "id": "portland-2018-alexander-hill",
+  "name": "Tapu Bulu Vikavolt",
+  "event": "2018 Portland Regional Championships",
+  "date_range": [
+    "2018-03-24",
+    "2018-03-25"
+  ],
+  "format": "2018 Portland Regional Standard",
+  "division": "Masters",
+  "player": "Alexander Hill",
+  "place": 3,
+  "sources": {
+    "decklist_and_format_official": "https://www.pokemon.com/us/play-pokemon/regionals/2018/portland/tcg-masters",
+    "event_dates_secondary": "https://www.ptcgstats.com/p/2018-portland-regionals.html",
+    "standings_secondary": "https://limitlesstcg.com/tournaments/63"
+  },
+  "format_scope": {
+    "from": "XY—BREAKthrough",
+    "through": "Sun & Moon—Ultra Prism",
+    "legal_expansions": [
+      "BKT",
+      "BKP",
+      "GEN",
+      "FCO",
+      "STS",
+      "EVO",
+      "SUM",
+      "GRI",
+      "BUS",
+      "SLG",
+      "CIN",
+      "UPR"
+    ],
+    "promos": {
+      "XY_min": 67,
+      "SM_min": 1
+    }
+  },
+  "notes": "English card identifiers and counts are from the Pokémon.com export. The official result is semifinalist; Limitless records third place.",
+  "cards": [
+    {
+      "set": "SUM",
+      "number": "13",
+      "type": "pokemon",
+      "count": 4,
+      "name": "Grubbin",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "462",
+        "uid": "CSM1bC_031",
+        "basis": "English reference sm1-13"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "52",
+      "type": "pokemon",
+      "count": 3,
+      "name": "Vikavolt",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "496",
+        "uid": "CSM1bC_065",
+        "basis": "English reference sm1-52; Strong Charge"
+      }
+    },
+    {
+      "set": "PR-SM",
+      "number": "SM32",
+      "type": "pokemon",
+      "count": 3,
+      "name": "Tapu Bulu-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "472",
+        "uid": "CSM1bC_041",
+        "basis": "English reference smp-SM32"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "60",
+      "type": "pokemon",
+      "count": 2,
+      "name": "Tapu Lele-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1208",
+        "uid": "CSM1DC_121",
+        "basis": "English reference sm2-60"
+      }
+    },
+    {
+      "set": "FCO",
+      "number": "29",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Mew",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "113",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Oranguru",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "218",
+        "uid": "CSM1aC_118",
+        "basis": "English reference sm1-113"
+      }
+    },
+    {
+      "set": "BKP",
+      "number": "107",
+      "type": "trainer",
+      "count": 4,
+      "name": "Professor Sycamore",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "BUS",
+      "number": "115",
+      "type": "trainer",
+      "count": 3,
+      "name": "Guzma",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1368",
+        "uid": "CSM1DC_281",
+        "basis": "English reference sm3-115"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "148",
+      "type": "trainer",
+      "count": 2,
+      "name": "Skyla",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "FCO",
+      "number": "105",
+      "type": "trainer",
+      "count": 2,
+      "name": "N",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "UPR",
+      "number": "119",
+      "type": "trainer",
+      "count": 2,
+      "name": "Cynthia",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1372",
+        "uid": "CSM1DC_285",
+        "basis": "Shared shuffle and draw six effect"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "122",
+      "type": "trainer",
+      "count": 1,
+      "name": "Lillie",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1400",
+        "uid": "CSM1DC_313",
+        "basis": "Shared draw to six or eight on the first turn"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "135",
+      "type": "trainer",
+      "count": 4,
+      "name": "Ultra Ball",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1336",
+        "uid": "CSM1DC_249",
+        "basis": "Shared two-card discard and Pokémon search"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "129",
+      "type": "trainer",
+      "count": 4,
+      "name": "Rare Candy",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1340",
+        "uid": "CSM1DC_253",
+        "basis": "English reference sm1-129"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "121",
+      "type": "trainer",
+      "count": 4,
+      "name": "Choice Band",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1356",
+        "uid": "CSM1DC_269",
+        "basis": "English reference sm2-121"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "125",
+      "type": "trainer",
+      "count": 3,
+      "name": "Field Blower",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1339",
+        "uid": "CSM1DC_252",
+        "basis": "English reference sm2-125"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "123",
+      "type": "trainer",
+      "count": 2,
+      "name": "Nest Ball",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1334",
+        "uid": "CSM1DC_247",
+        "basis": "English reference sm1-123"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "123",
+      "type": "trainer",
+      "count": 2,
+      "name": "Energy Recycler",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1320",
+        "uid": "CSM1DC_233",
+        "basis": "English reference sm2-123"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "140",
+      "type": "trainer",
+      "count": 1,
+      "name": "Heavy Ball",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "Energy",
+      "number": "1",
+      "type": "energy",
+      "count": 7,
+      "name": "Grass Energy",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1",
+        "uid": "CSM1DC_GRA",
+        "basis": "Official export shorthand for basic Grass Energy"
+      },
+      "basic_energy": true
+    },
+    {
+      "set": "Energy",
+      "number": "4",
+      "type": "energy",
+      "count": 5,
+      "name": "Lightning Energy",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "4",
+        "uid": "CSM1DC_LIG",
+        "basis": "Official export shorthand for basic Lightning Energy"
+      },
+      "basic_energy": true
+    }
+  ]
+}

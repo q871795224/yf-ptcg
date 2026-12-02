@@ -1,9 +1,16 @@
 extends BaseEffect
 var rule: String
-func _init(kind: String) -> void: rule=kind
+var opposing_stage: String
+func _init(kind: String,required_opposing_stage: String="") -> void:
+	rule=kind
+	opposing_stage=required_opposing_stage
 
 func can_execute(card: CardInstance,state: GameState) -> bool:
 	var p:=state.players[card.owner_index]
+	if opposing_stage!="":
+		var target:=state.players[1-card.owner_index].active_pokemon
+		if target==null or target.get_card_data().stage!=opposing_stage: return false
+	if rule=="draw_four": return not p.deck.is_empty()
 	if rule=="sophocles": return p.hand.size()-int(card in p.hand)>=2
 	if rule=="lana":
 		for target: PokemonSlot in p.get_all_pokemon():
@@ -29,6 +36,8 @@ func execute(card: CardInstance,targets: Array,state: GameState) -> void:
 	var owner:=card.owner_index
 	var p:=state.players[owner]
 	match rule:
+		"draw_four":
+			_draw_cards_with_log(state,owner,4,card,"trainer")
 		"kukui":
 			_draw_cards_with_log(state,owner,2,card,"trainer")
 			state.shared_turn_flags["a_kukui"]={"turn":state.turn_number,"owner":owner}
@@ -37,7 +46,7 @@ func execute(card: CardInstance,targets: Array,state: GameState) -> void:
 			if p.active_pokemon!=null: p.active_pokemon.heal(20,state)
 		"sophocles":
 			for chosen: CardInstance in get_interaction_context(targets).get("a_trainer_discard",[]):
-				if chosen in p.hand: p.hand.erase(chosen); p.discard_pile.append(chosen)
+				if chosen in p.hand: p.hand.erase(chosen); p.discard_card(chosen)
 			_draw_cards_with_log(state,owner,4,card,"trainer")
 		"hala", "ilima", "let_loose":
 			var sides: Array=[owner] if rule=="hala" else [owner,1-owner]

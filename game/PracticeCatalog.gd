@@ -3,8 +3,8 @@ extends Node
 var cards := {}
 
 func _ready() -> void:
-	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data.json"))
-	for record: Dictionary in spec.get("full_catalog",spec.cards):
+	var spec: Dictionary = preload("res://LaunchCatalog.gd").battle_spec()
+	for record: Dictionary in spec.cards:
 		var card := preload("res://ACardData.gd").from_record(record)
 		cards[card.get_uid()] = card
 

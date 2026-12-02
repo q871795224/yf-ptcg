@@ -28,7 +28,7 @@ func try_prevent_attack_knockout(
 
 	defender.damage_counters = maxi(0, max_hp - 10)
 	defender.remove_attached_tool(tool_card)
-	state.players[defender_owner].discard_pile.append(tool_card)
+	state.players[defender_owner].discard_card(tool_card)
 	return true
 
 

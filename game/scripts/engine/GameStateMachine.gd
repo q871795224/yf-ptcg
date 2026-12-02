@@ -678,7 +678,7 @@ func resolve_mulligan_draw_count(beneficiary: int, draw_count: int) -> bool:
 
 ## 准备阶段：放置战斗宝可梦（由UI调用）
 func setup_place_active_pokemon(player_index: int, card: CardInstance) -> bool:
-	if not card.card_data.is_basic_pokemon():
+	if not can_setup_card(player_index,card):
 		return false
 	var player: PlayerState = game_state.players[player_index]
 	if not card in player.hand:
@@ -776,7 +776,7 @@ func _slot_action_spec(slot: PokemonSlot) -> Dictionary:
 
 ## 准备阶段：放置备战区宝可梦（可选，由UI调用，pass_setup表示不再放置）
 func setup_place_bench_pokemon(player_index: int, card: CardInstance) -> bool:
-	if not card.card_data.is_basic_pokemon():
+	if not can_setup_card(player_index,card):
 		return false
 	var player: PlayerState = game_state.players[player_index]
 	if not card in player.hand:
@@ -1348,12 +1348,19 @@ func _finalize_knockout(player_index: int, slot: PokemonSlot, is_active: bool) -
 	return _continue_after_knockout_field_effects(player_index, prize_count, is_active)
 
 
+func _knockout_choice_tool(slot: PokemonSlot) -> CardInstance:
+	for tool: CardInstance in slot.get_attached_tools():
+		var effect:=effect_processor.get_effect(tool.card_data.effect_id)
+		if effect!=null and effect.has_method("resolve_attack_damage_knockout") and not effect.get_knockout_interaction_steps(slot,game_state).is_empty(): return tool
+	return null
+
+
 func _maybe_request_amulet_of_hope_choice(player_index: int, slot: PokemonSlot, is_active: bool) -> bool:
 	if slot == null or effect_processor.is_tool_effect_suppressed(slot, game_state):
 		return false
-	var amulet := slot.find_tool_by_effect_id("6aac84f2cdc661d1ebbcbbd38ee890e4")
+	var amulet := _knockout_choice_tool(slot)
 	if amulet == null: return false
-	if not _attack_damage_knockout_slot_ids.has(int(slot.get_instance_id())):
+	if not _knockout_prize_modifiers_apply(slot):
 		return false
 	var effect := effect_processor.get_effect(amulet.card_data.effect_id)
 	if effect == null or not effect.has_method("get_knockout_interaction_steps"):
@@ -1378,7 +1385,7 @@ func resolve_amulet_of_hope_choice(player_index: int, targets: Array = []) -> bo
 		return false
 	var slot := _pending_amulet_slot
 	var is_active := _pending_amulet_is_active
-	var amulet := slot.find_tool_by_effect_id("6aac84f2cdc661d1ebbcbbd38ee890e4")
+	var amulet := _knockout_choice_tool(slot)
 	var effect := effect_processor.get_effect(amulet.card_data.effect_id) if amulet != null else null
 	if effect == null or not effect.has_method("resolve_attack_damage_knockout"):
 		return false
@@ -1388,9 +1395,9 @@ func resolve_amulet_of_hope_choice(player_index: int, targets: Array = []) -> bo
 	_pending_amulet_is_active = false
 	_amulet_resolved_knockout_slot_ids[int(slot.get_instance_id())] = true
 	effect.call("resolve_attack_damage_knockout", slot, game_state, context)
-	var completed := _finalize_knockout(player_index, slot, is_active)
+	_finalize_knockout(player_index, slot, is_active)
 	_amulet_resolved_knockout_slot_ids.erase(int(slot.get_instance_id()))
-	return completed
+	return true
 
 
 func _record_attack_damage_knockout_identity(player_index: int, slot: PokemonSlot) -> void:
@@ -1551,6 +1558,8 @@ func resolve_take_prize(player_index: int, slot_index: int) -> bool:
 	if player_index != _pending_prize_player_index or _pending_prize_remaining <= 0:
 		return false
 	var player: PlayerState = game_state.players[player_index]
+	var before_prize:=player.get_prize_at_slot(slot_index)
+	var was_facedown:=before_prize!=null and not before_prize.face_up
 	var taken_prize: CardInstance = player.take_prize_from_slot(slot_index)
 	if taken_prize == null:
 		return false
@@ -1561,6 +1570,34 @@ func resolve_take_prize(player_index: int, slot_index: int) -> bool:
 		_build_prize_action_data(player_index, [taken_prize]),
 		"玩家%d拿取1张奖赏卡" % (player_index + 1))
 
+	var prize_effect:=effect_processor.get_effect(taken_prize.card_data.effect_id)
+	if prize_effect!=null and prize_effect.has_method("prize_steps"):
+		var steps: Array=prize_effect.prize_steps(taken_prize,game_state,was_facedown)
+		if not steps.is_empty():
+			game_state.shared_turn_flags.b_jirachi_prize={"owner":player_index,"card":taken_prize}
+			player_choice_required.emit("b_jirachi_prize",{"player":player_index,"steps":steps})
+			return true
+	return _continue_after_prize_take(player_index)
+
+
+func resolve_b_jirachi_prize(side: int,ctx: Dictionary) -> bool:
+	var pending: Dictionary=game_state.shared_turn_flags.get("b_jirachi_prize",{})
+	if pending.get("owner")!=side or not ctx.has("b_jirachi_use"): return false
+	var player:=game_state.players[side]
+	var card: CardInstance=pending.card
+	if ctx.b_jirachi_use==[true] and card in player.hand and not BenchLimit.is_bench_full(game_state,player):
+		player.hand.erase(card)
+		var slot:=PokemonSlot.new()
+		slot.pokemon_stack.append(card)
+		slot.turn_played=game_state.turn_number
+		player.bench.append(slot)
+		_pending_prize_remaining+=1
+	game_state.shared_turn_flags.erase("b_jirachi_prize")
+	return _continue_after_prize_take(side)
+
+
+func _continue_after_prize_take(player_index: int) -> bool:
+	var player:=game_state.players[player_index]
 	if _pending_prize_remaining > 0 and not player.prizes.is_empty():
 		player_choice_required.emit("take_prize", {
 			"player": player_index,
@@ -1727,8 +1764,8 @@ func _move_knocked_out_cards(slot: PokemonSlot, player: PlayerState) -> void:
 				energy.face_up = true
 				player.hand.append(energy)
 			else:
-				player.discard_pile.append(energy)
-		player.discard_pile.append_array(slot.get_attached_tools())
+				player.discard_card(energy)
+		player.discard_cards(slot.get_attached_tools())
 		return
 
 	for card: CardInstance in slot.collect_all_cards():
@@ -1736,7 +1773,7 @@ func _move_knocked_out_cards(slot: PokemonSlot, player: PlayerState) -> void:
 			card.face_up = true
 			player.hand.append(card)
 		else:
-			player.discard_pile.append(card)
+			player.discard_card(card)
 
 
 func _should_lost_city_redirect_knockout() -> bool:
@@ -2474,12 +2511,12 @@ func play_trainer(player_index: int, card: CardInstance, targets: Array) -> bool
 		return false
 	if game_state.is_game_over():
 		if not _is_card_in_any_zone(card):
-			player.discard_pile.append(card)
+			player.discard_card(card)
 		return true
 
 	# 放入弃牌区
 	if not _is_card_in_any_zone(card):
-		player.discard_pile.append(card)
+		player.discard_card(card)
 
 	if card_type == "Supporter":
 		game_state.supporter_used_this_turn = true
@@ -2497,7 +2534,7 @@ func play_trainer(player_index: int, card: CardInstance, targets: Array) -> bool
 		)
 	_pending_trainer_vfx_data = trainer_vfx_data.duplicate(true)
 	_log_action(GameAction.ActionType.PLAY_TRAINER, player_index,
-		{"card_name": card.card_data.name}, "玩家%d使用 %s" % [player_index + 1, card.card_data.name])
+		{"card_name": card.card_data.name, "trainer_type": card_type}, "玩家%d使用 %s" % [player_index + 1, card.card_data.name])
 	_enforce_current_bench_limits("play_trainer:%s" % card.card_data.name, player_index)
 	_assert_card_totals("play_trainer:%s" % card.card_data.name)
 	_resolve_mid_turn_knockouts()
@@ -2523,7 +2560,7 @@ func resolve_trainer_disruption(player_index: int, card: CardInstance) -> bool:
 		return false
 	player.hand.erase(card)
 	card.face_up = true
-	player.discard_pile.append(card)
+	player.discard_card(card)
 	_log_action(GameAction.ActionType.PLAY_TRAINER, player_index, {"card_name": card.card_data.name, "not_played": true, "reason": "vibration_punch_tails"}, "振动拳：反面，弃置 %s（不视作使用）" % card.card_data.display_name())
 	return true
 
@@ -2579,7 +2616,7 @@ func play_stadium(player_index: int, card: CardInstance, targets: Array = []) ->
 	# 旧竞技场放入持有者弃牌区
 	if game_state.stadium_card != null:
 		var old_owner: PlayerState = game_state.players[game_state.stadium_owner_index]
-		old_owner.discard_pile.append(game_state.stadium_card)
+		old_owner.discard_card(game_state.stadium_card)
 
 	var previous_stadium_effect_id := ""
 	var previous_stadium_owner_index := game_state.stadium_owner_index
@@ -2696,7 +2733,7 @@ func retreat(player_index: int, energy_to_discard: Array[CardInstance], bench_sl
 	# 弃置能量
 	for energy: CardInstance in energy_to_discard:
 		active.attached_energy.erase(energy)
-		player.discard_pile.append(energy)
+		player.discard_card(energy)
 
 	# 交换战斗宝可梦
 	if not FieldTransition.switch_active_with_bench(
@@ -2881,7 +2918,8 @@ func _resolve_attack_declaration_checks(player_index: int, attacker: PokemonSlot
 		var key := "%d:%d:%d:%d:%s" % [game_state.get_instance_id(), game_state.turn_number, player_index, attacker.get_top_card().instance_id, identity]
 		if _prepared_attack_failure_key != key:
 			var heads := _flip_with_random_context({"acting_seat": player_index, "source_identity": "oil_attack_check:" + identity, "source_card_uid": attacker.get_card_data().get_uid(), "source_attack_ordinal": attack_index, "effect_phase": "attack_failure_check"})
-			_log_action(GameAction.ActionType.COIN_FLIP, player_index, {"result": heads, "reason": "smoliv_oil_attack_check"}, "泼油招式判定：%s" % ("正面" if heads else "反面"))
+			var label := "烟幕" if attacker.effects.any(func(marker: Dictionary): return marker.get("type")=="b_smokescreen") else "泼油"
+			_log_action(GameAction.ActionType.COIN_FLIP, player_index, {"result": heads, "reason": "smoliv_oil_attack_check"}, "%s招式判定：%s" % [label, "正面" if heads else "反面"])
 			if not heads:
 				_prepared_attack_failure_key = ""
 				_prepared_attack_confusion_key = ""
@@ -3559,7 +3597,7 @@ func _discard_expired_tools() -> bool:
 				if tool_effect.has_method("bind_tool_card"): tool_effect.call("bind_tool_card", tool)
 				if _maybe_request_powerglass_end_turn_choice(player.player_index, slot, tool_effect, tool): return true
 				if not bool(tool_effect.call("discard_at_end_of_turn", slot, game_state)): continue
-				player.discard_pile.append(tool)
+				player.discard_card(tool)
 				slot.remove_attached_tool(tool)
 	return false
 
@@ -3941,3 +3979,9 @@ func use_ability(
 	if _should_end_turn_after_ability(player_index, pokemon, ability_index):
 		end_turn(player_index)
 	return true
+
+func can_setup_card(side: int,card: CardInstance) -> bool:
+	if card==null: return false
+	if card.card_data.is_basic_pokemon(): return true
+	var effect:=effect_processor.get_effect(card.card_data.effect_id)
+	return side!=game_state.first_player_index and effect!=null and effect.has_method("allows_setup_when_second")

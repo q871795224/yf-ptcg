@@ -1,0 +1,326 @@
+{
+  "id": "worlds-2018-robin-schulz",
+  "name": "Zoroark Garbodor",
+  "event": "2018 Pokémon World Championships",
+  "date_range": [
+    "2018-08-24",
+    "2018-08-26"
+  ],
+  "format": "2018 World Championships Standard",
+  "division": "Masters",
+  "player": "Robin Schulz",
+  "place": 1,
+  "sources": {
+    "decklist_secondary": "https://limitlesstcg.com/decks/list/1222",
+    "event_and_format_secondary": "https://limitlesstcg.com/tournaments/94",
+    "placement_official": "https://www.pokemon.com/us/play-pokemon/pokemon-players-cup-25th-anniversary-invitational/competitors/tcg/",
+    "official_replica_product": "https://www.pokemon.com/uk/pokemon-tcg/product-gallery/2018-pokemon-tcg-world-championships-decks",
+    "event_official": "https://www.pokemon.com/uk/play-pokemon/worlds/2018/about",
+    "format_official": "https://www.pokemon.com/uk/features/take-a-dragon-break-with-rayquaza-gx"
+  },
+  "cards": [
+    {
+      "set": "SLG",
+      "number": "52",
+      "type": "pokemon",
+      "count": 4,
+      "name": "Zorua",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "521",
+        "uid": "CSM1bC_090",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "SLG",
+      "number": "53",
+      "type": "pokemon",
+      "count": 4,
+      "name": "Zoroark-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1245",
+        "uid": "CSM1DC_158",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "BKP",
+      "number": "56",
+      "type": "pokemon",
+      "count": 3,
+      "name": "Trubbish",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "51",
+      "type": "pokemon",
+      "count": 2,
+      "name": "Garbodor",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "147",
+        "uid": "CSM1aC_047",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "BKP",
+      "number": "57",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Garbodor",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "60",
+      "type": "pokemon",
+      "count": 3,
+      "name": "Tapu Lele-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1208",
+        "uid": "CSM1DC_121",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "CIN",
+      "number": "70",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Kartana-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "193",
+        "uid": "CSM1aC_093",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "FCO",
+      "number": "105",
+      "type": "trainer",
+      "count": 4,
+      "name": "N",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "134",
+      "type": "trainer",
+      "count": 3,
+      "name": "Brigette",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "BUS",
+      "number": "115",
+      "type": "trainer",
+      "count": 2,
+      "name": "Guzma",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1368",
+        "uid": "CSM1DC_281",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "BKP",
+      "number": "107",
+      "type": "trainer",
+      "count": 1,
+      "name": "Professor Sycamore",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "UPR",
+      "number": "119",
+      "type": "trainer",
+      "count": 1,
+      "name": "Cynthia",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1372",
+        "uid": "CSM1DC_285",
+        "basis": "same hand shuffle and six-card draw"
+      }
+    },
+    {
+      "set": "BKP",
+      "number": "109",
+      "type": "trainer",
+      "count": 4,
+      "name": "Puzzle of Time",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "FLI",
+      "number": "113",
+      "type": "trainer",
+      "count": 4,
+      "name": "Mysterious Treasure",
+      "mapping": {
+        "status": "later_expansion",
+        "uid": "CSM1.5C_040"
+      }
+    },
+    {
+      "set": "XY",
+      "number": "116",
+      "type": "trainer",
+      "count": 3,
+      "name": "Evosoda",
+      "mapping": {
+        "status": "unmapped"
+      },
+      "format_equivalent": {
+        "set": "GEN",
+        "number": "62",
+        "source": "https://www.pokemon.com/us/play-pokemon/internationals/2018/north-america/tcg-juniors"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "125",
+      "type": "trainer",
+      "count": 3,
+      "name": "Field Blower",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1339",
+        "uid": "CSM1DC_252",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "130",
+      "type": "trainer",
+      "count": 1,
+      "name": "Rescue Stretcher",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1351",
+        "uid": "CSM1DC_264",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "124",
+      "type": "trainer",
+      "count": 1,
+      "name": "Enhanced Hammer",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "222",
+        "uid": "CSM1aC_122",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "150",
+      "type": "trainer",
+      "count": 1,
+      "name": "Town Map",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "137",
+      "type": "trainer",
+      "count": 3,
+      "name": "Float Stone",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "121",
+      "type": "trainer",
+      "count": 2,
+      "name": "Choice Band",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1356",
+        "uid": "CSM1DC_269",
+        "basis": "gallery English reference matches cited printing"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "145",
+      "type": "trainer",
+      "count": 2,
+      "name": "Parallel City",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "136",
+      "type": "energy",
+      "count": 4,
+      "name": "Double Colorless Energy",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1411",
+        "uid": "CSM1DC_324",
+        "basis": "same two Colorless Energy effect"
+      }
+    },
+    {
+      "set": "UPR",
+      "number": "138",
+      "type": "energy",
+      "count": 3,
+      "name": "Unit Energy LPM",
+      "mapping": {
+        "status": "later_expansion",
+        "uid": "CSM1.5C_059"
+      }
+    }
+  ],
+  "format_scope": {
+    "from": "XY—BREAKthrough",
+    "through": "Sun & Moon—Celestial Storm",
+    "legal_expansions": [
+      "BKT",
+      "BKP",
+      "GEN",
+      "FCO",
+      "STS",
+      "EVO",
+      "SUM",
+      "GRI",
+      "BUS",
+      "SLG",
+      "CIN",
+      "UPR",
+      "FLI",
+      "CES"
+    ]
+  }
+}

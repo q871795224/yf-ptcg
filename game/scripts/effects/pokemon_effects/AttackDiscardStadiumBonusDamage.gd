@@ -53,7 +53,7 @@ func execute_attack(
 		return
 	var owner_index: int = state.stadium_owner_index
 	if owner_index >= 0 and owner_index < state.players.size():
-		state.players[owner_index].discard_pile.append(state.stadium_card)
+		state.players[owner_index].discard_card(state.stadium_card)
 	state.stadium_card = null
 	state.stadium_owner_index = -1
 

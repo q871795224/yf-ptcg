@@ -100,7 +100,7 @@ func execute_ability(
 	for energy: CardInstance in selected:
 		player.deck.erase(energy)
 		energy.face_up = true
-		player.discard_pile.append(energy)
+		player.discard_card(energy)
 	player.shuffle_deck()
 	pokemon.mark_ability_used(state.turn_number)
 

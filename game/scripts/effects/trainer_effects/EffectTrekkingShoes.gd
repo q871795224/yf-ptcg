@@ -43,7 +43,7 @@ func execute(card: CardInstance, targets: Array, state: GameState) -> void:
 
 	if choice == "discard":
 		top_card.face_up = true
-		player.discard_pile.append(top_card)
+		player.discard_card(top_card)
 		_draw_cards_with_log(state, card.owner_index, 1, card, "trainer")
 		return
 

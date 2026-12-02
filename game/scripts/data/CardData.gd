@@ -21,6 +21,10 @@ static var _tag_override_cache: Dictionary = {}
 @export var card_type: String = ""
 ## 特殊机制: ex/V/VSTAR/VMAX/Radiant 或空
 @export var mechanic: String = ""
+## 棱镜之星身份跨区域保留。
+@export var prism_star: bool = false
+## Non-Pokémon cards that become Pokémon only while in play.
+@export var field_pokemon_hp: int = 0
 ## 标签
 @export var label: String = ""
 ## 效果描述文本
@@ -415,6 +419,11 @@ func is_radiant() -> bool:
 func has_tag(tag: String) -> bool:
 	return tag in is_tags
 
+const ULTRA_BEAST_TAG := "Ultra Beast"
+
+func is_ultra_beast() -> bool:
+	return is_pokemon() and has_tag(ULTRA_BEAST_TAG)
+
 
 func is_future_pokemon() -> bool:
 	return is_pokemon() and has_tag(FUTURE_TAG)
@@ -606,6 +615,8 @@ func to_dict() -> Dictionary:
 		"name": name,
 		"card_type": card_type,
 		"mechanic": mechanic,
+		"prism_star": prism_star,
+		"field_pokemon_hp": field_pokemon_hp,
 		"label": label,
 		"description": description,
 		"yoren_code": yoren_code,
@@ -655,6 +666,8 @@ static func from_dict(d: Dictionary) -> CardData:
 	card.name = d.get("name", "")
 	card.card_type = d.get("card_type", "")
 	card.mechanic = d.get("mechanic", "")
+	card.prism_star = bool(d.get("prism_star", false))
+	card.field_pokemon_hp = int(d.get("field_pokemon_hp", 0))
 	card.label = d.get("label", "")
 	card.description = d.get("description", "")
 	card.yoren_code = d.get("yoren_code", "")

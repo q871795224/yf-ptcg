@@ -15,6 +15,8 @@ func steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
 		return [{"id":"a_arrange_side","title":"选择查看的牌库","items":items,"labels":labels,"min_select":1,"max_select":1,"allow_cancel":true}]
 	var top: Array=state.players[card.owner_index].deck.slice(0,count)
 	if top.is_empty(): return []
+	if mode=="keep_then_discard":
+		return [{"id":"a_arrange_keep","title":"选择加入手牌的卡牌","items":top,"min_select":1,"max_select":1,"force_confirm":true,"allow_cancel":false,"visible_scope":"own_deck_top"}]
 	if mode=="order_or_shuffle": return [{"id":"a_arrange_peek","title":"查看牌库上方的卡牌","items":top,"min_select":0,"max_select":0,"force_confirm":true,"allow_cancel":false,"visible_scope":"own_deck_top"}]
 	return [order_step(top)]
 
@@ -41,6 +43,16 @@ func build_ucis_followup_attack_interaction_steps_spec_steps(card: CardInstance,
 
 func resolve(card: CardInstance,state: GameState,ctx: Dictionary) -> void:
 	var player:=state.players[card.owner_index]
+	if mode=="keep_then_discard":
+		var selected: Array=ctx.get("a_arrange_keep",[])
+		var top: Array=player.deck.slice(0,count)
+		if selected.size()!=1 or selected[0] not in top: return
+		for taken: CardInstance in top:
+			player.deck.erase(taken)
+			taken.face_up=true
+			if taken==selected[0]: player.hand.append(taken)
+			else: player.discard_card(taken)
+		return
 	if mode=="hiker":
 		if ctx.get("a_arrange_side",[]).is_empty() or ctx.get("a_arrange_top",[]).is_empty(): return
 		player=state.players[card.owner_index if ctx.a_arrange_side[0] else 1-card.owner_index]

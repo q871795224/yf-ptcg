@@ -84,8 +84,9 @@ func validate() -> PackedStringArray:
 
 		if ctype != "Basic Energy":
 			name_counts[cname] = name_counts.get(cname, 0) + count
-			if name_counts[cname] > 4:
-				errors.append("「%s」数量为 %d 张，超过上限 4 张" % [cname, name_counts[cname]])
+			var limit := 1 if bool(entry.get("prism_star", false)) or cname.contains("◇") else 4
+			if name_counts[cname] > limit:
+				errors.append("「%s」数量为 %d 张，超过上限 %d 张" % [cname, name_counts[cname], limit])
 
 	# ACE SPEC 和光辉检查需要完整卡牌数据，此处跳过
 	# 将在 CardDatabase 层做更完整的校验

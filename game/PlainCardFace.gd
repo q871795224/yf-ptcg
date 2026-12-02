@@ -138,7 +138,7 @@ func bind(value: Dictionary,typeface: Font) -> void:
 	surface.set_shader_parameter("emblem",symbols.get(code,symbols.C))
 	surface.set_shader_parameter("reverse_print",card.get("reverse",false) and card.card_type=="Pokemon" and symbols.has(code))
 	artwork=card.get("artwork_texture")
-	if artwork==null: artwork=preload("res://CardArt.gd").read(card.illustration)
+	if artwork==null and card.has("illustration"): artwork=preload("res://CardArt.gd").read(card.illustration)
 	var finish:=print_finish(card)
 	surface.set_shader_parameter("finish",finish)
 	bind_window_finish(finish)
@@ -186,7 +186,7 @@ func _draw() -> void:
 		energy_icon(code,Vector2(739,57),51)
 	draw_rect(ART.grow(6),Color("#685644"))
 	draw_rect(ART.grow(3),PEARL)
-	if not foil_window or not foil_window.visible: draw_texture_rect(artwork,ART,false)
+	if artwork!=null and (not foil_window or not foil_window.visible): draw_texture_rect(artwork,ART,false)
 	if battle_focus: return
 	for i in range(1,move_rows.size()):
 		var previous:=move_rows[i-1]

@@ -10,6 +10,6 @@ static func oil_check_required(attacker: PokemonSlot, state: GameState) -> bool:
 	if attacker == null or attacker.get_top_card() == null or state == null:
 		return false
 	for effect: Dictionary in attacker.effects:
-		if effect.get("type") == OIL_TYPE and int(effect.get("turn", -999)) == state.turn_number - 1 and int(effect.get("top_instance_id", -1)) == attacker.get_top_card().instance_id:
+		if effect.get("type") in [OIL_TYPE, "b_smokescreen"] and int(effect.get("turn", -999)) == state.turn_number - 1 and int(effect.get("top_instance_id", -1)) == attacker.get_top_card().instance_id:
 			return true
 	return false

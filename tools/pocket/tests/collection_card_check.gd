@@ -25,6 +25,11 @@ func run() -> void:
 				var face: Control=lobby.inspector.layer
 				check(face.art_plate.texture==load(card.full_print),"GX and full-art faces retain the exact complete Chinese print")
 				check(face.move_rows.is_empty() and face.art_plate.stretch_mode==TextureRect.STRETCH_KEEP_ASPECT_CENTERED,"no extra rule text or cropped illustration")
+			elif card.has("generated_illustration"):
+				var face: Control=lobby.inspector.layer
+				check(face.get_script()==preload("res://LayeredFace.gd"),"generated full compositions use the full-card template")
+				check(face.art_plate.texture.get_size().y>face.art_plate.texture.get_size().x,"generated portrait composition is preserved")
+				check(not face.move_rows.is_empty(),"generated artwork keeps live Chinese rules")
 			if card.name=="高级球" and not card.full_art:
 				var face: Control=lobby.inspector.layer
 				check(face.move_rows[0].body_only() and not str(face.card.attacks[0].text).contains("任意张物品卡"),"Ultra Ball shows the effect without generic item copy")
@@ -45,7 +50,7 @@ func run() -> void:
 	lobby.open_detail(lobby.by_id["750"])
 	await tap(find(lobby.overlay,"简中原版"))
 	await tap(find(lobby.overlay,"›"))
-	check(lobby.inspector.layer.art_plate.texture==load(lobby.by_id["612"].full_print),"changing from a Chinese original to the SR keeps the Chinese face")
+	check(lobby.inspector.layer.art_plate.texture.get_image().get_data()==lobby.print_image(lobby.by_id["612"].artwork+"-art").get_image().get_data(),"changing from an original to the SR uses its selected artwork")
 	for c: Dictionary in lobby.catalog:
 		if c.sub!="宝可梦道具": continue
 		var record:=preload("res://LayeredFace.gd").display_record(lobby.template_data(c))

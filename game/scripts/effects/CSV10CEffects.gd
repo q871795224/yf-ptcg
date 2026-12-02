@@ -658,7 +658,7 @@ class TeamRocketEnergy:
 		slot.attached_energy.erase(card)
 		var owner := card.owner_index
 		if owner >= 0 and owner < state.players.size():
-			state.players[owner].discard_pile.append(card)
+			state.players[owner].discard_card(card)
 
 	func get_energy_types_for(_energy: CardInstance, _state: GameState) -> PackedStringArray:
 		return PackedStringArray(["P", "D"])
@@ -697,17 +697,17 @@ class MistysPsyduckStrollJump:
 		var player := state.players[owner]
 		var bottom: CardInstance = player.deck.pop_back()
 		bottom.face_up = true
-		player.discard_pile.append(bottom)
+		player.discard_card(bottom)
 		for stack_card: CardInstance in pokemon.pokemon_stack:
 			if stack_card != pokemon_card:
 				stack_card.face_up = true
-				player.discard_pile.append(stack_card)
+				player.discard_card(stack_card)
 		for energy: CardInstance in pokemon.attached_energy:
 			energy.face_up = true
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 		for tool: CardInstance in pokemon.get_attached_tools():
 			tool.face_up = true
-			player.discard_pile.append(tool)
+			player.discard_card(tool)
 		player.bench.erase(pokemon)
 		pokemon.pokemon_stack.clear()
 		pokemon.attached_energy.clear()
@@ -995,7 +995,7 @@ class TeamRocketsMewtwoEraseBall:
 			for slot: PokemonSlot in player.bench:
 				if energy in slot.attached_energy:
 					slot.attached_energy.erase(energy)
-					player.discard_pile.append(energy)
+					player.discard_card(energy)
 					break
 
 	func _bench_energy(player: PlayerState) -> Array[CardInstance]:
@@ -1196,7 +1196,7 @@ class AttackDiscardSixBasicEnergyKnockout extends BaseEffect:
 			return
 		for energy: CardInstance in chosen:
 			player.hand.erase(energy)
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 		defender.damage_counters = maxi(defender.damage_counters, defender.get_max_hp())
 
 	func _eligible(cards: Array[CardInstance]) -> Array[CardInstance]:
@@ -1548,7 +1548,7 @@ class AttackDiscardTeamRocketEnergyAndOpponentActive extends BaseEffect:
 			chosen = eligible[0]
 		var owner := attacker.get_top_card().owner_index
 		attacker.attached_energy.erase(chosen)
-		state.players[owner].discard_pile.append(chosen)
+		state.players[owner].discard_card(chosen)
 		_record_attack_effect_discarded_attached_energy(attacker, chosen, state)
 		# The Energy discard affects the attacker and still resolves when the
 		# Defending Pokemon is protected from effects of attacks. Protection
@@ -1569,7 +1569,7 @@ class AttackDiscardTeamRocketEnergyAndOpponentActive extends BaseEffect:
 			return
 		for attached: CardInstance in defender.collect_all_cards():
 			attached.face_up = true
-			defender_player.discard_pile.append(attached)
+			defender_player.discard_card(attached)
 		defender.pokemon_stack.clear()
 		defender.attached_energy.clear()
 		defender.attached_tool = null
@@ -1756,7 +1756,7 @@ class AttackDiscardFireEnergyFromSelfMultiplier extends BaseEffect:
 		var player := state.players[attacker.get_top_card().owner_index]
 		for energy: CardInstance in selected:
 			attacker.attached_energy.erase(energy)
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 
 	func _selected(attacker: PokemonSlot, state: GameState) -> Array[CardInstance]:
@@ -1959,7 +1959,7 @@ class AttackDiscardTwoEnergyThenBenchDamage extends BaseEffect:
 			return
 		for energy: CardInstance in selected_energy:
 			attacker.attached_energy.erase(energy)
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 		var target: PokemonSlot = null
 		for raw: Variant in context.get(TARGET_STEP_ID, []):
@@ -2020,13 +2020,13 @@ class AbilityMistysPsyduckSkipJump extends BaseEffect:
 		var player := state.players[top.owner_index]
 		var bottom: CardInstance = player.deck.pop_back()
 		bottom.face_up = true
-		player.discard_pile.append(bottom)
+		player.discard_card(bottom)
 		for energy: CardInstance in pokemon.attached_energy:
 			energy.face_up = true
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 		for tool: CardInstance in pokemon.get_attached_tools():
 			tool.face_up = true
-			player.discard_pile.append(tool)
+			player.discard_card(tool)
 		pokemon.attached_energy.clear()
 		pokemon.attached_tool = null
 		pokemon.pokemon_stack.clear()
@@ -2100,7 +2100,7 @@ class AttackMillTopAndCountNamedPokemon extends BaseEffect:
 		for _index: int in mini(mill_count, player.deck.size()):
 			var card: CardInstance = player.deck.pop_front()
 			card.face_up = true
-			player.discard_pile.append(card)
+			player.discard_card(card)
 
 	func _matches(card: CardInstance) -> bool:
 		if card == null or card.card_data == null or not card.card_data.is_pokemon():
@@ -2565,7 +2565,7 @@ class AttackDiscardOpponentToolThenParalyze extends BaseEffect:
 		for tool: CardInstance in defender.get_attached_tools():
 			defender.remove_attached_tool(tool)
 			tool.face_up = true
-			state.players[defender.get_top_card().owner_index].discard_pile.append(tool)
+			state.players[defender.get_top_card().owner_index].discard_card(tool)
 		_apply_special_status(defender, "paralyzed", state)
 
 	func execute_attack(_attacker: PokemonSlot, _defender: PokemonSlot, _attack_index: int, _state: GameState) -> void:
@@ -2601,7 +2601,7 @@ class AttackDiscardAllEnergyDamageBenchedEx extends BaseEffect:
 		var discarded := attacker.attached_energy.duplicate()
 		attacker.attached_energy.clear()
 		for energy: CardInstance in discarded:
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 		var legal := _targets(opponent)
 		var target: PokemonSlot = null
@@ -2667,7 +2667,7 @@ class AbilityDiscardAttachedLightningDrawToSix extends BaseEffect:
 		var player := state.players[owner]
 		pokemon.attached_energy.erase(chosen)
 		chosen.face_up = true
-		player.discard_pile.append(chosen)
+		player.discard_card(chosen)
 		_draw_cards_with_log(state, owner, maxi(0, 6 - player.hand.size()), pokemon.get_top_card(), "ability")
 		pokemon.mark_ability_used(state.turn_number)
 

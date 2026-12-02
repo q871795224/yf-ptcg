@@ -47,7 +47,7 @@ func execute_attack(attacker: PokemonSlot, _defender: PokemonSlot, attack_index:
 		revealed.append(card)
 	for card: CardInstance in revealed:
 		if _is_future_card(card):
-			player.discard_pile.append(card)
+			player.discard_card(card)
 		else:
 			card.face_up = false
 			player.deck.append(card)

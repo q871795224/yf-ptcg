@@ -14,3 +14,6 @@ static func melt_value(card: Dictionary) -> int:
 
 static func capped(card: Dictionary) -> bool:
 	return card.sub!="基本能量"
+
+static func is_duplicate_print(card: Dictionary,copies: int) -> bool:
+	return capped(card) and copies>0

@@ -78,7 +78,7 @@ const Status=preload("res://StatusInfo.gd")
 
 func _ready() -> void:
 	Engine.max_fps = 60
-	spec = JSON.parse_string(FileAccess.get_file_as_string("res://data.json"))
+	spec = preload("res://LaunchCatalog.gd").battle_spec()
 	typeface = load("res://assets/font.ttf")
 	var ui_theme := Theme.new()
 	ui_theme.default_font = typeface
@@ -94,7 +94,7 @@ func _ready() -> void:
 	for i in 12: planes.append(table.add_card(back))
 	for side in [-1,1]:
 		for i in 2:
-			var top: Texture2D = back if i==0 else texture(CardData.from_dict(spec.cards.back()))
+			var top: Texture2D = back if i==0 else texture(get_node("/root/CardDatabase").get_card("CSM1cC","212"))
 			piles.append(table.add_pile(top,Vector2(270+214*side,576+side*(134+i*150)),30 if i==0 else 5,.06*side))
 	ai_timer.one_shot = true
 	add_child(ai_timer)
@@ -210,7 +210,7 @@ func prepare_faces() -> void:
 		if record.card_type in ["Item","Supporter","Tool","Stadium","Special Energy"]:
 			records[uid].attacks=[{"name":record.tag,"text":record.description,"cost":"","damage":""}]
 
-	var gallery: Array=JSON.parse_string(FileAccess.get_file_as_string("res://gallery.json"))
+	var gallery:=preload("res://LaunchCatalog.gd").gallery()
 	for card: Dictionary in gallery:
 		if not records.has(card.uid): continue
 		var record: Dictionary=records[card.uid]
@@ -219,9 +219,9 @@ func prepare_faces() -> void:
 		record.id=card.id
 		record.cn_url=card.cn_url
 		if card.has("cn_original"): record.cn_original=card.cn_original
-		record.reference="res://print_art/"+str(card.reference)+".bin"
-		if not card.has("full_print"): continue
-		record.full_print=card.full_print
+		if card.has("reference"): record.reference="res://print_art/"+str(card.reference)+".bin"
+		if not card.has("full_print") and not card.has("generated_illustration"): continue
+		if card.has("full_print"): record.full_print=card.full_print
 		record.rarity=card.rarity
 		if card.has("foil"): record.foil_relief=load("res://assets/foil/"+str(card.foil)+".png")
 
@@ -247,7 +247,7 @@ func make_face(record: Dictionary,board: bool,small:=false) -> Texture2D:
 		viewport.size_2d_override_stretch=true
 		viewport.size=Vector2i(320,447)
 		viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
-	elif record.has("full_print"):
+	elif record.has("full_print") or record.get("full_art",false):
 		face=preload("res://LayeredFace.gd").new()
 	else:
 		var framed:=PlainFace.new()
@@ -268,7 +268,11 @@ func make_face(record: Dictionary,board: bool,small:=false) -> Texture2D:
 
 func texture(card: CardData) -> Texture2D:
 	var uid:=card.get_uid()
-	if not fronts.has(uid): fronts[uid]=make_face(records[uid],false)
+	var record: Dictionary=records[uid].duplicate(true)
+	if card.field_pokemon_hp>0 and card.card_type=="Pokemon":
+		record.merge(card.to_dict(),true)
+		uid+=":field"
+	if not fronts.has(uid): fronts[uid]=make_face(record,false)
 	return fronts[uid]
 
 func player_input() -> bool:
@@ -473,7 +477,11 @@ func draw_stadium() -> void:
 func draw_slot(side: int,slot: PokemonSlot,index: int,center: Vector2,width: float) -> void:
 	var plane := planes[index]
 	var uid:=slot.get_card_data().get_uid()
-	if not board_fronts.has(uid): board_fronts[uid]=make_face(records[uid],true)
+	var field_record: Dictionary=records[uid].duplicate(true)
+	if slot.get_card_data().field_pokemon_hp>0:
+		field_record.merge(slot.get_card_data().to_dict(),true)
+		uid+=":field"
+	if not board_fronts.has(uid): board_fronts[uid]=make_face(field_record,true)
 	plane.texture = board_fronts[uid]
 	table.pose(plane,center,width)
 	plane.show()
@@ -605,7 +613,7 @@ func draw_hand(p: PlayerState) -> void:
 			var glow:=Glow.new()
 			glow.attach(pick,1.,7)
 		hand_buttons[card]=pick
-		var setup:=opening_ready() and not busy and card.is_basic_pokemon() and (not p.active_pokemon or p.bench.size()<5)
+		var setup:=opening_ready() and not busy and game.gsm.can_setup_card(0,card) and (not p.active_pokemon or p.bench.size()<5)
 		pick.disabled=not player_input() and not opening_ready()
 		if setup:
 			var ring:=Glow.new()
@@ -718,6 +726,7 @@ func setup_zone() -> PackedVector2Array:
 	return projected_zone(Vector2(270,892),Vector2(462,115))
 
 func hand_playable(card: CardInstance) -> bool:
+	if game.gsm.can_use_hand_ability(0,card): return true
 	if card.is_energy(): return game.can_attach(0,card)
 	if card.is_basic_pokemon(): return game.can_bench(0,card)
 	if card.card_data.card_type=="Tool" or card.card_data.stage in ["Stage 1","Stage 2"]: return not game.field_targets(0,card).is_empty()
@@ -726,7 +735,7 @@ func hand_playable(card: CardInstance) -> bool:
 
 func start_drag(card: CardInstance,at: Vector2) -> void:
 	var p:=game.gsm.game_state.players[0]
-	if opening_ready() and not busy and card.is_basic_pokemon() and (not p.active_pokemon or p.bench.size()<5):
+	if opening_ready() and not busy and game.gsm.can_setup_card(0,card) and (not p.active_pokemon or p.bench.size()<5):
 		drop_polygons.append(setup_zone())
 		drop_slots.append(null)
 	elif not player_input(): return
@@ -807,6 +816,7 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 	focused_hand=hand_card
 	focused_slot=slot
 	var record: Dictionary=records[cd.get_uid()].duplicate(true)
+	if slot!=null and cd.field_pokemon_hp>0: record.merge(cd.to_dict(),true)
 	record.remaining=remaining_hp(slot) if slot else cd.hp
 	if slot: record.hp=game.gsm.effect_processor.get_effective_max_hp(slot,game.gsm.game_state)
 	if slot:
@@ -822,6 +832,11 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 			for n in processor.get_energy_colorless_count(card,game.gsm.game_state): record.attached_energy.append(code)
 	var allowed: Array=[]
 	focus_actions.clear()
+	if from_hand and hand_card!=null and game.gsm.can_use_hand_ability(0,hand_card):
+		record.attacks=[{"name":"特性 · "+str(cd.abilities[0].name),"text":cd.abilities[0].text,"cost":"","damage":""}]
+		record.attack_reasons=[""]
+		allowed.append(true)
+		focus_actions.append({"kind":"hand_ability","card":hand_card})
 	if moves:
 		var own: bool=slot.pokemon_stack.back().owner_index==0
 		record.attack_reasons=[]
@@ -855,7 +870,7 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 		focus.play_card.show()
 		focus.play_card.text="放入战斗位" if opening_ready() and not game.gsm.game_state.players[0].active_pokemon else ("放入备战区" if cd.is_basic_pokemon() else "使用此卡")
 		var own:=game.gsm.game_state.players[0]
-		focus.play_card.disabled=not (cd.is_basic_pokemon() and (own.active_pokemon==null or own.bench.size()<5) if opening_ready() else hand_playable(hand_card))
+		focus.play_card.disabled=not (game.gsm.can_setup_card(0,hand_card) and (own.active_pokemon==null or own.bench.size()<5) if opening_ready() else hand_playable(hand_card))
 	focus.retreat.disabled=not moves or slot!=game.gsm.game_state.players[0].active_pokemon or not game.gsm.rule_validator.can_retreat(game.gsm.game_state,0,game.gsm.effect_processor)
 	focus.retreat.tooltip_text=game.gsm.rule_validator.get_retreat_unusable_reason(game.gsm.game_state,0,game.gsm.effect_processor) if moves else ""
 
@@ -1300,7 +1315,7 @@ func finish_opening() -> void:
 	if not opening_ready() or not state.players[0].active_pokemon: return
 	var enemy:=state.players[1]
 	for card: CardInstance in enemy.hand.duplicate():
-		if not card.is_basic_pokemon(): continue
+		if not game.gsm.can_setup_card(1,card): continue
 		if not enemy.active_pokemon: game.act("lead",1,card)
 		else: game.act("reserve",1,card)
 	if game.act("ready",0):
@@ -1540,7 +1555,7 @@ func selfcheck(folder: String) -> void:
 	for card: CardInstance in first_player.hand.duplicate():
 		if card.is_energy():
 			first_player.hand.erase(card)
-			first_player.discard_pile.append(card)
+			first_player.discard_card(card)
 	checks["optional_bench_available"]=game.can_bench(0,first_player.hand[0])
 	confirm_end()
 	checks["direct_end_without_action"]=first_state.current_player_index==1 and modal.get_child_count()==0
@@ -1737,6 +1752,9 @@ func focus_action(index: int) -> void:
 	if index<0 or index>=focus_actions.size(): return
 	var action: Dictionary=focus_actions[index]
 	if action.kind=="attack": attack(0,action.index)
+	elif action.kind=="hand_ability":
+		game.act("declare_hand_ability",0,action.card)
+		refresh()
 	elif action.kind=="granted_menu": show_granted_attacks(action.slot)
 	else:
 		game.act("declare_ability",0,action.index,action.slot)
@@ -1746,7 +1764,7 @@ func preview_card(parent: Control,cd: CardData,action:=Callable()) -> Control:
 	var view:=preload("res://CardInspect.gd").new()
 	parent.add_child(view)
 	var record: Dictionary=records[cd.get_uid()]
-	var face: Control=preload("res://LayeredFace.gd").new() if record.has("full_print") else (preload("res://EnergyFace.gd").new() if record.card_type=="Basic Energy" else PlainFace.new())
+	var face: Control=preload("res://LayeredFace.gd").new() if record.has("full_print") or record.get("full_art",false) else (preload("res://EnergyFace.gd").new() if record.card_type=="Basic Energy" else PlainFace.new())
 	view.setup(record,face,typeface)
 	if action.is_valid(): button(view,"发动复原",Rect2(171,1010,198,57),action)
 	return view

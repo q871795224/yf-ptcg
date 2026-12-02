@@ -28,7 +28,7 @@ func execute_attack(
 		var pi: int = attacker.get_top_card().owner_index
 		var player: PlayerState = _state.players[pi]
 		for energy: CardInstance in all_energy:
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(attacker, energy, _state)
 	else:
 		var pi: int = attacker.get_top_card().owner_index
@@ -40,7 +40,7 @@ func execute_attack(
 			var energy: CardInstance = attacker.attached_energy[i]
 			if _matches_energy_type(energy, _state):
 				attacker.attached_energy.remove_at(i)
-				player.discard_pile.append(energy)
+				player.discard_card(energy)
 				_record_attack_effect_discarded_attached_energy(attacker, energy, _state)
 				removed += 1
 			i -= 1

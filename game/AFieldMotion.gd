@@ -23,11 +23,11 @@ func candidates(card: CardInstance,state: GameState) -> Array:
 				if target.get_card_data().is_basic_pokemon() and target.get_card_data().mechanic!="GX": result.append(target)
 			return result
 		"opponent_bench": return enemy.bench.duplicate()
-		"own", "own_damaged":
+		"own", "own_damaged", "own_all":
 			var result: Array=[]
 			for target: PokemonSlot in own.get_all_pokemon():
 				if scope=="own_damaged" and target.damage_counters==0: continue
-				if target==own.active_pokemon and own.bench.is_empty(): continue
+				if scope!="own_all" and target==own.active_pokemon and own.bench.is_empty(): continue
 				result.append(target)
 			return result
 	return []
@@ -54,6 +54,7 @@ func followups(card: CardInstance,state: GameState,ctx: Dictionary) -> Array[Dic
 	return []
 
 func build_ucis_followup_interaction_steps_spec_steps(card: CardInstance,state: GameState,ctx: Dictionary) -> Array[Dictionary]: return followups(card,state,ctx)
+func build_ucis_followup_attack_interaction_steps_spec_steps(card: CardInstance,_attack: Dictionary,state: GameState,ctx: Dictionary) -> Array[Dictionary]: return followups(card,state,ctx)
 
 func resolve(card: CardInstance,state: GameState,ctx: Dictionary,is_attack: bool) -> void:
 	var processor: EffectProcessor=state.shared_turn_flags.get("_draw_effect_processor")
@@ -79,7 +80,7 @@ func resolve(card: CardInstance,state: GameState,ctx: Dictionary,is_attack: bool
 		match destination:
 			"hand": p.hand.append_array(cards)
 			"deck": p.deck.append_array(cards); p.shuffle_deck()
-			"discard": p.discard_pile.append_array(cards)
+			"discard": p.discard_cards(cards)
 		moved+=1
 
 func execute(card: CardInstance,targets: Array,state: GameState) -> void: resolve(card,state,get_interaction_context(targets),false)

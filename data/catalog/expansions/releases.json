@@ -1,0 +1,1872 @@
+{
+  "source": {
+    "url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/ptcg_chs_infos.json",
+    "sha256": "42d8c80eba57d10c1d9d73e5bc42bdfae73e88baded5866d3f48154f5d3614e0"
+  },
+  "releases": [
+    {
+      "date": "2022-11-11",
+      "products": [
+        {
+          "code": "CSMLC",
+          "name": "莉莉艾的声援专属礼盒",
+          "kind": "related",
+          "source_printings": 5,
+          "official": "https://www.pokemon.cn/tcg/product/16363.html"
+        }
+      ]
+    },
+    {
+      "date": "2022-12-16",
+      "products": [
+        {
+          "code": "CSM1.5C",
+          "name": "强化包 对战精英",
+          "kind": "enhancement",
+          "source_printings": 131,
+          "official": "https://www.pokemon.cn/tcg/product/16350.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-01-06",
+      "products": [
+        {
+          "code": "CSMYC",
+          "name": "伊布GX套装礼盒",
+          "kind": "related",
+          "source_printings": 8,
+          "official": "https://www.pokemon.cn/tcg/product/16348.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-01-18",
+      "products": [
+        {
+          "code": "CSM2DC",
+          "name": "起始卡组 交相辉映GX",
+          "kind": "related",
+          "source_printings": 366,
+          "official": "https://www.pokemon.cn/tcg/product/16344.html"
+        },
+        {
+          "code": "CSM2aC",
+          "name": "补充包 交相辉映 沐",
+          "kind": "booster",
+          "source_printings": 328,
+          "official": "https://www.pokemon.cn/tcg/product/16344.html"
+        },
+        {
+          "code": "CSM2bC",
+          "name": "补充包 交相辉映 魁",
+          "kind": "booster",
+          "source_printings": 327,
+          "official": "https://www.pokemon.cn/tcg/product/16344.html"
+        },
+        {
+          "code": "CSM2cC",
+          "name": "补充包 交相辉映 唤",
+          "kind": "booster",
+          "source_printings": 326,
+          "official": "https://www.pokemon.cn/tcg/product/16344.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-03-17",
+      "products": [
+        {
+          "code": "CSM2.5C",
+          "name": "强化包 炫奇争胜",
+          "kind": "enhancement",
+          "source_printings": 148,
+          "official": "https://www.pokemon.cn/tcg/product/16318.html"
+        },
+        {
+          "code": "CSMAC",
+          "name": "阿尔宙斯&帝牙卢卡&帕路奇亚GX 卡组构筑进阶礼盒",
+          "kind": "related",
+          "source_printings": 28
+        },
+        {
+          "code": "CSMJC",
+          "name": "精灵球礼盒：闪耀宝可梦",
+          "kind": "related",
+          "source_printings": 15
+        }
+      ]
+    },
+    {
+      "date": "2023-04-15",
+      "products": [
+        {
+          "code": "CSMPaC",
+          "name": "对战派对组合 草",
+          "kind": "related",
+          "source_printings": 48,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        },
+        {
+          "code": "CSMPbC",
+          "name": "对战派对组合 火",
+          "kind": "related",
+          "source_printings": 52,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        },
+        {
+          "code": "CSMPcC",
+          "name": "对战派对组合 水",
+          "kind": "related",
+          "source_printings": 52,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        },
+        {
+          "code": "CSMPdC",
+          "name": "对战派对组合 雷",
+          "kind": "related",
+          "source_printings": 44,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        },
+        {
+          "code": "CSMPeC",
+          "name": "对战派对组合 超",
+          "kind": "related",
+          "source_printings": 44,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        },
+        {
+          "code": "CSMPfC",
+          "name": "对战派对组合 斗",
+          "kind": "related",
+          "source_printings": 50,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        },
+        {
+          "code": "CSMPgC",
+          "name": "对战派对组合 恶",
+          "kind": "related",
+          "source_printings": 50,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        },
+        {
+          "code": "CSMPhC",
+          "name": "对战派对组合 钢",
+          "kind": "related",
+          "source_printings": 50,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        },
+        {
+          "code": "CSMPiC",
+          "name": "对战派对组合 奖赏包",
+          "kind": "related",
+          "source_printings": 48,
+          "official": "https://www.pokemon.cn/tcg/product/16282.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-04-30",
+      "products": [
+        {
+          "code": "PROMO2",
+          "name": "宝可梦卡牌超级赛·太阳&月亮 特典",
+          "kind": "related",
+          "source_printings": 4
+        }
+      ]
+    },
+    {
+      "date": "2023-05-19",
+      "products": [
+        {
+          "code": "CS1DC",
+          "name": "起始卡组 极巨争锋V",
+          "kind": "related",
+          "source_printings": 230,
+          "official": "https://www.pokemon.cn/tcg/product/16268.html"
+        },
+        {
+          "code": "CS1aC",
+          "name": "补充包 极巨争锋 雷",
+          "kind": "booster",
+          "source_printings": 329,
+          "official": "https://www.pokemon.cn/tcg/product/16268.html"
+        },
+        {
+          "code": "CS1bC",
+          "name": "补充包 极巨争锋 焰",
+          "kind": "booster",
+          "source_printings": 315,
+          "official": "https://www.pokemon.cn/tcg/product/16268.html"
+        },
+        {
+          "code": "CSAC",
+          "name": "极巨争锋 卡组构筑礼盒",
+          "kind": "related",
+          "source_printings": 32,
+          "official": "https://www.pokemon.cn/tcg/product/16268.html"
+        },
+        {
+          "code": "PROMO3",
+          "name": "特典卡·剑&盾",
+          "kind": "related",
+          "source_printings": 211
+        }
+      ]
+    },
+    {
+      "date": "2023-05-28",
+      "products": [
+        {
+          "code": "PROMO4",
+          "name": "宝可梦卡牌超级赛·剑&盾 特典",
+          "kind": "related",
+          "source_printings": 8
+        }
+      ]
+    },
+    {
+      "date": "2023-06-18",
+      "products": [
+        {
+          "code": "PROMO5",
+          "name": "玛俐的决心专属礼盒",
+          "kind": "related",
+          "source_printings": 2
+        }
+      ]
+    },
+    {
+      "date": "2023-06-24",
+      "products": [
+        {
+          "code": "PROMO15",
+          "name": "宝可梦卡牌城市赛·剑&盾 特典",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "PROMO6",
+          "name": "2023宝可梦卡牌大师赛·北京 特典",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2023-06-28",
+      "products": [
+        {
+          "code": "CS1.5C",
+          "name": "强化包 极巨攻防",
+          "kind": "enhancement",
+          "source_printings": 141,
+          "official": "https://www.pokemon.cn/tcg/product/16208.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-08-18",
+      "products": [
+        {
+          "code": "CS2aC",
+          "name": "补充包 浓墨重彩 黎",
+          "kind": "booster",
+          "source_printings": 241,
+          "official": "https://www.pokemon.cn/tcg/product/16174.html"
+        },
+        {
+          "code": "CS2bC",
+          "name": "补充包 浓墨重彩 靛",
+          "kind": "booster",
+          "source_printings": 241,
+          "official": "https://www.pokemon.cn/tcg/product/16174.html"
+        },
+        {
+          "code": "PROMO7",
+          "name": "喷火龙VMAX收藏套装礼盒",
+          "kind": "related",
+          "source_printings": 1
+        },
+        {
+          "code": "PROMO8",
+          "name": "喷火龙VMAX对战套装礼盒",
+          "kind": "related",
+          "source_printings": 1
+        }
+      ]
+    },
+    {
+      "date": "2023-09-09",
+      "products": [
+        {
+          "code": "CSM2.1C",
+          "name": "辉金能量礼盒&辉金能量进阶礼盒",
+          "kind": "related",
+          "source_printings": 54
+        }
+      ]
+    },
+    {
+      "date": "2023-09-16",
+      "products": [
+        {
+          "code": "PROMO9",
+          "name": "2023宝可梦卡牌大师赛·深圳 特典",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2023-09-29",
+      "products": [
+        {
+          "code": "CS2.5C",
+          "name": "强化包 璀璨反击",
+          "kind": "enhancement",
+          "source_printings": 126,
+          "official": "https://www.pokemon.cn/tcg/product/16117.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-10-28",
+      "products": [
+        {
+          "code": "PROMO10",
+          "name": "一周年纪念礼盒",
+          "kind": "related",
+          "source_printings": 8
+        },
+        {
+          "code": "PROMO11",
+          "name": "一周年纪念专属礼盒",
+          "kind": "related",
+          "source_printings": 2
+        }
+      ]
+    },
+    {
+      "date": "2023-11-17",
+      "products": [
+        {
+          "code": "CS2.1C",
+          "name": "专题包 喵喵小妙招",
+          "kind": "specialty",
+          "source_printings": 10,
+          "official": "https://www.pokemon.cn/tcg/event/16053.html"
+        },
+        {
+          "code": "CS2DaC",
+          "name": "宝可梦卡牌 家庭组合",
+          "kind": "related",
+          "source_printings": 78
+        },
+        {
+          "code": "CS3DC",
+          "name": "起始卡组 洪荒演武V",
+          "kind": "related",
+          "source_printings": 191,
+          "official": "https://www.pokemon.cn/tcg/product/16063.html"
+        },
+        {
+          "code": "CS3aC",
+          "name": "补充包 洪荒演武 茂",
+          "kind": "booster",
+          "source_printings": 290,
+          "official": "https://www.pokemon.cn/tcg/product/16063.html"
+        },
+        {
+          "code": "CS3bC",
+          "name": "补充包 洪荒演武 激",
+          "kind": "booster",
+          "source_printings": 283,
+          "official": "https://www.pokemon.cn/tcg/product/16063.html"
+        },
+        {
+          "code": "CSBC",
+          "name": "卡组构筑礼盒 洪荒演武 茂",
+          "kind": "related",
+          "source_printings": 19,
+          "official": "https://www.pokemon.cn/tcg/product/16063.html"
+        },
+        {
+          "code": "CSCC",
+          "name": "卡组构筑礼盒 洪荒演武 激",
+          "kind": "related",
+          "source_printings": 19,
+          "official": "https://www.pokemon.cn/tcg/product/16063.html"
+        }
+      ]
+    },
+    {
+      "date": "2023-12-08",
+      "products": [
+        {
+          "code": "CSDC",
+          "name": "精灵球礼盒/超级球礼盒：皮卡丘传奇庆典",
+          "kind": "related",
+          "source_printings": 25
+        }
+      ]
+    },
+    {
+      "date": "2023-12-16",
+      "products": [
+        {
+          "code": "CSMPjC",
+          "name": "改造包 对战派对组合 草",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "CSMPkC",
+          "name": "改造包 对战派对组合 火",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "CSMPlC",
+          "name": "改造包 对战派对组合 水",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "CSMPmC",
+          "name": "改造包 对战派对组合 雷",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "CSMPnC",
+          "name": "改造包 对战派对组合 超",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "CSMPoC",
+          "name": "改造包 对战派对组合 斗",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "CSMPpC",
+          "name": "改造包 对战派对组合 恶",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "CSMPqC",
+          "name": "改造包 对战派对组合 钢",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "PROMO13",
+          "name": "2023宝可梦卡牌大师赛·上海 特典",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2024-01-05",
+      "products": [
+        {
+          "code": "CS3.5C",
+          "name": "强化包 怒炎灼天",
+          "kind": "enhancement",
+          "source_printings": 147,
+          "official": "https://www.pokemon.cn/tcg/product/15992.html"
+        }
+      ]
+    },
+    {
+      "date": "2024-01-19",
+      "products": [
+        {
+          "code": "CSEC",
+          "name": "四方联结礼盒：超梦V-UNION",
+          "kind": "related",
+          "source_printings": 4
+        },
+        {
+          "code": "CSEC1",
+          "name": "四方联结礼盒：甲贺忍蛙V-UNION",
+          "kind": "related",
+          "source_printings": 4
+        },
+        {
+          "code": "CSEC2",
+          "name": "四方联结礼盒：苍响 V-UNION",
+          "kind": "related",
+          "source_printings": 4
+        },
+        {
+          "code": "CSEC4",
+          "name": "四方联结套装礼盒：莫鲁贝可",
+          "kind": "related",
+          "source_printings": 8
+        },
+        {
+          "code": "PROMO12",
+          "name": "四方联结礼盒：皮卡丘大集合",
+          "kind": "related",
+          "source_printings": 4
+        }
+      ]
+    },
+    {
+      "date": "2024-03-01",
+      "products": [
+        {
+          "code": "CS4aC",
+          "name": "补充包 九彩汇聚 朋",
+          "kind": "booster",
+          "source_printings": 295,
+          "official": "https://www.pokemon.cn/tcg/product/15955.html"
+        },
+        {
+          "code": "CS4bC",
+          "name": "补充包 九彩汇聚 源",
+          "kind": "booster",
+          "source_printings": 288,
+          "official": "https://www.pokemon.cn/tcg/product/15955.html"
+        },
+        {
+          "code": "CSFC1",
+          "name": "龙之再临宝可梦艺术卡套礼盒 烈空坐",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSFC2",
+          "name": "龙之再临宝可梦艺术卡套礼盒 究极奈克洛兹玛",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSFC3",
+          "name": "龙之再临进阶礼盒 凛烈",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSFC4",
+          "name": "龙之再临进阶礼盒 辉光",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSGC",
+          "name": "宝可梦卡牌展示套礼盒",
+          "kind": "related",
+          "source_printings": 8
+        }
+      ]
+    },
+    {
+      "date": "2024-03-29",
+      "products": [
+        {
+          "code": "CS4.1C",
+          "name": "辉耀能量 宝可梦艺术卡套礼盒 无极汰那",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CS4.1C-1",
+          "name": "辉耀能量 宝可梦艺术卡套礼盒 藏玛然特",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CS4.1C-2",
+          "name": "辉耀能量 宝可梦艺术卡套礼盒 苍响",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CS4.1C-3",
+          "name": "辉耀能量 宝可梦艺术卡套礼盒 皮卡丘",
+          "kind": "related",
+          "source_printings": 23
+        }
+      ]
+    },
+    {
+      "date": "2024-04-06",
+      "products": [
+        {
+          "code": "PROMO14",
+          "name": "2024宝可梦卡牌广州大师赛 特典",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2024-04-26",
+      "products": [
+        {
+          "code": "CS4.5C",
+          "name": "强化包 终末炎舞",
+          "kind": "enhancement",
+          "source_printings": 136
+        },
+        {
+          "code": "CSFC5",
+          "name": "龙之再临宝可梦艺术卡套礼盒 阿罗拉椰蛋树",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSFC6",
+          "name": "龙之再临宝可梦艺术卡套礼盒 铝钢龙",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSHC",
+          "name": "伊布进阶礼盒 雷伊布",
+          "kind": "related",
+          "source_printings": 3
+        },
+        {
+          "code": "CSHC1",
+          "name": "伊布进阶礼盒 火伊布",
+          "kind": "related",
+          "source_printings": 3
+        },
+        {
+          "code": "CSHC2",
+          "name": "伊布进阶礼盒 水伊布",
+          "kind": "related",
+          "source_printings": 3
+        }
+      ]
+    },
+    {
+      "date": "2024-05-17",
+      "products": [
+        {
+          "code": "CS4DaC",
+          "name": "起始卡组100",
+          "kind": "related",
+          "source_printings": 574
+        },
+        {
+          "code": "CSFC7",
+          "name": "龙之再临宝可梦艺术卡套礼盒 快龙",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSFC8",
+          "name": "龙之再临宝可梦艺术卡套礼盒 拉帝亚斯&拉帝欧斯",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSIC",
+          "name": "训练家收藏礼盒",
+          "kind": "related",
+          "source_printings": 8
+        }
+      ]
+    },
+    {
+      "date": "2024-05-31",
+      "products": [
+        {
+          "code": "CS4.1C2",
+          "name": "辉耀能量收藏卡册礼盒",
+          "kind": "related",
+          "source_printings": 23
+        }
+      ]
+    },
+    {
+      "date": "2024-06-18",
+      "products": [
+        {
+          "code": "CS5DC",
+          "name": "勇魅群星 V起始卡组",
+          "kind": "related",
+          "source_printings": 171
+        },
+        {
+          "code": "CS5aC",
+          "name": "补充包 勇魅群星 魅",
+          "kind": "booster",
+          "source_printings": 275
+        },
+        {
+          "code": "CS5bC",
+          "name": "补充包 勇魅群星 勇",
+          "kind": "booster",
+          "source_printings": 280
+        },
+        {
+          "code": "CSFC10",
+          "name": "龙之再临宝可梦艺术卡套礼盒 黏美龙",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSFC9",
+          "name": "龙之再临宝可梦艺术卡套礼盒 焰白酋雷姆",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "CSMC",
+          "name": "宝可梦卡牌展示套礼盒",
+          "kind": "related",
+          "source_printings": 13
+        },
+        {
+          "code": "CSNC",
+          "name": "勇魅群星 卡组构筑礼盒",
+          "kind": "related",
+          "source_printings": 24
+        },
+        {
+          "code": "PROMO16",
+          "name": "珠贝&刚石套装礼盒",
+          "kind": "related",
+          "source_printings": 2
+        },
+        {
+          "code": "PROMO17",
+          "name": "宝可梦收藏卡册/艺术卡套礼盒-珠贝款",
+          "kind": "related",
+          "source_printings": 1
+        },
+        {
+          "code": "PROMO18",
+          "name": "宝可梦收藏卡册/艺术卡套礼盒-刚石款",
+          "kind": "related",
+          "source_printings": 1
+        }
+      ]
+    },
+    {
+      "date": "2024-06-28",
+      "products": [
+        {
+          "code": "CSJC",
+          "name": "精灵球/高级球礼盒：宝可梦艺术插画庆典 景",
+          "kind": "related",
+          "source_printings": 16
+        }
+      ]
+    },
+    {
+      "date": "2024-07-12",
+      "products": [
+        {
+          "code": "CS5.1C",
+          "name": "专题包 辉耀能量 第二弹",
+          "kind": "specialty",
+          "source_printings": 23
+        },
+        {
+          "code": "CSOC",
+          "name": "汇流卡组构筑进阶礼盒",
+          "kind": "related",
+          "source_printings": 19
+        }
+      ]
+    },
+    {
+      "date": "2024-07-14",
+      "products": [
+        {
+          "code": "PROMO19",
+          "name": "2024宝可梦北京大师赛 特典",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2024-08-02",
+      "products": [
+        {
+          "code": "CS5.5C",
+          "name": "强化包 暗影夺辉",
+          "kind": "enhancement",
+          "source_printings": 143
+        },
+        {
+          "code": "PROMO20",
+          "name": "对战周边礼盒 洗翠日常",
+          "kind": "related",
+          "source_printings": 5
+        }
+      ]
+    },
+    {
+      "date": "2024-08-17",
+      "products": [
+        {
+          "code": "PROMO22",
+          "name": "2024宝可梦世界锦标赛 特典",
+          "kind": "related",
+          "source_printings": 1
+        }
+      ]
+    },
+    {
+      "date": "2024-09-20",
+      "products": [
+        {
+          "code": "CS6.1C",
+          "name": "专题包 辉耀能量 第三弹",
+          "kind": "specialty",
+          "source_printings": 24
+        },
+        {
+          "code": "CS6aC",
+          "name": "补充包 碧海暗影 啸",
+          "kind": "booster",
+          "source_printings": 277
+        },
+        {
+          "code": "CS6bC",
+          "name": "补充包 碧海暗影 逐",
+          "kind": "booster",
+          "source_printings": 282
+        }
+      ]
+    },
+    {
+      "date": "2024-10-26",
+      "products": [
+        {
+          "code": "CSUC",
+          "name": "宝可梦展示套礼盒",
+          "kind": "related",
+          "source_printings": 13
+        },
+        {
+          "code": "PROMO23",
+          "name": "超梦VSTAR对战套装礼盒",
+          "kind": "related",
+          "source_printings": 1
+        },
+        {
+          "code": "PROMO24",
+          "name": "喷火龙VSTAR收藏套装礼盒",
+          "kind": "related",
+          "source_printings": 1
+        }
+      ]
+    },
+    {
+      "date": "2024-10-27",
+      "products": [
+        {
+          "code": "PROMO26",
+          "name": "2024宝可梦苏州大师赛 特典",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2024-11-15",
+      "products": [
+        {
+          "code": "CS6.5C",
+          "name": "强化包 胜象星引",
+          "kind": "enhancement",
+          "source_printings": 153
+        },
+        {
+          "code": "CSZC",
+          "name": "收藏周边礼盒 百变宝盒",
+          "kind": "related",
+          "source_printings": 68
+        },
+        {
+          "code": "PROMO25",
+          "name": "伙伴们的欢聚 专属礼盒",
+          "kind": "related",
+          "source_printings": 4
+        }
+      ]
+    },
+    {
+      "date": "2024-12-06",
+      "products": [
+        {
+          "code": "CS0LC",
+          "name": "皮在伊起 流沙卡牌展示挂件礼盒",
+          "kind": "related",
+          "source_printings": 4
+        },
+        {
+          "code": "CSYC",
+          "name": "精灵球/等级球礼盒：宝可梦艺术插画庆典 聚",
+          "kind": "related",
+          "source_printings": 16
+        }
+      ]
+    },
+    {
+      "date": "2024-12-21",
+      "products": [
+        {
+          "code": "CSXC",
+          "name": "骑拉帝纳VSTAR卡组构筑进阶礼盒",
+          "kind": "related",
+          "source_printings": 20
+        }
+      ]
+    },
+    {
+      "date": "2024-12-22",
+      "products": [
+        {
+          "code": "PROMO27",
+          "name": "2024宝可梦深圳大师赛 特典",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2025-01-17",
+      "products": [
+        {
+          "code": "151C",
+          "name": "收集啦151 活动包",
+          "kind": "collection",
+          "source_printings": 463
+        },
+        {
+          "code": "151C1",
+          "name": "收集啦151 旅",
+          "kind": "collection",
+          "source_printings": 464
+        },
+        {
+          "code": "CBB1C",
+          "name": "宝石包 VOL.1",
+          "kind": "collection",
+          "source_printings": 115
+        },
+        {
+          "code": "CSV1C",
+          "name": "补充包 亘古开来",
+          "kind": "booster",
+          "source_printings": 393
+        },
+        {
+          "code": "CSVH1C",
+          "name": "嗨皮组合 皮卡丘&皮皮&草苗龟&索财灵",
+          "kind": "related",
+          "source_printings": 186
+        },
+        {
+          "code": "CSVH1aC",
+          "name": "嗨皮组合 皮卡丘&皮皮&草苗龟&索财灵 改造包",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CSVH1pC",
+          "name": "嗨皮组合 皮卡丘&皮皮&草苗龟&索财灵 奖赏包",
+          "kind": "related",
+          "source_printings": 14
+        },
+        {
+          "code": "PROMO21",
+          "name": "特典卡 朱&紫",
+          "kind": "related",
+          "source_printings": 49
+        }
+      ]
+    },
+    {
+      "date": "2025-02-02",
+      "products": [
+        {
+          "code": "PROMOSV03",
+          "name": "宝可梦卡牌城市赛·朱&紫 特典",
+          "kind": "related",
+          "source_printings": 6
+        }
+      ]
+    },
+    {
+      "date": "2025-02-16",
+      "products": [
+        {
+          "code": "PROMOSV01",
+          "name": "宝可梦卡牌超级赛·朱&紫 特典",
+          "kind": "related",
+          "source_printings": 4
+        }
+      ]
+    },
+    {
+      "date": "2025-02-28",
+      "products": [
+        {
+          "code": "CSVE1C1",
+          "name": "对战派对 共梦 上",
+          "kind": "related",
+          "source_printings": 151
+        },
+        {
+          "code": "CSVE1pC",
+          "name": "对战派对 共梦 上 奖赏包",
+          "kind": "related",
+          "source_printings": 12
+        }
+      ]
+    },
+    {
+      "date": "2025-03-21",
+      "products": [
+        {
+          "code": "CSV2C",
+          "name": "补充包 奇迹启程",
+          "kind": "booster",
+          "source_printings": 393
+        },
+        {
+          "code": "MISSION01",
+          "name": "任务奖赏包 第一弹",
+          "kind": "related",
+          "source_printings": 13
+        }
+      ]
+    },
+    {
+      "date": "2025-04-06",
+      "products": [
+        {
+          "code": "PROMOSV02",
+          "name": "2025宝可梦广州大师赛 特典",
+          "kind": "related",
+          "source_printings": 17
+        }
+      ]
+    },
+    {
+      "date": "2025-04-18",
+      "products": [
+        {
+          "code": "151C2",
+          "name": "收集啦151 望",
+          "kind": "collection",
+          "source_printings": 464
+        },
+        {
+          "code": "CSVE1C2",
+          "name": "对战派对 共梦 下",
+          "kind": "related",
+          "source_printings": 202
+        },
+        {
+          "code": "CSVE1pC2",
+          "name": "对战派对 共梦 下 奖赏包",
+          "kind": "related",
+          "source_printings": 12
+        }
+      ]
+    },
+    {
+      "date": "2025-05-16",
+      "products": [
+        {
+          "code": "CBB2C",
+          "name": "宝石包 VOL.2",
+          "kind": "collection",
+          "source_printings": 140
+        },
+        {
+          "code": "CSV3C",
+          "name": "补充包 无畏太晶",
+          "kind": "booster",
+          "source_printings": 397
+        },
+        {
+          "code": "CSVH2C",
+          "name": "嗨皮组合 路卡利欧&甲贺忍蛙&藏玛然特&獒教父",
+          "kind": "related",
+          "source_printings": 186
+        },
+        {
+          "code": "CSVH2aC",
+          "name": "嗨皮组合 路卡利欧&甲贺忍蛙&藏玛然特&獒教父 改造包",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CSVH2pC",
+          "name": "嗨皮组合 路卡利欧&甲贺忍蛙&藏玛然特&獒教父 奖赏包",
+          "kind": "related",
+          "source_printings": 14
+        },
+        {
+          "code": "MISSION02",
+          "name": "任务奖赏包 第二弹",
+          "kind": "related",
+          "source_printings": 13
+        }
+      ]
+    },
+    {
+      "date": "2025-06-13",
+      "products": [
+        {
+          "code": "CSVL1C",
+          "name": "启程专题包",
+          "kind": "specialty",
+          "source_printings": 141
+        }
+      ]
+    },
+    {
+      "date": "2025-06-27",
+      "products": [
+        {
+          "code": "PROMOSV04",
+          "name": "宝可梦金属卡组收纳盒套装",
+          "kind": "related",
+          "source_printings": 14
+        }
+      ]
+    },
+    {
+      "date": "2025-07-18",
+      "products": [
+        {
+          "code": "151C3",
+          "name": "收集啦151 惊",
+          "kind": "collection",
+          "source_printings": 466
+        },
+        {
+          "code": "CSV4C",
+          "name": "补充包 嘉奖回合",
+          "kind": "booster",
+          "source_printings": 395
+        },
+        {
+          "code": "CSVE2C1",
+          "name": "对战派对 耀梦 上",
+          "kind": "related",
+          "source_printings": 130
+        },
+        {
+          "code": "CSVE2pC",
+          "name": "对战派对 耀梦 上 奖赏包",
+          "kind": "related",
+          "source_printings": 12
+        },
+        {
+          "code": "MISSION03",
+          "name": "任务奖赏包 第三弹",
+          "kind": "related",
+          "source_printings": 13
+        },
+        {
+          "code": "PROMOSVML02",
+          "name": "2025宝可梦杭州大师赛 特典",
+          "kind": "related",
+          "source_printings": 17
+        }
+      ]
+    },
+    {
+      "date": "2025-08-16",
+      "products": [
+        {
+          "code": "PROMOSV06",
+          "name": "2025宝可梦世界锦标赛 特典",
+          "kind": "related",
+          "source_printings": 1
+        }
+      ]
+    },
+    {
+      "date": "2025-08-23",
+      "products": [
+        {
+          "code": "PROMOSV05",
+          "name": "收集啦151 最初的伙伴展示套装",
+          "kind": "related",
+          "source_printings": 6
+        }
+      ]
+    },
+    {
+      "date": "2025-09-10",
+      "products": [
+        {
+          "code": "PROMOSVML03",
+          "name": "2025宝可梦北京大师赛 特典",
+          "kind": "related",
+          "source_printings": 18
+        }
+      ]
+    },
+    {
+      "date": "2025-09-12",
+      "products": [
+        {
+          "code": "CSV5C",
+          "name": "补充包 黑晶炽诚",
+          "kind": "booster",
+          "source_printings": 394
+        },
+        {
+          "code": "CSVH3C",
+          "name": "嗨皮组合 七夕青鸟&拉帝欧斯&烈焰猴&一家鼠",
+          "kind": "related",
+          "source_printings": 188
+        },
+        {
+          "code": "CSVH3aC",
+          "name": "嗨皮组合 七夕青鸟&拉帝欧斯&烈焰猴&一家鼠 改造包",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CSVH3pC",
+          "name": "嗨皮组合 七夕青鸟&拉帝欧斯&烈焰猴&一家鼠 奖赏包",
+          "kind": "related",
+          "source_printings": 6
+        },
+        {
+          "code": "MISSION04",
+          "name": "任务奖赏包 第四弹",
+          "kind": "related",
+          "source_printings": 13
+        }
+      ]
+    },
+    {
+      "date": "2025-09-26",
+      "products": [
+        {
+          "code": "CBB3C",
+          "name": "宝石包 VOL.3",
+          "kind": "collection",
+          "source_printings": 136
+        }
+      ]
+    },
+    {
+      "date": "2025-10-17",
+      "products": [
+        {
+          "code": "151C4",
+          "name": "收集啦151 聚",
+          "kind": "collection",
+          "source_printings": 465
+        },
+        {
+          "code": "CSVE2C2",
+          "name": "对战派对 耀梦 下",
+          "kind": "related",
+          "source_printings": 217
+        },
+        {
+          "code": "CSVE2pC2",
+          "name": "对战派对 耀梦 下 奖赏包",
+          "kind": "related",
+          "source_printings": 12
+        },
+        {
+          "code": "PROMOSV151m1",
+          "name": "收集啦151 最初的伙伴精品礼盒 妙蛙种子",
+          "kind": "related",
+          "source_printings": 1
+        },
+        {
+          "code": "PROMOSV151m2",
+          "name": "收集啦151 最初的伙伴精品礼盒 小火龙",
+          "kind": "related",
+          "source_printings": 1
+        },
+        {
+          "code": "PROMOSV151m3",
+          "name": "收集啦151 最初的伙伴精品礼盒 杰尼龟",
+          "kind": "related",
+          "source_printings": 1
+        }
+      ]
+    },
+    {
+      "date": "2025-11-07",
+      "products": [
+        {
+          "code": "CSV6C",
+          "name": "补充包 真实玄虚",
+          "kind": "booster",
+          "source_printings": 393
+        },
+        {
+          "code": "CSVL2C",
+          "name": "游历专题包",
+          "kind": "specialty",
+          "source_printings": 139
+        },
+        {
+          "code": "MISSION05",
+          "name": "任务奖赏包 第五弹",
+          "kind": "related",
+          "source_printings": 13
+        }
+      ]
+    },
+    {
+      "date": "2025-11-28",
+      "products": [
+        {
+          "code": "151PROMOf",
+          "name": "绘梦点睛 收集啦151手办套装",
+          "kind": "related",
+          "source_printings": 11
+        }
+      ]
+    },
+    {
+      "date": "2025-12-05",
+      "products": [
+        {
+          "code": "PROMOSV07",
+          "name": "古代未来道馆特别包",
+          "kind": "related",
+          "source_printings": 2
+        }
+      ]
+    },
+    {
+      "date": "2025-12-06",
+      "products": [
+        {
+          "code": "PROMOSVML04",
+          "name": "2025宝可梦深圳大师赛 特典",
+          "kind": "related",
+          "source_printings": 18
+        }
+      ]
+    },
+    {
+      "date": "2025-12-19",
+      "products": [
+        {
+          "code": "PROMOSV08",
+          "name": "蹭蹭脸颊毛绒玩具卡牌展示礼盒",
+          "kind": "related",
+          "source_printings": 7
+        }
+      ]
+    },
+    {
+      "date": "2026-01-16",
+      "products": [
+        {
+          "code": "CSV7C",
+          "name": "补充包 利刃猛醒",
+          "kind": "booster",
+          "source_printings": 605
+        },
+        {
+          "code": "CSVM1aC",
+          "name": "大师战略卡组构筑套装 喷火龙ex",
+          "kind": "related",
+          "source_printings": 33
+        },
+        {
+          "code": "CSVM1bC",
+          "name": "大师战略卡组构筑套装 沙奈朵ex",
+          "kind": "related",
+          "source_printings": 33
+        },
+        {
+          "code": "CSVM1cC",
+          "name": "大师战略卡组构筑套装 密勒顿ex",
+          "kind": "related",
+          "source_printings": 28
+        },
+        {
+          "code": "CSVSC",
+          "name": "对战学院",
+          "kind": "related",
+          "source_printings": 98
+        },
+        {
+          "code": "MISSION06",
+          "name": "任务奖赏包 第六弹",
+          "kind": "related",
+          "source_printings": 13
+        },
+        {
+          "code": "PROMOCBB01",
+          "name": "宝石包徽章套装",
+          "kind": "collection",
+          "source_printings": 3
+        },
+        {
+          "code": "PROMOGIFT01",
+          "name": "活动奖赏包 第一弹",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "PROMOSVEVENT01",
+          "name": "活动特别包 第一弹",
+          "kind": "related",
+          "source_printings": 80
+        }
+      ]
+    },
+    {
+      "date": "2026-02-06",
+      "products": [
+        {
+          "code": "CBB4C",
+          "name": "宝石包 VOL.4",
+          "kind": "collection",
+          "source_printings": 196
+        }
+      ]
+    },
+    {
+      "date": "2026-03-13",
+      "products": [
+        {
+          "code": "CSV8C",
+          "name": "补充包 璀璨诡幻",
+          "kind": "booster",
+          "source_printings": 616
+        },
+        {
+          "code": "MISSION07",
+          "name": "任务奖赏包 第七弹",
+          "kind": "related",
+          "source_printings": 12
+        },
+        {
+          "code": "PROMOGIFT02",
+          "name": "活动奖赏包 第二弹",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "PROMOSVEVENT02",
+          "name": "活动特别包 第二弹",
+          "kind": "related",
+          "source_printings": 80
+        },
+        {
+          "code": "promosvPaldea",
+          "name": "帕底亚训练家合影卡挂件套装&对战礼盒",
+          "kind": "related",
+          "source_printings": 10
+        }
+      ]
+    },
+    {
+      "date": "2026-03-20",
+      "products": [
+        {
+          "code": "30th-P-01",
+          "name": "30周年庆典 最初的伙伴特别插画闪卡套装 Vol.1",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2026-04-10",
+      "products": [
+        {
+          "code": "CSVH4C",
+          "name": "嗨皮组合 狙射树枭&美录梅塔&故勒顿&密勒顿",
+          "kind": "related",
+          "source_printings": 180
+        },
+        {
+          "code": "CSVH4aC",
+          "name": "嗨皮组合 狙射树枭&美录梅塔&故勒顿&密勒顿 改造包",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CSVH4eC",
+          "name": "嗨皮组合 狙射树枭&美录梅塔&故勒顿&密勒顿 嗨皮包",
+          "kind": "related",
+          "source_printings": 147
+        },
+        {
+          "code": "CSVH4pC",
+          "name": "嗨皮组合 狙射树枭&美录梅塔&故勒顿&密勒顿 奖赏包",
+          "kind": "related",
+          "source_printings": 14
+        }
+      ]
+    },
+    {
+      "date": "2026-04-24",
+      "products": [
+        {
+          "code": "151PROMOf2",
+          "name": "绘梦点睛 水生态手办套装",
+          "kind": "related",
+          "source_printings": 13
+        },
+        {
+          "code": "CBB5C",
+          "name": "宝石包 VOL.5",
+          "kind": "collection",
+          "source_printings": 196
+        }
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "products": [
+        {
+          "code": "CSV9C",
+          "name": "补充包 星彩晶璃",
+          "kind": "booster",
+          "source_printings": 620
+        },
+        {
+          "code": "CSVNC",
+          "name": "北上乡专题包（5张装）",
+          "kind": "specialty",
+          "source_printings": 44
+        },
+        {
+          "code": "MISSION8",
+          "name": "任务奖赏包 第八弹",
+          "kind": "related",
+          "source_printings": 12
+        },
+        {
+          "code": "PROMOGIFT03",
+          "name": "活动奖赏包 第三弹",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "PROMOSVEVENT03",
+          "name": "活动特别包 第三弹",
+          "kind": "related",
+          "source_printings": 80
+        }
+      ]
+    },
+    {
+      "date": "2026-06-12",
+      "products": [
+        {
+          "code": "CSV9.5C",
+          "name": "补充包 太晶盛聚",
+          "kind": "booster",
+          "source_printings": 601
+        },
+        {
+          "code": "CSV9.5C_Coin",
+          "name": "伊布“们”的硬币套装",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "PROMOEEVEE",
+          "name": "伊布“们”的专属礼盒",
+          "kind": "related",
+          "source_printings": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-06-19",
+      "products": [
+        {
+          "code": "30th-P-02",
+          "name": "30周年庆典 最初的伙伴特别插画闪卡套装 Vol.2",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2026-07-12",
+      "products": [
+        {
+          "code": "PROMO_26HL",
+          "name": "2026年高级赛夏季场",
+          "kind": "related",
+          "source_printings": 9
+        }
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "products": [
+        {
+          "code": "CSV10C",
+          "name": "补充包 共逐荣光",
+          "kind": "booster",
+          "source_printings": 683
+        },
+        {
+          "code": "CSVH5C",
+          "name": "嗨皮组合 快龙&超梦&喷火驼&来悲粗茶",
+          "kind": "related",
+          "source_printings": 242
+        },
+        {
+          "code": "CSVH5aC",
+          "name": "嗨皮组合 快龙&超梦&喷火驼&来悲粗茶 改造包",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CSVH5eC",
+          "name": "嗨皮组合 快龙&超梦&喷火驼&来悲粗茶 嗨皮包",
+          "kind": "related",
+          "source_printings": 147
+        },
+        {
+          "code": "CSVH5pC",
+          "name": "嗨皮组合 快龙&超梦&喷火驼&来悲粗茶 奖赏包",
+          "kind": "related",
+          "source_printings": 6
+        },
+        {
+          "code": "CSVM2aC",
+          "name": "大师战略卡组构筑套装 猛雷鼓ex",
+          "kind": "related",
+          "source_printings": 31
+        },
+        {
+          "code": "CSVM2bC",
+          "name": "大师战略卡组构筑套装 多龙巴鲁托ex",
+          "kind": "related",
+          "source_printings": 34
+        },
+        {
+          "code": "CSVM2cC",
+          "name": "大师战略卡组构筑套装 赛富豪ex",
+          "kind": "related",
+          "source_printings": 32
+        },
+        {
+          "code": "MISSION9",
+          "name": "任务奖赏包 第九弹",
+          "kind": "related",
+          "source_printings": 12
+        },
+        {
+          "code": "PROMOGIFT04",
+          "name": "活动奖赏包 第四弹",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "PROMOR",
+          "name": "火箭队的宏图专属礼盒",
+          "kind": "related",
+          "source_printings": 1
+        },
+        {
+          "code": "PROMOSVEVENT04",
+          "name": "活动特别包 第四弹",
+          "kind": "related",
+          "source_printings": 80
+        }
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "products": [
+        {
+          "code": "151PROMOf3",
+          "name": "绘梦点睛 伊布‘们’的手办套装",
+          "kind": "related",
+          "source_printings": 10
+        },
+        {
+          "code": "30th-P-03",
+          "name": "30周年庆典 最初的伙伴特别插画闪卡套装 Vol.3",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "CBB6C",
+          "name": "宝石包 VOL.6",
+          "kind": "collection",
+          "source_printings": 196
+        },
+        {
+          "code": "PROMO_Lisia",
+          "name": "琉琪亚的闪耀专属礼盒",
+          "kind": "related",
+          "source_printings": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "products": [
+        {
+          "code": "30thC",
+          "name": "补充包 30周年庆典",
+          "kind": "booster",
+          "source_printings": 176
+        },
+        {
+          "code": "30thC_Pikachu",
+          "name": "30周年庆典 幻彩未来纪念礼盒",
+          "kind": "related",
+          "source_printings": 2
+        },
+        {
+          "code": "30thDC",
+          "name": "30 周年庆典 豪华卡组套装",
+          "kind": "related",
+          "source_printings": 45
+        },
+        {
+          "code": "30thKPZSTTZ1",
+          "name": "30周年庆典 卡牌展示套套装 甲贺忍蛙 ex",
+          "kind": "related",
+          "source_printings": 1
+        },
+        {
+          "code": "30thKPZSTTZ2",
+          "name": "30周年庆典 卡牌展示套套装 仙子伊布 ex",
+          "kind": "related",
+          "source_printings": 1
+        },
+        {
+          "code": "30thSCZSLH",
+          "name": "收藏展示礼盒 太阳伊布ex&月亮伊布ex",
+          "kind": "related",
+          "source_printings": 2
+        },
+        {
+          "code": "MISSION10",
+          "name": "任务奖赏包 第十弹",
+          "kind": "related",
+          "source_printings": 12
+        },
+        {
+          "code": "PROMOGIFT05",
+          "name": "活动奖赏包 第五弹",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "PROMOSVEVENT05",
+          "name": "活动特别包 第五弹",
+          "kind": "related",
+          "source_printings": 80
+        }
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "products": [
+        {
+          "code": "CSVH6C",
+          "name": "嗨皮组合 训练家的宝可梦",
+          "kind": "related",
+          "source_printings": 180
+        },
+        {
+          "code": "CSVH6aC",
+          "name": "嗨皮组合 训练家的宝可梦 改造包",
+          "kind": "related",
+          "source_printings": 23
+        },
+        {
+          "code": "CSVH6eC",
+          "name": "嗨皮组合 训练家的宝可梦 嗨皮包",
+          "kind": "related",
+          "source_printings": 147
+        },
+        {
+          "code": "CSVH6pC",
+          "name": "嗨皮组合 训练家的宝可梦 奖赏包",
+          "kind": "related",
+          "source_printings": 14
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "products": [
+        {
+          "code": "CBB7C",
+          "name": "宝石包 VOL.7",
+          "kind": "collection",
+          "source_printings": 196
+        },
+        {
+          "code": "CSV10.5C",
+          "name": "补充包 黑雷奔流",
+          "kind": "booster",
+          "source_printings": 334
+        },
+        {
+          "code": "CSV10.5Coin",
+          "name": "黑雷奔流硬币套装",
+          "kind": "related",
+          "source_printings": 150
+        },
+        {
+          "code": "CSV10.6C",
+          "name": "补充包 白焰迸涌",
+          "kind": "booster",
+          "source_printings": 334
+        },
+        {
+          "code": "CSV10.6Coin",
+          "name": "白焰迸涌硬币套装",
+          "kind": "related",
+          "source_printings": 150
+        },
+        {
+          "code": "MISSION11",
+          "name": "任务奖赏包 第十一弹",
+          "kind": "related",
+          "source_printings": 12
+        },
+        {
+          "code": "PROMOENG",
+          "name": "黑白专题能量套装",
+          "kind": "related",
+          "source_printings": 26
+        },
+        {
+          "code": "PROMOGIFT06",
+          "name": "活动奖赏包 第六弹",
+          "kind": "related",
+          "source_printings": 9
+        },
+        {
+          "code": "PROMOSVEVENT06",
+          "name": "活动特别包 第六弹",
+          "kind": "related",
+          "source_printings": 80
+        }
+      ]
+    }
+  ]
+}

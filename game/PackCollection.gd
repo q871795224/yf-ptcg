@@ -17,9 +17,15 @@ var pools: Array=[]
 var state: Dictionary
 var readable:=true
 var by_id: Dictionary={}
+var prints_by_rule: Dictionary={}
 
 func _init(cards: Array) -> void:
-	for card: Dictionary in cards: by_id[str(card.id)]=card
+	for card: Dictionary in cards:
+		var id:=str(card.id)
+		var identity:=str(card.rule_identity)
+		by_id[id]=card
+		if not prints_by_rule.has(identity): prints_by_rule[identity]=[]
+		prints_by_rule[identity].append(id)
 	state=Store.read(PATH)
 	if not FileAccess.file_exists(PATH):
 		state={"counts":{},"pending":{}}
@@ -31,7 +37,7 @@ func _init(cards: Array) -> void:
 	for series: Dictionary in SERIES:
 		var pool: Array=[]
 		for c: Dictionary in cards:
-			if str(c.uid).begins_with(series.set+"_"): pool.append(c)
+			if c.playable and str(c.uid).begins_with(series.set+"_"): pool.append(c)
 		pools.append(pool)
 
 func migrate_adventure() -> void:
@@ -58,6 +64,37 @@ func is_foil(card: Dictionary) -> bool:
 
 func counts(adventure:=false) -> Dictionary:
 	return state.get("adventure",{}).get("counts",{}) if adventure else state.get("counts",{})
+
+func is_unlocked(card: Dictionary,adventure:=false) -> bool:
+	var owned:=counts(adventure)
+	return has_rule(card,owned)
+
+func has_rule(card: Dictionary,owned: Dictionary) -> bool:
+	for id: String in prints_by_rule.get(card.rule_identity,[]):
+		if int(owned.get(id,0))>0: return true
+	return false
+
+func grant_print(inventory: Dictionary,card: Dictionary) -> Dictionary:
+	var id: String=card.id
+	var owned: Dictionary=inventory.counts
+	var before:=int(owned.get(id,0))
+	var pull: Dictionary={"id":id,"copies":before}
+	if Economy.is_duplicate_print(card,before):
+		pull.converted_coins=Economy.melt_value(card)
+		inventory.coins=int(inventory.get("coins",0))+int(pull.converted_coins)
+		return pull
+	if before==0 and has_rule(card,owned): pull.new_art=true
+	pull.copies=before+1
+	owned[id]=pull.copies
+	return pull
+
+func deck_copies(card: Dictionary,adventure:=false) -> int:
+	if not card.playable: return 0
+	var owned:=int(counts(adventure).get(card.id,0))
+	if card.sub=="基本能量": return owned if adventure else 60
+	# An unowned illustration remains unavailable as a deck printing.
+	if owned<=0: return 0
+	return 1 if card.get("prism_star",false) else Economy.COPY_LIMIT
 
 func pending(adventure:=false) -> Dictionary:
 	return state.get("adventure",{}).get("pending",{}) if adventure else state.get("pending",{})
@@ -153,15 +190,7 @@ func draw_one(next: Dictionary,pulls: Array,pool: Array,plain: Array,regular_foi
 		misses[rank]=0 if drawn_ranks.has(rank) else int(misses.get(rank,0))+1
 	next.misses=misses
 	for card in sampled:
-		var id: String=card.id
-		var copies:=int(next.counts.get(id,0))+1
-		var pull: Dictionary={"id":id,"copies":copies}
-		if Economy.capped(card) and copies>Economy.COPY_LIMIT:
-			pull.copies=Economy.COPY_LIMIT
-			pull.converted_coins=Economy.melt_value(card)
-			next.coins=int(next.get("coins",0))+int(pull.converted_coins)
-		next.counts[id]=int(pull.copies)
-		pulls.append(pull)
+		pulls.append(grant_print(next,card))
 	return true
 
 func view_card(index: int,adventure:=false) -> bool:

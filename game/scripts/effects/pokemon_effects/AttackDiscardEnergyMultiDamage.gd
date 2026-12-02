@@ -85,7 +85,7 @@ func execute_attack(
 		var kept: Array[CardInstance] = []
 		for attached: CardInstance in slot.attached_energy:
 			if selected_ids.has(attached.instance_id) and _matches_energy_type(attached, state):
-				player.discard_pile.append(attached)
+				player.discard_card(attached)
 				if slot == attacker:
 					_record_attack_effect_discarded_attached_energy(attacker, attached, state)
 			else:

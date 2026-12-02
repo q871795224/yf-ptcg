@@ -2090,6 +2090,10 @@ func is_damage_prevented_by_defender_ability(attacker: PokemonSlot, defender: Po
 func is_attack_effect_prevented_by_defender_ability(attacker: PokemonSlot, defender: PokemonSlot, state: GameState) -> bool:
 	if attacker == null or defender == null:
 		return false
+	if state.stadium_card != null:
+		var stadium := get_effect(state.stadium_card.card_data.effect_id)
+		if stadium != null and stadium.has_method("prevents_attack_effects") and stadium.prevents_attack_effects(attacker, defender, state):
+			return true
 	if AttackCoinFlipPreventDamageAndEffectsNextTurn.prevents_attack_effects(defender, state):
 		return true
 	if has_mist_energy_protection(defender, state):
@@ -2178,15 +2182,21 @@ func process_pokemon_check(state: GameState) -> Array[PokemonSlot]:
 			took_damage = true
 			if coin_flipper.flip_with_metadata(_pokemon_check_coin_context(
 				state, pi, slot, "burned", event_in_group
-			)):
+			)) and can_recover_burn_during_check(state):
 				slot.status_conditions["burned"] = false
 			event_in_group += 1
 		if slot.status_conditions.get("asleep", false):
-			if coin_flipper.flip_with_metadata(_pokemon_check_coin_context(
-				state, pi, slot, "asleep", event_in_group
-			)):
+			var recovered := true
+			var flips := 1
+			for marker: Dictionary in slot.effects:
+				if marker.get("type")=="b_double_sleep" and marker.get("top_instance_id")==slot.get_top_card().instance_id: flips=2
+			for n in flips:
+				var heads := coin_flipper.flip_with_metadata(_pokemon_check_coin_context(state, pi, slot, "asleep", event_in_group))
+				recovered = recovered and heads
+				event_in_group += 1
+			if recovered:
 				slot.status_conditions["asleep"] = false
-			event_in_group += 1
+				slot.effects = slot.effects.filter(func(marker: Dictionary): return marker.get("type")!="b_double_sleep")
 		if pi == state.current_player_index and slot.status_conditions.get("paralyzed", false):
 			slot.status_conditions["paralyzed"] = false
 		if took_damage:
@@ -2195,6 +2205,10 @@ func process_pokemon_check(state: GameState) -> Array[PokemonSlot]:
 	_process_delayed_end_turn_discards(state)
 	coin_flipper.pop_context(pokemon_check_token)
 	return damaged_slots
+
+
+func can_recover_burn_during_check(_state: GameState) -> bool:
+	return true
 
 
 func _random_card_effect_context(
@@ -2398,7 +2412,7 @@ func _process_delayed_end_turn_discards(state: GameState) -> void:
 			)
 		for card: CardInstance in slot.collect_all_cards():
 			card.face_up = true
-			player.discard_pile.append(card)
+			player.discard_card(card)
 		slot.pokemon_stack.clear()
 		slot.attached_energy.clear()
 		slot.attached_tool = null

@@ -29,7 +29,7 @@ func execute_attack(
 	for _i: int in mini(mill_count, player.deck.size()):
 		var milled: CardInstance = player.deck.pop_front()
 		milled.face_up = true
-		player.discard_pile.append(milled)
+		player.discard_card(milled)
 
 
 func get_description() -> String:

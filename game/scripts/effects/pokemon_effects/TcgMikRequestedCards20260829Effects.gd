@@ -148,7 +148,7 @@ class AbilityBouquetMagic extends BaseEffect:
 		var target: PokemonSlot = (context.get(TARGET_STEP_ID, []) as Array)[0]
 		player.hand.erase(energy)
 		energy.face_up = true
-		player.discard_pile.append(energy)
+		player.discard_card(energy)
 		target.damage_counters += 30
 		pokemon.mark_ability_used(state.turn_number)
 

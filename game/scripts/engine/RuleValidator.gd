@@ -242,7 +242,7 @@ func get_evolve_unusable_reason(
 	if not EvolutionEntryRestriction.allows(evolution.card_data, "normal_hand_evolution"):
 		return "%s 只能通过其指定特性的效果放于场上。" % evolution.card_data.name
 	var top_card: CardInstance = slot.get_top_card()
-	var top_data: CardData = top_card.card_data if top_card != null else null
+	var top_data: CardData = slot.get_card_data()
 	var top_name: String = slot.get_pokemon_name()
 	var evolves_from: String = evolution.card_data.evolves_from
 	var special_hand_evolution_allowed := (
@@ -399,10 +399,7 @@ func get_granted_attack_unusable_reason(
 		if effect_data.get("type", "") == "attack_lock" and int(effect_data.get("turn", -999)) == state.turn_number - 2:
 			if str(effect_data.get("attack_name", "")) == granted_attack_name:
 				return "该招式下回合无法再次使用"
-	var cost: String = str(granted_attack.get("cost", ""))
-	if not has_enough_energy(slot, cost, effect_processor, state):
-		return "能量不足，无法满足这个招式的费用"
-	return ""
+	return _get_attack_energy_unusable_reason(state,slot,granted_attack,effect_processor)
 
 
 func get_attack_unusable_reason(
@@ -468,6 +465,10 @@ func get_attack_unusable_reason(
 				continue
 			return "受到上回合效果影响，无法攻击"
 
+	return _get_attack_energy_unusable_reason(state,active,attack,effect_processor)
+
+
+func _get_attack_energy_unusable_reason(state: GameState, active: PokemonSlot, attack: Dictionary, effect_processor: EffectProcessor) -> String:
 	var cost: String = CardData.normalize_attack_cost(attack.get("cost", ""))
 	if effect_processor != null:
 		var any_cost_modifier: int = effect_processor.get_attack_any_cost_modifier(active, attack, state)

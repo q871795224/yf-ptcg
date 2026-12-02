@@ -1402,7 +1402,7 @@ class AttackTriFrost:
 		var discarded := attacker.attached_energy.duplicate()
 		attacker.attached_energy.clear()
 		for energy: CardInstance in discarded:
-			player.discard_pile.append(energy)
+			player.discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 		var opponent := state.players[1 - attacker.get_top_card().owner_index]
 		for target: PokemonSlot in _selected_targets(opponent):
@@ -1690,7 +1690,7 @@ class AttackSlowkingInspiration:
 			return {}
 		var top_card: CardInstance = player.deck.pop_front()
 		top_card.face_up = true
-		player.discard_pile.append(top_card)
+		player.discard_card(top_card)
 		var option := _get_selected_option_from_context(get_attack_interaction_context())
 		if top_card.card_data == null or not top_card.card_data.is_pokemon() or top_card.card_data.is_rule_box_pokemon() or top_card.card_data.attacks.is_empty():
 			return {}
@@ -1828,7 +1828,7 @@ class AbilityBenchMillOnPlay:
 		if not opponent.deck.is_empty():
 			var card: CardInstance = opponent.deck.pop_front()
 			card.face_up = true
-			opponent.discard_pile.append(card)
+			opponent.discard_card(card)
 		pokemon.mark_ability_used(state.turn_number)
 
 
@@ -1873,7 +1873,7 @@ class AbilityBenchDiscardStadiumOnPlay:
 				return
 		var stadium_owner := state.stadium_owner_index
 		if stadium_owner >= 0 and stadium_owner < state.players.size():
-			state.players[stadium_owner].discard_pile.append(state.stadium_card)
+			state.players[stadium_owner].discard_card(state.stadium_card)
 		state.stadium_card = null
 		state.stadium_owner_index = -1
 		pokemon.mark_ability_used(state.turn_number)

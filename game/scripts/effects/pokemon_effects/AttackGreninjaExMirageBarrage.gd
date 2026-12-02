@@ -130,7 +130,7 @@ func execute_attack(
 	attacker.attached_energy = kept_energy
 	for energy: CardInstance in discarded:
 		energy.face_up = true
-		player.discard_pile.append(energy)
+		player.discard_card(energy)
 		_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 
 	var target_results: Array = []

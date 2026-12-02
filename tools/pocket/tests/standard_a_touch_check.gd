@@ -130,10 +130,23 @@ func run() -> void:
 	await tap(find(lobby.overlay,"卡牌图鉴"))
 	await tap(find(lobby.page,"‹ 返回"))
 	await snap("03-home-active")
-	await tap(find(lobby.page,"开始对战"))
+	check(find(lobby.page,"训练家冒险").position.y<find(lobby.page,"自由对战").position.y,"adventure and free battles have separate rows")
+	await tap(find(lobby.page,"自由对战"))
+	check(find(lobby.page,"继续对战").disabled,"new free battle has no prior save to resume")
+	await tap(find(lobby.page,"开始新对战"))
 	board=lobby.board
 	board.testing=true
 	check(board.game.chosen.get("CSM1aC_004")==3 and board.game.opponent_deck.get("CSM1aC_004")==3,"normal entry loads chosen player and theme AI decks")
+	var first_seed: int=board.game.battle_seed
+	board.game.checkpoint()
+	lobby.leave()
+	await tap(find(lobby.page,"自由对战"))
+	await tap(find(lobby.page,"开始新对战"))
+	await tap(find(lobby.overlay,"返回"))
+	await tap(find(lobby.page,"继续对战"))
+	board=lobby.board
+	board.testing=true
+	check(board.game.battle_seed==first_seed,"canceling a new game preserves the free battle to resume")
 	fixture()
 	var p: PlayerState=board.game.gsm.game_state.players[0]
 	var evolution:=put_hand(p,"CSM1DC_029")
@@ -254,6 +267,7 @@ func run() -> void:
 	p.active_pokemon.pokemon_stack.append(take(p,"CSM1aC_004"))
 	for i in 3: p.active_pokemon.attached_energy.append(take(p,"CSM1DC_FIR"))
 	board.refresh()
+	await wait_idle()
 	await settle()
 	await tap(find(board.hud,"攻击"))
 	await tap(board.focus.gx_skill)
@@ -277,6 +291,7 @@ func run() -> void:
 	enemy.active_pokemon.pokemon_stack.append(take(enemy,"CSM1DC_029"))
 	enemy.active_pokemon.pokemon_stack.append(take(enemy,"CSM1aC_004"))
 	board.refresh()
+	await wait_idle()
 	await settle()
 	await tap(find(board.hud,"攻击"))
 	await tap(board.focus.unused_skill)

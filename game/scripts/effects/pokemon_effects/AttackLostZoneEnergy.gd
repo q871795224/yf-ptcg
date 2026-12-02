@@ -119,7 +119,7 @@ func _send_to_zone(energy: CardInstance, player: PlayerState, slot: PokemonSlot,
 			"turn": state.turn_number,
 		})
 	else:
-		player.discard_pile.append(energy)
+		player.discard_card(energy)
 		if slot == player.active_pokemon:
 			_record_attack_effect_discarded_attached_energy(slot, energy, state)
 

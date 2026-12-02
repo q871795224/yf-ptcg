@@ -1,10 +1,21 @@
 import hashlib,json,sys,tempfile,unittest,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from prepare_bundle import create_manifest
+from prepare_bundle import create_manifest,generated_art_files
 from fetch_assets import unpack
 
 class ReleaseBundle(unittest.TestCase):
+    def test_generated_art_manifest_and_assets_must_match(self):
+        image=b'lossless WebP fixture'
+        manifest=json.dumps({'artworks':{'sm3-147':{'resource':'res://print_art/sm3-147-generated-art.bin','sha256':hashlib.sha256(image).hexdigest()}}}).encode()
+        provenance={'card_images':{'generated_illustrations':{'manifest':'generated-art.json','manifest_sha256':hashlib.sha256(manifest).hexdigest(),'artworks':1}}}
+        files={'generated-art.json':manifest,'print_art/sm3-147-generated-art.bin':image}
+        self.assertEqual(generated_art_files(provenance,files.__getitem__),{'sm3-147-generated-art.bin'})
+        files['print_art/sm3-147-generated-art.bin']=b'wrong image'
+        with self.assertRaises(ValueError):generated_art_files(provenance,files.__getitem__)
+        files['generated-art.json']=b'{}'
+        with self.assertRaises(ValueError):generated_art_files(provenance,files.__getitem__)
+
     def test_manifest_matches_actual_binary_and_version(self):
         with tempfile.TemporaryDirectory() as folder:
             apk=Path(folder)/'PTCG-A.apk';apk.write_bytes(b'fixture APK bytes')

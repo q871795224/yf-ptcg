@@ -65,7 +65,16 @@ func remove_from_hand(card: CardInstance) -> bool:
 ## 将卡牌放入弃牌区
 func discard_card(card: CardInstance) -> void:
 	card.face_up = true
-	discard_pile.append(card)
+	if card.card_data.prism_star:
+		lost_zone.append(card)
+	else:
+		discard_pile.append(card)
+
+
+## 批量弃牌也执行每张卡的跨区域规则。
+func discard_cards(cards: Array) -> void:
+	for card: CardInstance in cards:
+		discard_card(card)
 
 
 ## 从手牌打出卡牌到弃牌区

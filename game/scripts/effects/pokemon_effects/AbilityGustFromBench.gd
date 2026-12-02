@@ -73,11 +73,11 @@ func execute_ability(
 
 	player.bench.erase(pokemon)
 	for card: CardInstance in pokemon.pokemon_stack:
-		player.discard_pile.append(card)
+		player.discard_card(card)
 	for card: CardInstance in pokemon.attached_energy:
-		player.discard_pile.append(card)
+		player.discard_card(card)
 	for tool: CardInstance in pokemon.get_attached_tools():
-		player.discard_pile.append(tool)
+		player.discard_card(tool)
 	pokemon.attached_tool = null
 
 	pokemon.effects.append({

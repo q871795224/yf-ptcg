@@ -77,7 +77,7 @@ func execute(card: CardInstance, targets: Array, state: GameState) -> void:
 	if old_top != null:
 		target_slot.pokemon_stack.erase(old_top)
 		old_top.face_up = true
-		player.discard_pile.append(old_top)
+		player.discard_card(old_top)
 
 	## 将弃牌区取来的基础宝可梦替换进槽位（作为新的底层/顶层卡）
 	from_discard.face_up = true

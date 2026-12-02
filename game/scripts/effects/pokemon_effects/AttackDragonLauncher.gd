@@ -101,7 +101,7 @@ func execute_attack(
 			continue
 		player.bench.erase(slot)
 		for card: CardInstance in slot.collect_all_cards():
-			player.discard_pile.append(card)
+			player.discard_card(card)
 		slot.pokemon_stack.clear()
 		slot.attached_energy.clear()
 		slot.attached_tool = null

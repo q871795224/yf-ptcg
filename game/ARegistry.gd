@@ -3,7 +3,7 @@ extends RefCounted
 
 static func create(recipe: Dictionary, gsm: GameStateMachine) -> BaseEffect:
 	if recipe.has("discard_cost"):
-		return preload("res://ADiscardCost.gd").new(create(recipe.effect,gsm),int(recipe.discard_cost))
+		return preload("res://ADiscardCost.gd").new(create(recipe.effect,gsm),int(recipe.discard_cost),recipe.get("discard_filter",{}),recipe.get("cost_destination","discard"))
 	if recipe.has("ability_effect"):
 		return preload("res://AAbility.gd").new(create(recipe.ability_effect,gsm),recipe.get("once",true),recipe.get("trigger","normal"))
 	var constructor: Variant = load(str(recipe.script))

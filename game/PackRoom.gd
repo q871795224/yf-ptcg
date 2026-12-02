@@ -280,8 +280,8 @@ func print_on(parent: Control,card: Dictionary,w: int,h: int) -> Control:
 	live.bind(host.template_data(card),host.theme.default_font)
 	return live
 
-func badge(parent: Control,x: int,y: int,small:=false) -> void:
-	var label:=text(parent,"NEW",x,y,52 if small else 70,23 if small else 32,14 if small else 19,Color.WHITE,true)
+func badge(parent: Control,x: int,y: int,small:=false,new_art:=false) -> void:
+	var label:=text(parent,"新外观" if new_art else "NEW",x,y,52 if small else 70,23 if small else 32,14 if small else 19,Color.WHITE,true)
 	label.add_theme_stylebox_override("normal",host.skin(Color("#ef5687"),16))
 
 func rank_of(card: Dictionary) -> int:
@@ -324,7 +324,8 @@ func view_card(index: int,first:=false) -> void:
 	card_holder.pivot_offset=CARD_SIZE*.5
 	face=print_on(card_holder,card,390,546)
 	card_holder.gui_input.connect(card_input)
-	if int(pull.copies)==1: badge(stage,CARD_POS.x-4,CARD_POS.y-37)
+	if int(pull.copies)==1 and int(pull.get("converted_coins",0))==0:
+		badge(stage,CARD_POS.x-4,CARD_POS.y-37,false,pull.get("new_art",false))
 	if int(pull.get("converted_coins",0))>0: text(stage,"重复卡已折为 %d 金币"%int(pull.converted_coins),60,944,420,38,21)
 	rarity_marks(card)
 	if quantity>1:
@@ -404,7 +405,9 @@ func results() -> void:
 		converted+=int(pull.get("converted_coins",0))
 		if not groups.has(pull.id): groups[pull.id]={"count":0,"is_new":false}
 		groups[pull.id].count+=1
-		if int(pull.copies)==1: groups[pull.id].is_new=true
+		if int(pull.copies)==1 and int(pull.get("converted_coins",0))==0:
+			groups[pull.id].is_new=true
+			groups[pull.id].new_art=pull.get("new_art",false)
 	if converted>0: text(stage,"重复卡折合 +%d 金币"%converted,35,167,470,36,20,host.TEAL)
 	var ids:=groups.keys()
 	ids.sort_custom(func(a,b):
@@ -432,7 +435,7 @@ func results() -> void:
 		var tile: Button=host.button(stage,"",x,y,144,203,inspect.bind(card))
 		tile.name="Print"+str(card.id)
 		print_on(tile,card,144,203)
-		if group.is_new: badge(tile,-3,-16,true)
+		if group.is_new: badge(tile,-3,-16,true,group.new_art)
 		var count:=text(tile,"×%d"%group.count,0,182,60,24,16,Color.WHITE,true)
 		count.add_theme_stylebox_override("normal",host.skin(Color("#41536de8"),4))
 	if pages>1:
@@ -440,7 +443,8 @@ func results() -> void:
 		text(stage,"%d / %d"%[result_page+1,pages],185,965,170,52,20)
 		soft_button(stage,"下页 ›",365,965,115,52,turn_page.bind(1)).disabled=result_page+1==pages
 	if reward:
-		soft_button(stage,"返回冒险",44,1090,452,65,finish.bind(false))
+		var step: int=packs.state.adventure.step
+		soft_button(stage,"返回冒险 · 第 %d 关"%step,44,1090,452,65,finish.bind(false))
 		return
 	soft_button(stage,"查看收藏",44,1090,165,65,finish.bind(true))
 	soft_button(stage,"继续",239,1090,257,65,finish.bind(false))

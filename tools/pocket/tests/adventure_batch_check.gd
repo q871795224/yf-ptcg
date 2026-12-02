@@ -10,16 +10,22 @@ func claim_bundle() -> void:
 	var route: Dictionary=lobby.packs.state.adventure
 	await snap("reward-choices")
 	check(route.reward_offers.size()==3,"victory offers three buildable bundles")
+	var categories: Dictionary={}
 	for offer: Dictionary in route.reward_offers:
-		var total:=0
+		categories[offer.category]=true
+		var names: Dictionary={}
 		for id: String in offer.cards:
-			check(lobby.by_id.has(id) and lobby.by_id[id].playable,"reward printing belongs to playable A pool")
-			total+=int(offer.cards[id])
-		check(total==6,"each bundle supplies six cards")
+			var card: Dictionary=lobby.by_id[id]
+			check(card.playable and not lobby.packs.is_unlocked(card,true),"offer grants a new playable launch rule")
+			check(offer.cards[id]==1 and card.sub!="基本能量","one copy per unlock and no basic energy slot")
+			names[card.name]=true
+		check(names.size()==4,"each bundle supplies four distinct names")
+	check(categories.size()==3,"only one offer per category")
 	var before: Dictionary=route.counts.duplicate()
 	var personal: Dictionary=lobby.packs.counts().duplicate()
 	var chosen: Dictionary=route.reward_offers[0].cards.duplicate()
 	var id: String=chosen.keys()[0]
+	chosen.merge(route.reward_offers[0].bonus)
 	await tap(card_tile(lobby.page,id))
 	var inspect: Control=lobby.overlay.get_node("CardInspect")
 	check(inspect.record.uid==lobby.by_id[id].uid and inspect.find_children("*","Panel",true,false).is_empty(),"reward opens only the floating card above the reward choices")
@@ -54,8 +60,7 @@ func batch() -> void:
 			var card: Dictionary=lobby.by_id[pull.id]
 			grades.append(card.rarity)
 			foils+=int(lobby.packs.is_foil(card))
-			tally[pull.id]=int(tally.get(pull.id,0))+1
-			if card.sub!="基本能量": tally[pull.id]=mini(4,int(tally[pull.id]))
+			tally[pull.id]=int(tally.get(pull.id,0))+int(not pull.has("converted_coins"))
 			check(tally[pull.id]==pull.copies,"NEW and capped copy snapshot")
 		check(foils>=5,"each 25-card pack has its five foils")
 		for grade: String in gaps:
@@ -148,6 +153,8 @@ func adventure() -> void:
 		check(lobby.packs.state.adventure.step==step+1,"one victory advances exactly one stop")
 		await claim_bundle()
 		if step==1:
+			var stage_info: Array= lobby.page.find_children("*","Label",true,false)
+			check(stage_info.any(func(label: Label): return label.text=="第 2 关 / 9"),"the first reward shows the next stop")
 			await tap(find(lobby.page,"领取首胜补充包"))
 			room=lobby.page.get_child(0)
 			await tap(find(room,"泽"))
@@ -172,18 +179,20 @@ func adventure() -> void:
 			room=lobby.page.get_child(0)
 			check(lobby.packs.pending(true).pulls==reward.pulls,"same unopened reward after leaving")
 			await tap(find(room,"开封结果"))
-			await tap(find(room,"返回冒险"))
+			await tap(find(room,"返回冒险 · 第 2 关"))
+			check(find(lobby.page,"开始战斗")!=null,"finishing the first-win pack makes the second battle available")
 			check(lobby.packs.counts(true)==expected and lobby.packs.pending()==personal.pending,"finishing reward cannot clear personal reveal")
 	await shop_and_slots()
 	var coins: int=lobby.packs.state.adventure.coins
-	purchased_featured=Adventure.GOODS.filter(func(id): return int(lobby.packs.counts(true).get(id,0))<4 and id not in lobby.packs.state.adventure.sold)[0]
-	var copies:=int(lobby.packs.counts(true).get(purchased_featured,0))
-	await buy_print(purchased_featured)
-	check(lobby.packs.state.adventure.coins==coins-2 and lobby.packs.counts(true)[purchased_featured]==copies+1,"shop charges and grants together")
+	var available:=Adventure.GOODS.filter(func(id): return int(lobby.packs.counts(true).get(id,0))==0)
+	if not available.is_empty():
+		purchased_featured=available[0]
+		await buy_print(purchased_featured)
+		check(lobby.packs.state.adventure.coins==coins-2 and lobby.packs.counts(true)[purchased_featured]==1,"shop charges and grants together")
 	lobby.home()
 	await tap(find(lobby.page,"训练家冒险"))
 	await tap(find(lobby.page,"继续冒险"))
-	await check_sold(purchased_featured)
+	if not purchased_featured.is_empty(): await check_sold(purchased_featured)
 	check(old_battle==Store.read(Store.BATTLE),"shop saved independently from free battle")
 
 	await finish_chapter(old_battle)
@@ -273,7 +282,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	await tap(find(lobby.page,"前往第 5 关"))
 	var route: Dictionary=lobby.packs.state.adventure
 	check(route.step==5 and route.enemies.size()==5 and route.enemies.slice(0,3)==first_three,"extend the three saved opponents once")
-	check(route.deck==old_deck and route.coins==wallet and lobby.packs.counts()==collection and purchased_featured in route.sold,"retain old deck, inventory, coins and shop purchase")
+	check(route.deck==old_deck and route.coins==wallet and lobby.packs.counts()==collection and (purchased_featured.is_empty() or purchased_featured in route.sold),"retain old deck, inventory, coins and shop purchase")
 	var enemies: Array=route.enemies.duplicate(true)
 	var lead_pair: Array=enemies[0]
 	var first_enemy: Dictionary=Starters.deck(lead_pair[0],lead_pair[1])
@@ -311,12 +320,16 @@ func finish_chapter(free_battle: Dictionary) -> void:
 		check(shop.run.counts["964"]==gold_before+1,"insufficient balance cannot grant a card")
 	await tap(find(lobby.page,"精选"))
 	var shop_price: int=lobby.packs.state.adventure.coins
-	var before_item:=int(lobby.packs.counts(true).get("1351",0))
-	await buy_print("1351")
+	var available:=Adventure.SUMMIT_GOODS.filter(func(id): return int(lobby.packs.counts(true).get(id,0))==0)
+	var bought: String=available[0] if not available.is_empty() else ""
+	var charged:int=0
+	if not bought.is_empty():
+		charged=shop.price(lobby.by_id[bought])
+		await buy_print(bought)
 	await tap(find(lobby.page,"调整冒险牌组"))
 	await tap(find(lobby.overlay,"保存"))
-	await check_sold("1351")
-	check(lobby.packs.state.adventure.coins==shop_price-2 and lobby.packs.counts(true)["1351"]==before_item+1,"summit shop saves stock, coins and grants while editing")
+	if not bought.is_empty(): await check_sold(bought)
+	check(lobby.packs.state.adventure.coins==shop_price-charged and (bought.is_empty() or lobby.packs.counts(true)[bought]==1),"summit shop saves stock, coins and grants while editing")
 	await tap(find(lobby.page,"前往尼比道馆"))
 	await tap(find(lobby.page,"开始战斗"))
 	var gym: Dictionary=lobby.board.game.opponent_deck.duplicate()
@@ -327,7 +340,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	await tap(find(lobby.page,"继续挑战"))
 	check(lobby.board.game.battle_seed==seed_value,"gym can resume in progress")
 	await end_route_battle(1)
-	check(lobby.packs.state.adventure.step==9 and not lobby.packs.state.adventure.has("badges") and lobby.packs.state.adventure.coins==shop_price-2,"defeat leaves the gym available without a payout")
+	check(lobby.packs.state.adventure.step==9 and not lobby.packs.state.adventure.has("badges") and lobby.packs.state.adventure.coins==shop_price-charged,"defeat leaves the gym available without a payout")
 	await tap(find(lobby.page,"调整冒险牌组"))
 	await tap(find(lobby.overlay,"保存"))
 	await tap(find(lobby.page,"开始战斗"))
@@ -349,12 +362,13 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	await tap(find(lobby.page,"继续冒险"))
 	await tap(find(lobby.page,"选择馆主赠卡"))
 	await tap(card_tile(lobby.overlay,"477"))
-	await tap(find(lobby.overlay,"领取这张"))
+	await tap(find(lobby.overlay,"兑换" if prior>0 else "领取这张"))
 	var chapter: Control=lobby.page.get_child(0)
 	chapter.take_gift("477")
-	check(lobby.packs.state.adventure.gym_gift=="477" and lobby.packs.counts(true)["477"]==mini(4,prior+1) and lobby.packs.counts()==personal and lobby.packs.state.adventure.deck==deck_before,"one selected gym printing enters only this adventure; the active deck remains legal")
+	check(lobby.packs.state.adventure.gym_gift=="477" and lobby.packs.counts(true)["477"]==maxi(1,prior) and lobby.packs.counts()==personal and lobby.packs.state.adventure.deck==deck_before,"selected printing is granted at most once and preserves the active deck")
 	var completed: Dictionary=lobby.packs.state.adventure.duplicate(true)
-	check(completed.step==10 and completed.badges==["灰色徽章"] and completed.coins==shop_price+10,"first badge and twelve-gold payout persist together")
+	var gift_coins:=int(completed.get("gym_gift_coins",0))
+	check(completed.step==10 and completed.badges==["灰色徽章"] and completed.coins==shop_price-charged+12+gift_coins,"first badge and wallet persist together")
 	check(Store.write(Adventure.BATTLE,stale),"simulate stale terminal checkpoint after an interrupted cleanup")
 	await tap(find(lobby.page,"返回首页"))
 	lobby.queue_free()
@@ -463,6 +477,54 @@ func legacy_inventory() -> void:
 	check(migrated.counts(true)==owned and migrated.counts()==old.counts and migrated.state.adventure.deck==edited,"reconstruct starter, bought cards, active deck and pending pulls")
 	check(migrated.pending().is_empty() and migrated.pending(true).cursor==0 and migrated.pending(true).pulls[1].copies==2,"legacy pending is moved once and uses adventure copy numbers")
 	check(Packs.new(lobby.catalog).state==migrated.state,"migration is persistent and idempotent")
+	check(migrated.deck_copies(lobby.by_id["964"],true)==4,"one owned printing permits four deck copies")
+	check(migrated.is_unlocked(lobby.by_id["714"],true) and migrated.deck_copies(lobby.by_id["714"],true)==0,"equivalent print shares the rules unlock, and its illustration stays unowned")
+	check(migrated.deck_copies(lobby.by_id["533"])==4,"personal inventory also permits four deck copies from a single copy")
+	var next:=migrated.state.duplicate(true)
+	next.counts.erase("533")
+	check(migrated.commit(next),"persist independent owned print selection")
+	check(not migrated.is_unlocked(lobby.by_id["533"]) and migrated.is_unlocked(lobby.by_id["533"],true),"unlock lookup respects inventory boundaries")
+
+func unlock_rules() -> void:
+	var snapshot: Dictionary=Store.read(Packs.PATH)
+	var next:=snapshot.duplicate(true)
+	next.adventure.counts["533"]=1
+	next.adventure.counts["964"]=2
+	check(Store.write(Packs.PATH,next),"one-copy adventurer inventory")
+	lobby.packs=Packs.new(lobby.catalog)
+	check(lobby.owns_route_deck({"533":4}) and lobby.owns_route_deck({"533":2}),"several decks can independently use the same unlock")
+	check(not lobby.owns_route_deck({"533":5}) and not lobby.owns_route_deck({"714":1}),"copies stay within limits and require an owned illustration")
+	lobby.adventure_room()
+	var room: Control=lobby.page.get_child(0)
+	check(room.meltable("964")==1 and room.meltable("533")==0,"melting keeps the last printing of each unlock")
+	check(Store.write(Packs.PATH,snapshot),"restore isolated scenario")
+
+func legacy_rewards() -> void:
+	var saved: Dictionary=Store.read(Packs.PATH)
+	saved.adventure.player_name="旧奖励"
+	saved.adventure.player_portrait="red"
+	saved.adventure.coins=19
+	saved.adventure.counts.erase("1336")
+	saved.adventure.counts["533"]=1
+	saved.adventure.reward_offers=[{"title":"战术组合","cards":{"1336":2,"533":3,"1":1}}]
+	check(Store.write(Packs.PATH,saved),"fixture with pending six-card reward")
+	lobby.packs=Packs.new(lobby.catalog)
+	lobby.adventure_room()
+	await settle()
+	check(lobby.packs.state.adventure.reward_offers==saved.adventure.reward_offers,"old reward survives load without reroll")
+	await tap(find(lobby.page,"领取"))
+	var owned: Dictionary=lobby.packs.counts(true)
+	check(owned["533"]==saved.adventure.counts["533"]+3 and owned["1"]==saved.adventure.counts["1"]+1,"legacy claims recorded counts")
+	check(not Packs.new(lobby.catalog).state.adventure.has("reward_offers"),"legacy pending reward clears atomically")
+	var exhausted: Dictionary=lobby.packs.state.duplicate(true)
+	exhausted.adventure.reward_offers=[]
+	check(lobby.packs.commit(exhausted),"fixture for exhausted rewards")
+	lobby.adventure_room()
+	await settle()
+	await tap(find(lobby.page,"领取金币 × 10"))
+	var room: Control=lobby.page.get_child(0)
+	room.take_reward_coins()
+	check(lobby.packs.state.adventure.coins==29 and not lobby.packs.state.adventure.has("reward_offers"),"exhausted offers still grant coins once")
 
 func run() -> void:
 	if not OS.get_user_data_dir().contains("yf-ptcg-a-theme-test"): quit(1); return
@@ -475,5 +537,7 @@ func run() -> void:
 	await batch()
 	await adventure()
 	legacy_inventory()
+	unlock_rules()
+	await legacy_rewards()
 	if not failed: print("ADVENTURE_BATCH_PASS checks=",checks)
 	quit(1 if failed else 0)

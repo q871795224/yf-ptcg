@@ -4,6 +4,86 @@ var last_status_feedback: Array[Dictionary]=[]
 var last_status_coin_start:=0
 const Activated=preload("res://AAbility.gd")
 
+func is_card_ability_disabled(card: CardInstance,state: GameState) -> bool:
+	var source:=PokemonSlot.new()
+	source.pokemon_stack.append(card)
+	return is_ability_disabled(source,state)
+
+func is_ability_disabled(source: PokemonSlot,state: GameState=null) -> bool:
+	if super.is_ability_disabled(source,state): return true
+	if state==null or source==null or source.get_card_data().mechanic not in ["GX","EX"]: return false
+	var effect:=get_effect(source.get_card_data().effect_id)
+	if effect!=null and effect.has_method("is_freezing_gaze"): return false
+	var active:=state.players[1-source.get_top_card().owner_index].active_pokemon
+	if active==null or super.is_ability_disabled(active,state): return false
+	var aura:=get_effect(active.get_card_data().effect_id)
+	return aura!=null and aura.has_method("is_freezing_gaze")
+
+func burning_energy(energy: CardInstance,state: GameState) -> bool:
+	if state==null or energy==null: return false
+	var rule: Dictionary=state.shared_turn_flags.get("b_burning_energy",{})
+	if rule.get("owner")!=energy.owner_index or rule.get("turn")!=state.turn_number: return false
+	for target: PokemonSlot in state.players[energy.owner_index].get_all_pokemon():
+		if energy in target.attached_energy: return true
+	return false
+
+func get_energy_types(energy: CardInstance,state: GameState=null) -> PackedStringArray:
+	return PackedStringArray(["R"]) if burning_energy(energy,state) else super.get_energy_types(energy,state)
+
+func get_energy_type(energy: CardInstance,state: GameState=null) -> String:
+	return "R" if burning_energy(energy,state) else super.get_energy_type(energy,state)
+
+func earth_aura(attacker: PokemonSlot,state: GameState) -> bool:
+	if attacker==null or is_ability_disabled(attacker,state): return false
+	var effect:=get_effect(attacker.get_card_data().effect_id)
+	return effect!=null and effect.has_method("ignores_attack_weakness_resistance")
+
+func attack_ignores_weakness(attacker: PokemonSlot,index: int,state: GameState,targets: Array=[]) -> bool:
+	return earth_aura(attacker,state) or super.attack_ignores_weakness(attacker,index,state,targets)
+
+func attack_ignores_resistance(attacker: PokemonSlot,index: int,state: GameState,targets: Array=[]) -> bool:
+	return earth_aura(attacker,state) or super.attack_ignores_resistance(attacker,index,state,targets)
+
+func apply_attack_damage_survival_tool(defender: PokemonSlot,attacker: PokemonSlot,state: GameState,previous_damage: int) -> bool:
+	for marker: Dictionary in defender.effects:
+		if marker.get("type")=="b_endure" and marker.get("source")==defender.get_top_card().instance_id and marker.get("turn")==state.turn_number-1 and is_effectively_knocked_out(defender,state):
+			defender.damage_counters=get_effective_max_hp(defender,state)-10
+			return true
+	return super.apply_attack_damage_survival_tool(defender,attacker,state,previous_damage)
+
+func has_attack_damage_survival_hook(defender: PokemonSlot,state: GameState) -> bool:
+	if defender!=null:
+		for marker: Dictionary in defender.effects:
+			if marker.get("type")=="b_endure" and marker.get("source")==defender.get_top_card().instance_id and marker.get("turn")==state.turn_number-1: return true
+	return super.has_attack_damage_survival_hook(defender,state)
+
+func get_burn_damage_bonus(target: PokemonSlot,state: GameState) -> int:
+	var bonus:=super.get_burn_damage_bonus(target,state)
+	for source: PokemonSlot in state.players[1-target.get_top_card().owner_index].get_all_pokemon():
+		if is_ability_disabled(source,state): continue
+		var effect:=get_effect(source.get_card_data().effect_id)
+		if effect!=null and effect.has_method("burn_damage_total_for"):
+			bonus=maxi(bonus,int(effect.burn_damage_total_for(source,target,state))-20)
+	return bonus
+
+func get_hp_modifier(target: PokemonSlot,state: GameState=null) -> int:
+	var result:=super.get_hp_modifier(target,state)
+	if state==null: return result
+	for source: PokemonSlot in state.players[target.get_top_card().owner_index].get_all_pokemon():
+		if is_ability_disabled(source,state): continue
+		var effect:=get_effect(source.get_card_data().effect_id)
+		if effect!=null and effect.has_method("get_team_hp_modifier"): result+=int(effect.get_team_hp_modifier(source,target,state))
+	return result
+
+func get_granted_attacks(pokemon: PokemonSlot,state: GameState) -> Array[Dictionary]:
+	var entries:=super.get_granted_attacks(pokemon,state)
+	if pokemon==null: return entries
+	for energy: CardInstance in pokemon.attached_energy:
+		var effect:=get_effect(energy.card_data.effect_id)
+		if effect!=null and effect.has_method("get_earlier_attacks") and not is_special_energy_suppressed(energy,state):
+			entries.append_array(effect.get_earlier_attacks(pokemon,energy,state))
+	return entries
+
 func process_pokemon_check(state: GameState) -> Array[PokemonSlot]:
 	last_status_coin_start=coin_flipper.consumed.size() if "consumed" in coin_flipper else 0
 	var before: Array[Dictionary]=[]
@@ -12,6 +92,16 @@ func process_pokemon_check(state: GameState) -> Array[PokemonSlot]:
 		if slot!=null:
 			before.append({"slot":slot,"side":side,"counters":slot.damage_counters,"hp":get_effective_remaining_hp(slot,state),"states":slot.status_conditions.duplicate()})
 	var result:=super.process_pokemon_check(state)
+	for player: PlayerState in state.players:
+		for target: PokemonSlot in player.get_all_pokemon():
+			for marker: Dictionary in target.effects:
+				if marker.get("type")=="b_doom_dream" and marker.get("turn")==state.turn_number and marker.get("top_instance_id")==target.get_top_card().instance_id:
+					target.damage_counters=get_effective_max_hp(target,state)
+					if target not in result: result.append(target)
+	if state.stadium_card!=null:
+		var stadium:=get_effect(state.stadium_card.card_data.effect_id)
+		if stadium!=null and stadium.has_method("apply_stadium_checkup"):
+			stadium.apply_stadium_checkup(state,result)
 	last_status_feedback.clear()
 	for saved: Dictionary in before:
 		var slot: PokemonSlot=saved.slot
@@ -19,6 +109,11 @@ func process_pokemon_check(state: GameState) -> Array[PokemonSlot]:
 		if damage==0 and saved.states==slot.status_conditions: continue
 		last_status_feedback.append({"slot_id":slot.get_instance_id(),"side":saved.side,"damage":damage,"before_hp":saved.hp,"before":saved.states,"after":slot.status_conditions.duplicate()})
 	return result
+
+func can_recover_burn_during_check(state: GameState) -> bool:
+	if state.stadium_card==null: return true
+	var stadium:=get_effect(state.stadium_card.card_data.effect_id)
+	return stadium==null or not stadium.has_method("prevents_burn_recovery") or not stadium.prevents_burn_recovery()
 
 func can_use_victory_star(side: int,state: GameState) -> bool:
 	if state.shared_turn_flags.get("a_victory_star_used_"+str(side),-1)==state.turn_number: return false
@@ -86,8 +181,16 @@ func get_energy_colorless_count(energy: CardInstance,state: GameState=null) -> i
 func get_attacker_modifier(attacker: PokemonSlot,state: GameState,defender: PokemonSlot=null) -> int:
 	var result:=super.get_attacker_modifier(attacker,state,defender)
 	var bonus: Dictionary=state.shared_turn_flags.get("a_kukui",{})
+	if defender==state.players[1-attacker.get_top_card().owner_index].active_pokemon and attacker.get_card_data().is_ultra_beast():
+		for energy: CardInstance in attacker.attached_energy:
+			var effect:=get_effect(energy.card_data.effect_id)
+			if effect!=null and "rule" in effect and effect.rule=="beast_energy" and not is_special_energy_suppressed(energy,state): result+=30
 	var owner:=attacker.get_top_card().owner_index
 	if bonus.get("turn")==state.turn_number and bonus.get("owner")==owner and defender==state.players[1-owner].active_pokemon: result+=20
+	if state.stadium_card!=null and defender!=null and defender==state.players[1-owner].active_pokemon:
+		var stadium:=get_effect(state.stadium_card.card_data.effect_id)
+		if stadium!=null and stadium.has_method("get_stadium_active_bonus"):
+			result+=stadium.get_stadium_active_bonus(get_a_pokemon_type(attacker,state))
 	for marker: Dictionary in attacker.effects:
 		if marker.get("a_turn_rule")=="outgoing_reduction" and marker.get("source")==attacker.get_top_card().instance_id and marker.get("active_turn")==state.turn_number: result-=int(marker.value)
 	return result
@@ -104,6 +207,8 @@ func can_heal_pokemon(target: PokemonSlot,state: GameState) -> bool:
 	return super.can_heal_pokemon(target,state)
 
 func prevents_card_from_hand(side: int,card: CardInstance,state: GameState) -> bool:
+	var trainers: Dictionary=state.shared_turn_flags.get("b_trainer_lock",{})
+	if trainers.get("owner")==side and trainers.get("turn")==state.turn_number and card.card_data.card_type in ["Item","Tool","Supporter","Stadium"]: return true
 	var lock: Dictionary=state.shared_turn_flags.get("a_special_energy_lock",{})
 	if lock.get("owner")==side and lock.get("turn")==state.turn_number and card.card_data.card_type=="Special Energy": return true
 	return super.prevents_card_from_hand(side,card,state)
@@ -124,13 +229,21 @@ func prevents_special_status(target: PokemonSlot,state: GameState,status: String
 	return false
 
 func is_damage_prevented_by_defender_ability(attacker: PokemonSlot,defender: PokemonSlot,state: GameState) -> bool:
+	var guard: Dictionary=state.shared_turn_flags.get("b_lusamine",{})
+	if defender!=null and attacker!=null and guard.get("turn")==state.turn_number and guard.get("owner")==defender.get_top_card().owner_index and attacker.get_top_card().owner_index!=defender.get_top_card().owner_index and defender.get_card_data().is_ultra_beast(): return true
 	if has_a_protection(defender,state,false,attacker): return true
 	if super.is_damage_prevented_by_defender_ability(attacker,defender,state): return true
 	if attacker==null or defender==null: return false
 	var owner:=defender.get_top_card().owner_index
+	if attacker.get_top_card().owner_index!=owner and not is_tool_effect_suppressed(defender,state):
+		state.shared_turn_flags["_draw_effect_processor"]=self
+		for tool: CardInstance in defender.get_attached_tools():
+			var effect:=get_effect(tool.card_data.effect_id)
+			if effect!=null and effect.has_method("prevents_tool_damage") and effect.prevents_tool_damage(attacker,defender,state): return true
 	for source: PokemonSlot in state.players[owner].get_all_pokemon():
 		if is_ability_disabled(source,state): continue
 		var ability:=get_effect(source.get_card_data().effect_id)
+		if ability!=null and ability.has_method("prevents_team_damage") and ability.prevents_team_damage(source,attacker,defender,state): return true
 		if ability!=null and ability.has_method("protects_bench_damage") and defender in state.players[owner].bench and attacker.get_top_card().owner_index!=owner: return true
 	return false
 
@@ -138,15 +251,26 @@ func has_a_protection(target: PokemonSlot,state: GameState,effects_too:=false,at
 	if target==null: return false
 	for marker: Dictionary in target.effects:
 		if marker.get("basic_only",false) and (attacker==null or not attacker.get_card_data().is_basic_pokemon()): continue
+		match str(marker.get("attacker_filter","")):
+			"gx":
+				if attacker==null or attacker.get_card_data().mechanic not in ["GX","EX"]: continue
+			"dragon":
+				if attacker==null or get_a_pokemon_type(attacker,state)!="N": continue
+			"ability":
+				if attacker==null or attacker.get_card_data().abilities.is_empty(): continue
 		if marker.get("a_protection",false) and marker.get("source")==target.get_top_card().instance_id and marker.get("turn")==state.turn_number-1 and (not effects_too or marker.get("block_effects",false)): return true
 	return false
 
 func is_attack_effect_prevented_by_defender_ability(attacker: PokemonSlot,defender: PokemonSlot,state: GameState) -> bool:
-	return has_a_protection(defender,state,true) or super.is_attack_effect_prevented_by_defender_ability(attacker,defender,state)
+	return has_a_protection(defender,state,true,attacker) or super.is_attack_effect_prevented_by_defender_ability(attacker,defender,state)
 
 func prevents_counter_placement(attacker: PokemonSlot,target: PokemonSlot,state: GameState) -> bool:
 	var owner:=target.get_top_card().owner_index
 	if attacker.get_top_card().owner_index==owner: return false
+	if not is_tool_effect_suppressed(target,state):
+		for tool: CardInstance in target.get_attached_tools():
+			var effect:=get_effect(tool.card_data.effect_id)
+			if effect!=null and effect.has_method("protects_from_counters") and effect.protects_from_counters(target): return true
 	for source: PokemonSlot in state.players[owner].get_all_pokemon():
 		if is_ability_disabled(source,state): continue
 		var ability:=get_effect(source.get_card_data().effect_id)
@@ -166,6 +290,10 @@ func apply_target_damage(attacker: PokemonSlot,target: PokemonSlot,raw: int,stat
 	finish_attack_text_damage(attacker,target,damage,previous,state)
 
 func get_weakness_value_override(attacker: PokemonSlot,defender: PokemonSlot,state: GameState) -> String:
+	for source: PokemonSlot in state.players[defender.get_top_card().owner_index].get_all_pokemon():
+		if is_ability_disabled(source,state): continue
+		var effect:=get_effect(source.get_card_data().effect_id)
+		if effect!=null and effect.has_method("removes_team_weakness") and effect.removes_team_weakness(defender): return "x1"
 	if state.stadium_card!=null:
 		var stadium:=get_effect(state.stadium_card.card_data.effect_id)
 		if stadium!=null and stadium.has_method("removes_weakness") and stadium.removes_weakness(defender): return "x1"
@@ -174,3 +302,33 @@ func get_weakness_value_override(attacker: PokemonSlot,defender: PokemonSlot,sta
 			var effect:=get_effect(tool.card_data.effect_id)
 			if effect!=null and effect.has_method("ignores_weakness_when_defending") and effect.ignores_weakness_when_defending(defender,state): return "x1"
 	return super.get_weakness_value_override(attacker,defender,state)
+
+func b_attack_cost(slot: PokemonSlot,attack: Dictionary,state: GameState) -> String:
+	var cost:=CardData.normalize_attack_cost(attack.get("cost",""))
+	if slot.get_card_data().effect_id=="" or state==null: return cost
+	if slot.get_card_data().name=="铁火辉夜" and attack.get("name")=="月帆" and state.players[0].prizes.size()+state.players[1].prizes.size()==6: cost="M"
+	if state.stadium_card!=null and get_a_pokemon_type(slot,state)=="L":
+		var stadium:=get_effect(state.stadium_card.card_data.effect_id)
+		if stadium!=null and "rule" in stadium and stadium.rule=="mountain":
+			var index:=cost.find("L")
+			if index>=0: cost=cost.substr(0,index)+cost.substr(index+1)
+	return cost
+
+func is_protected_from_opponent_hand_trainer_effect(target: PokemonSlot,trainer: CardInstance,state: GameState) -> bool:
+	if super.is_protected_from_opponent_hand_trainer_effect(target,trainer,state): return true
+	if target==null or trainer==null or trainer.card_data.card_type!="Supporter" or target.get_top_card().owner_index==trainer.owner_index or get_a_pokemon_type(target,state)!="Y": return false
+	for source: PokemonSlot in state.players[target.get_top_card().owner_index].bench:
+		if is_ability_disabled(source,state): continue
+		var effect:=get_effect(source.get_card_data().effect_id)
+		if effect!=null and effect.has_method("is_mysterious_buzz"): return true
+	return false
+
+func can_use_ability(pokemon: PokemonSlot,state: GameState,index: int=0) -> bool:
+	if pokemon!=null and index==0 and pokemon.get_card_data().field_pokemon_hp>0:
+		return get_effect(pokemon.get_card_data().effect_id).can_use_ability(pokemon,state)
+	return super.can_use_ability(pokemon,state,index)
+
+func get_ability_unusable_reason(pokemon: PokemonSlot,state: GameState,index: int=0) -> String:
+	if pokemon!=null and index==0 and pokemon.get_card_data().field_pokemon_hp>0:
+		return "" if can_use_ability(pokemon,state,index) else "只能在自己的主要阶段弃置化石"
+	return super.get_ability_unusable_reason(pokemon,state,index)

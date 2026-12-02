@@ -39,7 +39,7 @@ func execute_attack(attacker: PokemonSlot, _defender: PokemonSlot, attack_index:
 	var player := state.players[attacker.get_top_card().owner_index]
 	for energy: CardInstance in selected:
 		attacker.attached_energy.erase(energy)
-		player.discard_pile.append(energy)
+		player.discard_card(energy)
 		_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 
 

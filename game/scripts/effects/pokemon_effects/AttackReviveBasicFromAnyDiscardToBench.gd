@@ -52,7 +52,7 @@ func execute_attack(attacker: PokemonSlot, _defender: PokemonSlot, _attack_index
 	var target_owner: int = chosen.owner_index
 	var player: PlayerState = state.players[target_owner]
 	if BenchLimit.is_bench_full(state, player):
-		player.discard_pile.append(chosen)
+		player.discard_card(chosen)
 		return
 	var slot := PokemonSlot.new()
 	slot.pokemon_stack.append(chosen)

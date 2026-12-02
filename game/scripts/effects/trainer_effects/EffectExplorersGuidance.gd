@@ -70,7 +70,7 @@ func execute(card: CardInstance, targets: Array, state: GameState) -> void:
 			discarded.erase(kept_card)
 		player.hand.append(kept_card)
 	for discarded_card: CardInstance in discarded:
-		player.discard_pile.append(discarded_card)
+		player.discard_card(discarded_card)
 
 
 func get_description() -> String:

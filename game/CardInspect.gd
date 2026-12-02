@@ -30,7 +30,7 @@ func setup(value: Dictionary,face: Face,typeface: Font) -> void:
 	original.toggle_mode=true
 	original.text=preload("res://OriginalPrint.gd").switch_label(record,false)
 	original.set_meta("uid",str(record.get("uid",str(record.get("set_code",""))+"_"+str(record.get("card_index","")))))
-	original.visible=record.has("reference")
+	original.visible=record.has("reference") or record.has("cn_url")
 	original.toggled.connect(switch_face)
 	var close:=Button.new()
 	add_child(close)

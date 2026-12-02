@@ -1,0 +1,308 @@
+{
+  "id": "harrogate-2019-ryan-moorhouse",
+  "name": "Malamar Ultra Necrozma",
+  "event": "2019 Harrogate Regional Championships",
+  "date_range": [
+    "2018-12-15",
+    "2018-12-16"
+  ],
+  "format": "2019 Harrogate Regional Standard",
+  "division": "Masters",
+  "player": "Ryan Moorhouse",
+  "place": 8,
+  "sources": {
+    "decklist_and_format_official": "https://www.pokemon.com/uk/play-pokemon/regionals/2019/harrogate/tcg-masters",
+    "event_and_placement_secondary": "https://limitlesstcg.com/tournaments/122",
+    "event_dates_secondary": "https://www.dittobase.com/championships/events/harrogate-2019"
+  },
+  "format_scope": {
+    "from": "Sun & Moon",
+    "through": "Sun & Moon—Lost Thunder",
+    "legal_expansions": [
+      "SUM",
+      "GRI",
+      "BUS",
+      "SLG",
+      "CIN",
+      "UPR",
+      "FLI",
+      "CES",
+      "DRM",
+      "LOT"
+    ],
+    "promos": {
+      "SM_min": 1
+    }
+  },
+  "notes": "Uses the official deck export quantities and printings. The event name denotes the 2019 season; it took place in December 2018. Some launch identities still lack combat effects. No NPC adaptation is assigned.",
+  "cards": [
+    {
+      "set": "FLI",
+      "number": "51",
+      "type": "pokemon",
+      "count": 4,
+      "name": "Malamar",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "149",
+        "uid": "CSM1aC_049",
+        "basis": "Psychic Recharge attaches Psychic Energy from discard to a Benched Pokémon"
+      }
+    },
+    {
+      "set": "FLI",
+      "number": "50",
+      "type": "pokemon",
+      "count": 4,
+      "name": "Inkay",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "148",
+        "uid": "CSM1aC_048",
+        "basis": "Matches the Hypnosis printing used with Psychic Recharge Malamar"
+      }
+    },
+    {
+      "set": "FLI",
+      "number": "95",
+      "type": "pokemon",
+      "count": 2,
+      "name": "Ultra Necrozma-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "206",
+        "uid": "CSM1aC_106",
+        "basis": "Matches the Photon Geyser and Sky-Scorching Light-GX printing"
+      }
+    },
+    {
+      "set": "UPR",
+      "number": "63",
+      "type": "pokemon",
+      "count": 2,
+      "name": "Dawn Wings Necrozma-GX",
+      "mapping": {
+        "status": "later_expansion",
+        "uid": "CSM1.5C_021",
+        "basis": "Same Invasion and Moon’s Eclipse-GX rules"
+      }
+    },
+    {
+      "set": "CIN",
+      "number": "43",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Chimecho",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "LOT",
+      "number": "97",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Giratina",
+      "mapping": {
+        "status": "later_expansion",
+        "uid": "CSM1.5C_013",
+        "basis": "Matches Distortion Door and Shadow Impact"
+      }
+    },
+    {
+      "set": "UPR",
+      "number": "62",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Lunala ◇",
+      "prism_star": true,
+      "mapping": {
+        "status": "later_expansion",
+        "uid": "CSM1.5C_019",
+        "basis": "Matches Full Moon Star and Psystorm"
+      }
+    },
+    {
+      "set": "SLG",
+      "number": "45",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Marshadow",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "160",
+        "uid": "CSM1aC_060",
+        "basis": "Matches English art reference sm35-45"
+      }
+    },
+    {
+      "set": "UPR",
+      "number": "119",
+      "type": "trainer",
+      "count": 4,
+      "name": "Cynthia",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1372",
+        "uid": "CSM1DC_285",
+        "basis": "Same shuffle-hand and draw-six effect"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "122",
+      "type": "trainer",
+      "count": 4,
+      "name": "Lillie",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1400",
+        "uid": "CSM1DC_313",
+        "basis": "Same draw to six or eight on the first turn"
+      }
+    },
+    {
+      "set": "BUS",
+      "number": "115",
+      "type": "trainer",
+      "count": 3,
+      "name": "Guzma",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1368",
+        "uid": "CSM1DC_281",
+        "basis": "Matches English art reference sm3-115"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "117",
+      "type": "trainer",
+      "count": 2,
+      "name": "Altar of the Moone",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1405",
+        "uid": "CSM1DC_318",
+        "basis": "Matches English art reference sm2-117"
+      }
+    },
+    {
+      "set": "FLI",
+      "number": "113",
+      "type": "trainer",
+      "count": 4,
+      "name": "Mysterious Treasure",
+      "mapping": {
+        "status": "later_expansion",
+        "uid": "CSM1.5C_040",
+        "basis": "Matches one-card discard and Psychic/Dragon search"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "135",
+      "type": "trainer",
+      "count": 4,
+      "name": "Ultra Ball",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1336",
+        "uid": "CSM1DC_249",
+        "basis": "Same discard-two and unrestricted Pokémon search"
+      }
+    },
+    {
+      "set": "CES",
+      "number": "123",
+      "type": "trainer",
+      "count": 3,
+      "name": "Acro Bike",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1329",
+        "uid": "CSM1DC_242",
+        "basis": "Matches top-two look, keep one, discard one"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "132",
+      "type": "trainer",
+      "count": 3,
+      "name": "Switch",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1344",
+        "uid": "CSM1DC_257",
+        "basis": "Same Active/Bench switching effect"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "121",
+      "type": "trainer",
+      "count": 2,
+      "name": "Choice Band",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1356",
+        "uid": "CSM1DC_269",
+        "basis": "Matches English art reference sm2-121"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "130",
+      "type": "trainer",
+      "count": 2,
+      "name": "Rescue Stretcher",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1351",
+        "uid": "CSM1DC_264",
+        "basis": "Matches English art reference sm2-130"
+      }
+    },
+    {
+      "set": "Energy",
+      "number": "5",
+      "type": "energy",
+      "count": 8,
+      "name": "Psychic Energy",
+      "basic_energy": true,
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "5",
+        "uid": "CSM1DC_PSY",
+        "basis": "Official deck export shorthand for basic Psychic Energy"
+      }
+    },
+    {
+      "set": "UPR",
+      "number": "138",
+      "type": "energy",
+      "count": 4,
+      "name": "Unit Energy LightningPsychicMetal",
+      "mapping": {
+        "status": "later_expansion",
+        "uid": "CSM1.5C_059",
+        "basis": "Same three Energy types while attached"
+      }
+    },
+    {
+      "set": "FLI",
+      "number": "117",
+      "type": "energy",
+      "count": 1,
+      "name": "Beast Energy ◇",
+      "prism_star": true,
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "250",
+        "uid": "CSM1aC_150",
+        "basis": "Matches the attached Ultra Beast condition and damage bonus"
+      }
+    }
+  ]
+}

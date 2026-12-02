@@ -1,0 +1,2287 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "artworks": {
+    "sm1-100": {
+      "name": "肯泰罗GX",
+      "asset_key": "sm1-100-generated",
+      "resource": "res://print_art/sm1-100-generated-art.bin",
+      "sha256": "d5bd740fbf74765133a60f1b64a0c85013e9c78194b768b71557caac399c3c94",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm1-100.png",
+      "source_sha256": "7aa634396b1d0d2e36b505974435ee1411c8bc3f194e9550871ee44d57dfaa91",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm1/100_hires.png",
+      "printing_ids": [
+        "855"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-110": {
+      "name": "猫鼬探长GX",
+      "asset_key": "sm1-110-generated",
+      "resource": "res://print_art/sm1-110-generated-art.bin",
+      "sha256": "60768491e42db9dcac3fd58e90f4d95b80b6939bbd00b30eff3868b0b477e371",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm1-110.png",
+      "source_sha256": "8dc1b9c99d439d0e0ef8eb46c0808028566bae10f54326394c1a30bba7110994",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm1/110_hires.png",
+      "printing_ids": [
+        "1307"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-140": {
+      "name": "太阳伊布GX",
+      "asset_key": "sm1-140-generated",
+      "resource": "res://print_art/sm1-140-generated-art.bin",
+      "sha256": "b01329cd7bf75c21131c2bb4444940cc5bb5552d148f57aa089a14dc67321d94",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm1-140/result.png",
+      "source_sha256": "2da5f7560f1545fb39ab2af29d81b9cc4ca083a7924eaa9894a51bd974d353c8",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm1/140_hires.png",
+      "printing_ids": [
+        "272"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-141": {
+      "name": "露奈雅拉GX",
+      "asset_key": "sm1-141-generated",
+      "resource": "res://print_art/sm1-141-generated-art.bin",
+      "sha256": "61bdaac8b9e12cc30758e131424e6baf75ea7e5443543820e1a41819f06d4cf6",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm1-141.png",
+      "source_sha256": "5121a7bedc67275855fc7ccdd467a8fa454cdd8cd8e0db54c82da70cc1a7bc5a",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm1/141_hires.png",
+      "printing_ids": [
+        "275"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-142": {
+      "name": "月亮伊布GX",
+      "asset_key": "sm1-142-generated",
+      "resource": "res://print_art/sm1-142-generated-art.bin",
+      "sha256": "51d2dc2dfddc7b3ebfe9cda5b13107f2829a72c2938e359f269b5d7c60166cf1",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm1-142/result.png",
+      "source_sha256": "45b0621d3a243a80bcb6998dfa5fb4a24a99a84e6aa54c4edbe2a92ccf0c16c4",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm1/142_hires.png",
+      "printing_ids": [
+        "599"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-143": {
+      "name": "索尔迦雷欧GX",
+      "asset_key": "sm1-143-generated",
+      "resource": "res://print_art/sm1-143-generated-art.bin",
+      "sha256": "7a08c19409bb622e1be1b7209d187fdff50e300dcc98d1471372448be29a5ff6",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm1-143.png",
+      "source_sha256": "878cd0694c66525714b1d7a1baabe1d30cea6f4f301bbed82d57e5b268f46326",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm1/143_hires.png",
+      "printing_ids": [
+        "278"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-147": {
+      "name": "莉莉艾",
+      "asset_key": "sm1-147-generated",
+      "resource": "res://print_art/sm1-147-generated-art.bin",
+      "sha256": "9646aed865c68cd07d8a0068802f774ea1c63cdb029d1891cdfe5eb4351f36c5",
+      "width": 1062,
+      "height": 1481,
+      "source_file": "batch-20/05-莉莉艾/textless.png",
+      "source_sha256": "eacd96e8b89b3bb0437230bcbc1f8b4390e42d841053b78bb8030cbacb59c2f7",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm1/147_hires.png",
+      "printing_ids": [
+        "612"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-148": {
+      "name": "库库伊博士",
+      "asset_key": "sm1-148-generated",
+      "resource": "res://print_art/sm1-148-generated-art.bin",
+      "sha256": "e5bd8050f03fd9d33b593e77b09f39e4b6e24ed8e2fade9bfd49f970731914c9",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/08-库库伊博士/textless.png",
+      "source_sha256": "c0ed5c3e7b331b508dc470ea3dca1f75ccb70a3e569bc51211e9fe693800ed29",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm1/148_hires.png",
+      "printing_ids": [
+        "939"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-15": {
+      "name": "兰螳花GX",
+      "asset_key": "sm1-15-generated",
+      "resource": "res://print_art/sm1-15-generated-art.bin",
+      "sha256": "6fd06e25cd214e5647f3b1a433d0ef5d28eb3393ad9964f319dae1e10edf09e0",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux2-full/sm1-15/20261204/result.png",
+      "source_sha256": "523c26f047f562895f1a11a87a10ef1c4434bd7a7819d6f43af7a9ebadf61858",
+      "model": "FLUX.2 Klein 4B",
+      "review": "final_selection:flux2-full-1",
+      "reference_url": "https://images.pokemontcg.io/sm1/15_hires.png",
+      "printing_ids": [
+        "465"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-158": {
+      "name": "巢穴球",
+      "asset_key": "sm1-158-generated",
+      "resource": "res://print_art/sm1-158-generated-art.bin",
+      "sha256": "f8d7a1f58f6babbbfb5ca6f5675ac12109743c0f7a532c93dd52966d5a2f6b01",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/14-巢穴球/textless.png",
+      "source_sha256": "2656e77ddf1003abcb6bd4500991af45472239b3e68ad3c652b5a4bcdb11adfc",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm1/158_hires.png",
+      "printing_ids": [
+        "306"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-159": {
+      "name": "洛托姆图鉴",
+      "asset_key": "sm1-159-generated",
+      "resource": "res://print_art/sm1-159-generated-art.bin",
+      "sha256": "baebc92db54c246e18341b0e236c9c52a256d14f11748f4d8b9b6c5d86ce28a4",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm1-159.png",
+      "source_sha256": "b60b7c47485b9a3424f5c25a3c36fc4bbee155f9d0c568456ecf529fe0e4d189",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm1/159_hires.png",
+      "printing_ids": [
+        "1423"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-160": {
+      "name": "宝可梦交替",
+      "asset_key": "sm1-160-generated",
+      "resource": "res://print_art/sm1-160-generated-art.bin",
+      "sha256": "9a85d91f71a4c8dbbba859dd86066e3c996aa563f20968c1740ec1cee4ed6d52",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm1-160.png",
+      "source_sha256": "46be4ae7e7e9149f1a3e4acad6d4f0993d6d696bc1e27c057e2cc70e2f2e69e5",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm1/160_hires.png",
+      "printing_ids": [
+        "631"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-161": {
+      "name": "高级球",
+      "asset_key": "sm1-161-generated",
+      "resource": "res://print_art/sm1-161-generated-art.bin",
+      "sha256": "6544c839e71cc19ea8a4384d66e030ff6485d994a19e2d1198a9ec09dfdc2bd4",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm1-161.png",
+      "source_sha256": "731c6e1601f0b78fef9a28a19d241c3b57dea701f6978350d952cfed652cfbb8",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm1/161_hires.png",
+      "printing_ids": [
+        "964"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-27": {
+      "name": "炽焰咆哮虎GX",
+      "asset_key": "sm1-27-generated",
+      "resource": "res://print_art/sm1-27-generated-art.bin",
+      "sha256": "341b3629ad57daf21d4e6bcbec3e94ce1eb265547bc5ddd4868cd6a8a9acad73",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm1-27/result.png",
+      "source_sha256": "4d5995f0cd8c40915863d3d7b5e66e90e9b72ca565566f4e83cf41b5d40c3f94",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm1/27_hires.png",
+      "printing_ids": [
+        "1133"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-35": {
+      "name": "拉普拉斯GX",
+      "asset_key": "sm1-35-generated",
+      "resource": "res://print_art/sm1-35-generated-art.bin",
+      "sha256": "75d854d654d08f6f73a62c5cd6650cf3fbb3b20a3e0b5431cfc2a5d77c9bd04e",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm1-35/result.png",
+      "source_sha256": "2a892f41913543ac47f7803fbfadd9ffae3969e9d154e5b5964bf4c37f01b32d",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm1/35_hires.png",
+      "printing_ids": [
+        "770"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-42": {
+      "name": "西狮海壬GX",
+      "asset_key": "sm1-42-generated",
+      "resource": "res://print_art/sm1-42-generated-art.bin",
+      "sha256": "d61f50f0cee04e0ce74cd1c92ab0d5dd9c4acb681b2308c86ea1c2063a1dcb36",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm1-42/result.png",
+      "source_sha256": "00c68d97acf493339d5f3e5958063edaffeefb4aae01ec803761d87e53970bc7",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm1/42_hires.png",
+      "printing_ids": [
+        "1164"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-61": {
+      "name": "太阳伊布GX",
+      "asset_key": "sm1-61-generated",
+      "resource": "res://print_art/sm1-61-generated-art.bin",
+      "sha256": "f6838271032e1618baf31decd6bd9269481fa7c6d1ac53be869461d1fbffa1b4",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm1-61/result.png",
+      "source_sha256": "a2ed19b1e8fb594f6d57de15b63c53d026e6dc616d76084a326c2fab5ff5305d",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm1/61_hires.png",
+      "printing_ids": [
+        "134"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-80": {
+      "name": "月亮伊布GX",
+      "asset_key": "sm1-80-generated",
+      "resource": "res://print_art/sm1-80-generated-art.bin",
+      "sha256": "14f0159101cf38cf9123732877ba97deef2d25a027295ed6a6c333d73a0fa1f8",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm1-80/result.png",
+      "source_sha256": "f8543d0a62a1bd64aeb1a10fb2b110e999a723f6142e6ee571c1a69132cfecdb",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm1/80_hires.png",
+      "printing_ids": [
+        "514"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-115": {
+      "name": "老翁龙GX",
+      "asset_key": "sm2-115-generated",
+      "resource": "res://print_art/sm2-115-generated-art.bin",
+      "sha256": "88ad3ca547deb85f64900c75888f280376c48faf5bba34dad9b81593ddfe70bf",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm2-115.png",
+      "source_sha256": "a23ef48d5e28fa74718a3830d7760906537dd75e3e49d47fd91d476d0ff1ffb1",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/115_hires.png",
+      "printing_ids": [
+        "548"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-132": {
+      "name": "阿罗拉 九尾GX",
+      "asset_key": "sm2-132-generated",
+      "resource": "res://print_art/sm2-132-generated-art.bin",
+      "sha256": "ba62849f067561c2e76560fff8439e60b7d5067a35f9bd20bc97c0988c817da3",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm2-132.png",
+      "source_sha256": "7c88871b01ec91eba5b936e6b6f36e03fa7d0d1d97a1f5f3c0c3cb114913b582",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/132_hires.png",
+      "printing_ids": [
+        "924"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-135": {
+      "name": "卡璞・鸣鸣GX",
+      "asset_key": "sm2-135-generated",
+      "resource": "res://print_art/sm2-135-generated-art.bin",
+      "sha256": "1e0dc925f67fdb0bd8e81c5b09684d4832e4caf675849f5db67a291b255e1a21",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm2-135/result.png",
+      "source_sha256": "f914759feb3e9e1cea0226737dc08aed6eda2ced0d6bcd477b37d8a44539d40d",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm2/135_hires.png",
+      "printing_ids": [
+        "597"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-137": {
+      "name": "卡璞・蝶蝶GX",
+      "asset_key": "sm2-137-generated",
+      "resource": "res://print_art/sm2-137-generated-art.bin",
+      "sha256": "2cc68062b321b6ba108b2b1783d205671ec1f2004f5d604085292b860ac9d20b",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm2-137/result.png",
+      "source_sha256": "c6aaa372d604e52033774c21e7c773f92d77a70a31eb1ec3932041716ca4310f",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm2/137_hires.png",
+      "printing_ids": [
+        "274"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-138": {
+      "name": "鬃岩狼人GX",
+      "asset_key": "sm2-138-generated",
+      "resource": "res://print_art/sm2-138-generated-art.bin",
+      "sha256": "0d740012f108f805c78ca39e9b2e2251bfb653cc08d25ddf394176d9345da8b3",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm2-138.png",
+      "source_sha256": "4f3ab477b9c4b82632e676403bea5170032071e67dc8b9769adf8ef876ea809d",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/138_hires.png",
+      "printing_ids": [
+        "931"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-139": {
+      "name": "巨金怪GX",
+      "asset_key": "sm2-139-generated",
+      "resource": "res://print_art/sm2-139-generated-art.bin",
+      "sha256": "5eb70e86e0e8c3df85212e1bee3bbd920999512a6efe3ca485b34943085267e9",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm2-139/result.png",
+      "source_sha256": "c19289bb8f5089d1bcf76242c7908b693f66b74097819100b5648516820d3474",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm2/139_hires.png",
+      "printing_ids": [
+        "277"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-140": {
+      "name": "仙子伊布GX",
+      "asset_key": "sm2-140-generated",
+      "resource": "res://print_art/sm2-140-generated-art.bin",
+      "sha256": "d93e2df6e04ab1e13bf55b5124868102866e5eabc0c8c359c0d51eda8ebd0a67",
+      "width": 512,
+      "height": 720,
+      "source_file": "local-model-test/klein-v2-sm2-140.png",
+      "source_sha256": "52b9b2bde9c9ff8652ab67e844d9259a8ea8c7ef2ac76eb052feb39da51c21fa",
+      "model": "FLUX.2 Klein 4B",
+      "review": "final_selection:prior",
+      "reference_url": "https://images.pokemontcg.io/sm2/140_hires.png",
+      "printing_ids": [
+        "934"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-142": {
+      "name": "老翁龙GX",
+      "asset_key": "sm2-142-generated",
+      "resource": "res://print_art/sm2-142-generated-art.bin",
+      "sha256": "6db4f31e209ee0fca29f037331f8ab500198c7af412b12e04d7bb9f7677407e1",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm2-142.png",
+      "source_sha256": "759f476ceef95c7a55d9c7181cf7dd5c02096c112157604bb95dbc2ef23c455e",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/142_hires.png",
+      "printing_ids": [
+        "605"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-145": {
+      "name": "玛奥",
+      "asset_key": "sm2-145-generated",
+      "resource": "res://print_art/sm2-145-generated-art.bin",
+      "sha256": "22153322f3511ada75f0d355ad3897b6e6d2af81f04ad1159d2f1bc7de82fa8c",
+      "width": 1062,
+      "height": 1481,
+      "source_file": "batch-20/04-玛奥/textless.png",
+      "source_sha256": "f88059e601d2af37ca46420772ee076347f2ad3aa0fef7ef499b5ab777a838ee",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm2/145_hires.png",
+      "printing_ids": [
+        "609"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-157a": {
+      "name": "巨金怪GX",
+      "asset_key": "sm2-157a-generated",
+      "resource": "res://print_art/sm2-157a-generated-art.bin",
+      "sha256": "34b4f86877dec0b14c9d3d90f419b6fde760cf6507ed3c45e34e39f522b6e836",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sm2-157a.png",
+      "source_sha256": "138fab59d9630f1b11dc7ff825d99001bfa48789a110d14e252a6aa479783422",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/157a_hires.png",
+      "printing_ids": [
+        "299"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-161": {
+      "name": "水补丁",
+      "asset_key": "sm2-161-generated",
+      "resource": "res://print_art/sm2-161-generated-art.bin",
+      "sha256": "d20c6a9a33a15aa914272978d78d303794c0736542cf0820c44e34d95bce84a1",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/19-水补丁/textless.png",
+      "source_sha256": "33bc4380c904e8409896d6cae3d5ba8094f3b4ff03f5c2d695c88f9c8954ff54",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm2/161_hires.png",
+      "printing_ids": [
+        "959"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-163": {
+      "name": "场地吹风机",
+      "asset_key": "sm2-163-generated",
+      "resource": "res://print_art/sm2-163-generated-art.bin",
+      "sha256": "28575499b5ac7d472663b57dd931f7ca16c0b814a6f247b9ed4c32d5c402352c",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/15-场地吹风机/textless.png",
+      "source_sha256": "6f4a17ec1ddc4a3fce73314c443d0cb739c18e5ccffb454a464cf7711379ff13",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm2/163_hires.png",
+      "printing_ids": [
+        "307"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-165": {
+      "name": "神奇糖果",
+      "asset_key": "sm2-165-generated",
+      "resource": "res://print_art/sm2-165-generated-art.bin",
+      "sha256": "f01a8bd90662ad032aae8a5682a166f6f2d9e13dbc8d7ee94f2b675ec334c2f2",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/16-神奇糖果/textless.png",
+      "source_sha256": "cb5dac662c4044eff0ae24bc7437ec90176f008ecdec1793dcd0f74275c33359",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm2/165_hires.png",
+      "printing_ids": [
+        "629"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-166": {
+      "name": "双重无色能量",
+      "asset_key": "sm2-166-generated",
+      "resource": "res://print_art/sm2-166-generated-art.bin",
+      "sha256": "99819c92099fed517bd71ea589b2698fadec95f0e7a79acb00def488aaa9c25a",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm2-166.png",
+      "source_sha256": "0dda0c604534568d9224f80034d09fd8f13ddfcb92f3d5c0bacf5ba314a30745",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/166_hires.png",
+      "printing_ids": [
+        "967"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-18": {
+      "name": "爆焰龟兽GX",
+      "asset_key": "sm2-18-generated",
+      "resource": "res://print_art/sm2-18-generated-art.bin",
+      "sha256": "d8123ce132f73e2a99dd4e0d207b89b7301a1785ca6bc36bb96620777048effe",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm2-18/result.png",
+      "source_sha256": "d0b4996284a778621a8c502a15f85299b6f5cb72981e35a59315edd933eaf6db",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm2/18_hires.png",
+      "printing_ids": [
+        "130"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-22": {
+      "name": "阿罗拉 九尾GX",
+      "asset_key": "sm2-22-generated",
+      "resource": "res://print_art/sm2-22-generated-art.bin",
+      "sha256": "4608b5744af7a19841f79a3f728a8fe0c9d88f2d1beb09ef84f4ddf5a14d7d2d",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm2-22.png",
+      "source_sha256": "591168df095c529cfe4da63098a2c074723657bfa28ee2357e9d898f017d9b84",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/22_hires.png",
+      "printing_ids": [
+        "760"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-38": {
+      "name": "弱丁鱼GX",
+      "asset_key": "sm2-38-generated",
+      "resource": "res://print_art/sm2-38-generated-art.bin",
+      "sha256": "e89b2121b1fce88eb0b8a3c99bf20c25b2d028469a995fdf3e9e7809dab0f6a9",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm2-38.png",
+      "source_sha256": "0878e8c8a3871a5222173338992b920ec42519539e3f1cca8b4ef68d5cc62140",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/38_hires.png",
+      "printing_ids": [
+        "790"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-45": {
+      "name": "锹农炮虫GX",
+      "asset_key": "sm2-45-generated",
+      "resource": "res://print_art/sm2-45-generated-art.bin",
+      "sha256": "6529093a0dc6def0bd2d2bc5a61b218478da7f39005304dc3df6934f5d024740",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm2-45/result.png",
+      "source_sha256": "696118f1e6318dab8a74601e19156e0804901d826e71b9034c49ecfef2f68421",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm2/45_hires.png",
+      "printing_ids": [
+        "497"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-47": {
+      "name": "卡璞・鸣鸣GX",
+      "asset_key": "sm2-47-generated",
+      "resource": "res://print_art/sm2-47-generated-art.bin",
+      "sha256": "0f4b4957f670cf84da50c3dcf3da2e92a5649962b4cd89b6c669ec4df227824f",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm2-47.png",
+      "source_sha256": "fce013e5c65ffb4d3b50aca81a56dc0ed2a5e9a698d0aa7f443a6c6e632d2379",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/47_hires.png",
+      "printing_ids": [
+        "501"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-57": {
+      "name": "超坏星GX",
+      "asset_key": "sm2-57-generated",
+      "resource": "res://print_art/sm2-57-generated-art.bin",
+      "sha256": "4a91f95d1a7e8f741067609a53f303e531d1892f9350242af6fb31ebdad987a5",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm2-57.png",
+      "source_sha256": "620934fbd0980108a42a21ff4b21292c1888921c42a489732fe57cea2b7446da",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm2/57_hires.png",
+      "printing_ids": [
+        "1205"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-60": {
+      "name": "卡璞・蝶蝶GX",
+      "asset_key": "sm2-60-generated",
+      "resource": "res://print_art/sm2-60-generated-art.bin",
+      "sha256": "aa0cd99eae41957db1abde9b84bb334f8b0f1c78559ad07d1412d138b7b7a353",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm2-60/result.png",
+      "source_sha256": "fa5bb65d0a88488f0b3e6ab5022ed74f695c356b565f1db059897b822b8e837d",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm2/60_hires.png",
+      "printing_ids": [
+        "1208",
+        "154"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-74": {
+      "name": "鬃岩狼人GX",
+      "asset_key": "sm2-74-generated",
+      "resource": "res://print_art/sm2-74-generated-art.bin",
+      "sha256": "37146456aea7e9ca87fd4154e8238551a7a0fc0c70b15a1e377169c0e1264525",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm2-74/result.png",
+      "source_sha256": "f4415126866af151d3c48d5aa519606bbdf2e1b89c5e80850fad96eeef4a237f",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm2/74_hires.png",
+      "printing_ids": [
+        "1230",
+        "815"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm2-85": {
+      "name": "巨金怪GX",
+      "asset_key": "sm2-85-generated",
+      "resource": "res://print_art/sm2-85-generated-art.bin",
+      "sha256": "63a87eb082c0ffd647d219e67362c8f4b0429b03508126ebd4674d1c57c807c3",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm2-85/result.png",
+      "source_sha256": "f5929e9b6fe3422ffb04f8ba33b36ffa111fc23155c3ba9154a8a7533f32a6d1",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm2/85_hires.png",
+      "printing_ids": [
+        "176"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-129": {
+      "name": "具甲武者GX",
+      "asset_key": "sm3-129-generated",
+      "resource": "res://print_art/sm3-129-generated-art.bin",
+      "sha256": "ca4a52ec578b0fef11d46fe23f1c7c19753b18bda10932526423cbacadb844a1",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sm3-129.png",
+      "source_sha256": "a1c708db8ae530cbe1453332a42b92f778af03b93abf1107283be23f30f8f7dc",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/129_hires.png",
+      "printing_ids": [
+        "594"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-130": {
+      "name": "卡璞・哞哞GX",
+      "asset_key": "sm3-130-generated",
+      "resource": "res://print_art/sm3-130-generated-art.bin",
+      "sha256": "a07be4c34aecebb96c11f8d63bb65257e19792f9df1d85b516f3c3af3615b8ac",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sm3-130.png",
+      "source_sha256": "1b3a1e12049954dc71322aa6b2995548f3c32236281f5e40b41fcccbd141485b",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/130_hires.png",
+      "printing_ids": [
+        "595"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-131": {
+      "name": "凤王GX",
+      "asset_key": "sm3-131-generated",
+      "resource": "res://print_art/sm3-131-generated-art.bin",
+      "sha256": "3cbae35f9046399c024f08b9e27eb8c769413d745fe66c61916794d11b0e6382",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sm3-131.png",
+      "source_sha256": "b0c5b308181d921c5f67851a7da74cd97ebdca0b08f76a1466b5d463994f4aff",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/131_hires.png",
+      "printing_ids": [
+        "269"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-133": {
+      "name": "卡璞・鳍鳍GX",
+      "asset_key": "sm3-133-generated",
+      "resource": "res://print_art/sm3-133-generated-art.bin",
+      "sha256": "56efef57ffda51da7addfaea389ae11f6c24ebc1fad4de409e4d07f4043fd35a",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-133/result.png",
+      "source_sha256": "0f49cf707dcd9c5f8e9c58e79baf09d82cf1c3287f0a8fec06696c4ba046ccdb",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/133_hires.png",
+      "printing_ids": [
+        "928"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-139": {
+      "name": "达克莱伊GX",
+      "asset_key": "sm3-139-generated",
+      "resource": "res://print_art/sm3-139-generated-art.bin",
+      "sha256": "4aa75b5a1ab139f23daecd6a59fe9a0878e65892cf53fdeb67eab551db9cfed5",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm3-139.png",
+      "source_sha256": "98492a793b31f85ae22b844d55d608acdc05a43df2d7c7e8dc25f32b7ab46cb4",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/139_hires.png",
+      "printing_ids": [
+        "600"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-140": {
+      "name": "沙奈朵GX",
+      "asset_key": "sm3-140-generated",
+      "resource": "res://print_art/sm3-140-generated-art.bin",
+      "sha256": "1b609e51f01a6e1707945ac9327da79a943217bf6c4e74aa1713dae2f25ac4ee",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sm3-140.png",
+      "source_sha256": "e76f444c789a930cf581c4b6f0c9cf8819e7eb80ea47e5634aaf094ff5c2460d",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/140_hires.png",
+      "printing_ids": [
+        "933"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-141": {
+      "name": "音波龙GX",
+      "asset_key": "sm3-141-generated",
+      "resource": "res://print_art/sm3-141-generated-art.bin",
+      "sha256": "c06522166941d63907dc8565e04c19ba5811b7489179b83a509358f43f9e2d62",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm3-141.png",
+      "source_sha256": "2b0e5112a8b260e426fb5f89ea28fd96954f9bd0f9b0184538279930ac36f070",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/141_hires.png",
+      "printing_ids": [
+        "604"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-142": {
+      "name": "阿塞萝拉",
+      "asset_key": "sm3-142-generated",
+      "resource": "res://print_art/sm3-142-generated-art.bin",
+      "sha256": "fc371376351eb6f5500801c39b34f885af586d00169ad038b169747115d1f143",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/07-阿塞萝拉/textless.png",
+      "source_sha256": "bd00951a6e63bf9513ed06c83df92bb33c1d4da5695d8db916fdd8d27d5f6771",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm3/142_hires.png",
+      "printing_ids": [
+        "937"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-143": {
+      "name": "古兹马",
+      "asset_key": "sm3-143-generated",
+      "resource": "res://print_art/sm3-143-generated-art.bin",
+      "sha256": "ed0bad1dcd8f4a0811b1b1980abd155d4edc311b27e06f30d0321e046d7f18ec",
+      "width": 1062,
+      "height": 1481,
+      "source_file": "batch-20/02-古兹马/textless.png",
+      "source_sha256": "e3e6812547a188fc6e4f96b8f28c6785843cf248b98eed58c7984c15e5bdc00c",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm3/143_hires.png",
+      "printing_ids": [
+        "284"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-144": {
+      "name": "卡奇",
+      "asset_key": "sm3-144-generated",
+      "resource": "res://print_art/sm3-144-generated-art.bin",
+      "sha256": "ee9d4fc0673305539b40fa4c710c1f91d47cb1b55ba014fd75b112a34ac5d362",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/01-卡奇/textless.png",
+      "source_sha256": "9def76dc332dab9aa0843e166f98329428efdfb217e117a2de35e5a5d3b622c3",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm3/144_hires.png",
+      "printing_ids": [
+        "283"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-145": {
+      "name": "布尔美丽",
+      "asset_key": "sm3-145-generated",
+      "resource": "res://print_art/sm3-145-generated-art.bin",
+      "sha256": "01d9ccdfaf63947097d554337628c7c855bb64e7b5f9f57bdc63fc19fafaa3e0",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/03-布尔美丽/textless.png",
+      "source_sha256": "739cf6d44e5c6ebdaa5ebb9f5ca37fb1c2f1dbabd629bd4fec842125a77de951",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm3/145_hires.png",
+      "printing_ids": [
+        "288"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-147": {
+      "name": "碧珂",
+      "asset_key": "sm3-147-generated",
+      "resource": "res://print_art/sm3-147-generated-art.bin",
+      "sha256": "166deac855277d86fe6e84e930516aa29666ab1e14b24ec9281d8fe7c2100ad8",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "wicke-textless.png",
+      "source_sha256": "cbba15a39d6c43c6977e3334a630769b45e0dcff857b9d03493d9c3e4b1dbdac",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm3/147_hires.png",
+      "printing_ids": [
+        "1416"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-162": {
+      "name": "讲究头带",
+      "asset_key": "sm3-162-generated",
+      "resource": "res://print_art/sm3-162-generated-art.bin",
+      "sha256": "ddd8f610e30f12109f5bfb06750d7480fc611e551851f278460f3b131ae735e4",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm3-162.png",
+      "source_sha256": "ad0f028a4d28e59be801f89c0e486e3eb56d379084944051b6f58d1cab1c59b6",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/162_hires.png",
+      "printing_ids": [
+        "965"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-163": {
+      "name": "离洞绳",
+      "asset_key": "sm3-163-generated",
+      "resource": "res://print_art/sm3-163-generated-art.bin",
+      "sha256": "0d2d1468a050256ef8e666ec098a0e6fde9ccbfd4d848cbafde5d98accf44ffe",
+      "width": 1062,
+      "height": 1480,
+      "source_file": "batch-20/20-离洞绳/textless.png",
+      "source_sha256": "945ba8e4fca0b9b82563e5a1fffa33b541e4f8e4b70c5f49bbf9f5ab26cadd52",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm3/163_hires.png",
+      "printing_ids": [
+        "960"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-165": {
+      "name": "救援担架",
+      "asset_key": "sm3-165-generated",
+      "resource": "res://print_art/sm3-165-generated-art.bin",
+      "sha256": "04626c2aad00a87f32e94d4d06e630b22458cc8da1b0cf22d07bcea5df85c0c2",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/17-救援担架/textless.png",
+      "source_sha256": "8f1d55450b3c6116e619cd06c2f34b7c01b9cd3173d529be1354b6eb6541280c",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm3/165_hires.png",
+      "printing_ids": [
+        "632"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-166": {
+      "name": "超级宝可梦回收",
+      "asset_key": "sm3-166-generated",
+      "resource": "res://print_art/sm3-166-generated-art.bin",
+      "sha256": "1425d9a61f8a087d10e9fc7269c2507eded7f8479acb7b5497751c31183f35b1",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/12-超级宝可梦回收/textless.png",
+      "source_sha256": "dcdd079cfa45246dcbf125541c8c8cf5cf08407666622ac8a617f7440ec571d1",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm3/166_hires.png",
+      "printing_ids": [
+        "1422"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-17": {
+      "name": "具甲武者GX",
+      "asset_key": "sm3-17-generated",
+      "resource": "res://print_art/sm3-17-generated-art.bin",
+      "sha256": "35412bcbcecdc90120e40888c7af8a2fd8e892f0919245edff27977a5d163689",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-17/result.png",
+      "source_sha256": "80826f8ed7410d26b30cf20a8f346b23fce6a91c0f34292f78bdd16f58acf6c8",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/17_hires.png",
+      "printing_ids": [
+        "471"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-20": {
+      "name": "喷火龙GX",
+      "asset_key": "sm3-20-generated",
+      "resource": "res://print_art/sm3-20-generated-art.bin",
+      "sha256": "10972fd87d8d3bf02ed932e8bc415aac7ed12e8332dc1562e7d41463c5235f29",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm3-20.png",
+      "source_sha256": "24a45a2a59a22871aa068555a95d7f2518c6bf867b8bd03f60a6be50211c6ae1",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/20_hires.png",
+      "printing_ids": [
+        "104"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-21": {
+      "name": "凤王GX",
+      "asset_key": "sm3-21-generated",
+      "resource": "res://print_art/sm3-21-generated-art.bin",
+      "sha256": "93a9286b4be95ca7817349671769f46c2213d3d3ec1492bb0c9d324b9bd73add",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-21/result.png",
+      "source_sha256": "93e8e0a1bc5ac86cc603fb1faf15a6fc67d0f81678a03c8dd145680311448079",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/21_hires.png",
+      "printing_ids": [
+        "114"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-25": {
+      "name": "焰后蜥GX",
+      "asset_key": "sm3-25-generated",
+      "resource": "res://print_art/sm3-25-generated-art.bin",
+      "sha256": "2254a64adcc1b71b14f90ea6d6c7dccdd977085905d9a014850dd87d532717ac",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm3-25.png",
+      "source_sha256": "f5ef4403146ba82c9bf018d807b3bb73393298a8d6a356876b2fc615fd166ca6",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/25_hires.png",
+      "printing_ids": [
+        "1136"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-39": {
+      "name": "卡璞・鳍鳍GX",
+      "asset_key": "sm3-39-generated",
+      "resource": "res://print_art/sm3-39-generated-art.bin",
+      "sha256": "f0db7ff3628d146474e3b49ff1a56ec0c8e15a09cb74cae726b6e37d9c5dfc66",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-39/result.png",
+      "source_sha256": "bdf035ab9f985832f18cd1d3a9383319cc91756c79e60d0090ddf1ff9dd1f9f9",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/39_hires.png",
+      "printing_ids": [
+        "791"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-63": {
+      "name": "奈克洛兹玛GX",
+      "asset_key": "sm3-63-generated",
+      "resource": "res://print_art/sm3-63-generated-art.bin",
+      "sha256": "3733819f65e8232541c0cdf0891a5c1505bbcd931ea4b190d446b31bda539baa",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-63/result.png",
+      "source_sha256": "b3403f844a50cf70e6dc2bd08455295a74a71ef395aa604e9fb5f5fea25c2a28",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/63_hires.png",
+      "printing_ids": [
+        "159"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-64": {
+      "name": "怪力GX",
+      "asset_key": "sm3-64-generated",
+      "resource": "res://print_art/sm3-64-generated-art.bin",
+      "sha256": "7d528158330ab19cdbafbff910a61507a15e836aeba52d90d35c5125801c2cd2",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sm3-64.png",
+      "source_sha256": "fc600d8ee6dcc8a9fd150b5985a1c613f0b3ccc2059b0aec1d8a103dc87f5fc1",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/64_hires.png",
+      "printing_ids": [
+        "1212"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-80": {
+      "name": "玛夏多GX",
+      "asset_key": "sm3-80-generated",
+      "resource": "res://print_art/sm3-80-generated-art.bin",
+      "sha256": "67f1c3afe1d3385eb813924eb49b1172eb8fdbc4a321ba3822ee2c0329a3f789",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-80/result.png",
+      "source_sha256": "9d7404615db79028e182e8b03950304f442f0ddc6bc6a9b025224e58a0c0145a",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/80_hires.png",
+      "printing_ids": [
+        "820"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-84": {
+      "name": "阿罗拉 臭臭泥GX",
+      "asset_key": "sm3-84-generated",
+      "resource": "res://print_art/sm3-84-generated-art.bin",
+      "sha256": "c8994edcb4f140d19739dbedd899870bcc1fd6207d7985fcf3baf240504b686c",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-84/result.png",
+      "source_sha256": "055685f8c55d5eed90d56c808d95f5a15fafaea97fce5f027678dbf2f06b92c3",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/84_hires.png",
+      "printing_ids": [
+        "512"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-88": {
+      "name": "达克莱伊GX",
+      "asset_key": "sm3-88-generated",
+      "resource": "res://print_art/sm3-88-generated-art.bin",
+      "sha256": "93b97c2c3127fda5a3d25b2c30026d1f910b1105329a7e2d27d60869daca89f5",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-88/result.png",
+      "source_sha256": "c831cfdac3dec2190ac1dae9b252aeca7afbf5be01f877779887281c69e58231",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/88_hires.png",
+      "printing_ids": [
+        "517"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-93": {
+      "name": "沙奈朵GX",
+      "asset_key": "sm3-93-generated",
+      "resource": "res://print_art/sm3-93-generated-art.bin",
+      "sha256": "6c9bce81fbff97e598ba841d1009c87d40b240dde3f8de097faae5b1427f5e54",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm3-93/result.png",
+      "source_sha256": "34cbaaa22883eda7c3e2e3350f7261b905597bcedf86111afe9b3eec90ebfaed",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm3/93_hires.png",
+      "printing_ids": [
+        "831"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm3-99": {
+      "name": "音波龙GX",
+      "asset_key": "sm3-99-generated",
+      "resource": "res://print_art/sm3-99-generated-art.bin",
+      "sha256": "742d5cbd0d935d2f4993e7a9facc110d978c55184bfe2ea557ce5d5d92d771de",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm3-99.png",
+      "source_sha256": "9f2ea3e14e011824800266b6492ab984fe2d180850233b51247517b97b921ca2",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm3/99_hires.png",
+      "printing_ids": [
+        "536"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm35-10": {
+      "name": "炎帝GX",
+      "asset_key": "sm35-10-generated",
+      "resource": "res://print_art/sm35-10-generated-art.bin",
+      "sha256": "054fd9aa3d2cf979302460ae7504d4fe1da991206766a6df78bbef7018c6b906",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm35-10/result.png",
+      "source_sha256": "9c207f527c2ddc41b31b3bca632fa3c24eae8d2f772d848637647c7f47ece438",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm35/10_hires.png",
+      "printing_ids": [
+        "113"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm35-29": {
+      "name": "雷丘GX",
+      "asset_key": "sm35-29-generated",
+      "resource": "res://print_art/sm35-29-generated-art.bin",
+      "sha256": "1e5ce593697ee033c97651a7973040b1f99a0bccb3f08840f30fcbd298d1580b",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm35-29/result.png",
+      "source_sha256": "3e57c5282d1f07e6479993e21423faab8eed598e3be039bf72e7288a0d523efa",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm35/29_hires.png",
+      "printing_ids": [
+        "1166"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm35-39": {
+      "name": "超梦GX",
+      "asset_key": "sm35-39-generated",
+      "resource": "res://print_art/sm35-39-generated-art.bin",
+      "sha256": "f5f1352fad5a2801cbafec361300dbb22acc14a285a31b76062ccc1a0a1357f9",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm35-39/result.png",
+      "source_sha256": "33a5426df88991f44c1fab8d001d8bda37d4929d78334080690a1fc57b6198b6",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm35/39_hires.png",
+      "printing_ids": [
+        "131"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm35-53": {
+      "name": "索罗亚克GX",
+      "asset_key": "sm35-53-generated",
+      "resource": "res://print_art/sm35-53-generated-art.bin",
+      "sha256": "85de09706c01b0ce670d88e45d4c87548f8a769daecc3e6536bf3a1414d4ffaa",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm35-53/result.png",
+      "source_sha256": "0d9bd4d538356ee22b823989c6b0901c5d2419a5cfdb25d6aee9a26ce8e1e73c",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm35/53_hires.png",
+      "printing_ids": [
+        "1245",
+        "522"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm35-72": {
+      "name": "超梦GX",
+      "asset_key": "sm35-72-generated",
+      "resource": "res://print_art/sm35-72-generated-art.bin",
+      "sha256": "324df58fc4776ee131907d7f2c0f85d0ba5c1d1b0c01564118f45e5de0c19fb4",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm35-72.png",
+      "source_sha256": "8860bb81fe076581d0a1c43b1be99fcd7b0f4291b6cf218d023dc888610715cc",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm35/72_hires.png",
+      "printing_ids": [
+        "271"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm35-75": {
+      "name": "雷丘GX",
+      "asset_key": "sm35-75-generated",
+      "resource": "res://print_art/sm35-75-generated-art.bin",
+      "sha256": "9c9bd77a8a977c167ee8ab3f4a2ea6c4fce0c3784842813fccc27f8bb6937e84",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm35-75.png",
+      "source_sha256": "6949d7caa80b46bd505a9f1d59473629c01ce9c7e7ce89601079d6d27e178c14",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm35/75_hires.png",
+      "printing_ids": [
+        "1418"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm35-77a": {
+      "name": "索罗亚克GX",
+      "asset_key": "sm35-77a-generated",
+      "resource": "res://print_art/sm35-77a-generated-art.bin",
+      "sha256": "9eee52cfb28b364df7b7f473c1558aafe7dd72a36499d8c8c23073cc5e311dc8",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm35-77a.png",
+      "source_sha256": "906a7eb71908b49bd9a3165a95348fb293c7f17e3949adcc94c10158ee2ec943",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm35/77a_hires.png",
+      "printing_ids": [
+        "621"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-104": {
+      "name": "爆肌蚊GX",
+      "asset_key": "sm4-104-generated",
+      "resource": "res://print_art/sm4-104-generated-art.bin",
+      "sha256": "c423d0d1208901bda1f048b47cc8d9db7685862c1354a91a4ee4f1bfef92849a",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sm4-104.png",
+      "source_sha256": "6ef0ee49fb3ace81a2cc06060648c8e0f28790ba0f403e7407c224a0c72ec845",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm4/104_hires.png",
+      "printing_ids": [
+        "932"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-105": {
+      "name": "恶食大王GX",
+      "asset_key": "sm4-105-generated",
+      "resource": "res://print_art/sm4-105-generated-art.bin",
+      "sha256": "ac6f83f2d64ae994a09931fb5e8e76aa2e9a8a9a3877dc9e8beb96e02efb8109",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm4-105.png",
+      "source_sha256": "af473af5a5774025894cd514b4aa41c6b29d7a08043f3a721c8364445de313cf",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm4/105_hires.png",
+      "printing_ids": [
+        "602"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-106": {
+      "name": "纸御剑GX",
+      "asset_key": "sm4-106-generated",
+      "resource": "res://print_art/sm4-106-generated-art.bin",
+      "sha256": "351d2b3670bc276ae1d3a9d4a7551c301e5fbb6fea87c367b06d87e7bc753b2a",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm4-106/result.png",
+      "source_sha256": "55c1d1b88a42f7e9a4f255348ca3e8ad24d63a16f58dab85a417f68c6525f7d0",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm4/106_hires.png",
+      "printing_ids": [
+        "279"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-108": {
+      "name": "银伴战兽GX",
+      "asset_key": "sm4-108-generated",
+      "resource": "res://print_art/sm4-108-generated-art.bin",
+      "sha256": "2295bc0a41b7b2cc78503cea5aaf5afe35c47a0f9de5d756207a3907f7bcf4cb",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm4-108.png",
+      "source_sha256": "12f4f2489c3db45cdde676572669ca96427752fe59c842a4e38f4aa436072b08",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm4/108_hires.png",
+      "printing_ids": [
+        "936"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-109": {
+      "name": "格拉吉欧",
+      "asset_key": "sm4-109-generated",
+      "resource": "res://print_art/sm4-109-generated-art.bin",
+      "sha256": "8a1b8fdf33b583577683afa10ae6d230c41e2e67473b9fb7453b956e0092a8d4",
+      "width": 1062,
+      "height": 1481,
+      "source_file": "batch-20/09-格拉吉欧/textless.png",
+      "source_sha256": "d017366e420238ae427041ebbcb60fbedb387c3d4d9db3700e52ab47bbd31c96",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm4/109_hires.png",
+      "printing_ids": [
+        "940"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-110": {
+      "name": "露莎米奈",
+      "asset_key": "sm4-110-generated",
+      "resource": "res://print_art/sm4-110-generated-art.bin",
+      "sha256": "36d334d013b03a12a6e4295d2bb7ca5f2a0fbcc8b69ae9405f1876aad108f925",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/06-露莎米奈/textless.png",
+      "source_sha256": "20450c74d9d5304c03b252ecdc96a13f7a2d19fbb3955ab8ba7a3f87c0b4416a",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm4/110_hires.png",
+      "printing_ids": [
+        "613"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-120": {
+      "name": "反击捕捉器",
+      "asset_key": "sm4-120-generated",
+      "resource": "res://print_art/sm4-120-generated-art.bin",
+      "sha256": "638e629a9b0deb0648df78292fb26f84fe40d81e257036b9a1e3dfa0afa179ed",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "batch-20/13-反击捕捉器/textless.png",
+      "source_sha256": "81bbbfb7289e91f9e763d672d8ac0ba01901430ac8a683de1eededfce0b40ff3",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm4/120_hires.png",
+      "printing_ids": [
+        "962"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-121": {
+      "name": "祈愿接力棒",
+      "asset_key": "sm4-121-generated",
+      "resource": "res://print_art/sm4-121-generated-art.bin",
+      "sha256": "4f12466d9677238bfd4209a2c619a3550700c0dc840f60a919fde02f8f27a0ae",
+      "width": 1062,
+      "height": 1481,
+      "source_file": "batch-20/18-祈愿接力棒/textless.png",
+      "source_sha256": "42b89bc350bd9a1c9f141ed0d233b90ee99bbedad45294efe102521875789216",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm4/121_hires.png",
+      "printing_ids": [
+        "633"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-122": {
+      "name": "反击能量",
+      "asset_key": "sm4-122-generated",
+      "resource": "res://print_art/sm4-122-generated-art.bin",
+      "sha256": "667b71d789c6db31e19d36b3868cf01920fbbb71acfc617137f4b5c090b63a7b",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm4-122.png",
+      "source_sha256": "839210d3a36760b05c4a404790c5bc025305cf46512c9879efa401d9362b8410",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm4/122_hires.png",
+      "printing_ids": [
+        "635"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-49": {
+      "name": "虚吾伊德GX",
+      "asset_key": "sm4-49-generated",
+      "resource": "res://print_art/sm4-49-generated-art.bin",
+      "sha256": "a04b5e118e4aeeb6d85ab7aa3aa47720e391abf607a9f594519176ed8d66a51b",
+      "width": 1062,
+      "height": 1481,
+      "source_file": "remaining-113/sm4-49.png",
+      "source_sha256": "1aca53cc71544f534c510e9178be5aa87fa4ddcfa6d508da10fec6d0fd3f981e",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm4/49_hires.png",
+      "printing_ids": [
+        "158"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-57": {
+      "name": "爆肌蚊GX",
+      "asset_key": "sm4-57-generated",
+      "resource": "res://print_art/sm4-57-generated-art.bin",
+      "sha256": "e2fe3cf82140ed3dab718672623401868202c4500d54afd1fcd7990f64d3fc25",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm4-57/result.png",
+      "source_sha256": "1da11a01920933180409963b57b2874e27de87e6b23f25b4f176aa653c57983f",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm4/57_hires.png",
+      "printing_ids": [
+        "819"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-63": {
+      "name": "恶食大王GX",
+      "asset_key": "sm4-63-generated",
+      "resource": "res://print_art/sm4-63-generated-art.bin",
+      "sha256": "f31d4a7f94050392e84dc5361bc16a87f1a2a6676a1741628d46e55672f614dc",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm4-63.png",
+      "source_sha256": "7d4365df28c275fdc32ed35230fffdb96f48ef4a8457a42f19d0d60a4cc2d7da",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm4/63_hires.png",
+      "printing_ids": [
+        "531"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-70": {
+      "name": "纸御剑GX",
+      "asset_key": "sm4-70-generated",
+      "resource": "res://print_art/sm4-70-generated-art.bin",
+      "sha256": "6750840301efb040e9a33d0dc5152f30644139a71255ba66303063a160d8924e",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm4-70.png",
+      "source_sha256": "0466693219e57525f2f0102190beb37e4067ac02f53c3be90e84c01dcad8ab24",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm4/70_hires.png",
+      "printing_ids": [
+        "193"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-74": {
+      "name": "阿罗拉 椰蛋树GX",
+      "asset_key": "sm4-74-generated",
+      "resource": "res://print_art/sm4-74-generated-art.bin",
+      "sha256": "999aa7a681974e01c604de5564bf65aea9ddde0f1e26446127a29f5b3b433cfd",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm4-74.png",
+      "source_sha256": "6cfe9c8027b596a14442d450a9aa7d3d59f41ff6e055a2a70c9f1ed80c454f1d",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm4/74_hires.png",
+      "printing_ids": [
+        "1287"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm4-90": {
+      "name": "银伴战兽GX",
+      "asset_key": "sm4-90-generated",
+      "resource": "res://print_art/sm4-90-generated-art.bin",
+      "sha256": "cdc8a9d8cb51ae89e36a0b79c31e277e90c5c3c58a363587183dc11409a932ef",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sm4-90/result.png",
+      "source_sha256": "afda65a83a032af4761b2974a067928e1707b4a543b02a77a0f072dca159e23d",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sm4/90_hires.png",
+      "printing_ids": [
+        "872"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm5-142": {
+      "name": "电束木GX",
+      "asset_key": "sm5-142-generated",
+      "resource": "res://print_art/sm5-142-generated-art.bin",
+      "sha256": "5337ac31dc4daecdb8f990588ea93f8d21ac1cffc8309e4e433d7d77a58e72a1",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sm5-142.png",
+      "source_sha256": "370c272121d7bdeebc7bcd0f607b8be08de9c5fbd7418c4b09a21459d23b9696",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm5/142_hires.png",
+      "printing_ids": [
+        "598"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm5-150": {
+      "name": "水莲",
+      "asset_key": "sm5-150-generated",
+      "resource": "res://print_art/sm5-150-generated-art.bin",
+      "sha256": "9ee0b74062e1793b2db920d2b4334c7d917c4c9a1118cdd8aa9a55dfe004f5bc",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sm5-150.png",
+      "source_sha256": "fdc25789fb6dd341bc6464c91eae1c7b3f491b99b2cafe44e5817396727d0eb0",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm5/150_hires.png",
+      "printing_ids": [
+        "942"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm5-166": {
+      "name": "粉碎之锤",
+      "asset_key": "sm5-166-generated",
+      "resource": "res://print_art/sm5-166-generated-art.bin",
+      "sha256": "bb60a3cd684c30d75230e8178a91839685c3de373d7e37046f937f0970bae94b",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/11-粉碎之锤/textless.png",
+      "source_sha256": "886fbfca6d8cf5a5c56473c8704c02dd6cea056e7cfa0f71a30588bc86f51bfa",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm5/166_hires.png",
+      "printing_ids": [
+        "1421"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm5-172": {
+      "name": "露奈雅拉GX",
+      "asset_key": "sm5-172-generated",
+      "resource": "res://print_art/sm5-172-generated-art.bin",
+      "sha256": "7906d234f863615c12b13d113bd7d7a50123a53a5348b5bd685910997b06d40c",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm5-172.png",
+      "source_sha256": "cf3c12d3fd05430e47ef2649500515221d8a6c93b939eb0f57eaae5d8df2be81",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm5/172_hires.png",
+      "printing_ids": [
+        "303"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm5-173": {
+      "name": "索尔迦雷欧GX",
+      "asset_key": "sm5-173-generated",
+      "resource": "res://print_art/sm5-173-generated-art.bin",
+      "sha256": "3c052f27b348c8d2a3eab47272281be207dbd82c7e5a288a8500d179d88ed038",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sm5-173.png",
+      "source_sha256": "4d0384b2ec3f23e8dd5b440f7f2ff1a8d5ed68aa38389b2edb6b764a5f329fb0",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm5/173_hires.png",
+      "printing_ids": [
+        "304"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm6-143": {
+      "name": "能量再利用",
+      "asset_key": "sm6-143-generated",
+      "resource": "res://print_art/sm6-143-generated-art.bin",
+      "sha256": "ff9038c41d66d782aaed790e317933e6297490f87b5b61e6b9ec82598fbafd19",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "batch-20/10-能量再利用/textless.png",
+      "source_sha256": "bf46e6d0891fd57ddc5688081838166bd5806af14ee5f86de3d5856c9e9b0687",
+      "model": "Personal image generation",
+      "review": "initial_sample",
+      "reference_url": "https://images.pokemontcg.io/sm6/143_hires.png",
+      "printing_ids": [
+        "961"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm7-183": {
+      "name": "彩虹能量",
+      "asset_key": "sm7-183-generated",
+      "resource": "res://print_art/sm7-183-generated-art.bin",
+      "sha256": "1a98d8ff5577e7fa8f397ef4a812dbf98a96d46c6d054ad8c7a9a8301e3a032e",
+      "width": 1059,
+      "height": 1485,
+      "source_file": "remaining-113/sm7-183.png",
+      "source_sha256": "4fb4d25cb7ce5dead4166c6c35d627f9860e42c75a2e34c8d29dc621c2266be3",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sm7/183_hires.png",
+      "printing_ids": [
+        "311"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV47": {
+      "name": "狙射树枭GX",
+      "asset_key": "sma-SV47-generated",
+      "resource": "res://print_art/sma-SV47-generated-art.bin",
+      "sha256": "73b583a738f668c103dfeb424b1d74440c82826a0f408b3a8fdd604c51588710",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV47.png",
+      "source_sha256": "20f0b08f332b8b47c753557fcc38dbabce317e11e782b63ce8ea704769e9ae0f",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV47_hires.png",
+      "printing_ids": [
+        "615"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV48": {
+      "name": "具甲武者GX",
+      "asset_key": "sma-SV48-generated",
+      "resource": "res://print_art/sma-SV48-generated-art.bin",
+      "sha256": "f8255f34d676442e03fc150afc7a5598812d11defa9925a0417658b1c97c6db3",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV48.png",
+      "source_sha256": "077faa7947a00c3b6a46d00219c5b8d1123d38b3c3f229b717fbfe6d060e08ab",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV48_hires.png",
+      "printing_ids": [
+        "616"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV49": {
+      "name": "喷火龙GX",
+      "asset_key": "sma-SV49-generated",
+      "resource": "res://print_art/sma-SV49-generated-art.bin",
+      "sha256": "09408b93f21bf3dc0584d3e5c2ad9f54e52649e616d548ef876dda279b1599ef",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sma-SV49/result.png",
+      "source_sha256": "bb74d48070a4764b3e172c13db2ddc3ae0e9b9ee11ecf5d9ee182129c2c15847",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sma/SV49_hires.png",
+      "printing_ids": [
+        "290"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV50": {
+      "name": "凤王GX",
+      "asset_key": "sma-SV50-generated",
+      "resource": "res://print_art/sma-SV50-generated-art.bin",
+      "sha256": "2dc1d95b4d12faae6ee22e355c2a4c37f05ba75c48b5e99fd51ac317e4d7c78e",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV50.png",
+      "source_sha256": "3b285ff5e66f4b31ffd635b48345daa12335441dcf2dfff0104521b1edcfdd47",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV50_hires.png",
+      "printing_ids": [
+        "291"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV52": {
+      "name": "爆焰龟兽GX",
+      "asset_key": "sma-SV52-generated",
+      "resource": "res://print_art/sma-SV52-generated-art.bin",
+      "sha256": "f17f92f8a07925297b8ef69bd31e306a905b0a9c940c32cee0990476e3f68942",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV52.png",
+      "source_sha256": "9ceab5f8e411d50612ba14084d77de1862a9d0d18e3aed50a76d858a9b487aef",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV52_hires.png",
+      "printing_ids": [
+        "293"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV53": {
+      "name": "阿罗拉 九尾GX",
+      "asset_key": "sma-SV53-generated",
+      "resource": "res://print_art/sma-SV53-generated-art.bin",
+      "sha256": "06277b44aac134e4fc6938520215543dd40189ce499195e9afc2ea6847bd9dea",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV53.png",
+      "source_sha256": "a3407b91d3fe9a9ea5eb1a504dd17db0ea7769d4169023d43a3ecc919dccb4b5",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV53_hires.png",
+      "printing_ids": [
+        "946"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV58": {
+      "name": "电束木GX",
+      "asset_key": "sma-SV58-generated",
+      "resource": "res://print_art/sma-SV58-generated-art.bin",
+      "sha256": "6c9f9110a725db18c6ee491a52e361a2dc3518e2e8e532bdd681ff9774ca6f69",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sma-SV58/result.png",
+      "source_sha256": "645c1855067cc22148296b0811e87fcea161b4c22e148c948137ddf1d413db16",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sma/SV58_hires.png",
+      "printing_ids": [
+        "618"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV59": {
+      "name": "超梦GX",
+      "asset_key": "sma-SV59-generated",
+      "resource": "res://print_art/sma-SV59-generated-art.bin",
+      "sha256": "d5e05fb9e1920abba4060eb78feeb9f18764b8b33987e1c19292b4e066061af1",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV59.png",
+      "source_sha256": "dc051a8e3d72a0eefce9bd466521222944e73f3eb9b26e1879ff221ff1c91f84",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV59_hires.png",
+      "printing_ids": [
+        "294"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV60": {
+      "name": "太阳伊布GX",
+      "asset_key": "sma-SV60-generated",
+      "resource": "res://print_art/sma-SV60-generated-art.bin",
+      "sha256": "44eaec80cafd1ba42fdb46b9ef0fc37bf5e90acea7921f477c1536599e3bb5f6",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux2-full/sma-SV60/20261204/result.png",
+      "source_sha256": "f0f9f4b6320007e4c84adcb30eb0548c36ef7e4e59b4e5625c667eab7f6b4e66",
+      "model": "FLUX.2 Klein 4B",
+      "review": "final_selection:flux2-full-1",
+      "reference_url": "https://images.pokemontcg.io/sma/SV60_hires.png",
+      "printing_ids": [
+        "295"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV66": {
+      "name": "鬃岩狼人GX",
+      "asset_key": "sma-SV66-generated",
+      "resource": "res://print_art/sma-SV66-generated-art.bin",
+      "sha256": "ab866e9d97ad489f8555987a965c3481310178c895d5f577952fed01cb2f640f",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV66.png",
+      "source_sha256": "63318caa340a3503f01a4b9933ca9bbf668bf6260feaed5fab61fbc524c946e8",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV66_hires.png",
+      "printing_ids": [
+        "952"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV68": {
+      "name": "爆肌蚊GX",
+      "asset_key": "sma-SV68-generated",
+      "resource": "res://print_art/sma-SV68-generated-art.bin",
+      "sha256": "4ecc411339dff22c5a754603c4552c6ffdc9759a2eccbfc6254f8ce26e8c87d1",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV68.png",
+      "source_sha256": "4ee659ac7f2bd6b9a76efa14bfbabea575df7e1c59cd5634bf21dd9ed4253978",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV68_hires.png",
+      "printing_ids": [
+        "953"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV69": {
+      "name": "月亮伊布GX",
+      "asset_key": "sma-SV69-generated",
+      "resource": "res://print_art/sma-SV69-generated-art.bin",
+      "sha256": "283ce94c5ecf36f43dfc106aa7671d7bbf3135e674cb593efb4f4864b8040693",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sma-SV69/result.png",
+      "source_sha256": "eef01c499f3fbcf87e24a0050c87a64a507e8e8c68b355853dde55c5e47093fa",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sma/SV69_hires.png",
+      "printing_ids": [
+        "619"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV70": {
+      "name": "达克莱伊GX",
+      "asset_key": "sma-SV70-generated",
+      "resource": "res://print_art/sma-SV70-generated-art.bin",
+      "sha256": "4efdd5557bae1bb648ac0d8938d26405a8750613b25cd6c1536c940554efc6e1",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV70.png",
+      "source_sha256": "7de8c78c699d7761fb59e0a1703b18f367df4f78cd8a51c67011670f1bf722ce",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV70_hires.png",
+      "printing_ids": [
+        "620"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV71": {
+      "name": "恶食大王GX",
+      "asset_key": "sma-SV71-generated",
+      "resource": "res://print_art/sma-SV71-generated-art.bin",
+      "sha256": "1f964ed944c810031c63ee25832483eac78bf3a9e19fa995586f960eebfa2249",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sma-SV71/result.png",
+      "source_sha256": "3d01641571f86c2d289db0ee3ca350c59498d0ae2f12a22c19c25b475b822dcb",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sma/SV71_hires.png",
+      "printing_ids": [
+        "622"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV73": {
+      "name": "纸御剑GX",
+      "asset_key": "sma-SV73-generated",
+      "resource": "res://print_art/sma-SV73-generated-art.bin",
+      "sha256": "0d15cb75d89913950204161a6fdca26cb7048496009d2c9189c6b027ca627070",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sma-SV73/result.png",
+      "source_sha256": "40176418f99d6210edf7c974ad474eceb44ce309a8817441fb461b578d9121b7",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sma/SV73_hires.png",
+      "printing_ids": [
+        "300"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV75": {
+      "name": "沙奈朵GX",
+      "asset_key": "sma-SV75-generated",
+      "resource": "res://print_art/sma-SV75-generated-art.bin",
+      "sha256": "1330bd44a130cb1eefdc02c0af01ddb2f7fc47126a977adf2c7080154cb21904",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV75.png",
+      "source_sha256": "574e98dd0499f95fb51645f9a43e247b2b2059e661e08c16b52bf95e60432f0a",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV75_hires.png",
+      "printing_ids": [
+        "954"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV76": {
+      "name": "仙子伊布GX",
+      "asset_key": "sma-SV76-generated",
+      "resource": "res://print_art/sma-SV76-generated-art.bin",
+      "sha256": "020af4cf42ecc4c402ef6f59be64045f8b6d915d9c3803edc0f211802c1bc697",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV76.png",
+      "source_sha256": "9f432a9360ed685e06d5b5b58d17595b78cf32b272628f41d702f12daa667122",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV76_hires.png",
+      "printing_ids": [
+        "955"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV78": {
+      "name": "音波龙GX",
+      "asset_key": "sma-SV78-generated",
+      "resource": "res://print_art/sma-SV78-generated-art.bin",
+      "sha256": "f6dc5873dd4e0683f351d9dcc6d1a72093e7e0e9622199b1409eb6f6a02fff3d",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/sma-SV78/result.png",
+      "source_sha256": "87f51914ec0eee5747069b47a1b4c71ff232798d50a6524c21968eea1a27eec7",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/sma/SV78_hires.png",
+      "printing_ids": [
+        "624"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV79": {
+      "name": "银伴战兽GX",
+      "asset_key": "sma-SV79-generated",
+      "resource": "res://print_art/sma-SV79-generated-art.bin",
+      "sha256": "f1e0840cef1a6b7828c70b86dc044066badc14c2bbf4e90ce56f360877e456cc",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV79.png",
+      "source_sha256": "a3d474056bbdd3a3b90b8dcaf52f5c3f6678d2f74e506acd0fc39612a5c17075",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV79_hires.png",
+      "printing_ids": [
+        "957"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV80": {
+      "name": "老翁龙GX",
+      "asset_key": "sma-SV80-generated",
+      "resource": "res://print_art/sma-SV80-generated-art.bin",
+      "sha256": "9c7b3bff7ba39c26b4d4f110219f81478f6d2594b82aeb2ed0954c619119b10d",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV80.png",
+      "source_sha256": "e68551db9f552d3b0ee480f62a9650d6f5dc1cdcf6977fb47247ed54b3fef44d",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV80_hires.png",
+      "printing_ids": [
+        "625"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV87": {
+      "name": "以太乐园保护区",
+      "asset_key": "sma-SV87-generated",
+      "resource": "res://print_art/sma-SV87-generated-art.bin",
+      "sha256": "a359509226dbb9e1c89f2efacefa9103e0c53b3a677af0c4dd67e8dd28b05cfa",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV87.png",
+      "source_sha256": "cd10670448d2f0ec5f326e0cefd01777b76a88f5c3e8eb17cce6f0b56ddb3491",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV87_hires.png",
+      "printing_ids": [
+        "634"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV88": {
+      "name": "潺潺之丘",
+      "asset_key": "sma-SV88-generated",
+      "resource": "res://print_art/sma-SV88-generated-art.bin",
+      "sha256": "0b18e69e0558d653fa05cc7d21be1a74881234b836759c9d168d472261bb3046",
+      "width": 1062,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV88.png",
+      "source_sha256": "238a26fae4a190fd4fb851852dd844efbfd856a8ebd70ca6d9f8e326c99fb925",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV88_hires.png",
+      "printing_ids": [
+        "966"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV91": {
+      "name": "卡璞・哞哞GX",
+      "asset_key": "sma-SV91-generated",
+      "resource": "res://print_art/sma-SV91-generated-art.bin",
+      "sha256": "2a3116d90c6e6c0a43ec7a56c73fe66223d81c4a3a249ca99a2fcd29f3432593",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV91.png",
+      "source_sha256": "a2b99885c415968310a3cbd9281b82ef65d08ba9425477badab64d25beb4874d",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV91_hires.png",
+      "printing_ids": [
+        "626"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV92": {
+      "name": "卡璞・鳍鳍GX",
+      "asset_key": "sma-SV92-generated",
+      "resource": "res://print_art/sma-SV92-generated-art.bin",
+      "sha256": "a32c428a15ed62fc73a622c046de9bed7a67a7b1c40ddbecf412be8dfc40e429",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV92.png",
+      "source_sha256": "ab4e5fe8719ae68fa5de2dc4247c3099a01cad15a13922cec28d6b6b3275cafc",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV92_hires.png",
+      "printing_ids": [
+        "958"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV93": {
+      "name": "卡璞・鸣鸣GX",
+      "asset_key": "sma-SV93-generated",
+      "resource": "res://print_art/sma-SV93-generated-art.bin",
+      "sha256": "e0e5653a88ccc7bfba93c32b7fae584e69b7ce06c461ddfbc433a3d372230212",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/sma-SV93.png",
+      "source_sha256": "51c8122cf64363ecba98bc33c000ea29f725389107902147b1e4edcb89b12a8c",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV93_hires.png",
+      "printing_ids": [
+        "627"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sma-SV94": {
+      "name": "卡璞・蝶蝶GX",
+      "asset_key": "sma-SV94-generated",
+      "resource": "res://print_art/sma-SV94-generated-art.bin",
+      "sha256": "61476d5764225c1d1189217ba6f2d8868116b35e54ad7e936c8627a014779330",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/sma-SV94.png",
+      "source_sha256": "0d92ce07096e81c2c9adbdf955b4783dab5e62954a776460075203fd7564c1d4",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/sma/SV94_hires.png",
+      "printing_ids": [
+        "302"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM05": {
+      "name": "卡比兽GX",
+      "asset_key": "smp-SM05-generated",
+      "resource": "res://print_art/smp-SM05-generated-art.bin",
+      "sha256": "96971e7a0e8b2be7bbed865a91779e832b6fe7218c29615f63ad2dc0c68ce142",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/smp-SM05.png",
+      "source_sha256": "35eb0e8007d73800d2dc34e87dd084738b74d7edd11ab717c6281e2bf5b13947",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/smp/SM05_hires.png",
+      "printing_ids": [
+        "857"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM32": {
+      "name": "卡璞・哞哞GX",
+      "asset_key": "smp-SM32-generated",
+      "resource": "res://print_art/smp-SM32-generated-art.bin",
+      "sha256": "038361292cf7bc08f000267bbe8a4c393d8158a643d12552f2affc7856c5c531",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/smp-SM32.png",
+      "source_sha256": "4dfb0347a924caf279febba9fd1626b674abfd039e1e4988e13fbbebd59997a6",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/smp/SM32_hires.png",
+      "printing_ids": [
+        "472"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM34": {
+      "name": "穿着熊GX",
+      "asset_key": "smp-SM34-generated",
+      "resource": "res://print_art/smp-SM34-generated-art.bin",
+      "sha256": "2095231ddefd6281c6e5aa0b3d0fd0019f001ec0504c707ebb6ed10d90d7e57b",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/smp-SM34.png",
+      "source_sha256": "4fa4c42cda6119e5e6a3120800963fe1304e9134485c64f1c0ee03e66f6de77e",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/smp/SM34_hires.png",
+      "printing_ids": [
+        "870"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM37": {
+      "name": "狙射树枭GX",
+      "asset_key": "smp-SM37-generated",
+      "resource": "res://print_art/smp-SM37-generated-art.bin",
+      "sha256": "6739785def0c926b15be9a482b5e405a91274c3a305d076d94fabb1bbdec5ba6",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/smp-SM37.png",
+      "source_sha256": "2fcd6c6d5462decc254200d354fc258cc05e0d8ca126ac605e70c2b4934a77c0",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/smp/SM37_hires.png",
+      "printing_ids": [
+        "593"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM60": {
+      "name": "喷火龙GX",
+      "asset_key": "smp-SM60-generated",
+      "resource": "res://print_art/smp-SM60-generated-art.bin",
+      "sha256": "b6892e8a091128223b73ea55d0ead77ff0cc39375d45b70887212e5fbdc84159",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/smp-SM60/result.png",
+      "source_sha256": "55b9b57ee899854db958bf5f25e7fb470beb9c78d54dc0aca19b661499afaa7c",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/smp/SM60_hires.png",
+      "printing_ids": [
+        "268"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM66": {
+      "name": "费洛美螂GX",
+      "asset_key": "smp-SM66-generated",
+      "resource": "res://print_art/smp-SM66-generated-art.bin",
+      "sha256": "c8b8b9524f8b3a8c8259dd2627415044cac80c4b8bb48c1a4b700c29f013c766",
+      "width": 1061,
+      "height": 1482,
+      "source_file": "remaining-113/smp-SM66.png",
+      "source_sha256": "600279442cab9febaa3f49918edd592e788d98d050fa55bb8aeba467c9c0c65b",
+      "model": "主模型",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/smp/SM66_hires.png",
+      "printing_ids": [
+        "474"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM67": {
+      "name": "铁火辉夜GX",
+      "asset_key": "smp-SM67-generated",
+      "resource": "res://print_art/smp-SM67-generated-art.bin",
+      "sha256": "0a6bd6de1c665568e9f88468bef2bdf7d0ac5fd9521784961579ff9a960b5454",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/smp-SM67.png",
+      "source_sha256": "38c4cd903f8c8521144418b2af37bfc298a7cef5b95850574eb96e5e7c2ac4ed",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/smp/SM67_hires.png",
+      "printing_ids": [
+        "1266"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM68": {
+      "name": "电束木GX",
+      "asset_key": "smp-SM68-generated",
+      "resource": "res://print_art/smp-SM68-generated-art.bin",
+      "sha256": "2c9f40f7cf1ea73542ddfe577ef5af5812e54f0ec74411e2e2f16358305759fe",
+      "width": 512,
+      "height": 720,
+      "source_file": "remaining-113/flux2-klein/smp-SM68.png",
+      "source_sha256": "7ab8b8a42512a1546cff09bc795ad9de0eadc58bcecb24f9abeb15c175ae994c",
+      "model": "FLUX.2 Klein",
+      "review": "thumbnail_review",
+      "reference_url": "https://images.pokemontcg.io/smp/SM68_hires.png",
+      "printing_ids": [
+        "503"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM84": {
+      "name": "索罗亚克GX",
+      "asset_key": "smp-SM84-generated",
+      "resource": "res://print_art/smp-SM84-generated-art.bin",
+      "sha256": "3e6eec611d048a36c27fdc3d58cf2d04a0d9145899cac77d9c5e4588161ab23b",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/smp-SM84/result.png",
+      "source_sha256": "12c51f3a0910a03ad0da482fa21a25052471433a9f1501dfb0f6b2e5048c5a3a",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/smp/SM84_hires.png",
+      "printing_ids": [
+        "601"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "smp-SM90": {
+      "name": "雷丘GX",
+      "asset_key": "smp-SM90-generated",
+      "resource": "res://print_art/smp-SM90-generated-art.bin",
+      "sha256": "d3e67d0e2891bce99f8b39ff9340c47a65730be375550554cc1e09dc47db7fac",
+      "width": 512,
+      "height": 720,
+      "source_file": "repair-43/flux3/smp-SM90/result.png",
+      "source_sha256": "542e973c5e8cfab72b6030632843ba657070415a2dc090ba64156a6bea6f1951",
+      "model": "FLUX.3",
+      "review": "final_selection:flux3-1",
+      "reference_url": "https://images.pokemontcg.io/smp/SM90_hires.png",
+      "printing_ids": [
+        "1412"
+      ],
+      "conversion": "Lossless WebP; original composition and dimensions preserved"
+    }
+  }
+}

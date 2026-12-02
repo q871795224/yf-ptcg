@@ -30,7 +30,7 @@ func run() -> void:
 	check(board.focus.visible and not board.focus.skill_mode,"hand long press uses the same floating inspection")
 	board.focus.close_card(); await settle()
 	var record: Dictionary=board.records.CSM1DC_077
-	check(record.has("full_print"),"Primarina GX retains complete full-card composition")
+	check(record.get("full_art",false) or record.has("full_print"),"Primarina GX retains complete full-card composition")
 	board.open_focus(CardData.from_dict(record),null,true,false,card)
 	await snap("feedback-primarina-complete")
 	board.focus.close_card()

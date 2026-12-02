@@ -69,7 +69,7 @@ func execute_attack(
 		return
 	attacker.attached_energy = kept
 	for energy: CardInstance in discarded:
-		player.discard_pile.append(energy)
+		player.discard_card(energy)
 		_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 
 

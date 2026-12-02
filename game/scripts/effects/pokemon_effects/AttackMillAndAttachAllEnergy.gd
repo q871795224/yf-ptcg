@@ -32,7 +32,7 @@ func execute_attack(
 		if card.card_data.card_type == "Basic Energy" or card.card_data.card_type == "Special Energy":
 			attacker.attached_energy.append(card)
 		else:
-			player.discard_pile.append(card)
+			player.discard_card(card)
 
 
 func get_description() -> String:

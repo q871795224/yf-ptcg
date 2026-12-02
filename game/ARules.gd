@@ -1,9 +1,24 @@
 extends GameStateMachine
 ## A-era additions alongside the upstream rules. Replays rebuild GX use by accepted commands.
+const Activated = preload("res://AAbility.gd")
 const Effects = preload("res://AEffects.gd")
 var gx_used := [false, false]
 var a_recipes: Dictionary = {}
 const Damage = preload("res://ADamage.gd")
+
+func _record_knockout_identity(player_index: int,source: PokemonSlot) -> void:
+	super._record_knockout_identity(player_index,source)
+	if source==null: return
+	var key:="b_knockout_types:%d:%d" % [player_index,game_state.turn_number]
+	var types: Array=game_state.shared_turn_flags.get(key,[])
+	var type: String=effect_processor.get_a_pokemon_type(source,game_state)
+	if type not in types: types.append(type)
+	game_state.shared_turn_flags[key]=types
+
+func can_reuse_gx(side: int,source: PokemonSlot=null) -> bool:
+	var permit: Dictionary=game_state.shared_turn_flags.get("b_bonnie",{})
+	var target:=source if source!=null else game_state.players[side].active_pokemon
+	return target!=null and target.get_card_data().name=="基格尔德GX" and permit.get("owner")==side and permit.get("turn")==game_state.turn_number
 
 func evolve_pokemon(side: int,card: CardInstance,target: PokemonSlot) -> bool:
 	if not super.evolve_pokemon(side,card,target): return false
@@ -12,6 +27,7 @@ func evolve_pokemon(side: int,card: CardInstance,target: PokemonSlot) -> bool:
 
 func use_a_discard_ability(side: int,card: CardInstance,targets: Array) -> bool:
 	if card==null or card.owner_index!=side: return false
+	if effect_processor.is_card_ability_disabled(card,game_state): return false
 	var effect:=effect_processor.get_effect(card.card_data.effect_id)
 	if effect==null or not effect.has_method("can_use_from_discard") or not effect.can_use_from_discard(card,game_state): return false
 	effect.execute_from_discard(card,targets,game_state)
@@ -87,18 +103,23 @@ func is_gx_attack(side: int, index: int) -> bool:
 
 func can_use_attack(player_index: int, attack_index: int) -> bool:
 	if player_index not in [0, 1]: return false
-	if is_gx_attack(player_index, attack_index) and gx_used[player_index]: return false
+	if is_gx_attack(player_index, attack_index) and gx_used[player_index] and not can_reuse_gx(player_index): return false
 	return super.can_use_attack(player_index, attack_index)
 
 func get_attack_unusable_reason(player_index: int, attack_index: int) -> String:
-	if is_gx_attack(player_index, attack_index) and gx_used[player_index]: return "本局已经使用过 GX 招式"
+	if is_gx_attack(player_index, attack_index) and gx_used[player_index] and not can_reuse_gx(player_index): return "本局已经使用过 GX 招式"
 	return super.get_attack_unusable_reason(player_index, attack_index)
 
 func use_attack(player_index: int, attack_index: int, targets: Array = []) -> bool:
 	if not can_use_attack(player_index, attack_index): return false
 	var gx := is_gx_attack(player_index, attack_index)
 	var before:=action_log.size()
+	var source:=game_state.players[player_index].active_pokemon
+	var attack: Dictionary=source.get_card_data().attacks[attack_index].duplicate(true)
+	var option:={"source_effect_id":source.get_card_data().effect_id,"attack_index":attack_index,"attack":attack}
+	var turn:=game_state.turn_number
 	var accepted := super.use_attack(player_index, attack_index, targets)
+	if accepted and attack_completed(player_index,before): game_state.shared_turn_flags.b_last_attack={"side":player_index,"turn":turn,"attack":attack,"option":option}
 	if accepted and gx and (attack_completed(player_index,before) or game_state.is_game_over()): gx_used[player_index] = true
 	return accepted
 
@@ -108,9 +129,11 @@ func attack_completed(side: int,start: int) -> bool:
 	return false
 
 func use_granted_attack(side: int,attacker: PokemonSlot,attack: Dictionary,targets: Array=[]) -> bool:
-	if bool(attack.get("is_gx_attack",false)) and gx_used[side]: return false
+	if bool(attack.get("is_gx_attack",false)) and gx_used[side] and not can_reuse_gx(side,attacker): return false
 	var before:=action_log.size()
+	var turn:=game_state.turn_number
 	var accepted:=super.use_granted_attack(side,attacker,attack,targets)
+	if accepted and attack_completed(side,before): game_state.shared_turn_flags.b_last_attack={"side":side,"turn":turn,"attack":attack.duplicate(true),"option":{"source_effect_id":attack.original_effect_id,"attack_index":attack.original_attack_index,"attack":attack.duplicate(true)}}
 	if accepted and bool(attack.get("is_gx_attack",false)) and (attack_completed(side,before) or game_state.is_game_over()): gx_used[side]=true
 	return accepted
 
@@ -152,3 +175,59 @@ func get_attack_preview_damage(player_index: int, attack_index: int) -> int:
 	var result:=super._calculate_attack_damage(attacker,defender,evaluated,attack_index)
 	effect_processor.a_preview=false
 	return result
+
+func _get_knockout_prize_count(slot: PokemonSlot) -> int:
+	for marker: Dictionary in slot.effects:
+		if marker.get("type")=="b_no_prizes" and marker.get("turn")==game_state.turn_number-1 and marker.get("top_instance_id")==slot.get_top_card().instance_id: return 0
+	var count:=super._get_knockout_prize_count(slot)
+	if not effect_processor.is_tool_effect_suppressed(slot,game_state):
+		for tool: CardInstance in slot.get_attached_tools():
+			var effect:=effect_processor.get_effect(tool.card_data.effect_id)
+			if effect is Activated and effect.delegate.has_method("is_life_vessel"): count-=1
+	return maxi(0,count)
+
+func can_use_hand_ability(side: int,card: CardInstance) -> bool:
+	if card==null or card.owner_index!=side or effect_processor.is_card_ability_disabled(card,game_state): return false
+	var effect:=effect_processor.get_effect(card.card_data.effect_id)
+	return effect!=null and effect.has_method("can_use_from_hand") and effect.can_use_from_hand(card,game_state)
+
+func use_b_hand_ability(side: int,card: CardInstance,targets: Array) -> bool:
+	if not can_use_hand_ability(side,card): return false
+	effect_processor.get_effect(card.card_data.effect_id).execute_from_hand(card,targets,game_state)
+	_log_action(GameAction.ActionType.USE_ABILITY,side,{"pokemon_name":card.get_name()},"使用手牌特性："+card.get_name())
+	_resolve_mid_turn_knockouts()
+	return true
+
+func attach_energy(side: int,energy: CardInstance,target: PokemonSlot) -> bool:
+	var second:=bool(game_state.shared_turn_flags.get("_b_harmony_second",false))
+	if not super.attach_energy(side,energy,target): return false
+	if not second:
+		for source: PokemonSlot in game_state.players[side].get_all_pokemon():
+			if effect_processor.is_ability_disabled(source,game_state): continue
+			var effect:=effect_processor.get_effect(source.get_card_data().effect_id)
+			if effect!=null and effect.has_method("is_harmonics"):
+				game_state.shared_turn_flags.b_harmony={"owner":side,"target":target}
+				break
+	return true
+
+func resolve_b_harmony(side: int,selected: Array) -> bool:
+	var pending: Dictionary=game_state.shared_turn_flags.get("b_harmony",{})
+	if pending.get("owner")!=side: return false
+	if selected.size()>1: return false
+	if not selected.is_empty():
+		if selected[0] not in game_state.players[side].hand: return false
+		game_state.energy_attached_this_turn=false
+		game_state.shared_turn_flags._b_harmony_second=true
+		var accepted:=attach_energy(side,selected[0],pending.target)
+		game_state.shared_turn_flags.erase("_b_harmony_second")
+		game_state.energy_attached_this_turn=true
+		if not accepted: return false
+	game_state.shared_turn_flags.erase("b_harmony")
+	return true
+
+func attach_tool(side: int,tool: CardInstance,target: PokemonSlot) -> bool:
+	if not super.attach_tool(side,tool,target): return false
+	var effect:=effect_processor.get_ability_effect(target,0,game_state)
+	if effect is Activated and effect.condition=="charm" and tool.get_name().contains("妖精坠饰") and not effect_processor.is_ability_disabled(target,game_state):
+		game_state.shared_turn_flags.a_trigger_source=target.get_top_card().instance_id
+	return true

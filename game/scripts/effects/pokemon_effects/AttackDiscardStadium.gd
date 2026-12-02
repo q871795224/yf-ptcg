@@ -29,7 +29,7 @@ func execute_attack(
 	var owner_idx: int = state.stadium_owner_index
 	if owner_idx >= 0 and owner_idx < state.players.size():
 		var owner_player: PlayerState = state.players[owner_idx]
-		owner_player.discard_pile.append(state.stadium_card)
+		owner_player.discard_card(state.stadium_card)
 
 	# 清除场上竞技场
 	state.stadium_card = null

@@ -325,8 +325,11 @@ static func present_alternate(host: Control,card: Dictionary,switch: Button,disp
 			display.call(tex)
 			switch.text="模板",func():
 		if switch.button_pressed and switch.get_meta("uid","")==uid:
-			display.call(preload("res://CardArt.gd").read(card.reference))
-			switch.text="英文参考 · 返回")
+			if card.has("reference"):
+				display.call(preload("res://CardArt.gd").read(card.reference))
+				switch.text="英文参考 · 返回"
+			else:
+				switch.text="原版加载失败 · 返回")
 
 func switch_face(original: bool) -> void:
 	face_switch.text=preload("res://OriginalPrint.gd").switch_label(record,original)
@@ -343,14 +346,14 @@ func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 	face_switch.set_pressed_no_signal(false)
 	face_switch.set_meta("uid",str(value.get("set_code",""))+"_"+str(value.get("card_index","")))
 	face_switch.text=preload("res://OriginalPrint.gd").switch_label(value,false)
-	face_switch.visible=value.has("reference") or value.has("full_print")
+	face_switch.visible=value.has("reference") or value.has("cn_url")
 	skill_mode=not allowed.is_empty()
 	var skill := skill_mode
 	dragging=false
 	detail.color = Color(.07,.12,.21,.45 if skill else .10)
 	floating.show()
 	var desired=preload("res://EnergyFace.gd") if record.card_type=="Basic Energy" else preload("res://PlainCardFace.gd")
-	if record.has("full_print"): desired=Face
+	if record.has("full_print") or record.get("full_art",false): desired=Face
 	if floating.layer.get_script()!=desired: floating.replace_face(desired.new())
 	floating.present(front,skill)
 	floating.use_layered(record,font)

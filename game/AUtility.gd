@@ -35,19 +35,19 @@ func execute_attack(attacker: PokemonSlot,defender: PokemonSlot,index: int,state
 				var card: CardInstance=p.deck.pop_front()
 				card.face_up=true
 				if card.is_energy(): attacker.attached_energy.append(card)
-				else: p.discard_pile.append(card)
+				else: p.discard_card(card)
 		"optional_stadium":
 			if state.stadium_card in get_attack_interaction_context().get("a_discard_stadium",[]):
-				state.players[state.stadium_owner_index].discard_pile.append(state.stadium_card)
+				state.players[state.stadium_owner_index].discard_card(state.stadium_card)
 				state.stadium_card=null; state.stadium_owner_index=-1
 		"discard_active_attachments":
 			for target: PokemonSlot in [attacker,defender]:
 				if target==defender and processor.is_attack_effect_prevented_by_defender_ability(attacker,target,state): continue
 				var p:=state.players[target.get_top_card().owner_index]
 				for energy: CardInstance in target.attached_energy.duplicate():
-					target.attached_energy.erase(energy); p.discard_pile.append(energy)
+					target.attached_energy.erase(energy); p.discard_card(energy)
 					_record_attack_effect_discarded_attached_energy(target,energy,state)
-				for tool: CardInstance in target.get_attached_tools().duplicate(): target.remove_attached_tool(tool); p.discard_pile.append(tool)
+				for tool: CardInstance in target.get_attached_tools().duplicate(): target.remove_attached_tool(tool); p.discard_card(tool)
 		"heal_fairy":
 			for target: PokemonSlot in state.players[owner].get_all_pokemon():
 				if target.get_energy_type()=="Y": target.heal(amount,state)

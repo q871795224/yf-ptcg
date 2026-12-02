@@ -1,0 +1,293 @@
+{
+  "id": "portland-2018-xander-pero",
+  "name": "Espeon Garbodor",
+  "event": "2018 Portland Regional Championships",
+  "date_range": [
+    "2018-03-24",
+    "2018-03-25"
+  ],
+  "format": "2018 Portland Regional Standard",
+  "division": "Masters",
+  "player": "Xander Pero",
+  "place": 1,
+  "sources": {
+    "decklist_and_format_official": "https://www.pokemon.com/us/play-pokemon/regionals/2018/portland/tcg-masters",
+    "event_dates_secondary": "https://www.ptcgstats.com/p/2018-portland-regionals.html",
+    "standings_secondary": "https://limitlesstcg.com/tournaments/63"
+  },
+  "format_scope": {
+    "from": "XY—BREAKthrough",
+    "through": "Sun & Moon—Ultra Prism",
+    "legal_expansions": [
+      "BKT",
+      "BKP",
+      "GEN",
+      "FCO",
+      "STS",
+      "EVO",
+      "SUM",
+      "GRI",
+      "BUS",
+      "SLG",
+      "CIN",
+      "UPR"
+    ],
+    "promos": {
+      "XY_min": 67,
+      "SM_min": 1
+    }
+  },
+  "notes": "Card rows preserve the English set and number from the official deck export. Printed accessories and substitute versions are separate from the original.",
+  "cards": [
+    {
+      "set": "BKP",
+      "number": "56",
+      "type": "pokemon",
+      "count": 4,
+      "name": "Trubbish",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "51",
+      "type": "pokemon",
+      "count": 2,
+      "name": "Garbodor",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "147",
+        "uid": "CSM1aC_047",
+        "basis": "English art reference matches GRI 51"
+      }
+    },
+    {
+      "set": "BKP",
+      "number": "57",
+      "type": "pokemon",
+      "count": 2,
+      "name": "Garbodor",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "137",
+      "type": "pokemon",
+      "count": 3,
+      "name": "Tapu Lele-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "274",
+        "uid": "CSM1aC_174",
+        "basis": "English art reference matches GRI 137"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "101",
+      "type": "pokemon",
+      "count": 2,
+      "name": "Eevee",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "856",
+        "uid": "CSM1cC_101",
+        "basis": "English art reference matches SUM 101 and the Energy Evolution ability"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "140",
+      "type": "pokemon",
+      "count": 2,
+      "name": "Espeon-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "272",
+        "uid": "CSM1aC_172",
+        "basis": "English art reference matches SUM 140"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "144",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Tauros-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "855",
+        "uid": "CSM1cC_100",
+        "basis": "Rules match the SUM 100 regular printing of SUM 144"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "142",
+      "type": "pokemon",
+      "count": 1,
+      "name": "Drampa-GX",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "605",
+        "uid": "CSM1bC_174",
+        "basis": "English art reference matches GRI 142"
+      }
+    },
+    {
+      "set": "FCO",
+      "number": "105",
+      "type": "trainer",
+      "count": 4,
+      "name": "N",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "BUS",
+      "number": "115",
+      "type": "trainer",
+      "count": 4,
+      "name": "Guzma",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1368",
+        "uid": "CSM1DC_281",
+        "basis": "English art reference matches BUS 115"
+      }
+    },
+    {
+      "set": "BKP",
+      "number": "107",
+      "type": "trainer",
+      "count": 3,
+      "name": "Professor Sycamore",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "UPR",
+      "number": "119",
+      "type": "trainer",
+      "count": 3,
+      "name": "Cynthia",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1372",
+        "uid": "CSM1DC_285",
+        "basis": "Both shuffle the hand into the deck and draw six cards"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "134",
+      "type": "trainer",
+      "count": 1,
+      "name": "Brigette",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "145",
+      "type": "trainer",
+      "count": 2,
+      "name": "Parallel City",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "SUM",
+      "number": "135",
+      "type": "trainer",
+      "count": 4,
+      "name": "Ultra Ball",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1336",
+        "uid": "CSM1DC_249",
+        "basis": "Same discard-two cost and unrestricted Pokémon search"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "137",
+      "type": "trainer",
+      "count": 4,
+      "name": "Float Stone",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "121",
+      "type": "trainer",
+      "count": 4,
+      "name": "Choice Band",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1356",
+        "uid": "CSM1DC_269",
+        "basis": "English art reference matches GRI 121"
+      }
+    },
+    {
+      "set": "GRI",
+      "number": "125",
+      "type": "trainer",
+      "count": 2,
+      "name": "Field Blower",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1339",
+        "uid": "CSM1DC_252",
+        "basis": "English art reference matches GRI 125"
+      }
+    },
+    {
+      "set": "BKT",
+      "number": "149",
+      "type": "trainer",
+      "count": 1,
+      "name": "Super Rod",
+      "mapping": {
+        "status": "unmapped"
+      }
+    },
+    {
+      "set": "Energy",
+      "number": "5",
+      "type": "energy",
+      "count": 7,
+      "name": "Psychic Energy",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "5",
+        "uid": "CSM1DC_PSY",
+        "basis": "Same unrestricted basic Psychic Energy; Energy 5 is the official deck export shorthand"
+      },
+      "basic_energy": true
+    },
+    {
+      "set": "SUM",
+      "number": "136",
+      "type": "energy",
+      "count": 4,
+      "name": "Double Colorless Energy",
+      "mapping": {
+        "status": "launch_equivalent",
+        "print_id": "1411",
+        "uid": "CSM1DC_324",
+        "basis": "Same two Colorless Energy effect"
+      }
+    }
+  ]
+}

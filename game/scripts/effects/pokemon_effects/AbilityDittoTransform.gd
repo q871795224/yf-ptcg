@@ -78,7 +78,7 @@ func execute_ability(
 
 	# 将百变怪及其身上所有卡放入弃牌区
 	for card: CardInstance in pokemon.collect_all_cards():
-		player.discard_pile.append(card)
+		player.discard_card(card)
 	pokemon.pokemon_stack.clear()
 	pokemon.attached_energy.clear()
 	pokemon.attached_tool = null

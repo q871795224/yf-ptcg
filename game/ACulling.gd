@@ -9,6 +9,6 @@ func execute(card: CardInstance,contexts: Array,state: GameState) -> void:
 	for target: PokemonSlot in p.bench.duplicate():
 		if target in kept: continue
 		p.bench.erase(target)
-		p.discard_pile.append_array(target.pokemon_stack)
-		p.discard_pile.append_array(target.attached_energy)
-		p.discard_pile.append_array(target.get_attached_tools())
+		p.discard_cards(target.pokemon_stack)
+		p.discard_cards(target.attached_energy)
+		p.discard_cards(target.get_attached_tools())

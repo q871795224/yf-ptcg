@@ -125,7 +125,7 @@ class OgreMask extends BaseEffect:
 		player.discard_pile.erase(replacement)
 		replacement.face_up = true
 		slot.pokemon_stack[slot.pokemon_stack.size()-1] = replacement
-		player.discard_pile.append(previous)
+		player.discard_card(previous)
 		# The same Pokemon entity retains all attached cards, counters, conditions,
 		# effects, usage markers and turns in play. This is not a Bench entry.
 		var processor: Variant = state.shared_turn_flags.get("_draw_effect_processor")

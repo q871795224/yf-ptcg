@@ -11,7 +11,7 @@ func can_execute(card: CardInstance,state: GameState) -> bool: return not state.
 func legal(card: CardInstance,state: GameState) -> Array:
 	var result: Array=[]
 	for other: CardInstance in state.players[1-card.owner_index].hand:
-		if hidden or filter=="" or other.card_data.card_type==filter or filter=="Energy" and other.is_energy(): result.append(other)
+		if hidden or action=="discard_all" or filter=="" or other.card_data.card_type==filter or filter=="Energy" and other.is_energy(): result.append(other)
 	return result
 
 func steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
@@ -34,7 +34,7 @@ func build_ucis_attack_interaction_steps_spec_steps(card: CardInstance,_attack: 
 
 func followups(ctx: Dictionary) -> Array[Dictionary]:
 	if not ctx.has("a_hand_cards"): return []
-	if hidden:
+	if hidden and action!="discard":
 		return [{"id":"a_hand_reveal","title":"选中的手牌","items":ctx.a_hand_cards,"min_select":0,"max_select":0,"force_confirm":true,"allow_cancel":false}]
 	if action=="shuffle_option": return [{"id":"a_hand_shuffle","title":"让对手重洗并抽取相同数量手牌？","items":[true,false],"labels":["重洗手牌","保留手牌"],"min_select":1,"max_select":1,"allow_cancel":false}]
 	return []
@@ -50,14 +50,24 @@ func resolve(card: CardInstance,state: GameState,ctx: Dictionary) -> void:
 		_draw_cards_with_log(state,1-card.owner_index,size,card,"effect")
 		return
 	if action in ["reveal","shuffle_option"]: return
+	if action=="discard_all":
+		var discarded: Array[CardInstance]=[]
+		for chosen: CardInstance in opponent.hand:
+			if chosen.card_data.card_type==filter: discarded.append(chosen)
+		_discard_cards_from_hand_with_log(state,1-card.owner_index,discarded,card,"effect")
+		return
 	var moved:=0
 	for chosen: CardInstance in ctx.get("a_hand_cards",[]):
 		if chosen not in opponent.hand or moved>=count: continue
 		if filter!="" and chosen.card_data.card_type!=filter and not (filter=="Energy" and chosen.is_energy()): continue
+		if action=="discard":
+			_discard_cards_from_hand_with_log(state,1-card.owner_index,[chosen],card,"effect")
+			moved+=1
+			continue
 		opponent.hand.erase(chosen)
 		match action:
-			"discard": opponent.discard_pile.append(chosen)
 			"deck": opponent.deck.append(chosen)
+			"lost": opponent.lost_zone.append(chosen)
 			"prize":
 				var layout:=opponent.get_prize_layout()
 				chosen.face_up=bool(state.shared_turn_flags.get("a_public_prizes_"+str(1-card.owner_index),false))

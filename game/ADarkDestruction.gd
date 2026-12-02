@@ -14,11 +14,11 @@ func execute_attack(attacker: PokemonSlot,defender: PokemonSlot,index: int,state
 	if ctx.get("a_sacrifice_own",[]).is_empty(): return
 	var own: CardInstance=ctx.a_sacrifice_own[0]
 	if own not in attacker.attached_energy: return
-	attacker.attached_energy.erase(own); state.players[own.owner_index].discard_pile.append(own)
+	attacker.attached_energy.erase(own); state.players[own.owner_index].discard_card(own)
 	_record_attack_effect_discarded_attached_energy(attacker,own,state)
 	var processor: EffectProcessor=state.shared_turn_flags.get("_draw_effect_processor")
 	if processor.is_attack_effect_prevented_by_defender_ability(attacker,defender,state): return
 	for energy: CardInstance in ctx.get("a_sacrifice_opponent",[]):
 		if energy in defender.attached_energy:
-			defender.attached_energy.erase(energy); state.players[energy.owner_index].discard_pile.append(energy)
+			defender.attached_energy.erase(energy); state.players[energy.owner_index].discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(defender,energy,state)

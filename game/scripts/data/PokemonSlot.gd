@@ -129,9 +129,22 @@ func get_top_card() -> CardInstance:
 
 
 ## 获取顶层卡牌数据
+var _field_view: CardData
+var _field_view_source: CardData
 func get_card_data() -> CardData:
 	var top := get_top_card()
-	return top.card_data if top else null
+	if top==null: return null
+	if top.card_data.field_pokemon_hp>0:
+		if _field_view_source!=top.card_data:
+			_field_view_source=top.card_data
+			_field_view=top.card_data.duplicate(true)
+			_field_view.card_type="Pokemon"
+			_field_view.stage="Basic"
+			_field_view.hp=top.card_data.field_pokemon_hp
+			_field_view.energy_type="C"
+			_field_view.abilities=[{"name":"放于弃牌区","text":"在自己的回合，可将这只宝可梦放于弃牌区。"}]
+		return _field_view
+	return top.card_data
 
 
 ## 获取宝可梦名称
@@ -209,6 +222,7 @@ func clear_all_status() -> void:
 	for key: String in status_conditions:
 		status_conditions[key] = false
 	_clear_status_metadata("poisoned")
+	effects=effects.filter(func(marker: Dictionary): return marker.get("type")!="b_double_sleep")
 
 
 ## 从战斗场退回备战区时，清除所有特殊状态和战斗位置相关的临时效果
@@ -221,6 +235,11 @@ const _BENCH_CLEAR_EFFECT_TYPES: Array[String] = [
 	"attack_lock_until_leave_active",
 	"defender_attack_lock",
 	"smoliv_oil_attack_failure",
+	"b_smokescreen",
+	"b_doom_dream",
+	"b_no_prizes",
+	"b_endure",
+	"b_double_sleep",
 	"defender_action_cost_increase",
 	"retreat_lock",
 	"sweet_trap_damage_bonus",
@@ -322,6 +341,7 @@ func has_ability_used(turn_number: int) -> bool:
 
 ## 设置特殊状态（自动处理互斥关系）
 func set_status(status_name: String, value: bool) -> void:
+	if status_name=="asleep": effects=effects.filter(func(marker: Dictionary): return marker.get("type")!="b_double_sleep")
 	if not status_conditions.has(status_name):
 		return
 	if status_name == "poisoned":

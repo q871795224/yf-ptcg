@@ -109,12 +109,16 @@ class Protection extends BaseEffect:
 	var coin: bool
 	var block_effects: bool
 	var basic_only: bool
-	func _init(require_coin:=false,effects_too:=true,only_basic:=false) -> void: coin=require_coin; block_effects=effects_too; basic_only=only_basic
+	var attacker_filter: String
+	func _init(require_coin:=false,effects_too:=true,only_basic:=false,filter:="") -> void:
+		coin=require_coin; block_effects=effects_too; basic_only=only_basic; attacker_filter=filter
 	func execute_attack(attacker: PokemonSlot,_defender: PokemonSlot,index: int,state: GameState) -> void:
 		if not applies_to_attack_index(index): return
 		var processor: EffectProcessor=state.shared_turn_flags.get("_draw_effect_processor")
 		if coin and not processor.coin_flipper.flip(): return
-		attacker.effects.append({"type":"reduce_damage_next_turn","amount":0,"a_protection":true,"source":attacker.get_top_card().instance_id,"turn":state.turn_number,"block_effects":block_effects,"basic_only":basic_only})
+		var marker:={"type":"reduce_damage_next_turn","amount":0,"a_protection":true,"source":attacker.get_top_card().instance_id,"turn":state.turn_number,"block_effects":block_effects,"basic_only":basic_only}
+		if attacker_filter!="": marker.attacker_filter=attacker_filter
+		attacker.effects.append(marker)
 
 class ToxicPoison extends BaseEffect:
 	var counters: int
@@ -183,6 +187,22 @@ class RainbowEnergy extends BaseEffect:
 	func execute(_card: CardInstance,targets: Array,_state: GameState) -> void:
 		if not targets.is_empty() and targets[0] is PokemonSlot: targets[0].damage_counters+=10
 
+class TypedEnergy extends BaseEffect:
+	var types: PackedStringArray
+
+	func _init(provided_types: PackedStringArray) -> void:
+		types=provided_types
+
+	func get_energy_types_for(energy: CardInstance,state: GameState) -> PackedStringArray:
+		if state!=null:
+			for player: PlayerState in state.players:
+				for target: PokemonSlot in player.get_all_pokemon():
+					if energy in target.attached_energy: return types
+		return PackedStringArray(["C"])
+
+	func get_energy_type_for(energy: CardInstance,state: GameState) -> String:
+		return get_energy_types_for(energy,state)[0]
+
 class CounterEnergy extends BaseEffect:
 	func empowered(energy: CardInstance,state: GameState) -> bool:
 		if state==null: return false
@@ -230,8 +250,13 @@ class TargetDamage extends BaseEffect:
 	func candidates(card: CardInstance,state: GameState) -> Array:
 		var side:=card.owner_index if scope.begins_with("own") else 1-card.owner_index
 		var result: Array=state.players[side].get_all_pokemon() if scope.ends_with("any") or scope=="opponent_field_all" else state.players[side].bench.duplicate()
+		if scope=="both_field_all": result=state.players[0].get_all_pokemon()+state.players[1].get_all_pokemon()
 		if formula.has("target_mechanics"):
 			result=result.filter(func(target: PokemonSlot): return target.get_card_data().mechanic in formula.target_mechanics)
+		if formula.get("target_with_energy",false):
+			result=result.filter(func(target: PokemonSlot): return not target.attached_energy.is_empty())
+		if formula.get("target_damaged",false):
+			result=result.filter(func(target: PokemonSlot): return target.damage_counters>0)
 		return result
 	func build_ucis_attack_interaction_steps_spec_steps(card: CardInstance,_attack: Dictionary,state: GameState) -> Array[Dictionary]:
 		if scope.ends_with("all"): return []
@@ -246,21 +271,23 @@ class TargetDamage extends BaseEffect:
 		for target: PokemonSlot in targets:
 			if target not in legal: continue
 			var raw:=amount
-			if not formula.is_empty(): raw=preload("res://ADamage.gd").evaluate(formula,attacker,target,state,processor.coin_flipper,processor)
+			if formula.has("kind"): raw=preload("res://ADamage.gd").evaluate(formula,attacker,target,state,processor.coin_flipper,processor)
 			processor.apply_target_damage(attacker,target,raw,state,index,formula.get("ignore_weakness_resistance",false),formula.get("ignore_defender_effects",false))
 
 class DiscardEnergy extends BaseEffect:
 	var count: int
 	var type: String
 	var opponent: bool
-	func _init(amount:=1,energy_type:="",from_opponent:=false) -> void:
-		count=amount; type=energy_type; opponent=from_opponent
+	var basic_only: bool
+	func _init(amount:=1,energy_type:="",from_opponent:=false,basic:=false) -> void:
+		count=amount; type=energy_type; opponent=from_opponent; basic_only=basic
 	func source(card: CardInstance,state: GameState) -> PokemonSlot:
 		return state.players[1-card.owner_index if opponent else card.owner_index].active_pokemon
 	func legal_energy(target: PokemonSlot,state: GameState) -> Array:
 		var result: Array=[]
 		var processor: EffectProcessor=state.shared_turn_flags.get("_draw_effect_processor")
 		for energy: CardInstance in target.attached_energy:
+			if basic_only and energy.card_data.card_type!="Basic Energy": continue
 			var types:=processor.get_energy_types(energy,state)
 			if type=="SPECIAL":
 				if energy.card_data.card_type=="Special Energy": result.append(energy)
@@ -309,7 +336,7 @@ class DiscardEnergy extends BaseEffect:
 		if opponent and processor.is_attack_effect_prevented_by_defender_ability(attacker,target,state): return
 		for energy: CardInstance in selected_energy(attacker,state,get_attack_interaction_context()):
 			target.attached_energy.erase(energy)
-			state.players[energy.owner_index].discard_pile.append(energy)
+			state.players[energy.owner_index].discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(target,energy,state)
 
 class AttackCondition extends BaseEffect:
@@ -320,6 +347,12 @@ class AttackCondition extends BaseEffect:
 			"defender_damaged": return defender.damage_counters==0
 			"stadium": return state.stadium_card==null
 			"asleep": return not attacker.status_conditions.get("asleep",false)
+			"not_evolved_this_turn": return attacker.turn_evolved==state.turn_number
+			"five_grass_bench":
+				var count:=0
+				for target: PokemonSlot in state.players[attacker.get_top_card().owner_index].bench:
+					if target.get_energy_type()=="G": count+=1
+				return count<5
 		return false
 
 class DenseJungle extends BaseEffect:
@@ -415,7 +448,7 @@ class CrimsonStorm extends BaseEffect:
 			if remaining == 0: break
 			if energy.card_data.energy_provides != "R": continue
 			attacker.attached_energy.erase(energy)
-			state.players[owner].discard_pile.append(energy)
+			state.players[owner].discard_card(energy)
 			_record_attack_effect_discarded_attached_energy(attacker, energy, state)
 			remaining -= 1
 
