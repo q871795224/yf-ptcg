@@ -3,7 +3,6 @@ var energy_icons: Dictionary=Face.ENERGY.merged({"Y":preload("res://assets/e-fai
 signal dismissed
 signal chose_attack(index: int)
 signal chose_retreat
-signal chose_play
 signal chose_tools
 signal chose_status
 
@@ -34,10 +33,10 @@ var hp_material := ShaderMaterial.new()
 var energy_badge: Panel
 var attached: HBoxContainer
 var retreat_cost: HBoxContainer
+var defenses: HBoxContainer
 var unused_skill: Button
 var face_switch: Button
 var detail_attack: Button
-var play_card: Button
 var tools_card: Button
 var status_card: Button
 
@@ -92,7 +91,6 @@ func layout() -> void:
 	var fs := minf(k.x,k.y)
 	detail.size = size
 	place(face_switch,359,141,151,52)
-	place(play_card,150,1050,240,58)
 	place(status_card,27,141,314,52)
 	place(tools_card,27,202,486,45)
 	if skill_mode:
@@ -105,19 +103,24 @@ func layout() -> void:
 	place(hp_bar,14,43,61,7)
 	live_hp.add_theme_font_size_override("font_size",roundi(27*fs))
 	var move_top := 740. if gx_skill.visible else (847. if unused_skill.visible else 912.)
-	for pair in [[detail_attack,primary_row],[unused_skill,secondary_row],[gx_skill,gx_row]]:
+	var actions: Array=[[detail_attack,primary_row],[unused_skill,secondary_row],[gx_skill,gx_row]]
+	var rows_height:=0.
+	for pair in actions:
+		if pair[0].visible: rows_height+=action_height(pair[1])+20.
+	move_top=minf(move_top,1028.-rows_height)
+	for pair in actions:
 		var move_button: Button = pair[0]
 		if not move_button.visible: continue
 		var move_row: Control = pair[1]
-		var row_width := 418.0
-		var row_height: float = maxf(42,move_row.content_height()*row_width/MoveRow.WIDTH)
+		var row_height:=action_height(move_row)
 		place(move_button,73,move_top,440,row_height+12)
-		place(move_row,11,6,row_width,row_height)
+		place(move_row,11,6,418,row_height)
 		move_top += row_height+20
+	place(defenses,30,1040,280,44)
 	place(retreat,322,1040,188,44)
 	var energy_count:=attached.get_child_count()
 	var badge_width:=minf(256.,20.+35.*energy_count)
-	place(energy_badge,45,1040,badge_width,44)
+	place(energy_badge,30,1094,badge_width,44)
 	layout_energy(attached,Vector2(badge_width,44)*k,32.*fs)
 	layout_energy(retreat_cost,Vector2(118,44)*k,21.*fs)
 	retreat_cost.position.x+=66.*k.x
@@ -126,6 +129,9 @@ func layout() -> void:
 		retreat.get_theme_stylebox(state).content_margin_left=17.*k.x
 	refresh_glows()
 	queue_redraw()
+
+func action_height(row: Control) -> float:
+	return maxf(42.,row.content_height()*418./MoveRow.WIDTH)
 
 func layout_energy(row: HBoxContainer,area: Vector2,max_icon: float) -> void:
 	var count:=row.get_child_count()
@@ -151,8 +157,6 @@ func build_detail() -> void:
 	face_switch=button("",Callable(),detail)
 	face_switch.toggle_mode=true
 	face_switch.toggled.connect(switch_face)
-	play_card=button("使用此卡",func(): close_card(); chose_play.emit(),detail)
-	play_card.hide()
 	tools_card=button("",func(): close_card(); chose_tools.emit(),detail)
 	status_card=button("",func(): close_card(); chose_status.emit(),detail)
 	detail_attack = button("",choose.bind(0),detail)
@@ -264,6 +268,31 @@ void fragment(){
 	detail.add_child(energy_badge)
 	attached = icon_row(energy_badge)
 	retreat_cost = icon_row(retreat)
+	defenses=icon_row(detail)
+	defenses.add_theme_constant_override("separation",8)
+	for caption in ["弱点","抗性"]:
+		var plate:=Panel.new()
+		plate.custom_minimum_size=Vector2(135,44)
+		plate.mouse_filter=MOUSE_FILTER_IGNORE
+		plate.add_theme_stylebox_override("panel",style(Color("f9fdff")))
+		defenses.add_child(plate)
+		var name_label:=label(caption,18)
+		name_label.reparent(plate)
+		name_label.position=Vector2(10,0)
+		name_label.size=Vector2(40,44)
+		name_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		var icon:=TextureRect.new()
+		icon.mouse_filter=MOUSE_FILTER_IGNORE
+		icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		plate.add_child(icon)
+		icon.position=Vector2(54,10)
+		icon.size=Vector2(24,24)
+		var value:=label("",18)
+		value.reparent(plate)
+		value.position=Vector2(83,0)
+		value.size=Vector2(46,44)
+		value.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 
 func register_glow(control: Control,strength: float,radius: float) -> void:
 	var glow := Glow.new()
@@ -336,7 +365,6 @@ func switch_face(original: bool) -> void:
 	else: floating.use_layered(record,font)
 
 func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
-	play_card.hide()
 	tools_card.text="附着道具 · "+str(value.get("tools_text",""))
 	tools_card.visible=not str(value.get("tools_text","")).is_empty()
 	status_card.text="状态 · "+str(value.get("status_text",""))
@@ -355,7 +383,21 @@ func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 	if floating.layer.get_script()!=desired: floating.replace_face(desired.new())
 	floating.present(front,skill)
 	floating.use_layered(record,font)
-	for control in [detail_attack,unused_skill,gx_skill,retreat,hp_plate,energy_badge]: control.visible=skill
+	for control in [detail_attack,unused_skill,gx_skill]: control.visible=skill
+	var on_field: bool=record.get("on_field",false)
+	retreat.visible=on_field
+	defenses.visible=on_field
+	hp_plate.visible=skill and on_field
+	energy_badge.visible=skill and on_field and not record.attached_energy.is_empty()
+	if on_field:
+		fill_energy(retreat_cost,cost_symbols("C".repeat(record.retreat_cost)))
+		for i in 2:
+			var key: String=["weakness","resistance"][i]
+			var plate: Panel=defenses.get_child(i)
+			var code:=str(record.get(key+"_energy",""))
+			plate.visible=i==0 or not code.is_empty()
+			plate.get_child(1).texture=energy_icons.get(code)
+			plate.get_child(2).text=str(record.get(key+"_value","")) if not code.is_empty() else "—"
 	if skill:
 		var moves: Array=record.attacks
 		unused_skill.visible=moves.size()>1
@@ -365,8 +407,9 @@ func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 			var btn: Button=[detail_attack,unused_skill,gx_skill][i]
 			var move: Dictionary = moves[i].duplicate()
 			if move.get("is_gx_attack",false) and record.has("attack_reasons") and record.attack_reasons[i]=="本局已经使用过 GX 招式": move.name+=" · 已使用"
+			move.disabled=not allowed[i]
 			row.bind(move,false,font,energy_icons)
-			btn.disabled=not allowed[i]
+			btn.disabled=move.disabled
 			btn.tooltip_text=str(record.get("attack_reasons",[])[i]) if record.has("attack_reasons") else ""
 			row.modulate=Color.WHITE
 			btn.get_child(0).visible=true
@@ -378,17 +421,15 @@ func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 			surface.material=mat
 			if not surface.resized.is_connected(update_extent.bind(surface)): surface.resized.connect(update_extent.bind(surface))
 			update_extent(surface)
+	if hp_plate.visible:
 		var code: String=record.energy_type
-		for mat in [action_material,hp_material]:
-			mat.set_shader_parameter("pattern",affinity_pattern(code))
-			mat.set_shader_parameter("affinity",Color(str(Face.TINT[code])))
+		hp_material.set_shader_parameter("pattern",affinity_pattern(code))
+		hp_material.set_shader_parameter("affinity",Color(str(Face.TINT[code])))
 		hp_bar.max_value=record.hp
 		hp_bar.value=record.remaining
 		live_hp.text=str(record.remaining)
 		hp_type.texture=energy_icons[code]
 		fill_energy(attached,record.attached_energy)
-		energy_badge.visible=not record.attached_energy.is_empty()
-		fill_energy(retreat_cost,cost_symbols("C".repeat(record.retreat_cost)))
 	show()
 	detail.show()
 	layout()

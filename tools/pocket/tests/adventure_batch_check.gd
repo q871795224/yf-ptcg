@@ -36,12 +36,15 @@ func claim_bundle() -> void:
 	room.take_bundle(0)
 	for key: String in chosen: before[key]=int(before.get(key,0))+int(chosen[key])
 	check(lobby.packs.state.adventure.counts==before and lobby.packs.counts()==personal and not lobby.packs.state.adventure.has("reward_offers"),"bundle grants once to this run and cannot be double-claimed")
+	check(room.rewards_pending() and find(lobby.page,"开包").disabled,"unclaimed coins gate progress after the card reward")
+	await tap(find(lobby.page,"领取金币"))
+	check(not room.rewards_pending(),"collecting the coins completes the reward")
 
 func batch() -> void:
 	var slider: HSlider=room.stage.get_node("PackFormat")
 	await tap_at(slider.get_global_rect().end-Vector2(5,20))
 	check(room.pack_size==25,"select large packs before inspection")
-	await tap(find(room,"一次 1 包"))
+	await tap(find(room,"10 包"))
 	await tap(find(room,"赫"))
 	await ready_for("inspect")
 	check(room.wrapper.pouch.get_child_count()==20,"ten printed fronts and backs rotate during inspection")
@@ -80,9 +83,46 @@ func batch() -> void:
 	await tap(find(room,"继续"))
 	check(lobby.packs.counts()==tally,"batch closed without duplicate grant")
 	for size in [5,25]:
-		for quantity in [1,10]:
+		for quantity in [1,5,10]:
 			check(lobby.packs.open(2,size,quantity) and lobby.packs.pending().pulls.size()==size*quantity,"supported pack formats")
 			lobby.packs.finish()
+
+func adventure_pack_batches() -> void:
+	var next: Dictionary=lobby.packs.state.duplicate(true)
+	var deck:=Starters.deck(0,Starters.PARTNERS[0])
+	next.adventure={"starter":0,"step":1,"player_name":"阿星","deck":deck,"counts":deck.duplicate(),"enemies":[[1,2]],"coins":0,"sold":[],"packs":15}
+	check(lobby.packs.commit(next),"start a run with 15 gift packs")
+	var personal: Dictionary=lobby.packs.counts().duplicate()
+	var misses: Dictionary=lobby.packs.state.misses.duplicate()
+	lobby.adventure_room()
+	await settle()
+	await tap(find(lobby.page,"开包"))
+	room=lobby.page.get_child(0)
+	await snap("adventure-pack-quantities")
+	for count in [5,10]:
+		await tap(find(room,"%d 包"%count))
+		await tap(find(room,"泽"))
+		await ready_for("inspect")
+		check(room.wrapper.stack_size==count,"inspection displays the selected pack stack")
+		await tap_at(room.wrapper.get_global_rect().get_center())
+		await ready_for("cut")
+		await swipe_seal()
+		var pending: Dictionary=lobby.packs.pending(true).duplicate(true)
+		check(pending.quantity==count and pending.pulls.size()==5*count,"one cut opens the entire reward batch")
+		check(lobby.packs.adventure_packs()==(10 if count==5 else 0),"the batch deducts exactly the chosen pack count")
+		for index in range(4,pending.pulls.size(),5):
+			var card: Dictionary=lobby.by_id[pending.pulls[index].id]
+			check(card.reverse or card.rarity=="RR" or card.rarity in Packs.SPECIAL,"each individual pack preserves its foil slot")
+		if count==5:
+			lobby.adventure_room()
+			await settle()
+			await tap(find(lobby.page,"开包"))
+			room=lobby.page.get_child(0)
+			check(room.quantity==5 and pending.pulls==lobby.packs.pending(true).pulls,"a partial batch restores the same pulls")
+		check(lobby.packs.finish(true),"commit the batch as revealed")
+		room.shop()
+		await settle()
+	check(lobby.packs.counts()==personal and lobby.packs.state.misses==misses,"adventure batches preserve personal collection and guarantee progress")
 
 func adventure() -> void:
 	lobby.home()
@@ -101,6 +141,11 @@ func adventure() -> void:
 	var initial:=name_field.text
 	await tap(find(lobby.page,"随机取名"))
 	check(name_field.text!=initial,"random suggestion changes")
+	name_field.text=""
+	name_field.text_changed.emit("")
+	check(find(lobby.page,"领取起始牌组").disabled,"empty name disables continuing")
+	await tap(find(lobby.page,"随机取名"))
+	check(not find(lobby.page,"领取起始牌组").disabled,"a suggestion re-enables continuing after clearing the name")
 	name_field.text="阿星"
 	await tap(find(lobby.page,"领取起始牌组"))
 	check(lobby.packs.state.adventure.player_portrait=="leaf","chosen trainer portrait is persisted")
@@ -155,7 +200,7 @@ func adventure() -> void:
 		if step==1:
 			check(find(lobby.page,"开始战斗")!=null,"unopened packs never hide the normal battle entry")
 			var stage_info: Array= lobby.page.find_children("*","Label",true,false)
-			check(stage_info.any(func(label: Label): return label.text=="第 2 关 / 9"),"the first reward shows the next stop")
+			check(stage_info.any(func(label: Label): return label.text=="第 2 关"),"the first reward shows the next stop")
 			await tap(find(lobby.page,"开包"))
 			room=lobby.page.get_child(0)
 			await tap(find(room,"泽"))
@@ -213,10 +258,11 @@ func shop_and_slots() -> void:
 	var alternate: String="1" if energy!="1" else "2"
 	await tap(find(lobby.page,"能量"))
 	check(not room_ui.on_shelf(lobby.by_id[alternate]),"basic energy is absent from the energy shelf")
-	await tap(find(lobby.page,"切换牌组"))
+	await tap(find(lobby.page,"调整冒险牌组"))
+	await tap(find(lobby.overlay,"切换牌组"))
 	await tap(find(lobby.overlay,"牌组 2"))
 	check(lobby.packs.state.adventure.slot==2 and lobby.packs.state.adventure.deck==before.deck and lobby.packs.counts(true).get(alternate,0)==before.counts.get(alternate,0),"copy a playable deck without adding inventory")
-	await tap(find(lobby.page,"调整冒险牌组"))
+	check(lobby.route_edit and find(lobby.overlay,"切换牌组")!=null,"switching keeps the deck editor open")
 	# Slot 1 must still reserve the original maximum.
 	lobby.working[energy]-=1
 	lobby.working[alternate]=int(lobby.working.get(alternate,0))+1
@@ -228,8 +274,10 @@ func shop_and_slots() -> void:
 	await tap(find(lobby.page,"熔卡"))
 	room_ui.trade(lobby.by_id[energy])
 	check(lobby.packs.state.adventure.coins==before.coins and lobby.packs.counts(true)[energy]==previous and lobby.packs.counts()==personal,"trading basic energy changes neither inventory nor coins")
-	await tap(find(lobby.page,"切换牌组"))
+	await tap(find(lobby.page,"调整冒险牌组"))
+	await tap(find(lobby.overlay,"切换牌组"))
 	await tap(find(lobby.overlay,"牌组 1"))
+	await tap(find(lobby.overlay,"‹ 返回"))
 	check(lobby.packs.state.adventure.deck==before.deck and lobby.packs.state.adventure.other_decks["2"][energy]==before.deck[energy]-1,"switch restores each independently edited list")
 	await tap(find(lobby.page,"精选"))
 
@@ -365,7 +413,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 	check(lobby.packs.state.adventure.gym_gift=="477" and lobby.packs.counts(true)["477"]==maxi(1,prior) and lobby.packs.counts()==personal and lobby.packs.state.adventure.deck==deck_before,"selected printing is granted at most once and preserves the active deck")
 	var completed: Dictionary=lobby.packs.state.adventure.duplicate(true)
 	var gift_coins:=int(completed.get("gym_gift_coins",0))
-	check(completed.step==10 and completed.badges==["灰色徽章"] and completed.coins==shop_price-charged+12+gift_coins,"first badge and wallet persist together")
+	check(completed.step==10 and completed.badges==["灰色徽章"] and completed.coins==shop_price-charged+22+gift_coins,"first badge and wallet persist together")
 	check(Store.write(Adventure.BATTLE,stale),"simulate stale terminal checkpoint after an interrupted cleanup")
 	await tap(find(lobby.page,"返回首页"))
 	lobby.queue_free()
@@ -535,5 +583,6 @@ func run() -> void:
 	legacy_inventory()
 	unlock_rules()
 	await legacy_rewards()
+	await adventure_pack_batches()
 	if not failed: print("ADVENTURE_BATCH_PASS checks=",checks)
 	quit(1 if failed else 0)

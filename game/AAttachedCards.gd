@@ -40,7 +40,7 @@ func steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
 	if amount<0: return []
 	var items:=candidates(card,state)
 	if items.is_empty(): return []
-	return [{"id":"a_attached_cards","title":"选择场上的卡牌","items":items,"min_select":mini(amount,items.size()) if filter!="ToolOrStadium" else 0,"max_select":mini(amount,items.size()),"allow_cancel":true}]
+	return [{"id":"a_attached_cards","remove_energy":filter in ["Energy","Special Energy"],"title":"选择场上的卡牌","items":items,"min_select":mini(amount,items.size()) if filter!="ToolOrStadium" else 0,"max_select":mini(amount,items.size()),"allow_cancel":true}]
 
 func build_ucis_interaction_steps_spec_steps(card: CardInstance,state: GameState) -> Array[Dictionary]: return steps(card,state)
 func build_ucis_attack_interaction_steps_spec_steps(card: CardInstance,_attack: Dictionary,state: GameState) -> Array[Dictionary]: return steps(card,state)

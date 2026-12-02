@@ -6,6 +6,8 @@ var last_damage := 0
 var redraws := [0,0]
 
 const Store=preload("res://LocalStore.gd")
+const ZoneEffect=preload("res://AZoneEffect.gd")
+const Effects=preload("res://AEffects.gd")
 const Activated=preload("res://AAbility.gd")
 const Interaction=preload("res://AInteraction.gd")
 var interaction: Interaction
@@ -287,6 +289,28 @@ func can_bench(side: int,card: CardInstance) -> bool:
 func can_attach(side: int,card: CardInstance) -> bool:
 	return gsm.rule_validator.can_attach_energy(gsm.game_state,side,card,gsm.effect_processor)
 
+func empty_attack_reason(side: int,index: int) -> String:
+	var state:=gsm.game_state
+	var slot:=state.players[side].active_pokemon
+	if slot==null or index<0 or index>=slot.get_card_data().attacks.size(): return ""
+	var move: Dictionary=slot.get_card_data().attacks[index]
+	if not str(move.get("damage","")).is_empty(): return ""
+	var effects:=gsm.effect_processor.get_attack_effects_for_slot(slot,index)
+	if effects.is_empty(): return ""
+	var reason:=""
+	for effect: BaseEffect in effects:
+		if effect is ZoneEffect:
+			# Deck contents are hidden. Only warn about public discard/field conditions.
+			if (side==0 and effect.origin=="deck") or effect.can_execute(slot.get_top_card(),state): return ""
+			reason="当前没有符合条件的回收或附着目标"
+		elif effect is Effects.AttackHeal:
+			var targets: Array=state.players[side].get_all_pokemon() if effect.scope=="all" else ([slot] if effect.scope=="self" else state.players[side].bench)
+			for target: PokemonSlot in targets:
+				if target.damage_counters>0: return ""
+			reason="当前没有需要回复 HP 的目标"
+		else: return ""
+	return reason
+
 # Each step is chosen anew from the current position; prizes are chosen face down.
 func opponent_action(side:=1) -> Dictionary:
 	var state := gsm.game_state
@@ -369,7 +393,7 @@ func opponent_action(side:=1) -> Dictionary:
 	var best_attack := -1
 	var best_damage := -1
 	for i in p.active_pokemon.get_card_data().attacks.size():
-		if gsm.can_use_attack(side,i):
+		if gsm.can_use_attack(side,i) and empty_attack_reason(side,i).is_empty():
 			var mill:=str(p.active_pokemon.get_card_data().attacks[i].get("name",""))=="愤怒驱逐GX"
 			if mill and state.players[1-side].deck.size()>10: continue
 			var damage := 100000 if mill else gsm.get_attack_preview_damage(side,i)-int(gsm.is_gx_attack(side,i))*20
@@ -485,6 +509,34 @@ func declare(kind: String,side: int,card: CardInstance,slot: PokemonSlot,index: 
 		interaction=session
 		interaction.token=journal.size()+1
 	return true
+
+func automatic_energy_choice() -> Array:
+	if interaction==null or interaction.chooser()!=0: return []
+	var step:=interaction.current_step()
+	if not step.get("remove_energy",false): return []
+	var items: Array=step.get("items",[])
+	if items.is_empty() or not items[0] is CardInstance: return []
+	var first: CardInstance=items[0]
+	if first.card_data.card_type!="Basic Energy": return []
+	var state:=gsm.game_state
+	var source: PokemonSlot
+	for p: PlayerState in state.players:
+		for spot: PokemonSlot in p.get_all_pokemon():
+			if first in spot.attached_energy: source=spot
+	if source==null: return []
+	var units:=gsm.effect_processor.get_energy_colorless_count(first,state)
+	for card: Variant in items:
+		if not card is CardInstance or card not in source.attached_energy or card.card_data.card_type!="Basic Energy":
+			return []
+		if card.card_data.energy_provides!=first.card_data.energy_provides or gsm.effect_processor.get_energy_colorless_count(card,state)!=units:
+			return []
+	var minimum:=int(step.get("min_select",0))
+	var maximum:=int(step.get("max_select",0))
+	if step.has("energy_units_required") and units>0:
+		var count:=mini(items.size(),ceili(float(step.energy_units_required)/units))
+		if count>=minimum and count<=maximum: return range(count)
+	if minimum==maximum and minimum>0 and minimum<=items.size(): return range(minimum)
+	return []
 
 func ai_choices() -> Array:
 	var step:=interaction.current_step()

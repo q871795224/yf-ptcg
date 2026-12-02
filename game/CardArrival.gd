@@ -30,7 +30,7 @@ func play(source: Rect2, target: Rect2, front: Texture2D, is_energy: bool, symbo
 		fire_burst.texture=preload("res://assets/effect.png")
 		fire_burst.hframes=sheet.cols
 		fire_burst.vframes=sheet.rows
-		fire_fps=sheet.fps
+		fire_fps=float(sheet.fps)*.6
 		var additive:=CanvasItemMaterial.new()
 		additive.blend_mode=CanvasItemMaterial.BLEND_MODE_ADD
 		fire_burst.material=additive

@@ -31,7 +31,6 @@ var cut_back: Button
 var dim: ColorRect
 var guide: ColorRect
 var adventure_credit_coins:=0
-var adventure_credit_cards:=false
 var previous_quit_on_back:=true
 
 func setup(lobby: Control,collection: Packs, adventure_reward:=false) -> void:
@@ -164,8 +163,13 @@ func shop() -> void:
 		for c: Dictionary in packs.pools[i]:
 			if packs.counts(reward).has(c.id): owned+=1
 		text(tile,("已解锁  %d / %d" if reward else "已收藏  %d / %d")%[owned,packs.pools[i].size()],150,143,280,34,17)
-	soft_button(stage,"商品与收录",52 if not reward else 163,1048,214,58,rates)
-	if not reward: soft_button(stage,"一次 %d 包　⌄"%quantity,294,1048,190,58,change_quantity)
+	if reward and quantity>packs.adventure_packs(): quantity=1
+	for i in 3:
+		var count: int=[1,5,10][i]
+		var pick:=soft_button(stage,"%d 包"%count,36+i*158,988,152,58,select_quantity.bind(count))
+		pick.disabled=reward and count>packs.adventure_packs()
+		if count==quantity: pick.add_theme_stylebox_override("normal",host.skin(Color("c3e2e9"),12))
+	soft_button(stage,"商品与收录",163,1070,214,58,rates)
 
 func select_series(index: int) -> void:
 	if busy: return
@@ -179,7 +183,7 @@ func select_series(index: int) -> void:
 
 func rates() -> void:
 	var body: Panel=host.dialog("横空出世 · 配包",700)
-	var message:="5 张装至少一闪；25 张装至少五闪。每个实体包推进一次保底，十连逐包结算。\n\nRR 最长 5 包，S 10 包，SR 15 包，SSR 20 包，UR 25 包。三系列共用进度，抽中单独重置。\n\n保底外，5 张装以 1/30、25 张装以 1/6 尝试抽取编外卡。以上为游戏模拟配率。"
+	var message:="5 张装至少一闪；25 张装至少五闪。每个实体包推进一次保底，批量开包逐包结算。\n\nRR 最长 5 包，S 10 包，SR 15 包，SSR 20 包，UR 25 包。三系列共用进度，抽中单独重置。\n\n保底外，5 张装以 1/30、25 张装以 1/6 尝试抽取编外卡。以上为游戏模拟配率。"
 	if reward: message="每包 5 张，前 4 张从该系列收录随机抽取。第 5 张为反闪或 RR 及以上稀有度。包装系列可自由选择。"
 	var info: Label=host.label(body,message,27,78,396,337,20)
 	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -216,16 +220,16 @@ func inspection() -> void:
 	studio()
 	soft_button(stage,"‹ 返回",16,27,86,48,shop)
 	spawn_pouch(Rect2(0,231,540,689),false)
-	wrapper.yaw=-6. if quantity==10 else -13.
-	wrapper.pitch=5. if quantity==10 else -4.
+	wrapper.yaw=-6. if quantity>1 else -13.
+	wrapper.pitch=5. if quantity>1 else -4.
 	wrapper.pose()
 	wrapper.inspect_tapped.connect(begin_cut)
 	wrapper.modulate.a=0.
 	animation=create_tween()
 	animation.tween_property(wrapper,"modulate:a",1.,.18)
 
-func change_quantity() -> void:
-	quantity=10 if quantity==1 else 1
+func select_quantity(count: int) -> void:
+	quantity=count
 	shop()
 
 func begin_cut() -> void:
@@ -236,7 +240,7 @@ func begin_cut() -> void:
 	clear_stage("cut")
 	studio()
 	cut_back=soft_button(stage,"‹ 返回",16,27,86,48,func(): if not busy: inspection())
-	cut_prompt=text(stage,"沿封线划开十包" if quantity==10 else "沿封线从左向右滑动",35,347,470,65,25)
+	cut_prompt=text(stage,"沿封线划开 %d 包"%quantity if quantity>1 else "沿封线从左向右滑动",35,347,470,65,25)
 	var target:=Rect2(-57.5,544,655,836)
 	spawn_pouch(target,true)
 	wrapper.torn.connect(open_pack)
@@ -286,7 +290,6 @@ func open_pack() -> void:
 		if reward:
 			var converted:=int(pull.get("converted_coins",0))
 			adventure_credit_coins+=converted
-			adventure_credit_cards=adventure_credit_cards or converted==0
 	show_aura(batch_rank,false)
 	var back: TextureRect=host.picture(stage,preload("res://assets/back.jpg"),94,662,352,493)
 	stage.move_child(back,wrapper.get_index())
@@ -502,4 +505,4 @@ func finish_adventure_pack() -> void:
 	shop()
 
 func return_to_adventure() -> void:
-	host.adventure_room(false,adventure_credit_coins,adventure_credit_cards)
+	host.adventure_room(false,adventure_credit_coins)

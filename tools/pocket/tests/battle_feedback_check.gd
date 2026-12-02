@@ -45,11 +45,13 @@ func run() -> void:
 	var potion:=add_card("CSM1DC_237")
 	board.refresh(); await settle()
 	await tap(board.hand_buttons[potion])
-	check(not board.focus.play_card.disabled,"inspected playable card has an explicit use action")
-	await tap(board.focus.play_card)
-	board.effect_choices.pick_slot(state.players[0].active_pokemon)
+	check(board.focus.visible and not board.focus.find_children("*","Button",true,false).any(func(item: Button): return item.text=="使用此卡"),"hand inspection has no play button")
+	board.focus.close_card()
+	await settle()
+	await board.test_drag(potion,board.board_buttons[state.players[0].active_pokemon].get_global_rect().get_center(),output)
+	if board.game.interaction!=null: board.effect_choices.pick_slot(state.players[0].active_pokemon)
 	await wait_idle()
-	check(state.players[0].active_pokemon.damage_counters==0 and potion in state.players[0].discard_pile,"explicit use from inspection resolves the real trainer effect")
+	check(state.players[0].active_pokemon.damage_counters==0 and potion in state.players[0].discard_pile,"dragging from the hand still resolves the Trainer effect")
 	replace(state.players[0].active_pokemon,"CSM1DC_070")
 	attach(state.players[0].active_pokemon,"CSM1DC_WAT")
 	board.refresh(); await settle()
@@ -63,6 +65,16 @@ func run() -> void:
 	check(state.turn_number==turn,"returning from warning preserves turn")
 	discard("CSM1DC_075")
 	check(board.attack_warning(0).is_empty(),"matching Water Pokemon removes empty-recovery warning")
+	var opposite:=state.players[1]
+	state.current_player_index=1
+	replace(opposite.active_pokemon,"CSM1DC_070")
+	opposite.active_pokemon.attached_energy.append(CardInstance.create(state.players[0].active_pokemon.attached_energy[0].card_data,1))
+	check(board.game.opponent_action().kind=="end","AI passes instead of repeatedly using Rescue with no legal targets")
+	var recover: CardData=root.get_node("CardDatabase").get_card("CSM1DC","075")
+	opposite.discard_pile.append(CardInstance.create(recover,1))
+	check(board.game.opponent_action().kind=="attack","AI can still use Rescue when it can recover a Water Pokemon")
+	await energy_removal()
+	check(preload("res://LayeredFace.gd").effect_text("保留这一项。 在自己的回合只可以将1张竞技场卡放到战斗区旁。如果有别的名称的竞技场卡被放入场上，则将此卡放入弃牌区。","Stadium")=="保留这一项。","stadium face removes only the common reminder")
 	fixture(); state=board.game.gsm.game_state
 	state.players[0].active_pokemon.status_conditions.confused=true
 	board.refresh(); await settle()
@@ -114,10 +126,45 @@ func run() -> void:
 		check(board.busy and board.modal.find_child("KnockoutCard",true,false)!=null,"either side gets a falling-card knockout")
 		await snap("feedback-knockout-%d"%side)
 		await wait_idle()
+		if side==1:
+			check(board.modal.find_children("*","Label",true,false).any(func(item: Label): return item.text=="选择 1 张奖赏卡"),"knockout prompts the player to select their prize")
 		check(victim.get_top_card() in state.players[side].discard_pile,"knockout finishes in actual discard")
 	fixture()
 	state=board.game.gsm.game_state
 	var active:=state.players[0].active_pokemon
+	replace(active,"CSM1aC_118")
+	board.refresh()
+	await settle()
+	var instruct:=find(board.hud,"号令")
+	var unavailable:=find(board.hud,"精神强念")
+	var disabled_style:=unavailable.get_theme_stylebox("disabled") as StyleBoxFlat
+	check(unavailable.disabled and disabled_style.bg_color.s<0.15,"unavailable attacks use the gray button style")
+	check(instruct.text=="号令" and not instruct.disabled,"active Oranguru has a usable named ability")
+	await tap(instruct)
+	await wait_idle()
+	await settle()
+	check(state.players[0].hand.size()==3 and find(board.hud,"号令").disabled,"Instruct draws to three and then becomes unavailable")
+	await snap("feedback-instruct-disabled")
+	await tap(board.board_buttons[active])
+	check(board.focus.primary_row.move.name=="号令" and board.focus.detail_attack.disabled,"floating card names the same disabled ability")
+	var weakness: Panel=board.focus.defenses.get_child(0)
+	var resistance: Panel=board.focus.defenses.get_child(1)
+	check(weakness.visible and weakness.get_child(1).texture==board.energy_icons.F and weakness.get_child(2).text=="×2","Oranguru shows Fighting weakness by retreat")
+	check(not resistance.visible,"missing resistance has no badge")
+	await snap("feedback-instruct-inspection")
+	board.focus.close_card()
+	var enemy:=state.players[1].active_pokemon
+	replace(enemy,"CSM1DC_078")
+	board.refresh()
+	await settle()
+	await tap(board.board_buttons[enemy])
+	check(resistance.visible and resistance.get_child(1).texture==board.energy_icons.M and resistance.get_child(2).text=="-20","Pikachu shows its printed Metal resistance")
+	await snap("feedback-resistance")
+	board.focus.close_card()
+	await settle()
+	fixture()
+	state=board.game.gsm.game_state
+	active=state.players[0].active_pokemon
 	replace(active,"CSM1DC_117")
 	replace(state.players[1].active_pokemon,"CSM1DC_028")
 	board.refresh()
@@ -129,6 +176,13 @@ func run() -> void:
 	var expected: Array[bool]=[true,false,true,false]
 	board.game.gsm.coin_flipper.install(expected)
 	await tap(find(board.hud,"飞弹针"))
+	var coin: Control
+	for frame in 120:
+		coin=board.modal.find_child("AttackCoin",true,false)
+		if coin!=null: break
+		await create_timer(.02).timeout
+	check(coin!=null and coin.size==Vector2(360,352),"the throw uses the original large viewport")
+	await snap("feedback-coin-throw")
 	var results: Control
 	for frame in 230:
 		results=board.modal.find_child("CoinResults",true,false)
@@ -173,6 +227,45 @@ func run() -> void:
 	if not failed: print("BATTLE_FEEDBACK_PASS checks=",checks)
 	board.queue_free(); await settle(); quit(1 if failed else 0)
 
+
+func energy_removal() -> void:
+	fixture()
+	var state: GameState=board.game.gsm.game_state
+	var source:=state.players[0].active_pokemon
+	var target:=state.players[1].active_pokemon
+	replace(source,"CSM1DC_047")
+	for i in 3:
+		attach(source,"CSM1DC_FIR")
+		state.players[1].deck.pop_back()
+		target.attached_energy.append(CardInstance.create(source.attached_energy[0].card_data,1))
+	board.refresh()
+	await settle()
+	await tap(find(board.hud,"熊熊燃烧"))
+	check(board.game.interaction==null and source.attached_energy.size()==2 and target.attached_energy.size()==2,"mandatory removal auto-selects equivalent basic energy on each side")
+	for i in 150:
+		if board.modal.find_child("EnergyExit*",true,false)!=null: break
+		await create_timer(.025).timeout
+	check(board.modal.find_children("EnergyExit*","TextureRect",true,false).size()==2,"energy removal animates once from each side")
+	await create_timer(.30).timeout
+	await snap("feedback-energy-removal")
+	await wait_idle()
+	fixture()
+	state=board.game.gsm.game_state
+	source=state.players[0].active_pokemon
+	target=state.players[1].active_pokemon
+	replace(source,"CSM1DC_047")
+	for i in 2: attach(source,"CSM1DC_FIR")
+	state.players[1].deck.pop_back()
+	state.players[1].deck.pop_back()
+	target.attached_energy.append(CardInstance.create(source.attached_energy[0].card_data,1))
+	target.attached_energy.append(CardInstance.create(root.get_node("CardDatabase").get_card("CSM1DC","WAT"),1))
+	board.refresh()
+	await settle()
+	await tap(find(board.hud,"熊熊燃烧"))
+	check(board.game.interaction!=null and target.attached_energy.size()==2,"mixed energy types still require a player choice")
+	board.finish_effect_choice(board.game.interaction.token,[1])
+	await wait_idle()
+	check(target.attached_energy.size()==1 and target.attached_energy[0].card_data.energy_provides=="R","mixed selection removes the chosen energy only")
 
 func opening_case(wanted: int) -> void:
 	var selected_seed:=-1

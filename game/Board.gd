@@ -12,8 +12,6 @@ const Glow = preload("res://SelectionGlow.gd")
 const Health = preload("res://BoardHealth.gd")
 const Focus = preload("res://CardFocus.gd")
 const Arrival = preload("res://CardArrival.gd")
-const ZoneEffect = preload("res://AZoneEffect.gd")
-const Effects = preload("res://AEffects.gd")
 var focus := Focus.new()
 var hand_buttons := {}
 var board_buttons := {}
@@ -72,7 +70,6 @@ var hand_scroll := 0
 var battle_names:=["玩家1","玩家2"]
 var battle_portraits:=["red","blue"]
 var presentation:=preload("res://BoardPresentation.gd").new(self)
-var focused_hand: CardInstance
 var focused_slot: PokemonSlot
 const Status=preload("res://StatusInfo.gd")
 
@@ -106,10 +103,6 @@ func _ready() -> void:
 	focus.chose_retreat.connect(begin_retreat)
 	focus.chose_tools.connect(func(): show_tools(focused_slot))
 	focus.chose_status.connect(func(): show_status(focused_slot))
-	focus.chose_play.connect(func():
-		if focused_hand==null: return
-		if opening_ready(): place_opening(focused_hand)
-		else: select_hand(focused_hand))
 	hold.one_shot=true
 	hold.wait_time=.38
 	add_child(hold)
@@ -283,10 +276,19 @@ var draw_game: Practice
 var draw_cursor:=0
 var pending_draws: Array[Dictionary]=[]
 
+var automatic_energy_token: Array=[]
+
 func refresh() -> void:
 	if not busy and presentation.pending():
 		presentation.play()
 		return
+	if not busy and game.interaction!=null:
+		var key: Array=[game.interaction.get_instance_id(),game.interaction.token]
+		var choice:=game.automatic_energy_choice()
+		if key!=automatic_energy_token and not choice.is_empty():
+			automatic_energy_token=key
+			finish_effect_choice(game.interaction.token,choice)
+			return
 	var log_: Array=game.gsm.action_log
 	if game!=draw_game:
 		draw_game=game
@@ -375,17 +377,8 @@ func render_board() -> void:
 	draw_hand(state.players[0])
 	if state.stadium_card!=null: draw_stadium()
 	if state.is_game_over():
-		var layer := board_ribbon("胜利" if state.winner_index==0 else "败北",413)
-		var winner: String="我方" if state.winner_index==0 else "对手"
-		var loser: String="对手" if state.winner_index==0 else "我方"
-		var reason:=state.win_reason
-		match reason:
-			"对手无宝可梦","对手无宝可梦可派出": reason=loser+"没有可上场的宝可梦"
-			"拿完奖赏卡": reason=winner+"领取了全部奖赏卡"
-			"deck_out": reason=loser+"在回合开始时无法抽牌"
-		caption(layer,reason,Rect2(24,475,492,53),21)
-		if save_path==Practice.Store.BATTLE: button(layer,"再来一局",Rect2(165,548,210,50),new_match)
-		if local_game: button(layer,"返回冒险" if save_path!=Practice.Store.BATTLE else "主菜单",Rect2(165,615,210,48),func(): leave_board.emit())
+		if state.winner_index==0: victory_screen()
+		else: defeat_screen(state.win_reason)
 	elif game.interaction!=null and not busy:
 		if pending_attack_visual.is_empty() and game.interaction.kind in ["attack","granted_attack"]:
 			pending_attack_visual=attack_visual(game.interaction.owner,game.interaction.action_index,game.interaction.kind=="granted_attack")
@@ -403,12 +396,13 @@ func render_board() -> void:
 		else:
 			var active: PokemonSlot=state.players[0].active_pokemon
 			if active!=null:
+				var abilities:=active.get_card_data().abilities
+				for i in abilities.size():
+					var action:=field_ability(active,i)
+					board_move_button(abilities[i].name,i,perform_field_ability.bind(action),action.allowed,action.reason)
 				for i in active.get_card_data().attacks.size():
 					var move: Dictionary=active.get_card_data().attacks[i]
-					var pick:=button(hud,move.name,Rect2(18,628+i*49,157,44),attack.bind(0,i))
-					pick.disabled=not game.gsm.can_use_attack(0,i)
-					pick.tooltip_text=game.gsm.get_attack_unusable_reason(0,i)
-					pick.clip_text=true
+					board_move_button(move.name,abilities.size()+i,attack.bind(0,i),game.gsm.can_use_attack(0,i),game.gsm.get_attack_unusable_reason(0,i))
 			button(hud,"结束回合",Rect2(390,628,118,46),confirm_end)
 	elif not testing and not busy and ai_timer.is_stopped():
 		ai_timer.start(.68)
@@ -416,6 +410,49 @@ func render_board() -> void:
 	if log_open and state.phase==GameState.GamePhase.MAIN and not state.is_game_over(): show_log()
 	else: log_open=false
 	presentation.rendered()
+
+func victory_screen() -> void:
+	var layer:=ColorRect.new()
+	modal.add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.color=Color("162b42")
+	var wash:=GradientTexture2D.new()
+	wash.gradient=Gradient.new()
+	wash.gradient.colors=PackedColorArray([Color("162b42"),Color("2c5860"),Color("162b42")])
+	wash.fill_to=Vector2(0,1)
+	var background:=art(layer,wash,Rect2(0,0,540,1200))
+	background.stretch_mode=TextureRect.STRETCH_SCALE
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var line:=ColorRect.new()
+	line.color=Color("ddc78a")
+	line.position=Vector2(173,531)
+	line.size=Vector2(194,2)
+	layer.add_child(line)
+	var title:=caption(layer,"胜利",Rect2(23,386,494,126),76)
+	title.add_theme_color_override("font_color",Color("fff1bc"))
+	if save_path==Practice.Store.BATTLE:
+		button(layer,"再来一局",Rect2(73,607,394,62),new_match)
+		if local_game: button(layer,"主菜单",Rect2(73,685,394,62),func(): leave_board.emit())
+	elif local_game:
+		button(layer,"领取奖励",Rect2(73,607,394,62),func(): leave_board.emit())
+
+func defeat_screen(reason: String) -> void:
+	var layer:=board_ribbon("败北",413)
+	match reason:
+		"对手无宝可梦","对手无宝可梦可派出": reason="我方没有可上场的宝可梦"
+		"拿完奖赏卡": reason="对手领取了全部奖赏卡"
+		"deck_out": reason="我方牌库已空"
+	caption(layer,reason,Rect2(24,475,492,53),21)
+	if save_path==Practice.Store.BATTLE: button(layer,"再来一局",Rect2(165,548,210,50),new_match)
+	if local_game: button(layer,"返回冒险" if save_path!=Practice.Store.BATTLE else "主菜单",Rect2(165,615,210,48),func(): leave_board.emit())
+
+func board_move_button(title: String,index: int,action: Callable,allowed: bool,reason: String) -> void:
+	var pick:=button(hud,title,Rect2(18,628+index*49,157,44),action)
+	pick.disabled=not allowed
+	pick.tooltip_text=reason
+	pick.clip_text=true
+	pick.add_theme_stylebox_override("disabled",box(Color("c9d3db"),24))
+	pick.add_theme_color_override("font_disabled_color",Color("4c5f70"))
 
 func show_log() -> void:
 	log_open=true
@@ -820,7 +857,6 @@ func _notification(what: int) -> void:
 
 func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_card: CardInstance=null) -> void:
 	if not player_input() and not (from_hand and opening_ready()): return
-	focused_hand=hand_card
 	focused_slot=slot
 	var record: Dictionary=records[cd.get_uid()].duplicate(true)
 	if slot!=null and cd.field_pokemon_hp>0: record.merge(cd.to_dict(),true)
@@ -831,6 +867,7 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 		var names:=PackedStringArray()
 		for tool: CardInstance in slot.get_attached_tools(): names.append(tool.get_name())
 		record.tools_text=" / ".join(names)
+	record.on_field=slot!=null
 	record.attached_energy=[]
 	if slot:
 		for card: CardInstance in slot.attached_energy:
@@ -840,7 +877,7 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 	var allowed: Array=[]
 	focus_actions.clear()
 	if from_hand and hand_card!=null and game.gsm.can_use_hand_ability(0,hand_card):
-		record.attacks=[{"name":"特性 · "+str(cd.abilities[0].name),"text":cd.abilities[0].text,"cost":"","damage":""}]
+		record.attacks=[{"name":str(cd.abilities[0].name),"ability_action":true}]
 		record.attack_reasons=[""]
 		allowed.append(true)
 		focus_actions.append({"kind":"hand_ability","card":hand_card})
@@ -849,15 +886,11 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 		record.attack_reasons=[]
 		var displayed: Array=[]
 		for i in cd.abilities.size():
-			displayed.append({"name":"特性 · "+str(cd.abilities[i].name),"text":cd.abilities[i].text,"cost":"","damage":""})
-			allowed.append(own and game.gsm.effect_processor.can_use_ability(slot,game.gsm.game_state,i))
-			record.attack_reasons.append(game.gsm.effect_processor.get_ability_unusable_reason(slot,game.gsm.game_state,i) if own else "对手的宝可梦")
-			focus_actions.append({"kind":"ability","index":i,"slot":slot})
-			var ability:=game.gsm.effect_processor.get_ability_effect(slot,i,game.gsm.game_state)
-			if ability!=null and ability.has_method("get_granted_attacks_for_target") and slot==game.gsm.game_state.players[0].active_pokemon:
-				allowed[allowed.size()-1]=not game.gsm.effect_processor.get_granted_attacks(slot,game.gsm.game_state).is_empty()
-				focus_actions[focus_actions.size()-1].kind="granted_menu"
-				record.attack_reasons[record.attack_reasons.size()-1]="弃牌区没有可用的基础宝可梦招式"
+			displayed.append({"name":str(cd.abilities[i].name),"ability_action":true})
+			var action:=field_ability(slot,i)
+			allowed.append(action.allowed)
+			record.attack_reasons.append(action.reason)
+			focus_actions.append(action)
 		for i in cd.attacks.size():
 			var move: Dictionary=record.attacks[i].duplicate()
 			move.merge(game.gsm.rule_validator.attack_energy_display(slot,cd.attacks[i],game.gsm.effect_processor,game.gsm.game_state),true)
@@ -873,11 +906,6 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 		if node is Button and not node.text.is_empty(): node.hide()
 		elif node.has_meta("turn_message"): node.hide()
 	focus.present(record,texture(cd),allowed)
-	if from_hand:
-		focus.play_card.show()
-		focus.play_card.text="放入战斗位" if opening_ready() and not game.gsm.game_state.players[0].active_pokemon else ("放入备战区" if cd.is_basic_pokemon() else "使用此卡")
-		var own:=game.gsm.game_state.players[0]
-		focus.play_card.disabled=not (game.gsm.can_setup_card(0,hand_card) and (own.active_pokemon==null or own.bench.size()<5) if opening_ready() else hand_playable(hand_card))
 	focus.retreat.disabled=not moves or slot!=game.gsm.game_state.players[0].active_pokemon or not game.gsm.rule_validator.can_retreat(game.gsm.game_state,0,game.gsm.effect_processor)
 	focus.retreat.tooltip_text=game.gsm.rule_validator.get_retreat_unusable_reason(game.gsm.game_state,0,game.gsm.effect_processor) if moves else ""
 
@@ -1020,26 +1048,7 @@ func attack_visual(side: int,index: int,granted:=false) -> Dictionary:
 	return {"coin_start":coin_start,"slots":slots,"formula":formula,"side":side,"index":index,"slot":slot,"victim":victim,"before_hp":remaining_hp(victim),"card":slot.get_card_data(),"move":move,"log_start":game.gsm.action_log.size(),"attacker_damage":slot.damage_counters,"was_confused":slot.status_conditions.confused}
 
 func attack_warning(index: int) -> String:
-	var state:=game.gsm.game_state
-	var slot:=state.players[0].active_pokemon
-	if slot==null or index<0 or index>=slot.get_card_data().attacks.size(): return ""
-	var move: Dictionary=slot.get_card_data().attacks[index]
-	if not str(move.get("damage","")).is_empty(): return ""
-	var effects:=game.gsm.effect_processor.get_attack_effects_for_slot(slot,index)
-	if effects.is_empty(): return ""
-	var reason:=""
-	for effect: BaseEffect in effects:
-		if effect is ZoneEffect:
-			# Deck contents are hidden. Only warn about public discard/field conditions.
-			if effect.origin=="deck" or effect.can_execute(slot.get_top_card(),state): return ""
-			reason="当前没有符合条件的回收或附着目标"
-		elif effect is Effects.AttackHeal:
-			var targets: Array=state.players[0].get_all_pokemon() if effect.scope=="all" else ([slot] if effect.scope=="self" else state.players[0].bench)
-			for target: PokemonSlot in targets:
-				if target.damage_counters>0: return ""
-			reason="当前没有需要回复 HP 的目标"
-		else: return ""
-	return reason
+	return game.empty_attack_reason(0,index)
 
 func attack(side: int,index: int,granted:=false,confirmed:=false) -> void:
 	if busy or (side==0 and not player_input()): return
@@ -1202,34 +1211,36 @@ func show_attack_coins(outcomes: Array,context: String="",side: int=-1) -> void:
 	style.shadow_color=Color("#324b585e")
 	style.shadow_size=12
 	cloth.add_theme_stylebox_override("panel",style)
-	var top:=465.
+	var columns:=mini(8,outcomes.size())
+	var rows:=ceili(float(outcomes.size())/columns)
+	var gap:=minf(53.,minf(452./columns,156./rows))
+	var row_height:=ceilf(gap*rows)
+	var top:=343.
 	if side in [0,1]:
 		var attacker_rect:=table.bounds(planes[6*side])
-		top=roundf(attacker_rect.position.y-218. if side==0 else attacker_rect.end.y+12.)
-	cloth.position=Vector2(28,top)
-	cloth.size=Vector2(484,206)
+		top=clampf(attacker_rect.position.y-375. if side==0 else attacker_rect.end.y+12.,218.,600.)
+	cloth.position=Vector2(28,top+345)
+	cloth.size=Vector2(484,row_height+20)
 	layer.add_child(cloth)
-	if not context.is_empty(): caption(layer,context,Rect2(25,top+4,490,38),21,true)
+	if not context.is_empty(): caption(layer,context,Rect2(25,top-29,490,38),21,true)
 	var coin:=Coin.new()
+	coin.name="AttackCoin"
 	coin.winner=0 if outcomes[0] else 1
 	layer.add_child(coin)
 	coin.z_index=1
 	var coin_view:=coin.get_child(0) as SubViewport
 	coin_view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
-	coin.position=Vector2(152,top+18)
-	coin.size=Vector2(236,118)
+	coin.position=Vector2(90,top)
+	coin.size=Vector2(360,352)
 	coin.toss(1.)
 	await coin.landed
 	var row:=Control.new()
 	row.name="CoinResults"
-	row.position=Vector2(44,top+139)
-	row.size=Vector2(452,53)
+	row.position=Vector2(44,top+355)
+	row.size=Vector2(452,row_height)
 	row.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	row.z_index=2
 	layer.add_child(row)
-	var columns:=mini(12,outcomes.size())
-	var rows:=ceili(float(outcomes.size())/columns)
-	var gap:=minf(53.,minf(452./columns,53./rows))
 	var mask:=ShaderMaterial.new()
 	mask.shader=preload("res://RoundIcon.gdshader")
 	for i in outcomes.size():
@@ -1240,7 +1251,7 @@ func show_attack_coins(outcomes: Array,context: String="",side: int=-1) -> void:
 			await settle_coin.finished
 		var target:=Vector2((452-columns*gap)*.5+(i%columns)*gap,floorf(float(i)/columns)*gap)
 		var extent:=Vector2.ONE*maxf(1.,gap-4)
-		var result:=art(row,load("res://assets/coin-heads.png" if outcomes[i] else "res://assets/coin-tails.png"),Rect2(Vector2(199,-76),Vector2(54,54)))
+		var result:=art(row,load("res://assets/coin-heads.png" if outcomes[i] else "res://assets/coin-tails.png"),Rect2(Vector2(199,-161),Vector2(54,54)))
 		result.name="CoinResult%d"%i
 		result.material=mask
 		result.set_meta("heads",outcomes[i])
@@ -1287,7 +1298,7 @@ func opening_panel(pending: Dictionary) -> void:
 				return
 			if auto_opening(): return
 			var active:=game.gsm.game_state.players[0].active_pokemon
-			caption(hud,"将基础宝可梦放入战斗位" if not active else "可继续放入备战区",Rect2(22,538,496,40),19,true)
+			caption(hud,"拖动基础宝可梦到战斗位" if not active else "可继续拖动宝可梦到备战区",Rect2(22,538,496,40),19,true)
 			if game.gsm.game_state.players[0].bench.size()<5:
 				var light:=preload("res://DropLight.gd").new()
 				hud.add_child(light)
@@ -1372,7 +1383,7 @@ func finish_opening() -> void:
 func prompt_decision(pending: Dictionary) -> void:
 	var p := game.gsm.game_state.players[0]
 	if pending.kind=="take_prize":
-		var layer := board_ribbon("领取奖赏卡 · 还需 %d 张" % int(pending.get("count",1)),520,p.get_prize_layout().size()>6)
+		var layer := board_ribbon("选择 %d 张奖赏卡" % int(pending.get("count",1)),520,p.get_prize_layout().size()>6)
 		for i in p.get_prize_layout().size():
 			var pick := button(layer,"已领取",Rect2(17+(i%6)*85,588+(i/6)*118,77,105),prize.bind(i))
 			if p.get_prize_at_slot(i):
@@ -1802,7 +1813,26 @@ func focus_action(index: int) -> void:
 	elif action.kind=="hand_ability":
 		game.act("declare_hand_ability",0,action.card)
 		refresh()
-	elif action.kind=="granted_menu": show_granted_attacks(action.slot)
+	else: perform_field_ability(action)
+
+func field_ability(slot: PokemonSlot,index: int) -> Dictionary:
+	var state:=game.gsm.game_state
+	var processor:=game.gsm.effect_processor
+	var action:={"kind":"ability","slot":slot,"index":index,"allowed":false,"reason":"对手的宝可梦"}
+	if slot.get_top_card().owner_index!=0: return action
+	var ability:=processor.get_ability_effect(slot,index,state)
+	if ability!=null and ability.has_method("get_granted_attacks_for_target") and slot==state.players[0].active_pokemon:
+		action.kind="granted_menu"
+		action.allowed=not processor.get_granted_attacks(slot,state).is_empty()
+		action.reason="" if action.allowed else "弃牌区没有可用的基础宝可梦招式"
+	else:
+		action.allowed=processor.can_use_ability(slot,state,index)
+		action.reason=processor.get_ability_unusable_reason(slot,state,index)
+	return action
+
+func perform_field_ability(action: Dictionary) -> void:
+	if not action.allowed or not player_input(): return
+	if action.kind=="granted_menu": show_granted_attacks(action.slot)
 	else:
 		game.act("declare_ability",0,action.index,action.slot)
 		refresh()

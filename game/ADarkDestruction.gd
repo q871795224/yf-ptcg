@@ -7,7 +7,7 @@ func build_ucis_followup_attack_interaction_steps_spec_steps(card: CardInstance,
 	if ctx.get("a_sacrifice_own",[]).is_empty(): return []
 	var items: Array=state.players[1-card.owner_index].active_pokemon.attached_energy.duplicate()
 	if items.is_empty(): return []
-	return [{"id":"a_sacrifice_opponent","title":"选择弃置的对手能量","items":items,"min_select":1,"max_select":1,"allow_cancel":false}]
+	return [{"id":"a_sacrifice_opponent","remove_energy":true,"title":"选择弃置的对手能量","items":items,"min_select":1,"max_select":1,"allow_cancel":false}]
 func execute_attack(attacker: PokemonSlot,defender: PokemonSlot,index: int,state: GameState) -> void:
 	if not applies_to_attack_index(index): return
 	var ctx:=get_attack_interaction_context()

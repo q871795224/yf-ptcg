@@ -31,7 +31,7 @@ float corona(vec2 v,float phase){
 	// Wrap two offset bursts around the sides, from the bottom towards the crown.
 	float angle=atan(abs(v.x),v.y);
 	vec2 uv=vec2(angle/3.14159,(length(v)-.91)/.41);
-	float clock=TIME*30.+phase+step(0.,v.x)*6.;
+	float clock=TIME*18.+phase+step(0.,v.x)*6.;
 	return max(flame(uv,clock),.72*flame(uv,clock+8.));
 }
 uniform bool gold_stock;
@@ -78,7 +78,7 @@ void fragment(){
 			color+=heat*vec3(.66,.36,.075);
 			for(int i=0;i<6;i++){
 				float seed=float(i);
-				float rise=fract(TIME*(.32+.025*seed)+seed*.379);
+				float rise=fract(TIME*(.192+.015*seed)+seed*.379);
 				float x=sin(seed*4.23+.6)*(1.06+.16*rise)+.08*sin(rise*5.+seed);
 				vec2 ember=v-vec2(x,-.24-1.72*rise);
 				float spark=exp(-dot(ember*vec2(60.,30.),ember*vec2(60.,30.)));

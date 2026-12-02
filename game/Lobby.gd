@@ -253,18 +253,22 @@ func free_battle_menu() -> void:
 	last.disabled=not FileAccess.file_exists(Store.BATTLE)
 	button(page,"开始新对战",32,496,476,63,begin)
 
-func adventure_room(from_home:=false, pack_coins:=0, pack_cards:=false) -> void:
-	reset(page)
-	reset(overlay)
-	scene_name="adventure"
+func adventure_room(from_home:=false, pack_coins:=0) -> void:
 	route_edit=false
 	adventure_edit=false
 	gallery_editing=false
+	var room:=show_adventure_room(from_home)
+	if pack_coins>0:
+		room.credit(0,pack_coins)
+
+func show_adventure_room(from_home:=false) -> Adventure:
+	reset(page)
+	reset(overlay)
+	scene_name="adventure"
 	var room:=Adventure.new()
 	place(page,room,0,0,540,1200)
 	room.setup(self,from_home)
-	if pack_coins>0 or pack_cards:
-		room.credit(0,pack_coins,preload("res://assets/back.jpg") if pack_cards else null)
+	return room
 
 func edit_route_deck() -> void:
 	route_edit=true
@@ -275,6 +279,20 @@ func edit_route_deck() -> void:
 	dirty=false
 	deck_scroll=0
 	edit_deck()
+
+func choose_route_deck() -> void:
+	var room: Control=page.get_child(0)
+	if not dirty:
+		room.deck_slots()
+		return
+	var body:=dialog("保存牌组修改？",330)
+	room.modal_back=edit_deck
+	button(body,"继续编辑",24,106,403,52,edit_deck)
+	button(body,"不保存",24,183,190,55,func():
+		edit_route_deck()
+		room.deck_slots()
+	)
+	button(body,"保存",230,183,197,55,save_list.bind(false,room.deck_slots),true)
 
 func pack_room(reward:=false) -> void:
 	scene_name="packs"
@@ -755,10 +773,12 @@ func deck_breakdown() -> String:
 	return "宝可梦 %d     训练家 %d     能量 %d"%[counts["宝可梦"],counts["训练家"],counts["能量"]]
 
 func edit_deck() -> void:
+	if route_edit and scene_name=="gallery": show_adventure_room()
 	gallery_editing=false
 	deck_contents(true)
 
 func deck_contents(edit: bool=false) -> void:
+	if route_edit: page.get_child(0).modal_back=Callable()
 	deck_mode="edit" if edit else "overview"
 	gallery_editing=false
 	reset(overlay)
@@ -773,7 +793,8 @@ func deck_contents(edit: bool=false) -> void:
 	place(overlay,named,20,116,412,55)
 	if edit and adventure_edit:
 		named.hide()
-		label(overlay,editing,22,113,420,58,27,NAVY,true)
+		label(overlay,editing,22,113,343,58,27,NAVY,true)
+		if route_edit: button(overlay,"切换牌组",384,116,136,53,choose_route_deck)
 	elif edit:
 		named.text_changed.connect(func(value): draft_name=value; dirty=true)
 	else:
@@ -887,7 +908,7 @@ func deck_notice(message: String) -> void:
 	var body:=dialog(message,250)
 	button(body,"返回牌组",24,132,403,56,func(): deck_contents(deck_mode=="edit"))
 
-func save_list(activate: bool) -> void:
+func save_list(activate: bool,route_next:=Callable()) -> void:
 	if route_edit:
 		if not owns_route_deck(working):
 			deck_notice("含未解锁的卡牌或基本能量不足")
@@ -901,7 +922,8 @@ func save_list(activate: bool) -> void:
 			deck_notice("冒险牌组保存失败")
 			return
 		dirty=false
-		adventure_room()
+		if route_next.is_valid(): route_next.call()
+		else: adventure_room()
 		return
 	if adventure_edit:
 		if not Store.write(ADVENTURE_DECK,{"cards":working}):

@@ -18,7 +18,7 @@ class TransferFieldCounters extends BaseEffect:
 class SwapCounters extends BaseEffect:
 	func build_ucis_attack_interaction_steps_spec_steps(card: CardInstance,_attack: Dictionary,state: GameState) -> Array[Dictionary]:
 		var items:=state.players[card.owner_index].active_pokemon.attached_energy.duplicate()
-		return [] if items.is_empty() else [{"id":"b_swap_cost","title":"选择弃置的能量","items":items,"min_select":1,"max_select":1,"allow_cancel":false}]
+		return [] if items.is_empty() else [{"id":"b_swap_cost","remove_energy":true,"title":"选择弃置的能量","items":items,"min_select":1,"max_select":1,"allow_cancel":false}]
 	func execute_attack(attacker: PokemonSlot,defender: PokemonSlot,index: int,state: GameState) -> void:
 		if not applies_to_attack_index(index): return
 		var selected: Array=get_attack_interaction_context().get("b_swap_cost",[])

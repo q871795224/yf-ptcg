@@ -6,7 +6,6 @@ const Rewards=preload("res://AdventureRewards.gd")
 const Economy=preload("res://CardEconomy.gd")
 const BATTLE:="user://a-adventure-match-v1.save"
 const Route=preload("res://AdventureRoute.gd")
-const STOPS=Route.CHAPTERS[0].stops
 const GOODS:=["1334","1356","1340"]
 const SUMMIT_GOODS:=["1344","1351","1367"]
 const PRIZES:={2:"1334",3:"1356",5:"1336",6:"1344",7:"1367"}
@@ -14,10 +13,38 @@ const BADGE:="灰色徽章"
 const TRAINERS=Route.CHAPTERS[0].portraits
 const MatchGame=preload("res://Match.gd")
 const Packs=preload("res://PackCollection.gd")
+const ROUTE_LEFT:=23
+const ROUTE_WIDTH:=494
 const GIVEN_NAMES:=[
-	["晴川","小枫","阿澈","朝阳","星野","明远","景行","云舟","子川","柏言","川泽","松原","北辰","望野","行舟","江岚"],
-	["千夏","小遥","小葵","雨桐","静禾","若溪","梨花","初雪","小满","秋月","星澄","白露","青柠","向晚","知夏","南音"]
+	# https://www.pokemon.co.jp/ex/sv/sc/character/
+	"奥琳","弗图","妮莫","派帕","牡丹","也慈","克拉韦尔","吉尼亚","古鲁夏","寇沙","奇树","阿枫","海岱","青木","莉普","莱姆","皮拿","枇琶","秋明","奥尔迪加","梅洛可",
+	# https://www.pokemon.co.jp/ex/sv_dlc/sc/character/
+	"丹瑜","乌栗","沙俪","席蓝","白蕾雅","紫竽","赤松","纳莉","杜若",
+	# https://www.pokemon.co.jp/ex/legends_arceus/sc/character/
+	"明耀","小照","拉苯","马加木","星月","刚石","珠贝","银仁","望罗","吾思","阿米","菊伊","阿芒","火夏","夕蒲","瓜娜","北尚","木春","滨廉","山葵",
+	# https://www.pokemon.co.jp/ex/legends_z-a/sc/characters/
+	"盖伊","塔霓","玳萝","琵鲁","捷朵","马斯卡托","茉蜜姬","玛琪艾儿","卡娜莉","塔拉刚","皙白","沐净","乌羽","吉普索","由紫","春紫","古历","古丽兹"
 ]
+# Character references: https://wiki.52poke.com/zh-hans/青绿 and https://wiki.52poke.com/wiki/训练家类型
+const DIALOGUE:={
+	"blue":["这么快就追上来了？让我看看你的起始牌组。","从研究所到这里，你练了些什么？牌桌上见。"],
+	"rematch":["上次交手之后，我给牌组换了几张卡。猜猜是哪几张？","这回你应该已经摸清我的打法了吧？来试试。"],
+	"champion":["八枚徽章，看来你一路都没闲着。","走到这里，谁是联盟冠军，就由这场对战决定。"],
+	"bugcatcher":["我在林子里练了一上午，终于有人来对战了。","别小看进化。等我把牌凑齐，你就明白了。"],
+	"acetrainer":["我会留一张牌应付最坏的情况。你呢？","出招前先看看备战区。主动权常常在那里。"],
+	"hiker":["这段山路不好走。要对战的话，就在这块平地吧。","背包再沉也得一步步走，打牌也一样。"],
+	"ruinmaniac":["我刚记下一处有意思的发现。来对战，帮我验证一个想法。","大家都盯着战斗位，我倒想看看你怎么用弃牌区。"],
+	"小刚":["石头经得起打磨。我的牌组也一样。","拿出你的本事，让我看看你能不能拿走灰色徽章。"],
+	"小霞":["水面越平静，越要留意底下的变化。","想过华蓝道馆这一关，就跟上我的节奏。"],
+	"马志士":["我会把能量准备好，你最好也一样。","听到那声响了吗？下一回合就轮到你领教。"],
+	"莉佳":["温室里的每一株花都有自己的花期。我的牌组也是。","别着急，先看看哪一只宝可梦最适合上场。"],
+	"阿桔":["别只盯着伤害。回合交接的时候也会有变化。","你看到的只是一部分。对战开始后，多留心。"],
+	"娜姿":["我已经想过你接下来的两步。你准备了几步？","把注意力放在牌桌上。现在，开始吧。"],
+	"夏伯":["先来个谜题：能量满了就该立刻出招吗？","火山很安静。我的牌组可不一定。"],
+	"坂木":["来到常青道馆，想必你已经很会挑对手了。","一张牌值多少，要看你何时打出它。让我看看。"],
+	"瓢太":["这里的岩石都经过我的亲手挑选。牌组也一样。","挑战我的道馆？那就从战斗位开始。"],
+}
+
 var host: Control
 var run: Dictionary
 
@@ -30,12 +57,11 @@ var previous_quit_on_back:=true
 const PLAYER_PORTRAITS:=["red","leaf","ethan","lyra"]
 const PORTRAIT_NAMES:=["赤红","叶子","阿响","琴音"]
 var chosen_portrait:="red"
-var name_bags: Array=[[],[]]
-var card_target: Control
-var coin_target: Control
+var name_bag: Array=[]
 var pack_target: Control
 var pack_balance: Label
 var coin_balance: Label
+var coin_target: TextureRect
 
 func setup(lobby: Control,from_home:=false) -> void:
 	host=lobby
@@ -69,7 +95,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func system_back() -> void:
 	if not is_inside_tree(): return
 	if host.route_edit:
-		host.leave_deck()
+		if modal_back.is_valid(): modal_back.call()
+		else: host.leave_deck()
 	elif host.overlay.get_child_count()>0:
 		if modal_back.is_valid(): modal_back.call()
 		else: host.reset(host.overlay)
@@ -198,7 +225,7 @@ func show_route() -> void:
 		return
 	frame(menu)
 	var step:=int(run.step)
-	if run.has("reward_offers") or not run.get("loss_offers",[]).is_empty():
+	if rewards_pending():
 		reward_choices()
 		return
 	resources()
@@ -245,11 +272,11 @@ func signature(deck: Dictionary) -> Dictionary:
 func versus(opponent: Dictionary) -> void:
 	var enemy:=signature(opponent)
 	var own:=signature(run.deck)
-	var upper: Panel=host.collection_panel(self,23,126,494,316)
+	var upper: Panel=host.collection_panel(self,ROUTE_LEFT,126,ROUTE_WIDTH,316)
 	upper.name="OpponentRegion"
 	display_card(upper,enemy,Rect2(20,23,190,270))
 	host.label(upper,trainer_name(run),233,19,245,50,29,host.NAVY,true)
-	var progress: String="第 %d 关 / %d"%[run.step,STOPS.size()]
+	var progress: String="第 %d 关"%int(run.step)
 	if Route.number(run)>1:
 		progress="第 %d 章 · 第 %d 关"%[Route.number(run),Route.global_step(run)]
 	if Route.at_champion(run): progress="最终挑战 · 第 57 场"
@@ -257,57 +284,97 @@ func versus(opponent: Dictionary) -> void:
 	host.label(upper,progress,233,69,245,32,19,host.TEAL)
 	var sprite:=trainer_portrait(run)
 	if not sprite.is_empty(): portrait(upper,sprite,Rect2(246,105,210,188))
+	npc_dialogue(upper,sprite)
 	var vs: Label=host.label(self,"VS",180,453,180,76,52,host.TEAL,true)
 	vs.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	var lower: Panel=host.collection_panel(self,23,542,494,316)
+	var lower: Panel=host.collection_panel(self,ROUTE_LEFT,542,ROUTE_WIDTH,316)
 	lower.name="PlayerRegion"
 	host.label(lower,str(run.player_name),18,19,242,50,29,host.NAVY,true)
 	portrait(lower,str(run.get("player_portrait","red")),Rect2(32,75,210,218))
 	display_card(lower,own,Rect2(284,23,190,270))
 	var caption:="继续挑战" if run.has("battle_seed") else "开始战斗"
-	host.button(self,caption,36,889,468,69,battle,true)
+	host.button(self,caption,ROUTE_LEFT,889,ROUTE_WIDTH,69,battle,true)
 	if not run.has("battle_seed"): deck_buttons(983)
 
-func resources() -> void:
-	var bar: Panel=host.collection_panel(self,20,1132,500,55)
-	host.label(bar,"余命 %d / 3"%int(run.get("lives",3)),12,3,111,49,17,host.TEAL)
-	coin_target=host.picture(bar,preload("res://assets/coin-heads.png"),117,12,30,30)
-	coin_target.material=round_icon_material()
-	coin_balance=host.label(bar,str(int(run.coins)),155,3,56,49,20,host.NAVY,true)
-	card_target=host.button(bar,"",220,4,47,47,host.edit_route_deck)
-	card_target.tooltip_text="调整冒险牌组"
-	(card_target as Button).disabled=run.has("battle_seed")
-	host.picture(card_target,preload("res://assets/back.jpg"),13,7,21,32)
-	var pack_button: Button=host.button(bar,"开包",291,4,195,47,host.pack_room.bind(true),true)
-	pack_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
-	for state_name in ["normal","hover","pressed","disabled"]:
-		pack_button.get_theme_stylebox(state_name).content_margin_left=45
-	pack_button.disabled=int(run.get("packs",0))==0 and host.packs.pending(true).is_empty()
-	pack_target=host.picture(pack_button,preload("res://assets/packs/CSM1aC.png"),10,5,24,37)
-	pack_balance=host.label(pack_button,str(int(run.get("packs",0))),123,0,62,47,20,host.NAVY if pack_button.disabled else Color.WHITE,true)
-	if int(run.get("coin_due",0))>0:
-		host.button(self,"领取金币 × 10",344,1080,171,43,take_reward_coins)
+func npc_dialogue(panel: Panel,sprite: String) -> void:
+	var key:=trainer_name(run) if sprite in ["","brock","roark"] else sprite
+	if Route.at_champion(run): key="champion"
+	elif sprite=="blue" and int(run.step)==7: key="rematch"
+	var lines: Array=DIALOGUE.get(key,DIALOGUE.acetrainer)
+	var bubble:=Button.new()
+	bubble.text="对话 ›"
+	host.style_button(bubble)
+	host.place(panel,bubble,367,266,108,37)
+	var speech: Label=host.label(bubble,"",13,7,210,92,17,host.NAVY)
+	speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	speech.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	speech.mouse_filter=MOUSE_FILTER_IGNORE
+	speech.hide()
+	var pointer:=Polygon2D.new()
+	pointer.polygon=PackedVector2Array([Vector2(0,0),Vector2(20,0),Vector2(13,-12)])
+	pointer.position=Vector2(84,1)
+	pointer.color=Color("ffffffd9")
+	bubble.add_child(pointer)
+	pointer.hide()
+	var dialogue:={"index":0,"tween":null}
+	bubble.pressed.connect(func():
+		if dialogue.tween!=null and dialogue.tween.is_running():
+			dialogue.tween.kill()
+			speech.visible_characters=-1
+			return
+		bubble.text=""
+		bubble.position=Vector2(245,162)
+		bubble.size=Vector2(236,103)
+		speech.show()
+		pointer.show()
+		speech.text=lines[dialogue.index]
+		speech.visible_characters=0
+		dialogue.index=(dialogue.index+1)%lines.size()
+		dialogue.tween=speech.create_tween()
+		dialogue.tween.tween_property(speech,"visible_characters",speech.text.length(),speech.text.length()*.043)
+	)
 
-func credit(pack_count: int, coins: int, card: Texture2D=null) -> void:
+func rewards_pending() -> bool:
+	return run.has("reward_offers") or not run.get("loss_offers",[]).is_empty() or int(run.get("coin_due",0))>0
+
+func resources() -> void:
+	var open_pack: Button=host.button(self,"开包",434,27,90,48,host.pack_room.bind(true),true)
+	open_pack.disabled=rewards_pending() or (int(run.get("packs",0))==0 and host.packs.pending(true).is_empty())
+	var bar: Panel=host.collection_panel(self,ROUTE_LEFT,1125,ROUTE_WIDTH,55)
+	var heart: Label=host.label(bar,"♥",34,0,28,55,23,Color("bb4259"))
+	var lives: Label=host.label(bar,str(int(run.get("lives",3))),65,0,66,55,21,host.NAVY,true)
+	lives.name="LivesBalance"
+	coin_target=coin_icon(bar,186,14,27)
+	coin_balance=host.label(bar,"金币 %d"%int(run.coins),222,0,129,55,20,host.NAVY)
+	pack_target=host.picture(bar,preload("res://assets/packs/CSM1aC.png"),365,8,26,39)
+	pack_balance=host.label(bar,"%d 包"%int(run.get("packs",0)),398,0,78,55,21,host.NAVY,true)
+	for item: Label in [heart,lives,coin_balance,pack_balance]: item.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+
+func credit(pack_count: int, coins: int) -> void:
 	if not is_instance_valid(pack_balance): return
 	if pack_count>0:
-		pack_balance.text=str(int(run.packs)-pack_count)
-		fly_credit(preload("res://assets/packs/CSM1aC.png"),pack_target,pack_balance,str(run.packs))
+		pack_balance.text="%d 包"%(int(run.packs)-pack_count)
+		fly_credit(preload("res://assets/packs/CSM1aC.png"),pack_target,pack_balance,"%d 包"%int(run.packs))
 	if coins>0:
-		coin_balance.text=str(int(run.coins)-coins)
-		fly_credit(preload("res://assets/coin-heads.png"),coin_target,coin_balance,str(run.coins),true)
-	if card!=null: fly_credit(card,card_target)
+		coin_balance.text="金币 %d"%(int(run.coins)-coins)
+		fly_credit(preload("res://assets/coin-heads.png"),coin_target,coin_balance,"金币 %d"%int(run.coins),true)
 
 func fly_credit(image: Texture2D,target: Control,balance: Label=null,value: String="",round_icon:=false) -> void:
 	var icon: TextureRect=host.picture(self,image,221,476,98,133)
 	if round_icon: icon.material=round_icon_material()
 	var end: Vector2=target.get_global_rect().get_center()-global_position
 	var tween:=icon.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(icon,"size",Vector2(25,32),.48)
-	tween.tween_property(icon,"position",end-Vector2(12,16),.48)
+	tween.tween_property(icon,"size",Vector2(25,32),.92)
+	tween.tween_property(icon,"position",end-Vector2(12,16),.92)
 	tween.chain().tween_callback(func():
 		if is_instance_valid(balance): balance.text=value
 		icon.queue_free())
+
+func coin_icon(parent: Control,x: int,y: int,diameter: int) -> TextureRect:
+	var icon: TextureRect=host.picture(parent,preload("res://assets/coin-heads.png"),x,y,diameter,diameter)
+	icon.material=round_icon_material()
+	icon.name="CoinIcon"
+	return icon
 
 static func round_icon_material() -> ShaderMaterial:
 	var material:=ShaderMaterial.new()
@@ -340,10 +407,7 @@ func welcome() -> void:
 		image_pick.flat=true
 		image_pick.pressed.connect(func(): pick.pressed.emit())
 		pick.pressed.connect(func():
-			var previous_pool:=name_pool()
 			chosen_portrait=key
-			if previous_pool!=name_pool() and field.text==field.get_meta("generated_name",""):
-				fill_random_name(field)
 			for j in choices.size(): choices[j].text=("✓ " if PLAYER_PORTRAITS[j]==key else "")+PORTRAIT_NAMES[j])
 	host.place(self,field,32,786,315,67)
 	host.style_input(field)
@@ -369,19 +433,15 @@ func welcome() -> void:
 
 func fill_random_name(field: LineEdit) -> void:
 	field.text=random_name(field.text)
-	field.set_meta("generated_name",field.text)
-
-func name_pool() -> int:
-	return 1 if chosen_portrait in ["leaf","lyra"] else 0
+	field.text_changed.emit(field.text)
 
 func random_name(previous: String) -> String:
-	var index:=name_pool()
-	var bag: Array=name_bags[index]
-	if bag.is_empty():
-		bag.assign(GIVEN_NAMES[index])
-		bag.shuffle()
-		if bag.back()==previous: bag.push_front(bag.pop_back())
-	return bag.pop_back()
+	if name_bag.is_empty():
+		name_bag.assign(GIVEN_NAMES)
+		name_bag.shuffle()
+	if name_bag.back()==previous and name_bag.size()>1:
+		name_bag.push_front(name_bag.pop_back())
+	return name_bag.pop_back()
 
 func display_card(parent: Control,card: Dictionary,rect: Rect2) -> void:
 	var face: Control=host.make_face(card)
@@ -545,13 +605,13 @@ func take_gift(id: String) -> void:
 	if pull.has("converted_coins"): next.adventure.gym_gift_coins=pull.converted_coins
 	if save(next):
 		show_route()
-		credit(0,int(pull.get("converted_coins",0)),preload("res://assets/back.jpg") if not pull.has("converted_coins") else null)
+		credit(0,int(pull.get("converted_coins",0)))
 
 func deck_buttons(y: int) -> void:
-	host.button(self,"调整冒险牌组",20,y,260,62,host.edit_route_deck)
-	host.button(self,"切换牌组 · %d"%int(run.get("slot",1)),291,y,226,62,deck_slots)
+	host.button(self,"调整冒险牌组",ROUTE_LEFT,y,ROUTE_WIDTH,62,host.edit_route_deck)
 
 func deck_slots() -> void:
+	run=host.packs.state.adventure
 	var panel: Panel=host.dialog("本次冒险的牌组",506,490)
 	var active:=int(run.get("slot",1))
 	var others: Dictionary=run.get("other_decks",{})
@@ -562,7 +622,7 @@ func deck_slots() -> void:
 		else: caption+="复制当前牌组"
 		var choice: Button=host.button(panel,caption,27,103+(slot-1)*91,436,69,switch_slot.bind(slot))
 		choice.disabled=slot==active
-	modal_back=host.reset.bind(host.overlay)
+	modal_back=host.edit_deck
 	host.button(panel,"返回",27,410,436,62,modal_back)
 
 func switch_slot(slot: int) -> void:
@@ -575,7 +635,9 @@ func switch_slot(slot: int) -> void:
 	others.erase(str(slot))
 	next.adventure.other_decks=others
 	next.adventure.slot=slot
-	if save(next): show_route()
+	if save(next):
+		if host.route_edit: host.edit_route_deck()
+		else: show_route()
 
 func current_deck() -> void:
 	deck_panel("当前出战牌组",run.deck)
@@ -614,6 +676,7 @@ func has_evolved_pokemon(deck: Dictionary) -> bool:
 	return false
 
 func battle() -> void:
+	if rewards_pending(): return
 	var battle_stop:=run.has("makeup") or Route.is_battle(run.step) or (Route.at_champion(run) and Route.has_all_badges(run))
 	if not battle_stop or run.get("lives",3)==0 or run.has("prize") or run.has("reward_offers") or not run.get("loss_offers",[]).is_empty(): return
 	if not host.deck_ready(run.deck) or not host.owns_route_deck(run.deck):
@@ -705,12 +768,15 @@ func reward_choices() -> void:
 	resources()
 	var loss: Array=run.get("loss_offers",[])
 	var offers: Array=run.get("reward_offers",[]) if loss.is_empty() else loss[0]
-	var heading:="胜利 · 选择卡牌组合" if loss.is_empty() else "败北补偿 · 第 %d / 2 轮"%(3-loss.size())
-	host.label(self,heading,28,130,490,65,32,host.NAVY,true)
-	if offers.is_empty(): host.button(self,"继续" if loss.size()>1 else "返回路线",36,888,468,64,take_bundle.bind(-1),true)
+	var coin_count:=int(run.get("coin_due",0))*10
+	var heading:="选择你的奖励" if loss.is_empty() else "败北补偿 · 第 %d / 2 轮"%(3-loss.size())
+	var title: Label=host.label(self,heading,28,123,484,65,32,host.NAVY,true)
+	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	if offers.is_empty() and (run.has("reward_offers") or not loss.is_empty()):
+		reward_button("继续" if loss.size()>1 or coin_count>0 else "返回路线",Rect2(87,310,366,64),take_bundle.bind(-1))
 	for i in offers.size():
 		var offer: Dictionary=offers[i]
-		var panel: Panel=host.collection_panel(self,23,242+i*231,494,207)
+		var panel: Panel=host.collection_panel(self,23,207+i*224,494,207)
 		host.label(panel,{"主力进化补强":"进化链组合","同属性新战力":"同属性组合","检索与运转支援":"战术组合"}.get(str(offer.title),offer.title),18,10,460,44,25,host.NAVY,true)
 		var ids: Array=offer.cards.keys().filter(func(id: String): return host.by_id[id].sub!="基本能量")
 		var gap:=minf(93.,276./maxi(1,ids.size()))
@@ -733,7 +799,16 @@ func reward_choices() -> void:
 			for link: Array in offer.links: edges.append(" → ".join(link))
 			var chain: Label=host.label(panel,"　".join(edges),16,169,460,35,15,host.TEAL)
 			chain.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		host.button(panel,"解锁",321,83,154,66,take_bundle.bind(i),true)
+		reward_button("解锁",Rect2(321,83,154,66),take_bundle.bind(i),panel)
+	if coin_count>0:
+		var coin_y:=207+offers.size()*224+19 if not offers.is_empty() else (410 if run.has("reward_offers") else 310)
+		var claim:=reward_button("领取金币 × %d"%coin_count,Rect2(87,coin_y,366,70),take_reward_coins)
+		coin_icon(claim,75,19,32)
+
+func reward_button(text: String,rect: Rect2,action: Callable,parent: Control=null) -> Button:
+	var button: Button=host.button(parent if parent else self,text,rect.position.x,rect.position.y,rect.size.x,rect.size.y,action,true)
+	preload("res://SelectionGlow.gd").new().attach(button,.72,12)
+	return button
 
 func reward_inspect(card: Dictionary,_back: Callable=Callable()) -> void:
 	var view: Control=host.inspect_card(card)
@@ -741,13 +816,14 @@ func reward_inspect(card: Dictionary,_back: Callable=Callable()) -> void:
 	view.dismissed.connect(func(): modal_back=Callable())
 
 func take_reward_coins() -> void:
-	if int(run.get("coin_due",0))<1: return
+	var amount:=int(run.get("coin_due",0))*10
+	if amount<1: return
 	var next: Dictionary=host.packs.state.duplicate(true)
-	next.adventure.coins+=10
-	next.adventure.coin_due=int(run.coin_due)-1
+	next.adventure.coins+=amount
+	next.adventure.coin_due=0
 	if save(next):
 		show_route()
-		credit(0,10)
+		credit(0,amount)
 
 func take_bundle(index: int) -> void:
 	var loss: Array=run.get("loss_offers",[])
@@ -756,20 +832,18 @@ func take_bundle(index: int) -> void:
 	if (index<0 or index>=offers.size()) and not (index==-1 and offers.is_empty()): return
 	var next: Dictionary=host.packs.state.duplicate(true)
 	var cards: Dictionary=offers[index].cards if index>=0 else {}
-	var image: Texture2D
 	for id: String in cards:
 		var card: Dictionary=host.by_id[id]
 		if card.sub=="基本能量": continue
 		if offers[index].has("category"):
 			host.packs.grant_print(next.adventure,card)
 		else: next.adventure.counts[id]=int(run.counts.get(id,0))+int(cards[id])
-		if image==null: image=preload("res://assets/back.jpg")
 	if loss.is_empty(): next.adventure.erase("reward_offers")
 	else: next.adventure.loss_offers.pop_front()
 	var coins_before:=int(run.coins)
 	if save(next):
 		show_route()
-		credit(0,int(run.coins)-coins_before,image)
+		credit(0,int(run.coins)-coins_before)
 
 func claim(card: bool) -> void:
 	if not run.has("prize"): return
@@ -781,8 +855,7 @@ func claim(card: bool) -> void:
 	next.adventure.erase("prize")
 	if save(next):
 		show_route()
-		var received:=card and int(run.counts.get(prize,0))>0 and int(run.coins)==previous_coins
-		credit(0,int(run.coins)-previous_coins,preload("res://assets/back.jpg") if received else null)
+		credit(0,int(run.coins)-previous_coins)
 
 func shop() -> void:
 	var summit: bool=run.step==8

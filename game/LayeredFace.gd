@@ -38,16 +38,18 @@ static func effect_text(value: String, category: String) -> String:
 		return value.replace("在自己的回合只可以使用1张支援者卡。","").replace("在自己的回合只可以使用 1 张支援者卡。","").strip_edges()
 	if category in ["物品","Item","宝可梦道具","道具","Tool"]:
 		return value.replace("在自己的回合可以使用任意张物品卡。","").replace("在本回合可以使用任意一张物品卡。","").strip_edges()
+	if category in ["竞技场","Stadium"]:
+		return value.replace("在自己的回合只可以将1张竞技场卡放到战斗区旁。如果有别的名称的竞技场卡被放入场上，则将此卡放入弃牌区。","").strip_edges()
 	return value
 
 static func display_record(value: Dictionary) -> Dictionary:
 	var result:=value.duplicate(true)
 	var category:=str(result.get("tag",result.get("card_type","")))
 	if category in ["宝可梦道具","Tool","道具"]: result.tag="道具"
-	if category in ["物品","Item","支援者","Supporter","宝可梦道具","Tool","道具"] or result.get("card_type","") in ["Item","Supporter"]:
+	if category in ["物品","Item","支援者","Supporter","宝可梦道具","Tool","道具","竞技场","Stadium"] or result.get("card_type","") in ["Item","Supporter","Stadium"]:
 		for move: Dictionary in result.get("attacks",[]):
 			move.text=effect_text(str(move.get("text","")),category)
-			if str(move.get("name","")) in ["规则","支援者","物品","宝可梦道具","Tool","道具"]: move.name=""
+			if str(move.get("name","")) in ["规则","支援者","物品","宝可梦道具","Tool","道具","竞技场","Stadium"]: move.name=""
 	return result
 
 static func print_finish(record: Dictionary) -> int:

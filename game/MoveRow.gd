@@ -36,6 +36,7 @@ func bind(value: Dictionary,is_ability: bool,font: Font,symbols: Dictionary) -> 
 
 func content_height() -> float:
 	if move.is_empty(): return 0
+	if move.get("ability_action",false): return 72
 	if body_only():
 		return density*(24+body_font.get_multiline_string_size(move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,WRAP).y)
 	if str(move.text).strip_edges().is_empty(): return density * (72 + body_font.get_height(BODY))
@@ -50,6 +51,10 @@ func _draw() -> void:
 	var k := size.x/WIDTH * density
 	var width := WIDTH / density
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE*k)
+	if move.get("ability_action",false):
+		var color:=INK if not move.get("disabled",false) else Color("596474")
+		draw_string(heading,Vector2(0,50),move.name,HORIZONTAL_ALIGNMENT_CENTER,int(width),41,color)
+		return
 	if body_only():
 		var at:=Vector2(14,12+body_font.get_ascent(BODY))
 		draw_multiline_string_outline(body_font,at,move.text,HORIZONTAL_ALIGNMENT_LEFT,body_width(),BODY,-1,1,PAPER,WRAP)

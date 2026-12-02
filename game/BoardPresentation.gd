@@ -12,6 +12,7 @@ var switches: Array=[]
 var coins: Array=[]
 var checks: Array=[]
 var evolutions: Array=[]
+var energy_exits: Array=[]
 var coin_label:=""
 
 func _init(owner: Control) -> void: board=owner
@@ -21,7 +22,7 @@ func field() -> Dictionary:
 	for side in 2:
 		for slot: PokemonSlot in board.game.gsm.game_state.players[side].get_all_pokemon():
 			var index: int=board.slot_index(slot,side)
-			result[slot.get_instance_id()]={"slot":slot,"card":slot.get_top_card(),"depth":slot.pokemon_stack.size(),"plane":index,"side":side,"hp":board.remaining_hp(slot)}
+			result[slot.get_instance_id()]={"slot":slot,"card":slot.get_top_card(),"depth":slot.pokemon_stack.size(),"plane":index,"side":side,"hp":board.remaining_hp(slot),"energy":slot.attached_energy.duplicate()}
 	return result
 
 func rendered() -> void:
@@ -29,12 +30,14 @@ func rendered() -> void:
 		game=board.game
 		coin_cursor=game.gsm.coin_flipper.consumed.size()
 	spots=field()
-	for saved: Dictionary in spots.values(): saved.rect=board.table.bounds(board.planes[saved.plane])
+	for saved: Dictionary in spots.values():
+		saved.rect=board.table.bounds(board.planes[saved.plane])
+		saved.energy_types=saved.energy.map(func(card: CardInstance): return game.gsm.effect_processor.get_energy_type(card,game.gsm.game_state))
 	cursor=game.gsm.action_log.size()
 
 func pending() -> bool:
 	if game!=board.game: return false
-	events.clear(); knockouts.clear(); switches.clear(); coins.clear(); checks.clear(); evolutions.clear()
+	events.clear(); knockouts.clear(); switches.clear(); coins.clear(); checks.clear(); evolutions.clear(); energy_exits.clear()
 	var log_: Array=game.gsm.action_log.slice(cursor)
 	for entry: GameAction in log_:
 		if entry.data.has("presentation_trainer"): events.append(entry)
@@ -42,6 +45,19 @@ func pending() -> bool:
 	var current:=field()
 	for id: int in spots:
 		var saved: Dictionary=spots[id]
+		for i in saved.energy.size():
+			var card: CardInstance=saved.energy[i]
+			# Knockout moves the rest of the slot together with its card.
+			if card in saved.slot.attached_energy: continue
+			var destination:=energy_destination(card,current)
+			if destination.is_equal_approx(Vector2.ZERO): continue
+			var kind: String=saved.energy_types[i]
+			var types: Array=[]
+			for code: String in saved.energy_types:
+				if code not in types: types.append(code)
+			var spacing:=34 if saved.rect.size.x<100 else 46
+			var from: Vector2=Vector2(saved.rect.position.x+10+types.find(kind)*spacing,saved.rect.end.y-5)
+			energy_exits.append({"code":kind,"from":from,"to":destination})
 		if current.has(id):
 			if current[id].depth>saved.depth: evolutions.append({"before":saved,"after":current[id]})
 			continue
@@ -67,7 +83,7 @@ func pending() -> bool:
 		var status: String=detail.get("status_condition","")
 		if board.Status.NAMES.has(status) and str(board.Status.NAMES[status]) not in labels: labels.append(board.Status.NAMES[status])
 	if not labels.is_empty(): coin_label=" / ".join(labels)+" · 恢复判定"
-	return not events.is_empty() or not knockouts.is_empty() or not switches.is_empty() or not coins.is_empty() or not checks.is_empty() or not evolutions.is_empty()
+	return not events.is_empty() or not knockouts.is_empty() or not switches.is_empty() or not coins.is_empty() or not checks.is_empty() or not evolutions.is_empty() or not energy_exits.is_empty()
 
 func play() -> void:
 	board.busy=true
@@ -89,11 +105,43 @@ func play() -> void:
 	if not coins.is_empty(): await board.show_attack_coins(coins,coin_label)
 	for change: Dictionary in checks: await status_check(change)
 	for evolution: Dictionary in evolutions: await evolve(evolution)
+	if not energy_exits.is_empty(): await animate_energy_exits()
 	for saved: Dictionary in knockouts: await knockout(saved)
 	if not switches.is_empty(): await swap()
 	board.render_board()
 	board.busy=false
 	board.refresh()
+
+func energy_destination(card: CardInstance,current: Dictionary) -> Vector2:
+	for target: Dictionary in current.values():
+		if card in target.energy:
+			var rect: Rect2=board.table.bounds(board.planes[target.plane])
+			return rect.position+Vector2(10,rect.size.y-5)
+	for player: PlayerState in game.gsm.game_state.players:
+		var offset:=2 if player.player_index==0 else 0
+		if card in player.discard_pile: return board.table.bounds(board.piles[offset+1]).get_center()
+		if card in player.deck: return board.table.bounds(board.piles[offset]).get_center()
+		if card in player.hand: return Vector2(270,1054 if player.player_index==0 else 155)
+		if card in player.lost_zone: return Vector2(515 if player.player_index==0 else 25,840 if player.player_index==0 else 360)
+	return Vector2.ZERO
+
+func animate_energy_exits() -> void:
+	var tween: Tween=board.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	var sprites: Array[TextureRect]=[]
+	for event: Dictionary in energy_exits:
+		var emblem: Texture2D=board.energy_icons.get(event.code,board.energy_icons.C)
+		var icon: TextureRect=board.art(board.modal,emblem,Rect2(event.from-Vector2(17,17),Vector2(34,34)))
+		icon.name="EnergyExit%d"%sprites.size()
+		icon.pivot_offset=Vector2(17,17)
+		icon.modulate.a=0.
+		var delay:=minf(.36,.09*sprites.size())
+		sprites.append(icon)
+		tween.tween_property(icon,"modulate:a",1.,.12).set_delay(delay)
+		tween.tween_property(icon,"position",event.to-Vector2(17,17),.60).set_delay(delay+.08)
+		tween.tween_property(icon,"scale",Vector2.ONE*.48,.42).set_delay(delay+.26)
+		tween.tween_property(icon,"modulate:a",0.,.22).set_delay(delay+.46)
+	await tween.finished
+	for icon: TextureRect in sprites: icon.queue_free()
 
 func status_check(change: Dictionary) -> void:
 	if not spots.has(int(change.slot_id)): return

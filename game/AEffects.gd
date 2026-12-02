@@ -298,7 +298,7 @@ class DiscardEnergy extends BaseEffect:
 		if count<0: return []
 		var items:=legal_energy(source(card,state),state)
 		if items.is_empty(): return []
-		return [{"id":step_id(),"title":"选择弃置的能量（需要 %d 个能量）" % count,"items":items,"energy_units_required":count,"min_select":1,"max_select":mini(count,items.size()),"allow_cancel":true}]
+		return [{"id":step_id(),"title":"选择弃置的能量（需要 %d 个能量）" % count,"items":items,"energy_units_required":count,"remove_energy":true,"min_select":1,"max_select":mini(count,items.size()),"allow_cancel":true}]
 	func selected_energy(attacker: PokemonSlot,state: GameState,ctx: Dictionary) -> Array:
 		var legal:=legal_energy(source(attacker.get_top_card(),state),state)
 		if count<0: return legal

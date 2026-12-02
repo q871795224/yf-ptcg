@@ -154,8 +154,8 @@ func normalize_inventory(inventory: Dictionary) -> bool:
 
 func open(series: int, pack_size:=5, quantity:=1, reward:=false) -> bool:
 	if not readable or not pending(reward).is_empty() or series<0 or series>=pools.size(): return false
-	if pack_size not in [5,25] or quantity not in [1,10]: return false
-	if reward and (adventure_packs()<1 or quantity!=1 or pack_size!=5): return false
+	if pack_size not in [5,25] or quantity not in [1,5,10]: return false
+	if reward and (adventure_packs()<quantity or pack_size!=5): return false
 	var pool: Array=pools[series]
 	var plain:=pool.filter(func(c: Dictionary): return not is_foil(c))
 	var regular_foil:=pool.filter(func(c: Dictionary): return is_foil(c) and c.rarity not in SPECIAL)
@@ -167,14 +167,15 @@ func open(series: int, pack_size:=5, quantity:=1, reward:=false) -> bool:
 	if reward:
 		var final_pool:=pool.filter(func(c: Dictionary): return c.reverse or c.rarity=="RR" or c.rarity in SPECIAL)
 		if final_pool.is_empty(): return false
-		for i in 4: pulls.append(grant_print(inventory,pool[rng.randi_range(0,pool.size()-1)]))
-		pulls.append(grant_print(inventory,final_pool[rng.randi_range(0,final_pool.size()-1)]))
+		for pack in quantity:
+			for i in 4: pulls.append(grant_print(inventory,pool[rng.randi_range(0,pool.size()-1)]))
+			pulls.append(grant_print(inventory,final_pool[rng.randi_range(0,final_pool.size()-1)]))
 	else:
 		for i in quantity:
 			if not draw_one(inventory,pulls,pool,plain,regular_foil,high,pack_size): return false
 	inventory.pending={"series":series,"pulls":pulls,"seen":0,"pack_size":pack_size,"quantity":quantity}
 	if reward:
-		inventory.packs-=1
+		inventory.packs-=quantity
 	return commit(next)
 
 func draw_one(next: Dictionary,pulls: Array,pool: Array,plain: Array,regular_foil: Array,high: Array,pack_size: int) -> bool:

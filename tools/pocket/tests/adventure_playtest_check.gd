@@ -4,9 +4,12 @@ const Route=preload("res://AdventureRoute.gd")
 
 func run() -> void:
 	if not OS.get_user_data_dir().contains("yf-ptcg-a-theme-test"): quit(1); return
+	output=OS.get_cmdline_user_args()[0]
+	DirAccess.make_dir_recursive_absolute(output)
 	create_timer(70).timeout.connect(func(): push_error("ADVENTURE_PLAYTEST_TIMEOUT"); quit(1))
 	lobby=Lobby.new()
 	root.add_child(lobby)
+	lobby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var deck:=Starters.deck(0,Starters.PARTNERS[0])
 	var fixture: Dictionary={"counts":{"964":1},"pending":{},"coins":80}
 	fixture.adventure={"starter":0,"step":1,"coins":100,"sold":[],"player_name":"阿星","player_portrait":"leaf",
@@ -18,7 +21,10 @@ func run() -> void:
 	await tap(find(lobby.page,"开始战斗"))
 	var terminal:=finish_match(0,1,6,"deck_out")
 	check(terminal.prizes==[1,6] and terminal.reason=="deck_out","terminal checkpoint retains actual prize counts and special ending")
-	lobby.leave()
+	lobby.board.render_board()
+	check(lobby.board.modal.find_children("*","Label",true,false).all(func(item: Label): return item.text=="胜利"),"victory screen contains only the outcome and its actions")
+	await snap("adventure-victory")
+	await tap(find(lobby.board.modal,"领取奖励"))
 	await settle()
 	check(lobby.packs.adventure_packs()==5 and lobby.packs.state.adventure.coins==108,"first Blue win pays five fixed packs plus eight coins")
 	check(Store.write(Adventure.BATTLE,terminal),"retry cleanup after a saved reward transaction")
@@ -26,6 +32,7 @@ func run() -> void:
 	await settle()
 	check(lobby.packs.adventure_packs()==5 and lobby.packs.state.adventure.coins==108,"stale terminal save cannot pay again")
 	await tap(find(lobby.page,"解锁"))
+	check(lobby.page.get_child(0).rewards_pending(),"unlocking cards does not skip claiming coins")
 	reload_route()
 	await settle()
 	await tap(find(lobby.page,"领取金币 × 10"))
@@ -98,6 +105,7 @@ func run() -> void:
 	await settle()
 	check(lobby.packs.adventure_packs()==packs_before+12,"no opposing Pokémon treats five remaining player prizes as zero")
 	await tap(find(lobby.page,"解锁"))
+	await tap(find(lobby.page,"领取金币 × 10"))
 	await tap(find(lobby.page,"选择馆主赠卡"))
 	check(card_tile(lobby.overlay,Starters.ROARK_LEAD)!=null,"makeup gift comes from actual matched deck")
 	await tap(find(lobby.overlay,"返回"))
