@@ -348,7 +348,7 @@ func finish_chapter(free_battle: Dictionary) -> void:
 			check(enemy[lobby.by_id[rival_lead].uid]>first_enemy[rival_lead],"second rival fields more of the same GX")
 		else:
 			var pair: Array=enemies[step-2]
-			check(enemy==lobby.counts_by_uid(Starters.deck(pair[0],pair[1])),"trainer uses persisted half-deck pair")
+			check(enemy==lobby.counts_by_uid(Starters.deck(pair[0],Starters.PARTNERS[pair[0]])),"road trainer uses the complete preset for the persisted front group")
 		await end_route_battle(0)
 		await claim_bundle()
 		check(lobby.packs.state.adventure.step==step+1,"advance after victory")
