@@ -202,9 +202,19 @@ func gym_name() -> String:
 	return "岩峰道馆" if legacy_gym(run) else Route.chapter(run).gym
 
 func opponent_deck(step: int) -> Dictionary:
+	if step==int(run.step) and run.has("battle_seed") and run.has("battle_opponent"):
+		return run.battle_opponent
 	if run.has("makeup"): return run.missed_gyms[str(run.makeup)]
 	if step==Route.CHAMPION_STEP and Route.at_champion(run): return Route.CHAMPION_DECK
-	if Route.number(run)>1: return Route.chapter_opponent(Route.number(run),step)
+	var chapter_number:=Route.number(run)
+	if Route.is_road_trainer(chapter_number,step):
+		var enemies: Array=run.get("enemies",[])
+		var seed_value:=int(run.get("opponent_seed",hash([run.get("starter",0),enemies.slice(0,3)])))
+		if Route.uses_gx_opponent(chapter_number,step,seed_value):
+			return Route.gx_opponent(chapter_number,step,seed_value)
+		var front:=int(enemy_pair(step)[0] if chapter_number==1 else Route.chapter(run).pairs[step][0])
+		return Route.starter_opponent(front)
+	if chapter_number>1: return Route.chapter_opponent(chapter_number,step)
 	if step==Route.LAST_STEP: return gym_deck()
 	var pair:=enemy_pair(step)
 	return Starters.rival_rematch(pair[0],pair[1]) if step==7 else Starters.deck(pair[0],pair[1])
@@ -675,6 +685,7 @@ func choose(index: int) -> void:
 		enemies.append(new_enemy_pair(front,Starters.PARTNERS[front] if i==0 else -1))
 	next.adventure=run.duplicate(true)
 	next.adventure.merge({"starter":index,"step":1,"deck":deck,"counts":deck.duplicate(),"enemies":enemies},true)
+	next.adventure.opponent_seed=randi()
 	if save(next):
 		if restarting and FileAccess.file_exists(BATTLE): DirAccess.remove_absolute(BATTLE)
 		restarting=false

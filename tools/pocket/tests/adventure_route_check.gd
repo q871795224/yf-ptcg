@@ -23,6 +23,7 @@ func run() -> void:
 	check(run_data.chapter==2 and run_data.step==1 and Route.global_step(run_data)==10,"legacy chapter completion opens stop ten")
 	check(run_data.deck==deck and run_data.counts==deck and run_data.coins==23,"chapter change preserves deck, inventory and coins")
 	check(run_data.gym_gifts["1"]=="1161" and run_data.sold.is_empty(),"archive completed gift and refresh the new chapter shop")
+	check_opponent_pools(room_ui,run_data)
 	var free_save:=Store.read(Store.BATTLE)
 	for step in range(1,Route.LAST_STEP+1):
 		check(run_data.step==step,"resume enters assigned chapter stop")
@@ -30,6 +31,8 @@ func run() -> void:
 			await tap(find(lobby.page,"前往"))
 		else:
 			check(lobby.deck_ready(room_ui.opponent_deck(step)),"opponent has legal 60-card launch deck at "+str(step))
+			if not Route.is_road_trainer(2,step):
+				check(room_ui.opponent_deck(step)==Route.chapter_opponent(2,step),"chapter two keeps rival and gym decks")
 			await tap(find(lobby.page,"开始战斗"))
 			var live= lobby.board.game
 			check(live.restored and live.gsm.count_player_total_cards(1)==60,"actual match constructs NPC deck at "+str(step))
@@ -66,12 +69,10 @@ func run() -> void:
 				continue
 			var opponent: Dictionary=room_ui.opponent_deck(step)
 			check(lobby.deck_ready(opponent),"chapter has legal deck at "+str(step))
-			if chapter==4 and step==5:
-				check(opponent.get("472")==3 and opponent.get("496")==3 and opponent.get("495")==2,"Portland Bulu adaptation is assigned to the greenhouse")
-			if chapter==5 and step==3:
-				check(opponent.get("1245")==4 and opponent.get("147")==2,"official-list adaptation becomes the assigned NPC deck")
-			if chapter==6 and step==6:
-				check(opponent.get("272")==2 and opponent.get("146")==4,"Portland adaptation is used by the researcher")
+			if Route.is_road_trainer(chapter,step):
+				check(Route.gx_decks.any(func(entry: Dictionary): return entry.cards==opponent),"later road trainer uses a GX pool deck")
+			else:
+				check(opponent==Route.chapter_opponent(chapter,step),"later rival and gym use the existing deck")
 			await tap(find(lobby.page,"开始战斗"))
 			var live=lobby.board.game
 			check(live.opponent_deck==lobby.counts_by_uid(opponent),"real opening uses assigned deck")
@@ -91,6 +92,32 @@ func run() -> void:
 	await settle()
 	if not failed: print("ADVENTURE_ROUTE_PASS chapters=8 champion=1 checks=",checks)
 	quit(1 if failed else 0)
+
+func check_opponent_pools(room_ui: Control,run_data: Dictionary) -> void:
+	check(Route.gx_decks.size()==93,"all 93 GX decks are available")
+	for entry: Dictionary in Route.gx_decks:
+		check(lobby.deck_ready(entry.cards),"GX deck is legal: "+str(entry.id))
+	room_ui.run=run_data.duplicate(true)
+	room_ui.run.chapter=1
+	room_ui.run.step=2
+	for step in [2,3,5,6]:
+		var front:int=room_ui.enemy_pair(step)[0]
+		check(room_ui.opponent_deck(step)==Starters.deck(front,Starters.PARTNERS[front]),"chapter one uses a complete starter deck")
+	room_ui.run.battle_seed=345
+	room_ui.run.battle_opponent=Starters.deck(5,4)
+	check(room_ui.opponent_deck(2)==room_ui.run.battle_opponent,"an in-progress legacy opponent is preserved")
+	room_ui.run=run_data
+	var first_mix:=0
+	var second_mix:=0
+	for seed_value in 100:
+		var gx_count:=0
+		for step in Route.ROAD_STEPS:
+			if Route.uses_gx_opponent(2,step,seed_value): gx_count+=1
+		check(gx_count in [1,2],"chapter two always has a mixture of starter and GX decks")
+		first_mix+=int(gx_count==1)
+		second_mix+=int(gx_count==2)
+	check(first_mix>0 and second_mix>0,"both chapter two allocations exist")
+	check(not Route.uses_gx_opponent(2,6,0),"the chapter two apprentice never enters the GX draw")
 
 func champion_fight(badges: Array) -> void:
 	check(lobby.deck_ready(Route.CHAMPION_DECK),"Champion has a legal deck")

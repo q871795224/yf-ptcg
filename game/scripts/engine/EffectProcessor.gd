@@ -1582,9 +1582,9 @@ func get_hp_modifier(slot: PokemonSlot, state: GameState = null) -> int:
 	var total: int = 0
 	if state != null:
 		state.shared_turn_flags["_draw_effect_processor"] = self
-		if slot != null and slot.get_card_data() != null and not is_ability_disabled(slot, state):
+		if slot != null and slot.get_card_data() != null:
 			var pokemon_effect := _get_registered_pokemon_effect(slot)
-			if pokemon_effect != null and pokemon_effect.has_method("get_hp_modifier_for_source"):
+			if pokemon_effect != null and pokemon_effect.has_method("get_hp_modifier_for_source") and not is_ability_disabled(slot, state):
 				total += int(pokemon_effect.call("get_hp_modifier_for_source", slot, state))
 	if not is_tool_effect_suppressed(slot, state):
 		for attached_tool_card: CardInstance in slot.get_attached_tools():
@@ -1607,7 +1607,8 @@ func get_effective_remaining_hp(slot: PokemonSlot, state: GameState = null) -> i
 
 
 func is_effectively_knocked_out(slot: PokemonSlot, state: GameState = null) -> bool:
-	return get_effective_max_hp(slot, state) > 0 and get_effective_remaining_hp(slot, state) <= 0
+	var max_hp := get_effective_max_hp(slot, state)
+	return max_hp > 0 and slot.damage_counters >= max_hp
 
 
 func apply_attack_damage_survival_tool(
@@ -1846,9 +1847,9 @@ func prevents_special_status(slot: PokemonSlot, state: GameState, status_name: S
 	if EffectFestivalGrounds.prevents_special_status(slot, state):
 		return true
 	var card_data: CardData = slot.get_card_data()
-	if card_data != null and not is_ability_disabled(slot, state):
+	if card_data != null:
 		var pokemon_effect: BaseEffect = get_effect(card_data.effect_id)
-		if pokemon_effect != null and pokemon_effect.has_method("prevents_special_status"):
+		if pokemon_effect != null and pokemon_effect.has_method("prevents_special_status") and not is_ability_disabled(slot, state):
 			if bool(pokemon_effect.call("prevents_special_status", slot, state, status_name)):
 				return true
 	if slot.attached_tool == null or is_tool_effect_suppressed(slot, state):

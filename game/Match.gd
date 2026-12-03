@@ -332,8 +332,8 @@ func opponent_action(side:=1) -> Dictionary:
 		return {}
 	if state.current_player_index != side or state.is_game_over(): return {}
 	for i in p.discard_pile.size():
-		var effect:=gsm.effect_processor.get_effect(p.discard_pile[i].card_data.effect_id)
-		if effect!=null and effect.has_method("can_use_from_discard") and effect.can_use_from_discard(p.discard_pile[i],state): return {"kind":"declare","action":"discard_ability","index":i}
+		if gsm.can_use_a_discard_ability(side,p.discard_pile[i]):
+			return {"kind":"declare","action":"discard_ability","index":i}
 	for card in p.hand:
 		if gsm.can_use_hand_ability(side,card): return {"kind":"declare","action":"hand_ability","card":card}
 		if card.is_basic_pokemon() and can_bench(side,card): return {"kind":"bench","card":card}

@@ -3,6 +3,7 @@ extends RefCounted
 
 const Starters=preload("res://AdventureStarters.gd")
 static var npc_decks: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://adventure-npc-decks.json"))
+static var gx_decks: Array=JSON.parse_string(FileAccess.get_file_as_string("res://adventure-gx-decks.json")).decks
 
 const CHAPTERS := [
 	{
@@ -103,6 +104,7 @@ const CHAPTERS := [
 	},
 ]
 const SHOP_STEPS := [4, 8]
+const ROAD_STEPS := [2, 3, 5]
 const LAST_STEP := 9
 const CHAMPION_STEP := 11
 const CHAMPION_CLEAR := 12
@@ -121,6 +123,27 @@ static func chapter(run: Dictionary) -> Dictionary:
 
 static func is_battle(step: int) -> bool:
 	return step>=1 and step<=LAST_STEP and step not in SHOP_STEPS
+
+static func is_road_trainer(chapter_number: int,step: int) -> bool:
+	return step in ROAD_STEPS or (chapter_number==1 and step==6)
+
+static func uses_gx_opponent(chapter_number: int,step: int,seed_value: int) -> bool:
+	if not is_road_trainer(chapter_number,step) or chapter_number==1: return false
+	if chapter_number>=3: return true
+	# Chapter two has three road trainers and a separate gym apprentice.
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=hash([seed_value,chapter_number,0])
+	var offset:=rng.randi_range(0,ROAD_STEPS.size()-1)
+	var gx_count:=rng.randi_range(1,2)
+	return posmod(ROAD_STEPS.find(step)-offset,ROAD_STEPS.size())<gx_count
+
+static func gx_opponent(chapter_number: int,step: int,seed_value: int) -> Dictionary:
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=hash([seed_value,chapter_number,step])
+	return gx_decks[rng.randi_range(0,gx_decks.size()-1)].cards
+
+static func starter_opponent(front: int) -> Dictionary:
+	return Starters.deck(front,Starters.PARTNERS[front])
 
 static func global_step(run: Dictionary) -> int:
 	if at_champion(run): return CHAPTERS.size()*LAST_STEP+1

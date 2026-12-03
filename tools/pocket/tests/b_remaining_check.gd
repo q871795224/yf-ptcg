@@ -175,6 +175,26 @@ func double_tool_cleanup() -> void:
 	check(game.gsm.count_player_total_cards(0)==60,"Tool cleanup conserves cards")
 	game.dispose()
 
+func freezing_gaze_blocks_ai_restoration() -> void:
+	var game:=fixture()
+	var state:=game.gsm.game_state
+	var player:=state.players[0]
+	var enemy:=state.players[1].active_pokemon
+	var original_enemy:=enemy.get_card_data()
+	var darkrai:=add_hand(game,"CSM1bC_086")
+	player.hand.erase(darkrai)
+	player.discard_pile.append(darkrai)
+	var index:=player.discard_pile.find(darkrai)
+	replace_slot_card(game,enemy,"CSM1cC_026")
+	check(game.opponent_action(0).get("action")!="discard_ability","AI skips Restoration under Freezing Gaze")
+	check(not game.act("declare_discard_ability",0,index),"engine rejects Restoration under Freezing Gaze")
+	enemy.get_top_card().card_data=original_enemy
+	var action:=game.opponent_action(0)
+	check(action.get("action")=="discard_ability" and action.get("index")==index,"AI chooses legal Restoration after Freezing Gaze leaves")
+	check(game.act("declare_discard_ability",0,index),"legal Restoration completes")
+	check(player.bench.back().get_top_card()==darkrai,"Restoration moves Darkrai to the Bench")
+	game.dispose()
+
 func run() -> void:
 	spec=Catalog.battle_spec()
 	alternate_wins()
@@ -182,5 +202,6 @@ func run() -> void:
 	counter_moves_and_extra_turn()
 	search_constraints_and_survival()
 	double_tool_cleanup()
+	freezing_gaze_blocks_ai_restoration()
 	if not failed: print("B_REMAINING_PASS checks=",checked)
 	quit(1 if failed else 0)

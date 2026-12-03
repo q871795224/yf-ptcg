@@ -15,9 +15,9 @@ func is_ability_disabled(source: PokemonSlot,state: GameState=null) -> bool:
 	var effect:=get_effect(source.get_card_data().effect_id)
 	if effect!=null and effect.has_method("is_freezing_gaze"): return false
 	var active:=state.players[1-source.get_top_card().owner_index].active_pokemon
-	if active==null or super.is_ability_disabled(active,state): return false
+	if active==null: return false
 	var aura:=get_effect(active.get_card_data().effect_id)
-	return aura!=null and aura.has_method("is_freezing_gaze")
+	return aura!=null and aura.has_method("is_freezing_gaze") and not super.is_ability_disabled(active,state)
 
 func burning_energy(energy: CardInstance,state: GameState) -> bool:
 	if state==null or energy==null: return false
@@ -70,9 +70,9 @@ func get_hp_modifier(target: PokemonSlot,state: GameState=null) -> int:
 	var result:=super.get_hp_modifier(target,state)
 	if state==null: return result
 	for source: PokemonSlot in state.players[target.get_top_card().owner_index].get_all_pokemon():
-		if is_ability_disabled(source,state): continue
 		var effect:=get_effect(source.get_card_data().effect_id)
-		if effect!=null and effect.has_method("get_team_hp_modifier"): result+=int(effect.get_team_hp_modifier(source,target,state))
+		if effect!=null and effect.has_method("get_team_hp_modifier") and not is_ability_disabled(source,state):
+			result+=int(effect.get_team_hp_modifier(source,target,state))
 	return result
 
 func get_granted_attacks(pokemon: PokemonSlot,state: GameState) -> Array[Dictionary]:
@@ -223,9 +223,9 @@ func process_after_attack_damage(defender: PokemonSlot,attacker: PokemonSlot,dam
 func prevents_special_status(target: PokemonSlot,state: GameState,status: String="") -> bool:
 	if super.prevents_special_status(target,state,status): return true
 	for source: PokemonSlot in state.players[target.get_top_card().owner_index].get_all_pokemon():
-		if is_ability_disabled(source,state): continue
 		var effect:=get_effect(source.get_card_data().effect_id)
-		if effect!=null and effect.has_method("protects_status_target") and effect.protects_status_target(target,state): return true
+		if effect!=null and effect.has_method("protects_status_target") and not is_ability_disabled(source,state):
+			if effect.protects_status_target(target,state): return true
 	return false
 
 func is_damage_prevented_by_defender_ability(attacker: PokemonSlot,defender: PokemonSlot,state: GameState) -> bool:
