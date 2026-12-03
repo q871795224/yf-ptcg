@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Checkpointed yf-ptcg releases. See the project skill; status emits a small JSON summary."""
+import urllib.error,urllib.parse
 import argparse,fcntl,hashlib,json,os,re,shutil,signal,subprocess,sys,time,urllib.request,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -115,9 +116,65 @@ def bundle(job,state):
     import prepare_bundle
     prepare_bundle.ROOT=job/'inputs'
     cfg=state['config'];repo=Path(cfg['source_repo']) if cfg['publish'] else job/'review-source'
-    manifest=prepare_bundle.prepare(job/'project',job/'game.apk',job/'artifacts',repo,Path(cfg['sdk'])/'build-tools/35.0.0/aapt',job/'release-notes.md')
+    artifacts=job/'artifacts'
+    for stale in artifacts.glob('update-*-*.apkd'):
+        stale.unlink()
+    manifest=prepare_bundle.prepare(job/'project',job/'game.apk',artifacts,repo,Path(cfg['sdk'])/'build-tools/35.0.0/aapt',job/'release-notes.md')
+    if cfg['publish'] and manifest.get('delta_capable'):
+        register_delta(job, cfg['repository'], manifest)
     state['manifest']=manifest
     if cfg['publish']:state['source_hashes']=source_hashes(repo)
+
+def release_download(repository, tag, name):
+    prefix = f'https://github.com/{repository}/releases/'
+    route = 'latest/download/' if tag is None else 'download/' + urllib.parse.quote(tag, safe='') + '/'
+    return urllib.request.urlopen(
+        urllib.request.Request(prefix + route + urllib.parse.quote(name, safe=''),
+                               headers={'User-Agent': 'yf-ptcg-release'}), timeout=180,
+    )
+
+
+def register_delta(job, repository, manifest):
+    import apk_delta
+    try:
+        with release_download(repository, None, 'update.json') as response:
+            previous = json.load(response)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return
+        raise
+    if previous.get('delta_capable') is not True:
+        return
+    if (previous.get('schema') != 1 or previous.get('package_name') != manifest['package_name']
+            or type(previous.get('version_code')) is not int
+            or not 0 < previous['version_code'] < manifest['version_code']
+            or previous.get('tag_name') != 'v' + previous.get('version_name', '')
+            or not re.fullmatch(r'[A-Za-z0-9_.-]+[.]apk', previous.get('apk_name', ''))
+            or type(previous.get('size')) is not int or not 0 < previous['size'] <= 512 * 1024**2
+            or not re.fullmatch(r'[a-f0-9]{64}', previous.get('sha256', ''))):
+        raise ValueError('Invalid preceding release manifest')
+    base = job/'delta-base.apk'
+    artifacts = job/'artifacts'
+    if not base.is_file() or base.stat().st_size != previous['size'] or digest(base) != previous['sha256']:
+        part = base.with_suffix('.part')
+        with release_download(repository, previous['tag_name'], previous['apk_name']) as response, part.open('wb') as stream:
+            remaining = previous['size']
+            while data := response.read(min(1024**2, remaining + 1)):
+                if len(data) > remaining:
+                    raise ValueError('Previous release APK exceeds its declared size')
+                stream.write(data)
+                remaining -= len(data)
+        if remaining or digest(part) != previous['sha256']:
+            raise ValueError('Previous release APK failed verification')
+        os.replace(part, base)
+    delta = apk_delta.attach(base, previous, artifacts/manifest['apk_name'], manifest, artifacts)
+    if delta is None:
+        return
+    manifest['delta'] = delta
+    write(artifacts/'update.json', manifest)
+    files = sorted(p for p in artifacts.iterdir() if p.is_file() and p.name != 'SHA256SUMS')
+    (artifacts/'SHA256SUMS').write_text(''.join(f'{digest(p)}  {p.name}\n' for p in files))
+
 
 def release_info(repository,tag):
     releases=json_command(['gh','api',f'repos/{repository}/releases?per_page=100'])
@@ -164,6 +221,18 @@ def online(job,state):
         with request(base+'download/v'+cfg['version']+'/'+manifest['apk_name']) as response,part.open('wb') as stream:shutil.copyfileobj(response,stream)
         if part.stat().st_size!=manifest['size'] or digest(part)!=expected:raise RuntimeError('Live APK download integrity check failed')
         os.replace(part,destination)
+    if delta := manifest.get('delta'):
+        local = job/'artifacts'/delta['name']
+        with release_download(cfg['repository'], manifest['tag_name'], delta['name']) as response:
+            checksum = hashlib.sha256()
+            count = 0
+            while data := response.read(1024**2):
+                count += len(data)
+                if count > delta['size']:
+                    raise RuntimeError('Live delta exceeds its declared size')
+                checksum.update(data)
+        if count != delta['size'] or checksum.hexdigest() != delta['sha256'] or digest(local) != delta['sha256']:
+            raise RuntimeError('Live delta integrity check failed')
     write(job/'online-verification.json',dict(version=cfg['version'],size=manifest['size'],sha256=expected,full_download_verified=True))
 
 def worker(job):

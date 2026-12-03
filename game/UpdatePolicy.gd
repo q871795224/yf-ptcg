@@ -27,4 +27,22 @@ static func validate(manifest: Dictionary,config: Dictionary) -> Dictionary:
 	if not name.ends_with(".apk") or "/" in name or "\\" in name or name.is_empty(): return failure("安装包名称无效")
 	var page:="https://github.com/"+repo+"/releases/tag/"+tag.uri_encode()
 	var url:="https://github.com/"+repo+"/releases/download/"+tag.uri_encode()+"/"+name.uri_encode()
-	return {"ok":true,"version_code":int(code),"version_name":version,"sha256":sha,"size":int(size),"url":url,"release_page":page,"notes":str(manifest.get("notes","完整更新内容见发行说明。")),"tag_name":tag}
+	var result:={"ok":true,"version_code":int(code),"version_name":version,"sha256":sha,"size":int(size),"url":url,"release_page":page,"notes":str(manifest.get("notes","完整更新内容见发行说明。")),"tag_name":tag}
+
+	var patch: Variant=manifest.get("delta")
+	if patch is Dictionary:
+		var base_code: Variant=patch.get("base_version_code")
+		var base_size: Variant=patch.get("base_size")
+		var patch_size: Variant=patch.get("size")
+		var patch_name:=str(patch.get("name",""))
+		pattern.compile("^[A-Za-z0-9_.-]+[.]apkd$")
+		if patch.get("format")=="yf-apkd-1" and integer_between(base_code,1,int(code)-1) \
+			and integer_between(base_size,1,MAX_APK_BYTES) and integer_between(patch_size,1,int(size)-1) \
+			and checksum_valid(str(patch.get("base_sha256",""))) and checksum_valid(str(patch.get("sha256",""))) \
+			and pattern.search(patch_name)!=null:
+			result.delta={"base_version_code":int(base_code),"base_size":int(base_size),"base_sha256":patch.base_sha256,
+				"size":int(patch_size),"sha256":patch.sha256,"url":url.get_base_dir()+"/"+patch_name.uri_encode()}
+	return result
+
+static func integer_between(value: Variant, minimum: int, maximum: int) -> bool:
+	return (value is int or value is float) and value>=minimum and value<=maximum and int(value)==value

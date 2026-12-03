@@ -42,6 +42,31 @@ func run() -> void:
 	await snap("update-05-downloading")
 	check(lobby.update_progress.text.contains("MB"),"download progress visible")
 	await tap(find(lobby.overlay,"取消下载"));check(not updater.busy() and not FileAccess.file_exists(updater.PART),"cancel button removes partial download")
+	var fixture:=HTTPRequest.new()
+	root.add_child(fixture)
+	fixture.download_file="user://base.apk"
+	check(fixture.request(updater.endpoint+"/delta/base.apk")==OK,"fetch UI delta base fixture")
+	var received: Array=await fixture.request_completed
+	check(received[0]==HTTPRequest.RESULT_SUCCESS and received[1]==200,"UI base fixture downloaded")
+	fixture.queue_free()
+	updater.base_path="user://base.apk"
+	updater.mode="delta"
+	for full: bool in [false,true]:
+		updater.downloads.clear()
+		await tap(find(lobby.page,"检查更新"));await until(["available","error"])
+		var prefix:="下载完整包 " if full else "差分更新 "
+		var buttons: Array[Node]=lobby.overlay.find_children("*","Button",true,false)
+		var choice: Button
+		for item: Button in buttons:
+			if item.text.begins_with(prefix): choice=item; break
+		check(choice!=null and choice.text.ends_with("MB"),"update UI shows download size "+prefix)
+		if choice==null: break
+		await tap(choice);await until(["ready","error"])
+		check(updater.state=="ready" and updater.downloads==(["apk"] if full else ["patch"]),
+			"homepage uses selected download path "+prefix)
+		updater.clear_download()
+		await tap(find(lobby.overlay,"关闭"))
+	DirAccess.remove_absolute(updater.base_path)
 	check(Store.read(Store.BATTLE).get("sentinel")=="battle" and Store.read(Store.DECKS).get("sentinel")=="decks","UI update keeps existing saves")
 	if not failed: print("UPDATE_TOUCH_PASS checks=",checks)
 	lobby.queue_free();await settle();quit(1 if failed else 0)

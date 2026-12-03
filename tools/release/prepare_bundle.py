@@ -84,6 +84,7 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
                     if p.is_symlink():raise ValueError('Asset symlink is not allowed')
                     archive.write(p,p.relative_to(project))
     manifest=create_manifest(target,config,'v'+config['version_name'])
+    if (project/'ApkDelta.gd').is_file():manifest['delta_capable']=True
     if notes_file:manifest['notes']=Path(notes_file).read_text()
     if len(json.dumps(manifest,ensure_ascii=False).encode())>65536:raise ValueError('Update manifest too large')
     (out/'update.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
@@ -124,7 +125,7 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
 '''.format(**config)
     (game/'export_presets.cfg').write_text(portable)
     tool_dest=source_repo/'tools/release';tool_dest.mkdir(parents=True,exist_ok=True)
-    for name in ['release.py','prepare_bundle.py','fetch_assets.py','public_assets.py','finalize_apk.py','verify_android_release.py']:
+    for name in ['release.py','prepare_bundle.py','fetch_assets.py','public_assets.py','finalize_apk.py','verify_android_release.py','apk_delta.py']:
         shutil.copyfile(ROOT/'tools/release'/name,tool_dest/name)
     shutil.copytree(ROOT/'tools/release/tests',tool_dest/'tests',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
     skill=ROOT/'.agents/skills/yf-ptcg-release'

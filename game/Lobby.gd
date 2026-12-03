@@ -1002,6 +1002,7 @@ func show_update() -> void:
 	notes.add_theme_font_size_override("font_size",18)
 	scroll.add_child(notes)
 	var action:=button(body,"检查更新",230,565,194,57,updater.check_update,true)
+	var show_full_download:=false
 	if updater.state in ["ready","permission","installing"]:
 		action.text="继续安装" if updater.state!="ready" else "安装更新"
 		action.pressed.disconnect(updater.check_update)
@@ -1010,9 +1011,16 @@ func show_update() -> void:
 		action.text="下载并安装" if OS.get_name()=="Android" else "下载 APK"
 		action.pressed.disconnect(updater.check_update)
 		action.pressed.connect(updater.download_update)
+		show_full_download=updater.offers_delta()
+		if updater.delta_disabled:
+			action.text="下载完整包 %.1f MB" % (updater.info.size/1048576.)
+		if show_full_download:
+			action.text="差分更新 %.1f MB" % (updater.info.delta.size/1048576.)
+			button(body,"下载完整包 %.1f MB" % (updater.info.size/1048576.),26,625,205,38,
+				func(): updater.download_update(true))
 	action.disabled=updater.busy()
 	button(body,"取消下载" if updater.busy() else "关闭",26,565,188,57,close_update)
-	label(body,"安装由 Android 系统确认，原有存档会保留。",26,642,402,44,15,TEAL)
+	label(body,"安装由 Android 系统确认，原有存档会保留。",26,664 if show_full_download else 642,402,44,15,TEAL)
 	if updater.cached_download_size()>0 and not updater.busy():
 		update_progress.size.x=250
 		button(body,"清理安装包",292,264,132,38,updater.clear_download)

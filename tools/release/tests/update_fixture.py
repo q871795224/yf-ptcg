@@ -1,9 +1,13 @@
 """Local transport fixture. GitHub-shaped metadata is served without touching GitHub."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import hashlib,json,sys,time
+import hashlib,json,struct,sys,time
 PAYLOAD=b'yf-ptcg APK download fixture\n'*16384
 DIGEST=hashlib.sha256(PAYLOAD).hexdigest()
+BASE=PAYLOAD[:-1]+b'X'
+PATCH=b'YFAPKD1\0'+struct.pack('<BII',1,0,len(PAYLOAD)-1)+struct.pack('<BII',0,0,1)+PAYLOAD[-1:]
+BAD_RANGE=b'YFAPKD1\0'+struct.pack('<BII',1,len(BASE),len(PAYLOAD))
+WRONG_TARGET=PATCH[:-1]+b'Y'
 PREFIX='https://github.com/q871795224/yf-ptcg/releases/download/v0.18.0/'
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -12,13 +16,25 @@ class Handler(BaseHTTPRequestHandler):
         mode=parts[0]; filename=parts[-1]
         version=17 if mode=='current' else 18
         if mode=='notfound': self.send_error(404); return
+        patch=BAD_RANGE if mode=='delta-range' else WRONG_TARGET if mode=='delta-target' else PATCH
         if filename=='release':
             body=json.dumps({'draft':False,'prerelease':False,'tag_name':'v0.18.0','body':'Fixture release notes','assets':[
                 {'name':'update.json','size':500,'browser_download_url':PREFIX+'update.json'},
                 {'name':'PTCG-A.apk','size':len(PAYLOAD),'digest':'sha256:'+DIGEST,'browser_download_url':PREFIX+'PTCG-A.apk'}]}).encode()
         elif filename=='update.json':
             body=json.dumps({'schema':1,'package_name':'org.yfptcg.amidgame','tag_name':'v0.18.0','version_name':'0.18.0','version_code':version,'apk_name':'PTCG-A.apk','size':len(PAYLOAD),'sha256':DIGEST}).encode()
+            if mode.startswith('delta'):
+                manifest=json.loads(body)
+                manifest['delta']=dict(format='yf-apkd-1',name='update.apkd',size=len(patch),
+                                       sha256=hashlib.sha256(patch).hexdigest(),base_size=len(BASE),
+                                       base_sha256=hashlib.sha256(BASE).hexdigest(),
+                                       base_version_code=16 if mode=='delta-skip' else 17)
+                body=json.dumps(manifest).encode()
             if mode=='malformed': body=b'not json'
+        elif filename=='update.apkd':
+            if mode=='delta-missing':self.send_error(404);return
+            body=(b'X'+patch[1:]) if mode=='delta-corrupt' else patch
+        elif filename=='base.apk':body=BASE
         elif filename=='PTCG-A.apk':body=(b'X'+PAYLOAD[1:]) if mode=='corrupt' else PAYLOAD
         else:self.send_error(404);return
         self.send_response(200);self.send_header('Content-Type','application/octet-stream');self.send_header('Content-Length',str(len(body)));self.end_headers()

@@ -4,6 +4,15 @@ const Store=preload("res://LocalStore.gd")
 class FixtureUpdater extends Updater:
 	var endpoint: String
 	var mode:="normal"
+	var base_path:=""
+	var downloads: Array[String]=[]
+	func installed_apk() -> String: return base_path
+	func base_verified(path: String,patch: Dictionary,_package_name: String) -> bool:
+		# The HTTP fixture uses raw bytes. Real Android metadata is covered separately.
+		return Delta.matches(path,patch.base_size,patch.base_sha256)
+	func start_request(url: String,kind: String,file:="") -> void:
+		if kind!="manifest": downloads.append(kind)
+		super.start_request(url,kind,file)
 	func latest_url() -> String: return endpoint+"/"+mode+"/update.json"
 	func transport_url(url: String) -> String:
 		return url if url.begins_with(endpoint) else endpoint+"/"+mode+"/"+url.get_file()
@@ -73,6 +82,32 @@ func run() -> void:
 	updater.mode="normal";updater.check_update();updater.cancel();updater.check_update();await until(updater,["available","error"])
 	check(updater.state=="available","late canceled request cannot replace newer state")
 	check(Store.read(Store.BATTLE).get("sentinel")=="battle" and Store.read(Store.DECKS).get("sentinel")=="decks","update leaves both save files unchanged")
+	var fixture:=HTTPRequest.new()
+	root.add_child(fixture)
+	fixture.download_file="user://base.apk"
+	check(fixture.request(updater.endpoint+"/delta/base.apk")==OK,"fetch delta base fixture")
+	var received: Array=await fixture.request_completed
+	check(received[0]==HTTPRequest.RESULT_SUCCESS and received[1]==200,"base fixture downloaded")
+	fixture.queue_free()
+	updater.base_path="user://base.apk"
+	for mode: String in ["delta","delta-corrupt","delta-missing","delta-range","delta-target","delta-skip","delta-manual","delta-bad-base"]:
+		updater.clear_download()
+		updater.mode=mode
+		updater.downloads.clear()
+		if mode=="delta-bad-base":
+			var file:=FileAccess.open(updater.base_path,FileAccess.READ_WRITE)
+			file.store_8(0)
+			file.close()
+		updater.check_update();await until(updater,["available","error"])
+		updater.download_update(mode=="delta-manual");await until(updater,["ready","error"])
+		var expected: Array=["patch","apk"]
+		if mode=="delta": expected=["patch"]
+		if mode in ["delta-skip","delta-manual","delta-bad-base"]: expected=["apk"]
+		check(updater.downloads==expected,"download path "+mode+" "+str(updater.downloads))
+		check(updater.state=="ready" and updater.file_matches(Updater.APK),"verified complete APK "+mode)
+		check(not FileAccess.file_exists(Updater.PART) and not FileAccess.file_exists(Updater.PATCH),"partial file cleanup "+mode)
+	updater.clear_download()
+	DirAccess.remove_absolute(updater.base_path)
 	var args:=OS.get_cmdline_user_args()
 	if args.size()>1:
 		var source:=ZIPReader.new();check(source.open(args[1])==OK,"open real APK cleanup fixture")
