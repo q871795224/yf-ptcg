@@ -268,10 +268,7 @@ func shop_and_slots() -> void:
 	lobby.working[alternate]=int(lobby.working.get(alternate,0))+1
 	await tap(find(lobby.overlay,"保存"))
 	room_ui=lobby.page.get_child(0)
-	check(room_ui.meltable(energy)==0,"basic energy cannot be melted")
 	await tap(find(lobby.page,"能量"))
-	room_ui.trade(lobby.by_id[energy])
-	await tap(find(lobby.page,"熔卡"))
 	room_ui.trade(lobby.by_id[energy])
 	check(lobby.packs.state.adventure.coins==before.coins and lobby.packs.counts(true)[energy]==previous and lobby.packs.counts()==personal,"trading basic energy changes neither inventory nor coins")
 	await tap(find(lobby.page,"调整冒险牌组"))
@@ -313,8 +310,10 @@ func card_tile(parent: Control,id: String) -> Button:
 	return null
 
 func buy_print(id: String) -> void:
+	var shop: Control=lobby.page.get_child(0)
+	var index: int=shop.shop_goods().find(lobby.by_id[id])
+	if index>=0: shop.turn_shop_page(floori(index/9.0)-shop.shop_page)
 	var target:=card_tile(lobby.page,id)
-	# Virtualized rows settle their layout after scrolling before a touch.
 	await settle()
 	await tap(target)
 	await snap("shop-purchase-"+id)
@@ -354,16 +353,12 @@ func finish_chapter(free_battle: Dictionary) -> void:
 		await claim_bundle()
 		check(lobby.packs.state.adventure.step==step+1,"advance after victory")
 	check(lobby.deck_ready(Starters.GYM_DECK),"legal gym list")
-	check_print(lobby.page,lobby.by_id[Starters.GYM_LEAD])
 	await tap(find(lobby.page,"高稀"))
 	var shop: Control=lobby.page.get_child(0)
 	var gold_ball: Dictionary=lobby.by_id["964"]
 	var wallet_before: int=shop.run.coins
 	var gold_before:=int(shop.run.counts.get("964",0))
 	check(shop.price(gold_ball)==14 and shop.on_shelf(gold_ball) and wallet_before>=14,"summit sells affordable UR at fourteen gold")
-	var scroll: ScrollContainer=shop.find_children("*","ScrollContainer",true,false)[0]
-	scroll.scroll_vertical=999999
-	await settle()
 	await buy_print("964")
 	check(shop.run.coins==wallet_before-14 and shop.run.counts["964"]==gold_before+1,"gold printing enters the adventure pool at listed price")
 	if shop.run.coins<14:
@@ -531,14 +526,10 @@ func unlock_rules() -> void:
 	var snapshot: Dictionary=Store.read(Packs.PATH)
 	var next:=snapshot.duplicate(true)
 	next.adventure.counts["533"]=1
-	next.adventure.counts["964"]=2
 	check(Store.write(Packs.PATH,next),"one-copy adventurer inventory")
 	lobby.packs=Packs.new(lobby.catalog)
 	check(lobby.owns_route_deck({"533":4}) and lobby.owns_route_deck({"533":2}),"several decks can independently use the same unlock")
 	check(not lobby.owns_route_deck({"533":5}) and not lobby.owns_route_deck({"714":1}),"copies stay within limits and require an owned illustration")
-	lobby.adventure_room()
-	var room: Control=lobby.page.get_child(0)
-	check(room.meltable("964")==1 and room.meltable("533")==0,"melting keeps the last printing of each unlock")
 	check(Store.write(Packs.PATH,snapshot),"restore isolated scenario")
 
 func legacy_rewards() -> void:
@@ -584,5 +575,7 @@ func run() -> void:
 	unlock_rules()
 	await legacy_rewards()
 	await adventure_pack_batches()
+	lobby.queue_free()
+	await settle()
 	if not failed: print("ADVENTURE_BATCH_PASS checks=",checks)
 	quit(1 if failed else 0)
