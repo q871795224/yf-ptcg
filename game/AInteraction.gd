@@ -56,9 +56,8 @@ func begin(machine: GameStateMachine, action: String, side: int, source: CardIns
 			if not gsm.can_use_hand_ability(owner,card): return false
 			effect=processor.get_effect(card.card_data.effect_id)
 		elif kind=="discard_ability":
-			if processor.is_card_ability_disabled(card,state): return false
+			if not gsm.call("can_use_a_discard_ability",owner,card): return false
 			effect=processor.get_effect(card.card_data.effect_id)
-			if effect==null or not effect.has_method("can_use_from_discard") or not effect.can_use_from_discard(card,state): return false
 		else:
 			effect=processor.get_effect(card.card_data.effect_id)
 		if effect==null: return false

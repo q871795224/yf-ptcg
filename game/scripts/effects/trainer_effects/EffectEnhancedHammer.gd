@@ -5,12 +5,12 @@ const STEP_ID := "enhanced_hammer_energy"
 
 
 func can_execute(card: CardInstance, state: GameState) -> bool:
-	return not _special_energy(state.players[1 - card.owner_index]).is_empty()
+	return not _special_energy(state.players[1 - card.owner_index], card, state).is_empty()
 
 
 func build_ucis_interaction_steps_spec_steps(card: CardInstance, state: GameState) -> Array[Dictionary]:
 	var opponent: PlayerState = state.players[1 - card.owner_index]
-	var items: Array = _special_energy(opponent)
+	var items: Array = _special_energy(opponent, card, state)
 	var labels: Array[String] = []
 	for energy: CardInstance in items:
 		labels.append("%s - %s" % [_energy_holder_name(opponent, energy), energy.card_data.name])
@@ -32,10 +32,10 @@ func execute(card: CardInstance, targets: Array, state: GameState) -> void:
 	var ctx: Dictionary = get_interaction_context(targets)
 	var energy: CardInstance = null
 	var raw: Array = ctx.get(STEP_ID, [])
-	if not raw.is_empty() and raw[0] is CardInstance and raw[0] in _special_energy(opponent):
+	if not raw.is_empty() and raw[0] is CardInstance and raw[0] in _special_energy(opponent, card, state):
 		energy = raw[0]
 	if energy == null:
-		var energies: Array = _special_energy(opponent)
+		var energies: Array = _special_energy(opponent, card, state)
 		energy = energies[0] if not energies.is_empty() else null
 	if energy == null:
 		return
@@ -46,9 +46,11 @@ func execute(card: CardInstance, targets: Array, state: GameState) -> void:
 			return
 
 
-func _special_energy(player: PlayerState) -> Array:
+func _special_energy(player: PlayerState, trainer: CardInstance, state: GameState) -> Array:
 	var result: Array = []
+	var processor: EffectProcessor = state.shared_turn_flags.get("_draw_effect_processor")
 	for slot: PokemonSlot in player.get_all_pokemon():
+		if processor != null and processor.is_protected_from_opponent_hand_trainer_effect(slot, trainer, state): continue
 		for energy: CardInstance in slot.attached_energy:
 			if energy.card_data != null and energy.card_data.card_type == "Special Energy":
 				result.append(energy)

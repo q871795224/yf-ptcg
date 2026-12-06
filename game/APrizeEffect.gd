@@ -10,7 +10,10 @@ func candidates(card: CardInstance,state: GameState) -> Array:
 		result.append(chosen)
 	return result
 
-func can_execute(card: CardInstance,state: GameState) -> bool: return not candidates(card,state).is_empty()
+func can_execute(card: CardInstance,state: GameState) -> bool:
+	# Gladion exchanges the physical Supporter with a prize; a copied effect has no such card.
+	if rule=="gladion" and card.has_meta("b_supporter_copy_proxy"): return false
+	return not candidates(card,state).is_empty()
 
 func steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
 	if rule not in ["peek","gladion","take"]: return []

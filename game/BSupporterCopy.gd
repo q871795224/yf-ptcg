@@ -7,7 +7,9 @@ func choices(card: CardInstance,state: GameState) -> Array:
 func proxy(original: CardInstance,owner: int) -> CardInstance:
 	var data: CardData=original.card_data.duplicate(true)
 	data.card_type="Pokemon"
-	return CardInstance.create(data,owner)
+	var copied:=CardInstance.create(data,owner)
+	copied.set_meta("b_supporter_copy_proxy",true)
+	return copied
 func selected_effect(card: CardInstance,state: GameState,ctx: Dictionary) -> BaseEffect:
 	var selected: Array=ctx.get("b_copy_supporter",[])
 	if selected.size()!=1 or selected[0] not in choices(card,state): return null

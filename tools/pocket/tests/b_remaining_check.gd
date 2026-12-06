@@ -175,6 +175,50 @@ func double_tool_cleanup() -> void:
 	check(game.gsm.count_player_total_cards(0)==60,"Tool cleanup conserves cards")
 	game.dispose()
 
+func freezing_gaze_blocks_ai_restoration() -> void:
+	var game:=fixture()
+	var state:=game.gsm.game_state
+	var player:=state.players[0]
+	var enemy:=state.players[1].active_pokemon
+	var original_enemy:=enemy.get_card_data()
+	var darkrai:=add_hand(game,"CSM1bC_086")
+	player.hand.erase(darkrai)
+	player.discard_pile.append(darkrai)
+	var index:=player.discard_pile.find(darkrai)
+	replace_slot_card(game,enemy,"CSM1cC_026")
+	check(game.opponent_action(0).get("action")!="discard_ability","AI skips Restoration under Freezing Gaze")
+	check(not game.act("declare_discard_ability",0,index),"engine rejects Restoration under Freezing Gaze")
+	enemy.get_top_card().card_data=original_enemy
+	var action:=game.opponent_action(0)
+	check(action.get("action")=="discard_ability" and action.get("index")==index,"AI chooses legal Restoration after Freezing Gaze leaves")
+	check(game.act("declare_discard_ability",0,index),"legal Restoration completes")
+	check(player.bench.back().get_top_card()==darkrai,"Restoration moves Darkrai to the Bench")
+	game.dispose()
+
+func call_and_retreat_can_promote_the_searched_pokemon() -> void:
+	var game:=fixture()
+	var player:=game.gsm.game_state.players[0]
+	var original_active:=player.active_pokemon
+	var original_bench: PokemonSlot=player.bench[0]
+	replace_slot_card(game,original_active,"CSM1DC_207")
+	put_energy(game,original_active,"CSM1DC_FIR")
+	var summoned:=add_hand(game,"CSM1DC_028")
+	player.hand.erase(summoned)
+	player.deck.append(summoned)
+	check(game.act("declare_attack",0,0),"Call and Retreat starts the deck search")
+	var search:=game.interaction.current_step()
+	check(summoned in search.items,"the search offers the Basic Pokémon")
+	check(game.act("effect_choice",0,game.interaction.token,null,[search.items.find(summoned)]),
+		"Call and Retreat accepts the searched Pokémon")
+	var switch_step:=game.interaction.current_step()
+	check(switch_step.id=="b_call_switch" and switch_step.items==[original_bench,summoned],
+		"switch choice includes both the existing Bench slot and the newly searched card")
+	check(game.act("effect_choice",0,game.interaction.token,null,[1]),"choose the newly searched card")
+	check(player.active_pokemon.get_top_card()==summoned and original_active in player.bench,
+		"the newly searched Pokémon becomes Active")
+	check(game.gsm.count_player_total_cards(0)==60,"Call and Retreat conserves cards")
+	game.dispose()
+
 func run() -> void:
 	spec=Catalog.battle_spec()
 	alternate_wins()
@@ -182,5 +226,7 @@ func run() -> void:
 	counter_moves_and_extra_turn()
 	search_constraints_and_survival()
 	double_tool_cleanup()
+	freezing_gaze_blocks_ai_restoration()
+	call_and_retreat_can_promote_the_searched_pokemon()
 	if not failed: print("B_REMAINING_PASS checks=",checked)
 	quit(1 if failed else 0)

@@ -1,0 +1,17 @@
+config_version=5
+
+[application]
+config/name="PTCG Rust Engine Probe"
+run/main_scene="res://Probe.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="yf-ptcg-rust-engine-probe"
+
+[display]
+window/size/viewport_width=540
+window/size/viewport_height=900
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

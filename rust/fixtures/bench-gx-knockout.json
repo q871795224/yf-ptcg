@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "rules": {
+    "pokemon": {
+      "CSM1DC_001": {
+        "hp": 70,
+        "mechanic": "Regular",
+        "element": "G",
+        "weakness": "R",
+        "resistance": null,
+        "attacks": []
+      },
+      "CSM1DC_121": {
+        "hp": 170,
+        "mechanic": "GX",
+        "element": "P",
+        "weakness": null,
+        "resistance": null,
+        "attacks": []
+      },
+      "CSM1DC_167": {
+        "hp": 80,
+        "mechanic": "Regular",
+        "element": "M",
+        "weakness": "R",
+        "resistance": "P",
+        "attacks": []
+      },
+      "CSM1DC_200": {
+        "hp": 220,
+        "mechanic": "GX",
+        "element": "N",
+        "weakness": "Y",
+        "resistance": null,
+        "attacks": [
+          {
+            "cost": [
+              "G"
+            ],
+            "damage": {
+              "kind": "energy_count",
+              "per_card": 20
+            },
+            "target": "opponent_any"
+          }
+        ]
+      },
+      "CSM1bC_043": {
+        "hp": 170,
+        "mechanic": "GX",
+        "element": "G",
+        "weakness": "R",
+        "resistance": null,
+        "attacks": [
+          {
+            "cost": [
+              "G"
+            ],
+            "damage": {
+              "kind": "fixed",
+              "amount": 30
+            },
+            "target": "active"
+          }
+        ]
+      }
+    },
+    "basic_energy": {
+      "CSM1DC_GRA": "G"
+    },
+    "switch_items": [
+      "CSM1DC_257"
+    ]
+  },
+  "initial": {
+    "acting_side": 0,
+    "players": [
+      {
+        "active": {
+          "uid": "CSM1DC_200",
+          "damage": 0,
+          "energy": [
+            "CSM1DC_GRA"
+          ]
+        },
+        "bench": [],
+        "hand": [],
+        "prizes": [
+          "CSM1DC_GRA",
+          "CSM1DC_GRA",
+          "CSM1DC_GRA"
+        ],
+        "discard": [],
+        "deck": [
+          "CSM1DC_GRA"
+        ]
+      },
+      {
+        "active": {
+          "uid": "CSM1DC_167",
+          "damage": 0,
+          "energy": []
+        },
+        "bench": [
+          {
+            "uid": "CSM1DC_121",
+            "damage": 150,
+            "energy": []
+          }
+        ],
+        "hand": [],
+        "prizes": [
+          "CSM1DC_GRA",
+          "CSM1DC_GRA"
+        ],
+        "discard": [],
+        "deck": [
+          "CSM1DC_GRA"
+        ]
+      }
+    ]
+  },
+  "actions": [
+    {
+      "kind": "attack",
+      "index": 0,
+      "target": {
+        "kind": "bench",
+        "index": 0
+      }
+    },
+    {
+      "kind": "take_prize",
+      "slot": 0
+    },
+    {
+      "kind": "take_prize",
+      "slot": 1
+    }
+  ]
+}

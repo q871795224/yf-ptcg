@@ -2444,6 +2444,7 @@ func attach_energy(player_index: int, energy: CardInstance, target_slot: Pokemon
 	_log_action(GameAction.ActionType.ATTACH_ENERGY, player_index,
 		{"energy": energy.card_data.name, "target": target_slot.get_pokemon_name()},
 		"玩家%d将 %s 附着到 %s" % [player_index + 1, energy.card_data.name, target_slot.get_pokemon_name()])
+	_resolve_mid_turn_knockouts()
 	return true
 
 
@@ -2490,6 +2491,9 @@ func play_trainer(player_index: int, card: CardInstance, targets: Array) -> bool
 		return false
 
 	var resolved_targets := effect_processor.sanitize_opponent_hand_trainer_targets(card, targets, game_state)
+	var trainer_effect := effect_processor.get_effect(card.card_data.effect_id)
+	if trainer_effect!=null and trainer_effect.has_method("preserves_opponent_trainer_choices") and trainer_effect.preserves_opponent_trainer_choices():
+		resolved_targets=targets
 	if not effect_processor.validate_card_effect_context(card, resolved_targets, game_state):
 		return false
 	if resolve_trainer_disruption(player_index, card):
@@ -3632,7 +3636,7 @@ func _get_knockout_prize_count(slot: PokemonSlot) -> int:
 	for effect: Dictionary in slot.effects:
 		if effect.get("type", "") == "prevent_knockout_prizes":
 			return 0
-		if effect.get("type", "") == "extra_prize":
+		if effect.get("type", "") == "extra_prize" and (effect.get("source", "") != "attack" or _knockout_prize_modifiers_apply(slot)):
 			prize_count += int(effect.get("count", 0))
 		elif _delayed_extra_prize_marker_is_active(effect, slot):
 			prize_count += int(effect.get("count", 0))

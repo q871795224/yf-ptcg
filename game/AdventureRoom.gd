@@ -15,6 +15,9 @@ const MatchGame=preload("res://Match.gd")
 const Packs=preload("res://PackCollection.gd")
 const ROUTE_LEFT:=23
 const ROUTE_WIDTH:=494
+const SHOP_PAGE_SIZE:=9
+const SHOP_PACK_PRICE:=5
+const SHOP_GRAY:=preload("res://ShopCardGray.gdshader")
 const GIVEN_NAMES:=[
 	# https://www.pokemon.co.jp/ex/sv/sc/character/
 	"奥琳","弗图","妮莫","派帕","牡丹","也慈","克拉韦尔","吉尼亚","古鲁夏","寇沙","奇树","阿枫","海岱","青木","莉普","莱姆","皮拿","枇琶","秋明","奥尔迪加","梅洛可",
@@ -50,9 +53,12 @@ var run: Dictionary
 
 const PREMIUM=Economy.PREMIUM
 var shelf:="精选"
+var shop_page:=0
+var shop_unowned_only:=false
 var restarting:=false
 var page_back: Callable
 var modal_back: Callable
+var page_title: Label
 var previous_quit_on_back:=true
 const PLAYER_PORTRAITS:=["red","leaf","ethan","lyra"]
 const PORTRAIT_NAMES:=["赤红","叶子","阿响","琴音"]
@@ -107,7 +113,7 @@ func frame(back: Callable) -> void:
 	host.reset(host.overlay)
 	modal_back=Callable()
 	page_back=back
-	host.collection_background(self,"训练家冒险",back)
+	page_title=host.collection_background(self,"训练家冒险",back)
 
 func fresh_run() -> Dictionary:
 	var offers: Array=[]
@@ -192,10 +198,6 @@ func gym_deck() -> Dictionary:
 	if Route.number(run)>1: return Route.chapter(run).gym_deck
 	return Starters.ROARK_DECK if legacy_gym(run) else Starters.GYM_DECK
 
-func gym_lead() -> Dictionary:
-	var lead: String=Route.chapter(run).get("lead",Starters.ROARK_LEAD if legacy_gym(run) else Starters.GYM_LEAD)
-	return host.by_id[lead]
-
 func gym_name() -> String:
 	return "岩峰道馆" if legacy_gym(run) else Route.chapter(run).gym
 
@@ -236,11 +238,13 @@ func show_route() -> void:
 		host.button(self,"查看奖励卡牌",35,702,470,58,reward_inspect.bind(prize,show_route))
 		host.button(self,"领取 "+str(prize.name),35,806,470,66,claim.bind(true),true)
 		host.button(self,"领取 3 枚金币",35,911,470,66,claim.bind(false))
+		open_pack_button(1057)
 		return
 	if run.get("lives",3)==0:
 		host.label(self,"冒险结束",36,167,468,64,37,host.NAVY,true)
 		host.label(self,"本趟冒险获得 %d 枚徽章"%run.get("badges",[]).size(),36,262,468,48,23,host.TEAL)
 		host.button(self,"重新开始冒险",32,905,476,66,begin_restart,true)
+		open_pack_button(1057)
 		return
 	if run.has("makeup"):
 		versus(opponent_deck(step))
@@ -274,10 +278,7 @@ func versus(opponent: Dictionary) -> void:
 	var own:=signature(run.deck)
 	var upper: Panel=host.collection_panel(self,ROUTE_LEFT,126,ROUTE_WIDTH,316)
 	upper.name="OpponentRegion"
-	var card_rect:=Rect2(20,23,190,270)
-	display_card(upper,enemy,card_rect)
-	var signature_card:=picture_button(upper,"OpponentSignature",card_rect,reward_inspect.bind(enemy))
-	signature_card.tooltip_text=enemy.name
+	signature_preview(upper,"OpponentSignature",enemy,Rect2(20,23,190,270))
 	var trainer: Label=host.label(upper,trainer_name(run),233,19,245,50,29,host.NAVY,true)
 	var progress: String="第 %d 关"%int(run.step)
 	if Route.number(run)>1:
@@ -298,10 +299,16 @@ func versus(opponent: Dictionary) -> void:
 	lower.name="PlayerRegion"
 	host.label(lower,str(run.player_name),18,19,242,50,29,host.NAVY,true)
 	portrait(lower,str(run.get("player_portrait","red")),Rect2(32,75,210,218))
-	display_card(lower,own,Rect2(284,23,190,270))
+	signature_preview(lower,"PlayerSignature",own,Rect2(284,23,190,270))
 	var caption:="继续挑战" if run.has("battle_seed") else "开始战斗"
-	host.button(self,caption,ROUTE_LEFT,889,ROUTE_WIDTH,69,battle,true)
-	if not run.has("battle_seed"): deck_buttons(983)
+	host.button(self,caption,ROUTE_LEFT,890,ROUTE_WIDTH,69,battle,true)
+	if not run.has("battle_seed"): deck_buttons(977)
+	open_pack_button(1057)
+
+func signature_preview(parent: Control,node_name: String,card: Dictionary,rect: Rect2) -> void:
+	display_card(parent,card,rect)
+	var target:=picture_button(parent,node_name,rect,reward_inspect.bind(card))
+	target.tooltip_text=card.name
 
 func picture_button(parent: Control,node_name: String,rect: Rect2,action: Callable) -> Button:
 	var target:=Button.new()
@@ -345,9 +352,11 @@ func npc_dialogue(panel: Panel,sprite: String,talk_rect: Rect2) -> void:
 func rewards_pending() -> bool:
 	return run.has("reward_offers") or not run.get("loss_offers",[]).is_empty() or int(run.get("coin_due",0))>0
 
-func resources() -> void:
-	var open_pack: Button=host.button(self,"开包",434,27,90,48,host.pack_room.bind(true),true)
+func open_pack_button(y: int) -> void:
+	var open_pack: Button=host.button(self,"开包",ROUTE_LEFT,y,ROUTE_WIDTH,52,host.pack_room.bind(true))
 	open_pack.disabled=rewards_pending() or (int(run.get("packs",0))==0 and host.packs.pending(true).is_empty())
+
+func resources() -> void:
 	var bar: Panel=host.collection_panel(self,ROUTE_LEFT,1125,ROUTE_WIDTH,55)
 	var heart: Label=host.label(bar,"♥",34,0,28,55,23,Color("bb4259"))
 	var lives: Label=host.label(bar,str(int(run.get("lives",3))),65,0,66,55,21,host.NAVY,true)
@@ -504,16 +513,17 @@ func chapter_complete() -> void:
 		host.label(panel,"缺少"+badge,25,49,438,59,30,host.NAVY,true)
 		host.label(panel,"已获得 %d / 8 枚徽章"%run.get("badges",[]).size(),25,134,438,54,23,host.TEAL)
 	deck_buttons(877)
+	open_pack_button(949)
 	if current<Route.CHAPTERS.size():
-		host.button(self,"继续第 %d 章"%(current+1),32,988,476,64,advance_chapter,true)
+		host.button(self,"继续第 %d 章"%(current+1),32,1026,476,64,advance_chapter,true)
 	elif Route.has_all_badges(run):
-		host.button(self,"挑战联盟冠军",32,988,476,64,begin_champion,true)
+		host.button(self,"挑战联盟冠军",32,1026,476,64,begin_champion,true)
 	else:
 		var missed: Dictionary=run.get("missed_gyms",{})
 		for index in range(1,Route.CHAPTERS.size()+1):
 			if Route.has_badge(run,index): continue
 			var next_gym: String="岩峰道馆" if index==1 and run.get("gym_leader","")=="roark" else Route.CHAPTERS[index-1].gym
-			var button: Button=host.button(self,"补打"+next_gym,32,988,476,64,begin_makeup.bind(index),true)
+			var button: Button=host.button(self,"补打"+next_gym,32,1026,476,64,begin_makeup.bind(index),true)
 			button.disabled=not missed.has(str(index))
 			break
 	host.button(self,"返回首页",32,1071,227,48,host.home)
@@ -563,7 +573,8 @@ func champion_complete() -> void:
 	host.label(panel,"　".join(badges.slice(4)),30,148,428,55,19,host.TEAL)
 	host.label(panel,"已击败联盟冠军",30,215,428,40,22,host.NAVY)
 	deck_buttons(877)
-	host.button(self,"返回首页",32,988,476,64,host.home,true)
+	open_pack_button(949)
+	host.button(self,"返回首页",32,1026,476,64,host.home,true)
 
 func badge_shape(panel: Panel,points: PackedVector2Array,tint: Color) -> void:
 	var shape:=Polygon2D.new()
@@ -774,6 +785,7 @@ func played_opponent(result: Dictionary) -> Dictionary:
 
 func reward_choices() -> void:
 	resources()
+	open_pack_button(1057)
 	var loss: Array=run.get("loss_offers",[])
 	var offers: Array=run.get("reward_offers",[]) if loss.is_empty() else loss[0]
 	var coin_count:=int(run.get("coin_due",0))*10
@@ -867,47 +879,91 @@ func claim(card: bool) -> void:
 
 func shop() -> void:
 	var summit: bool=run.step==8
-	var panel: Panel=host.collection_panel(self,16,117,508,188)
-	if summit:
-		display_card(panel,gym_lead(),Rect2(14,10,108,165))
-		host.label(panel,Route.chapter(run).stops[7],139,20,350,55,32,host.NAVY,true)
-		var details: String="小刚的主力 · 阿罗拉隆隆岩" if Route.number(run)==1 else "%s的主力 · %s"%[Route.chapter(run).leader,gym_lead().name]
-		host.label(panel,details,139,118,357,40,19,host.TEAL)
-	else:
-		host.label(panel,Route.chapter(run).stops[3],20,20,464,55,32,host.NAVY,true)
-		host.label(panel,"第 %d 关"%Route.global_step(run),20,123,460,40,19,host.TEAL)
-	host.label(panel,"金币　%d"%int(run.coins),139 if summit else 20,76,350,38,23,host.NAVY,true)
-	var tabs:=["精选","能量","道具","高稀","熔卡"]
+	page_title.text=Route.chapter(run).stops[int(run.step)-1]
+	var tabs:=["精选","能量","道具","高稀","卡包"]
 	for i in tabs.size():
 		var tab: String=tabs[i]
-		host.button(self,tab,16+103*i,330,96,55,select_shelf.bind(tab),tab==shelf)
+		host.button(self,tab,23+100*i,112,94,50,select_shelf.bind(tab),tab==shelf)
+	if shelf=="卡包": shop_packs()
+	else: shop_cards()
+	host.button(self,"调整冒险牌组",ROUTE_LEFT,934,ROUTE_WIDTH,50,host.edit_route_deck)
+	open_pack_button(992)
+	host.button(self,"前往"+gym_name() if summit else "前往第 %d 关"%(Route.global_step(run)+1),ROUTE_LEFT,1052,ROUTE_WIDTH,57,leave_shop.bind(int(run.step)),true)
+
+func shop_goods() -> Array:
 	var goods: Array=[]
-	var spare: Dictionary={}
 	if shelf=="精选":
 		for id: String in featured(): goods.append(host.by_id[id])
 	else:
 		for card: Dictionary in host.catalog:
-			if shelf=="熔卡":
-				var amount:=meltable(str(card.id))
-				if amount>0:
-					goods.append(card)
-					spare[card.id]=amount
-			elif on_shelf(card): goods.append(card)
+			if on_shelf(card): goods.append(card)
 	if shelf in ["高稀","能量"]: goods.sort_custom(func(a,b): return price(a)<price(b) or (price(a)==price(b) and int(a.id)<int(b.id)))
-	var hint: String={"精选":"每种限购一张","能量":"特殊能量按印刷定价","道具":"物品与宝可梦道具，每张 2 金币","高稀":"RR 起售 · 6 金币起" if summit else "RR 专柜 · 每张 6 金币","熔卡":"保留每种印刷的最后一张"}[shelf]
-	host.label(self,hint,20,393,504,40,19,host.TEAL)
-	if goods.is_empty(): host.label(self,"目前没有可熔的重复卡",105,585,365,60,23)
-	else:
-		var caption:=Callable() if shelf=="熔卡" else Callable(self,"shop_caption")
-		var grid: ScrollContainer=host.card_grid(self,goods,Rect2(14,449,512,423),trade_detail,spare,caption)
-		grid.set("blocked_by_overlay",host.overlay)
-	deck_buttons(904)
-	host.button(self,"前往"+gym_name() if summit else "前往第 %d 关"%(Route.global_step(run)+1),20,1005,497,66,leave_shop.bind(int(run.step)),true)
+	var available: Array=[]
+	var unavailable: Array=[]
+	for card: Dictionary in goods:
+		if shop_owned(card) or shop_sold(card): unavailable.append(card)
+		else: available.append(card)
+	return available if shop_unowned_only else available+unavailable
+
+func shop_cards() -> void:
+	var filter: Button=host.button(self,"仅看未拥有",23,179,145,47,toggle_shop_filter,shop_unowned_only)
+	filter.toggle_mode=true
+	filter.set_pressed_no_signal(shop_unowned_only)
+	var goods:=shop_goods()
+	var pages:=maxi(1,ceili(goods.size()/float(SHOP_PAGE_SIZE)))
+	shop_page=clampi(shop_page,0,pages-1)
+	var first:=shop_page*SHOP_PAGE_SIZE
+	var visible_goods:=goods.slice(first,first+SHOP_PAGE_SIZE)
+	var gray:=ShaderMaterial.new()
+	gray.shader=SHOP_GRAY
+	for i in visible_goods.size():
+		var card: Dictionary=visible_goods[i]
+		var unavailable:=shop_owned(card) or shop_sold(card)
+		var tile: Button=host.button(self,"",23+(i%3)*167,245+floori(i/3.0)*205,160,199,trade_detail.bind(card))
+		tile.set_meta("card_id",str(card.id))
+		tile.tooltip_text=card.name
+		var image: TextureRect=host.thumbnail(tile,card,Rect2(7,2,146,195))
+		if unavailable: image.material=gray
+		var badge: Label=host.label(tile,shop_caption(card),70,162,82,29,16,Color.WHITE,true)
+		badge.add_theme_stylebox_override("normal",host.skin(Color("#505862") if unavailable else Color("#3e638f"),8))
+		badge.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	if goods.is_empty():
+		var empty: Label=host.label(self,"暂无未拥有的卡牌" if shop_unowned_only else "暂无商品",23,472,494,54,22,host.TEAL)
+		empty.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	if pages<=1: return
+	host.button(self,"‹ 上页",23,875,125,45,turn_shop_page.bind(-1)).disabled=shop_page==0
+	var page_label: Label=host.label(self,"%d / %d"%[shop_page+1,pages],160,875,220,45,20,host.NAVY,true)
+	page_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	host.button(self,"下页 ›",392,875,125,45,turn_shop_page.bind(1)).disabled=shop_page==pages-1
+
+func shop_packs() -> void:
+	var panel: Panel=host.collection_panel(self,63,362,414,236)
+	var title: Label=host.label(panel,"冒险卡包",20,28,374,52,31,host.NAVY,true)
+	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var cost: Label=host.label(panel,"%d 金币 / 包"%SHOP_PACK_PRICE,20,88,374,40,22,host.TEAL)
+	cost.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var affordable:=int(run.coins)>=SHOP_PACK_PRICE
+	host.button(panel,"购买 1 包" if affordable else "金币不足",65,151,284,56,buy_pack,true).disabled=not affordable
+
+func turn_shop_page(delta: int) -> void:
+	shop_page+=delta
+	show_route()
+
+func toggle_shop_filter() -> void:
+	shop_unowned_only=not shop_unowned_only
+	shop_page=0
+	show_route()
 
 func shop_caption(card: Dictionary) -> String:
-	if shelf=="精选" and card.id in run.sold: return "售罄"
-	if Economy.is_duplicate_print(card,int(run.counts.get(card.id,0))): return "已收藏"
+	if shop_sold(card): return "售罄"
+	if shop_owned(card): return "已收藏"
 	return "%d 金币"%price(card)
+
+func shop_owned(card: Dictionary) -> bool:
+	return Economy.is_duplicate_print(card,int(run.counts.get(card.id,0)))
+
+func shop_sold(card: Dictionary) -> bool:
+	return shelf=="精选" and card.id in run.get("sold",[])
 
 func featured() -> Array:
 	var inventory: Dictionary=Route.chapter(run).get("shop_goods",{})
@@ -915,6 +971,7 @@ func featured() -> Array:
 
 func select_shelf(value: String) -> void:
 	shelf=value
+	shop_page=0
 	show_route()
 
 func on_shelf(card: Dictionary) -> bool:
@@ -929,50 +986,48 @@ func on_shelf(card: Dictionary) -> bool:
 func price(card: Dictionary) -> int:
 	return Economy.price(card)
 
-func meltable(id: String) -> int:
-	if host.by_id[id].sub=="基本能量": return 0
-	return maxi(0,int(run.counts.get(id,0))-1)
-
 func trade_detail(card: Dictionary) -> void:
-	var melting:=shelf=="熔卡"
 	var cost:=price(card)
-	var value:=Economy.melt_value(card)
-	var view: Control=host.inspect_card(card)
-	host.label(view,"本次持有 %d 张　·　金币 %d"%[int(run.counts.get(card.id,0)),int(run.coins)],28,914,484,43,22)
-	var action: Button
-	if melting:
-		host.label(view,"可熔 %d 张　·　每张得 %d 金币"%[meltable(card.id),value],28,965,484,43,21,host.TEAL)
-		action=host.button(view,"熔掉 1 张",250,1040,260,65,trade.bind(card),true)
-		action.disabled=meltable(card.id)<=0
-	else:
-		var sold: bool=shelf=="精选" and card.id in run.sold
-		var owned:=Economy.is_duplicate_print(card,int(run.counts.get(card.id,0)))
-		host.label(view,"价格　%d 金币"%cost,28,965,484,43,21,host.TEAL)
-		var caption:="已售罄" if sold else ("金币不足" if run.coins<cost else "购买 1 张")
-		if owned and not sold: caption="已收藏此印刷"
-		action=host.button(view,caption,250,1040,260,65,trade.bind(card),true)
-		action.disabled=sold or owned or run.coins<cost
+	var view: ColorRect=host.inspect_card(card)
+	view.color=Color("#292929f5")
+	var balance:=Panel.new()
+	balance.mouse_filter=MOUSE_FILTER_IGNORE
+	balance.add_theme_stylebox_override("panel",host.skin(Color("#edf6f8"),22))
+	host.place(view,balance,195,1125,150,55)
+	coin_icon(balance,14,14,27)
+	var amount: Label=host.label(balance,coin_balance.text,50,0,95,55,20,host.NAVY)
+	amount.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	var cost_label: Label=host.label(view,"价格　%d 金币"%cost,28,932,484,43,24,Color.WHITE,true)
+	cost_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var sold:=shop_sold(card)
+	var owned:=shop_owned(card)
+	var caption:="已售罄" if sold else ("金币不足" if run.coins<cost else "购买 1 张")
+	if owned and not sold: caption="已收藏此印刷"
+	var action: Button=host.button(view,caption,250,1019,260,65,trade.bind(card),true)
+	action.disabled=sold or owned or run.coins<cost
 	modal_back=view.dismiss
 	view.dismissed.connect(func(): modal_back=Callable())
-	host.button(view,"返回",28,1040,185,65,view.dismiss)
+	host.button(view,"返回",28,1019,185,65,view.dismiss)
 
 func trade(card: Dictionary) -> void:
-	if run.step not in [4,8] or run.has("prize") or card.sub=="基本能量": return
+	if run.step not in Route.SHOP_STEPS or run.has("prize") or card.sub=="基本能量" or not on_shelf(card): return
+	var cost:=price(card)
+	if run.coins<cost or shop_owned(card) or shop_sold(card): return
 	var next: Dictionary=host.packs.state.duplicate(true)
 	var id: String=card.id
-	var cost:=price(card)
-	if shelf=="熔卡":
-		if meltable(id)<1: return
-		next.adventure.counts[id]-=1
-		next.adventure.coins+=Economy.melt_value(card)
-	else:
-		if not on_shelf(card) or run.coins<cost: return
-		if Economy.is_duplicate_print(card,int(run.counts.get(id,0))): return
-		if shelf=="精选":
-			if id in run.sold: return
-			next.adventure.sold.append(id)
-		next.adventure.coins-=cost
-		next.adventure.counts[id]=int(run.counts.get(id,0))+1
+	if shelf=="精选":
+		var sold: Array=next.adventure.get("sold",[])
+		sold.append(id)
+		next.adventure.sold=sold
+	next.adventure.coins-=cost
+	next.adventure.counts[id]=int(run.counts.get(id,0))+1
+	if save(next): show_route()
+
+func buy_pack() -> void:
+	if shelf!="卡包" or run.step not in Route.SHOP_STEPS or run.has("prize") or run.coins<SHOP_PACK_PRICE: return
+	var next: Dictionary=host.packs.state.duplicate(true)
+	next.adventure.coins-=SHOP_PACK_PRICE
+	next.adventure.packs=int(run.get("packs",0))+1
 	if save(next): show_route()
 
 func leave_shop(step: int) -> void:

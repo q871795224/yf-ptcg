@@ -241,6 +241,7 @@ class IgnoreDefense extends BaseEffect:
 	func ignores_defender_effects(_attacker: PokemonSlot,_state: GameState,_index: int=-1) -> bool: return effects
 
 class TargetDamage extends BaseEffect:
+	const Damage = preload("res://ADamage.gd")
 	var scope: String
 	var amount: int
 	var count: int
@@ -263,6 +264,14 @@ class TargetDamage extends BaseEffect:
 		var items:=candidates(card,state)
 		if items.is_empty(): return []
 		return [{"id":"a_damage_targets","title":"选择造成伤害的宝可梦","items":items,"min_select":mini(count,items.size()),"max_select":mini(count,items.size()),"allow_cancel":true}]
+	func raw_damage(attacker: PokemonSlot,target: PokemonSlot,state: GameState,preview:=false) -> int:
+		if not formula.has("kind"): return amount
+		var processor: EffectProcessor=state.shared_turn_flags["_draw_effect_processor"]
+		return Damage.evaluate(formula,attacker,target,state,processor.coin_flipper,processor,preview)
+	func preview_damage(attacker: PokemonSlot,target: PokemonSlot,state: GameState) -> int:
+		var processor: Variant=state.shared_turn_flags["_draw_effect_processor"]
+		return processor.calculate_target_damage(attacker,target,raw_damage(attacker,target,state,true),state,
+			formula.get("ignore_weakness_resistance",false),formula.get("ignore_defender_effects",false),_default_attack_index_to_match)
 	func execute_attack(attacker: PokemonSlot,_defender: PokemonSlot,index: int,state: GameState) -> void:
 		if not applies_to_attack_index(index): return
 		var legal:=candidates(attacker.get_top_card(),state)
@@ -270,9 +279,8 @@ class TargetDamage extends BaseEffect:
 		var processor=state.shared_turn_flags.get("_draw_effect_processor")
 		for target: PokemonSlot in targets:
 			if target not in legal: continue
-			var raw:=amount
-			if formula.has("kind"): raw=preload("res://ADamage.gd").evaluate(formula,attacker,target,state,processor.coin_flipper,processor)
-			processor.apply_target_damage(attacker,target,raw,state,index,formula.get("ignore_weakness_resistance",false),formula.get("ignore_defender_effects",false))
+			processor.apply_target_damage(attacker,target,raw_damage(attacker,target,state),state,index,
+				formula.get("ignore_weakness_resistance",false),formula.get("ignore_defender_effects",false))
 
 class DiscardEnergy extends BaseEffect:
 	var count: int
@@ -422,20 +430,20 @@ class Potion extends BaseEffect:
 	func build_ucis_interaction_steps_spec_steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
 		var items: Array=[]
 		for target: PokemonSlot in state.players[card.owner_index].get_all_pokemon():
-			if target.damage_counters>0: items.append(target)
+			if target.damage_counters>0 and state.shared_turn_flags["_draw_effect_processor"].can_heal_pokemon(target,state): items.append(target)
 		return [{"id":"heal_target","title":"选择要回复 30 HP 的宝可梦","items":items,"min_select":1,"max_select":1,"allow_cancel":true}]
 
 	func can_execute(card: CardInstance, state: GameState) -> bool:
 		var p := state.players[card.owner_index]
 		for slot: PokemonSlot in [p.active_pokemon] + p.bench:
-			if slot != null and slot.damage_counters > 0: return true
+			if slot != null and slot.damage_counters > 0 and state.shared_turn_flags["_draw_effect_processor"].can_heal_pokemon(slot,state): return true
 		return false
 
 	func validate_card_interaction(card: CardInstance, targets: Array, state: GameState) -> Dictionary:
 		var p := state.players[card.owner_index]
 		var legal: Array = []
 		for slot: PokemonSlot in [p.active_pokemon] + p.bench:
-			if slot != null and slot.damage_counters > 0: legal.append(slot)
+			if slot != null and slot.damage_counters > 0 and state.shared_turn_flags["_draw_effect_processor"].can_heal_pokemon(slot,state): legal.append(slot)
 		return validate_context_selection(get_interaction_context(targets), "heal_target", legal, 1, 1)
 
 	func execute(card: CardInstance, targets: Array, state: GameState) -> void:

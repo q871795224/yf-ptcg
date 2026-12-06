@@ -14,7 +14,7 @@ func can_execute(card: CardInstance,state: GameState) -> bool:
 	if rule=="sophocles": return p.hand.size()-int(card in p.hand)>=2
 	if rule=="lana":
 		for target: PokemonSlot in p.get_all_pokemon():
-			if target.damage_counters>0 and has_water(target,state): return true
+			if target.damage_counters>0 and has_water(target,state) and state.shared_turn_flags["_draw_effect_processor"].can_heal_pokemon(target,state): return true
 		return false
 	return true
 

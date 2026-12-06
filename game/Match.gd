@@ -10,6 +10,9 @@ const ZoneEffect=preload("res://AZoneEffect.gd")
 const Effects=preload("res://AEffects.gd")
 const Activated=preload("res://AAbility.gd")
 const Interaction=preload("res://AInteraction.gd")
+const BattleAiV2=preload("res://BattleAiV2.gd")
+var battle_spec: Dictionary
+var ai_versions: Array = [1, 1]
 var interaction: Interaction
 var pending_scene_choice: Dictionary={}
 var scene_choice_serial:=0
@@ -23,9 +26,13 @@ var coin_shown:=false
 var save_ok:=true
 var save_path:=Store.BATTLE
 
-func _init(spec: Dictionary, staged:=false, counts: Dictionary={}, resume: Dictionary={}) -> void:
+func _init(spec: Dictionary, staged:=false, counts: Dictionary={}, resume: Dictionary={}, search_probe:=false) -> void:
+	battle_spec=spec
 	gsm.action_logged.connect(record_action)
 	gsm.player_choice_required.connect(record_choice)
+	if search_probe:
+		gsm.register_a_effects(spec)
+		return
 	if staged:
 		setup_regression_fixture(spec)
 		return
@@ -114,7 +121,7 @@ func apply(step: Array) -> bool:
 			var top:=source.get_top_card()
 			if previous.has(top.instance_id) or not hands.has(top.instance_id): continue
 			var effect:=gsm.effect_processor.get_ability_effect(source,0,state)
-			if effect is Activated and effect.condition!="normal":
+			if effect is Activated and effect.condition in ["bench","evolve"]:
 				state.shared_turn_flags["a_trigger_source"]=top.instance_id
 				if not gsm.effect_processor.can_use_ability(source,state,0): state.shared_turn_flags.erase("a_trigger_source")
 		var active:=state.players[state.current_player_index].active_pokemon
@@ -313,6 +320,16 @@ func empty_attack_reason(side: int,index: int) -> String:
 
 # Each step is chosen anew from the current position; prizes are chosen face down.
 func opponent_action(side:=1) -> Dictionary:
+	if ai_versions[side]==2 and interaction!=null:
+		var target_choice:=BattleAiV2.damage_target_action(interaction,side)
+		if not target_choice.is_empty(): return target_choice
+	if ai_versions[side]==2 and interaction==null and gsm.game_state.phase==GameState.GamePhase.MAIN \
+			and gsm.game_state.current_player_index==side and gsm.get_pending_decision_snapshot().is_empty():
+		var selected := BattleAiV2.new(self,side).choose()
+		if not selected.is_empty(): return selected
+	return opponent_action_v1(side)
+
+func opponent_action_v1(side: int) -> Dictionary:
 	var state := gsm.game_state
 	var p := state.players[side]
 	if interaction!=null:
@@ -332,8 +349,8 @@ func opponent_action(side:=1) -> Dictionary:
 		return {}
 	if state.current_player_index != side or state.is_game_over(): return {}
 	for i in p.discard_pile.size():
-		var effect:=gsm.effect_processor.get_effect(p.discard_pile[i].card_data.effect_id)
-		if effect!=null and effect.has_method("can_use_from_discard") and effect.can_use_from_discard(p.discard_pile[i],state): return {"kind":"declare","action":"discard_ability","index":i}
+		if gsm.can_use_a_discard_ability(side,p.discard_pile[i]):
+			return {"kind":"declare","action":"discard_ability","index":i}
 	for card in p.hand:
 		if gsm.can_use_hand_ability(side,card): return {"kind":"declare","action":"hand_ability","card":card}
 		if card.is_basic_pokemon() and can_bench(side,card): return {"kind":"bench","card":card}
@@ -421,6 +438,32 @@ func opponent_action(side:=1) -> Dictionary:
 				if slot_can_attack(slot): return {"kind":"retreat", "slot":slot, "choices":choices}
 	return {"kind":"end"}
 
+func apply_ai_action(side: int, action: Dictionary) -> bool:
+	match str(action.get("kind","")):
+		"declare":
+			return act("declare_"+action.action,side,action.get("card",action.get("index",0)),action.get("slot"))
+		"attack", "granted_attack":
+			return act("declare_"+action.kind,side,action.index)
+		"bench", "evolve":
+			return act(action.kind,side,action.card,action.get("slot"))
+		"trainer":
+			return act("declare_trainer",side,action.card)
+		"trainer_target":
+			return act("trainer",side,action.card,action.slot)
+		"energy":
+			return act("attach",side,action.card,action.slot)
+		"retreat":
+			return act("retreat",side,0,action.slot,action.choices)
+		"effect_choice":
+			return act("effect_choice",side,action.token,null,action.choices)
+		"prize":
+			return act("prize",side,action.index)
+		"replace":
+			return act("promote",side,0,action.slot)
+		"end":
+			return act("end",side)
+	return false
+
 func field_targets(side: int, card: CardInstance) -> Array[PokemonSlot]:
 	var result: Array[PokemonSlot] = []
 	var p := gsm.game_state.players[side]
@@ -443,7 +486,7 @@ func field_targets(side: int, card: CardInstance) -> Array[PokemonSlot]:
 			if gsm.rule_validator.can_evolve(gsm.game_state,side,slot,card,gsm.effect_processor): result.append(slot)
 		elif card.card_data.card_type=="Tool":
 			if gsm.rule_validator.can_attach_tool(gsm.game_state,side,slot,gsm.effect_processor,card): result.append(slot)
-		elif card.card_data.name == "伤药" and slot.damage_counters>0: result.append(slot)
+		elif card.card_data.name == "伤药" and slot.damage_counters>0 and gsm.effect_processor.can_heal_pokemon(slot,gsm.game_state): result.append(slot)
 		elif card.card_data.name == "宝可梦交替" and slot in p.bench: result.append(slot)
 	return result
 

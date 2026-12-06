@@ -1476,6 +1476,9 @@ func ai_step() -> void:
 		"trainer":
 			if game.act("declare_trainer",1,a.card):
 				message="对手使用了%s" % a.card.get_name()
+		"trainer_target":
+			if game.apply_ai_action(1,a):
+				message="对手使用了%s" % a.card.get_name()
 		"declare":
 			game.act("declare_"+a.action,1,a.get("card",a.get("index",0)),a.get("slot"))
 		"effect_choice":
@@ -1950,8 +1953,7 @@ func show_discard(side: int) -> void:
 	if cards.is_empty(): caption(sheet,"弃牌区为空",Rect2(25,520,490,60),20,true)
 	for i in range(cards.size()-1,-1,-1):
 		var card: CardInstance=cards[i]
-		var effect:=game.gsm.effect_processor.get_effect(card.card_data.effect_id)
-		var usable: bool=side==0 and effect!=null and effect.has_method("can_use_from_discard") and effect.can_use_from_discard(card,game.gsm.game_state)
+		var usable: bool=side==0 and game.gsm.can_use_a_discard_ability(side,card)
 		var label:=("复原 · " if usable else "")+card.get_name()
 		var revive:=func():
 			game.act("declare_discard_ability",0,i)

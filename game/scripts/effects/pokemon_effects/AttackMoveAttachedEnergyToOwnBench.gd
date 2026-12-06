@@ -26,7 +26,7 @@ func build_ucis_attack_interaction_steps_spec_steps(card: CardInstance, attack: 
 	var attacker: PokemonSlot = player.active_pokemon
 	if attacker == null or player.bench.is_empty():
 		return []
-	var energy_items := _matching_attached_energy(attacker)
+	var energy_items := _matching_attached_energy(attacker, state)
 	if energy_items.is_empty():
 		return []
 
@@ -75,9 +75,9 @@ func execute_attack(attacker: PokemonSlot, _defender: PokemonSlot, attack_index:
 	if player.bench.is_empty():
 		return
 
-	var selected_energy := _selected_energy(attacker)
+	var selected_energy := _selected_energy(attacker, state)
 	if selected_energy.is_empty():
-		selected_energy = _matching_attached_energy(attacker)
+		selected_energy = _matching_attached_energy(attacker, state)
 	if selected_energy.is_empty():
 		return
 	if selected_energy.size() > move_count:
@@ -93,46 +93,50 @@ func execute_attack(attacker: PokemonSlot, _defender: PokemonSlot, attack_index:
 			target.attached_energy.append(energy)
 
 
-func _matching_attached_energy(attacker: PokemonSlot) -> Array[CardInstance]:
+func _matching_attached_energy(attacker: PokemonSlot, state: GameState) -> Array[CardInstance]:
 	var result: Array[CardInstance] = []
 	for energy: CardInstance in attacker.attached_energy:
-		if _matches_energy_type(energy):
+		if _matches_energy_type(energy, state):
 			result.append(energy)
 	return result
 
 
-func _matches_energy_type(energy: CardInstance) -> bool:
+func _matches_energy_type(energy: CardInstance, state: GameState) -> bool:
 	if required_energy_type == "":
 		return true
 	if energy == null or energy.card_data == null:
 		return false
+	var processor: Variant = state.shared_turn_flags.get("_draw_effect_processor") if state != null else null
+	if processor != null:
+		var types: PackedStringArray = processor.get_energy_types(energy, state)
+		return required_energy_type in types or "ANY" in types
 	var provides := energy.card_data.energy_provides
 	if provides == "":
 		provides = energy.card_data.energy_type
 	return provides == required_energy_type
 
 
-func _selected_energy(attacker: PokemonSlot) -> Array[CardInstance]:
+func _selected_energy(attacker: PokemonSlot, state: GameState) -> Array[CardInstance]:
 	var result: Array[CardInstance] = []
 	var seen_ids: Dictionary = {}
 	var ctx := get_attack_interaction_context()
 	var raw: Array = ctx.get(ENERGY_STEP_ID, [])
 	for entry: Variant in raw:
-		var energy := _resolve_energy(attacker, entry)
+		var energy := _resolve_energy(attacker, entry, state)
 		if energy != null and not seen_ids.has(energy.instance_id):
 			seen_ids[energy.instance_id] = true
 			result.append(energy)
 	return result
 
 
-func _resolve_energy(attacker: PokemonSlot, entry: Variant) -> CardInstance:
-	if entry is CardInstance and entry in attacker.attached_energy and _matches_energy_type(entry):
+func _resolve_energy(attacker: PokemonSlot, entry: Variant, state: GameState) -> CardInstance:
+	if entry is CardInstance and entry in attacker.attached_energy and _matches_energy_type(entry, state):
 		return entry
 	if entry is Dictionary:
 		var entry_dict: Dictionary = entry
 		var instance_id: int = int(entry_dict.get("instance_id", entry_dict.get("card_instance_id", -1)))
 		for energy: CardInstance in attacker.attached_energy:
-			if energy.instance_id == instance_id and _matches_energy_type(energy):
+			if energy.instance_id == instance_id and _matches_energy_type(energy, state):
 				return energy
 	return null
 

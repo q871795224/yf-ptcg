@@ -10,18 +10,19 @@ func _init(heal: int,discard_all:=false,only_active:=false,statuses:=0,require_c
 	amount=heal; discard_energy=discard_all; active_only=only_active; cure_count=statuses; coin=require_coin
 	restrictions=filters
 
+func can_heal_damage() -> bool: return amount!=0
+
 func candidates(card: CardInstance,state: GameState) -> Array:
 	var result: Array=[]
 	var p:=state.players[card.owner_index]
 	for target: PokemonSlot in ([p.active_pokemon] if active_only else p.get_all_pokemon()):
 		if target==null or not matches_restrictions(target,state): continue
-		if target.damage_counters>0 or cure_count!=0 and target.has_any_status(): result.append(target)
+		if can_heal_damage() and target.damage_counters>0 and state.shared_turn_flags["_draw_effect_processor"].can_heal_pokemon(target,state) or cure_count!=0 and target.has_any_status(): result.append(target)
 	return result
 
 func matches_restrictions(target: PokemonSlot,state: GameState) -> bool:
 	if restrictions.is_empty(): return true
 	var processor: EffectProcessor=state.shared_turn_flags.get("_draw_effect_processor")
-	if not processor.can_heal_pokemon(target,state): return false
 	if restrictions.has("max_remaining") and processor.get_effective_remaining_hp(target,state)>restrictions.max_remaining:
 		return false
 	if restrictions.get("any_energy",false) and target.attached_energy.is_empty(): return false
@@ -57,7 +58,8 @@ func steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
 func build_ucis_interaction_steps_spec_steps(card: CardInstance,state: GameState) -> Array[Dictionary]: return steps(card,state)
 func build_ucis_attack_interaction_steps_spec_steps(card: CardInstance,_attack: Dictionary,state: GameState) -> Array[Dictionary]: return steps(card,state)
 func build_ucis_followup_interaction_steps_spec_steps(_card: CardInstance,_state: GameState,ctx: Dictionary) -> Array[Dictionary]:
-	return condition_step(ctx.a_heal_target[0]) if not ctx.get("a_heal_target",[]).is_empty() else []
+	if ctx.get("a_heal_target",[]).is_empty(): return []
+	return condition_step(ctx.a_heal_target[0])
 
 func resolve(card: CardInstance,state: GameState,ctx: Dictionary,is_attack: bool) -> void:
 	if coin and not heads: return

@@ -392,7 +392,7 @@ func is_evolution_pokemon() -> bool:
 
 ## 是否为拥有规则框的宝可梦（不等同于昏厥奖赏卡数量）
 func is_rule_box_pokemon() -> bool:
-	return mechanic in ["ex", "V", "VSTAR", "VMAX"] or is_radiant()
+	return mechanic in ["ex", "GX", "V", "VSTAR", "VMAX"] or is_radiant()
 
 
 ## 昏厥时对手获取的奖赏卡数量
@@ -400,7 +400,7 @@ func get_prize_count() -> int:
 	match mechanic:
 		"VMAX":
 			return 3
-		"ex", "V", "VSTAR":
+		"ex", "GX", "V", "VSTAR":
 			return 2
 		_:
 			return 1

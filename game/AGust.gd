@@ -6,6 +6,8 @@ var after_statuses: Array
 func _init(target_scope:="opponent",choose_by_opponent:=false,damage:=0,statuses: Array=[]) -> void:
 	scope=target_scope; opponent_chooses=choose_by_opponent; after_damage=damage; after_statuses=statuses
 
+func preserves_opponent_trainer_choices() -> bool: return true
+
 func can_execute(card: CardInstance,state: GameState) -> bool:
 	if scope=="source": return source_on_bench(card,state)!=null and state.players[card.owner_index].active_pokemon!=null
 	return not state.players[card.owner_index if scope=="self" else 1-card.owner_index].bench.is_empty() or scope=="both" and not state.players[card.owner_index].bench.is_empty()
@@ -34,6 +36,9 @@ func resolve(card: CardInstance,state: GameState,ctx: Dictionary,is_attack: bool
 	for side: int in ([1-card.owner_index,card.owner_index] if scope=="both" else [card.owner_index if scope=="self" else 1-card.owner_index]):
 		var selected: Array=ctx.get("a_switch_"+str(side),[])
 		if selected.is_empty() or selected[0] not in state.players[side].bench: continue
+		if not is_attack and side!=card.owner_index:
+			var trainer_processor: EffectProcessor=state.shared_turn_flags.get("_draw_effect_processor")
+			if trainer_processor.is_protected_from_opponent_hand_trainer_effect(state.players[side].active_pokemon,card,state) or trainer_processor.is_protected_from_opponent_hand_trainer_effect(selected[0],card,state): continue
 		if is_attack and side!=card.owner_index:
 			var processor: EffectProcessor=state.shared_turn_flags.get("_draw_effect_processor")
 			if processor.is_attack_effect_prevented_by_defender_ability(state.players[card.owner_index].active_pokemon,state.players[side].active_pokemon,state): continue

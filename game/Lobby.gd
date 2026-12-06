@@ -383,7 +383,7 @@ func dialog(title: String,height: int,width:=452) -> Panel:
 	label(body,title,27,20,398,58,29,NAVY,true)
 	return body
 
-func collection_background(parent: Control, title: String, back: Callable, action: String="", act: Callable=Callable()) -> void:
+func collection_background(parent: Control, title: String, back: Callable, action: String="", act: Callable=Callable()) -> Label:
 	var wash := TextureRect.new()
 	var gradient := Gradient.new()
 	gradient.set_color(0,Color("#edf6f8"))
@@ -408,6 +408,7 @@ func collection_background(parent: Control, title: String, back: Callable, actio
 	line.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	line.mouse_filter=MOUSE_FILTER_IGNORE
 	place(parent,line,0,93,540,3)
+	return heading
 
 func collection_panel(parent: Control,x: int,y: int,w: int,h: int) -> Panel:
 	var panel:=Panel.new()
@@ -546,7 +547,7 @@ func make_face(card: Dictionary) -> Face:
 	if card.kind=="能量": return preload("res://EnergyFace.gd").new()
 	return preload("res://PlainCardFace.gd").new()
 
-func thumbnail(item: Button,card: Dictionary,rect:=Rect2(4,3,156,211)) -> void:
+func thumbnail(item: Button,card: Dictionary,rect:=Rect2(4,3,156,211)) -> TextureRect:
 	var viewport:=SubViewport.new()
 	viewport.disable_3d=true
 	viewport.transparent_bg=true
@@ -561,6 +562,7 @@ func thumbnail(item: Button,card: Dictionary,rect:=Rect2(4,3,156,211)) -> void:
 	face.bind(template_data(card,true),theme.default_font)
 	var image:=picture(item,viewport.get_texture(),rect.position.x,rect.position.y,rect.size.x,rect.size.y)
 	item.move_child(image,0)
+	return image
 
 func filter_cards() -> void:
 	reset(entries)

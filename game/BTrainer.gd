@@ -52,7 +52,9 @@ func build_ucis_interaction_steps_spec_steps(card: CardInstance,state: GameState
 		items.erase(card)
 		items.append_array(player.deck.slice(0,3))
 		return [{"id":"b_tv_discard","title":"抽3张牌后，选择弃置的1张手牌","items":items,"min_select":mini(1,items.size()),"max_select":mini(1,items.size()),"allow_cancel":false,"visible_scope":"own_hand_and_deck_top"}]
-	return delegates[0].get_interaction_steps(card,state) if delegates.size()==1 else []
+	var steps: Array[Dictionary]=[]
+	if delegates.size()==1: steps.assign(delegates[0].get_interaction_steps(card,state))
+	return steps
 
 func build_ucis_followup_interaction_steps_spec_steps(card: CardInstance,state: GameState,ctx: Dictionary) -> Array[Dictionary]:
 	if rule=="ingo_emmet" and ctx.has("b_trainer_peek"):

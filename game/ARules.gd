@@ -25,11 +25,16 @@ func evolve_pokemon(side: int,card: CardInstance,target: PokemonSlot) -> bool:
 	_resolve_mid_turn_knockouts()
 	return true
 
-func use_a_discard_ability(side: int,card: CardInstance,targets: Array) -> bool:
+func can_use_a_discard_ability(side: int,card: CardInstance) -> bool:
 	if card==null or card.owner_index!=side: return false
-	if effect_processor.is_card_ability_disabled(card,game_state): return false
 	var effect:=effect_processor.get_effect(card.card_data.effect_id)
-	if effect==null or not effect.has_method("can_use_from_discard") or not effect.can_use_from_discard(card,game_state): return false
+	if effect==null or not effect.has_method("can_use_from_discard"): return false
+	if effect_processor.is_card_ability_disabled(card,game_state): return false
+	return effect.can_use_from_discard(card,game_state)
+
+func use_a_discard_ability(side: int,card: CardInstance,targets: Array) -> bool:
+	if not can_use_a_discard_ability(side,card): return false
+	var effect:=effect_processor.get_effect(card.card_data.effect_id)
 	effect.execute_from_discard(card,targets,game_state)
 	_log_action(GameAction.ActionType.USE_ABILITY,side,{"pokemon_name":card.get_name(),"ability":"复原"},"达克莱伊GX 使用复原，放于备战区")
 	_enforce_current_bench_limits("discard_ability",side)
@@ -201,6 +206,7 @@ func use_b_hand_ability(side: int,card: CardInstance,targets: Array) -> bool:
 func attach_energy(side: int,energy: CardInstance,target: PokemonSlot) -> bool:
 	var second:=bool(game_state.shared_turn_flags.get("_b_harmony_second",false))
 	if not super.attach_energy(side,energy,target): return false
+	if target not in game_state.players[side].get_all_pokemon(): return true
 	if not second:
 		for source: PokemonSlot in game_state.players[side].get_all_pokemon():
 			if effect_processor.is_ability_disabled(source,game_state): continue

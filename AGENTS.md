@@ -6,4 +6,5 @@
 - 保留既有规则、AI 和本地存档，修复与发布适配避免顺带改动样式。
 - 发版递增版本码，沿用包名及签名，检查最终 APK、存档恢复和首页更新流程；真机未测须明确写出。
 - 发布、查询和恢复任务优先使用 `.agents/skills/yf-ptcg-release/SKILL.md` 与 `python3 tools/release/release.py`；后台任务无需持续轮询。
+- 安排或管理 Codex Personal 凌晨续跑时使用 `.agents/skills/yf-ptcg-night-run/SKILL.md`。新开的无人值守 Personal 会话使用 YOLO 模式，旧会话沿用原权限。
 - 密钥、存档、Godot 缓存和临时产物不进入源码提交。

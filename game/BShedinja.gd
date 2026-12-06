@@ -21,9 +21,14 @@ func execute(card: CardInstance,targets: Array,state: GameState) -> void:
 	player.discard_cards(slot.get_attached_tools())
 	for other: CardInstance in slot.pokemon_stack:
 		if other!=card: player.discard_card(other)
-	if slot==player.active_pokemon: preload("res://scripts/engine/BattleFieldTransitionService.gd").remove_active(state,card.owner_index,slot,"shedinja_life_vessel")
+	var was_active:=slot==player.active_pokemon
+	if was_active: preload("res://scripts/engine/BattleFieldTransitionService.gd").remove_active(state,card.owner_index,slot,"shedinja_life_vessel")
 	else: player.bench.erase(slot)
 	slot.pokemon_stack.clear()
 	slot.attached_energy.clear()
 	slot.attached_tools.clear()
 	chosen[0].attached_tools.append(card)
+	if was_active:
+		var machine: GameStateMachine=state.shared_turn_flags["_draw_effect_processor"]._get_bound_game_state_machine()
+		machine._knockout_return_to_main=true
+		machine._request_empty_active_replacement_if_needed()

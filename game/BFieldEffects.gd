@@ -2,6 +2,8 @@ extends BaseEffect
 var rule: String
 func _init(kind: String) -> void: rule=kind
 
+func preserves_opponent_trainer_choices() -> bool: return rule=="cyrus"
+
 func candidates(card: CardInstance,state: GameState) -> Array:
 	var all: Array=[]
 	for player: PlayerState in state.players: all.append_array(player.get_all_pokemon())
@@ -52,6 +54,8 @@ func execute(card: CardInstance,targets: Array,state: GameState) -> void:
 		if kept.size()!=mini(2,opponent.bench.size()): return
 		for slot: PokemonSlot in opponent.bench.duplicate():
 			if slot in kept: continue
+			var processor: EffectProcessor=state.shared_turn_flags["_draw_effect_processor"]
+			if processor.is_protected_from_opponent_hand_trainer_effect(slot,card,state): continue
 			var cards: Array=slot.pokemon_stack.duplicate()
 			cards.append_array(slot.attached_energy)
 			cards.append_array(slot.get_attached_tools())

@@ -5,6 +5,8 @@ static func first_excess(state: GameState, processor: EffectProcessor) -> Dictio
 	for offset in 2:
 		var owner := (state.current_player_index + offset) % 2
 		for slot: PokemonSlot in state.players[owner].get_all_pokemon():
+			# Ability effects can raise the per-Pokémon limit above its minimum of one.
+			if slot.attached_tools.size() <= 1: continue
 			var limit := processor.get_tool_limit(slot, state)
 			if slot.attached_tools.size() <= limit: continue
 			var items: Array = slot.get_attached_tools()

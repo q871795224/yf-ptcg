@@ -1,0 +1,6700 @@
+{
+  "engine": "4.6.2-stable (official)",
+  "policy": "Match.opponent_action",
+  "rating": "Regularized Bradley–Terry, Elo scale, centered at 1000",
+  "decks": {
+    "shenzhen-1": {
+      "CSM1bC_051": 3,
+      "CSM1aC_077": 4,
+      "CSM1bC_070": 2,
+      "CSM1cC_063": 1,
+      "CSM1aC_061": 2,
+      "CSM1aC_062": 2,
+      "CSM1bC_061": 2,
+      "CSM1bC_062": 2,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_257": 3,
+      "CSM1DC_264": 2,
+      "CSM1DC_246": 1,
+      "CSM1DC_269": 3,
+      "CSM1aC_129": 2,
+      "CSM1DC_225": 2,
+      "CSM1DC_228": 1,
+      "CSM1DC_281": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_280": 1,
+      "CSM1DC_300": 2,
+      "CSM1bC_145": 1,
+      "CSM1bC_147": 1,
+      "CSM1DC_LIG": 6,
+      "CSM1aC_151": 2,
+      "CSM1aC_150": 1
+    },
+    "shenzhen-2": {
+      "CSM1bC_090": 4,
+      "CSM1bC_091": 3,
+      "CSM1cC_058": 2,
+      "CSM1cC_060": 2,
+      "CSM1aC_046": 2,
+      "CSM1aC_047": 2,
+      "CSM1DC_106": 1,
+      "CSM1aC_060": 1,
+      "CSM1aC_054": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 4,
+      "CSM1DC_240": 4,
+      "CSM1DC_255": 1,
+      "CSM1DC_264": 2,
+      "CSM1DC_252": 1,
+      "CSM1DC_246": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_267": 1,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_284": 2,
+      "CSM1DC_281": 2,
+      "CSM1cC_137": 2,
+      "CSM1DC_280": 1,
+      "CSM1aC_149": 1,
+      "CSM1DC_324": 4,
+      "CSM1aC_151": 4,
+      "CSM1DC_FIG": 1
+    },
+    "shenzhen-3": {
+      "CSM1cC_064": 3,
+      "CSM1cC_063": 1,
+      "CSM1cC_048": 3,
+      "CSM1cC_050": 2,
+      "CSM1aC_077": 3,
+      "CSM1cC_055": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 2,
+      "CSM1DC_249": 3,
+      "CSM1aC_125": 3,
+      "CSM1DC_257": 3,
+      "CSM1DC_225": 1,
+      "CSM1DC_252": 1,
+      "CSM1DC_241": 1,
+      "CSM1DC_269": 3,
+      "CSM1aC_129": 2,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_281": 4,
+      "CSM1DC_280": 3,
+      "CSM1cC_137": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_319": 2,
+      "CSM1DC_FIG": 9,
+      "CSM1aC_150": 1
+    },
+    "shenzhen-4": {
+      "CSM1cC_073": 3,
+      "CSM1cC_076": 3,
+      "CSM1bC_090": 2,
+      "CSM1bC_091": 2,
+      "CSM1cC_003": 3,
+      "CSM1cC_068": 2,
+      "CSM1aC_060": 1,
+      "CSM1aC_054": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 4,
+      "CSM1DC_240": 3,
+      "CSM1DC_253": 3,
+      "CSM1DC_257": 1,
+      "CSM1DC_228": 1,
+      "CSM1DC_230": 1,
+      "CSM1aC_128": 1,
+      "CSM1DC_246": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_252": 1,
+      "CSM1DC_269": 2,
+      "CSM1DC_285": 3,
+      "CSM1DC_281": 2,
+      "CSM1DC_313": 1,
+      "CSM1DC_278": 1,
+      "CSM1cC_137": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_FAI": 7,
+      "CSM1DC_324": 4
+    },
+    "nanjing-1": {
+      "CSM1cC_073": 3,
+      "CSM1cC_076": 3,
+      "CSM1cC_101": 2,
+      "CSM1cC_083": 2,
+      "CSM1cC_003": 2,
+      "CSM1cC_068": 2,
+      "CSM1cC_084": 1,
+      "CSM1cC_085": 1,
+      "CSM1cC_087": 1,
+      "CSM1cC_088": 1,
+      "CSM1aC_054": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_253": 4,
+      "CSM1DC_257": 2,
+      "CSM1DC_225": 1,
+      "CSM1DC_230": 1,
+      "CSM1bC_119": 1,
+      "CSM1DC_252": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 2,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_281": 2,
+      "CSM1DC_319": 1,
+      "CSM1DC_324": 4,
+      "CSM1DC_FAI": 7
+    },
+    "shanghai-1": {
+      "CSM1bC_090": 4,
+      "CSM1bC_091": 4,
+      "CSM1cC_058": 3,
+      "CSM1cC_060": 2,
+      "CSM1aC_054": 2,
+      "CSM1bC_069": 1,
+      "CSM1DC_105": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_249": 4,
+      "CSM1DC_247": 4,
+      "CSM1DC_240": 2,
+      "CSM1DC_269": 2,
+      "CSM1DC_255": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_267": 1,
+      "CSM1aC_127": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_246": 1,
+      "CSM1DC_252": 1,
+      "CSM1aC_122": 1,
+      "CSM1DC_285": 3,
+      "CSM1DC_281": 3,
+      "CSM1DC_284": 2,
+      "CSM1cC_137": 2,
+      "CSM1DC_305": 1,
+      "CSM1DC_280": 1,
+      "CSM1DC_313": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_324": 4,
+      "CSM1DC_FIG": 3,
+      "CSM1aC_151": 1
+    },
+    "shanghai-7-2": {
+      "CSM1bC_051": 3,
+      "CSM1bC_040": 3,
+      "CSM1bC_038": 3,
+      "CSM1DC_121": 1,
+      "CSM1aC_077": 3,
+      "CSM1bC_070": 1,
+      "CSM1aC_060": 1,
+      "CSM1cC_063": 1,
+      "CSM1DC_313": 2,
+      "CSM1DC_285": 2,
+      "CSM1DC_281": 4,
+      "CSM1cC_137": 1,
+      "CSM1DC_300": 1,
+      "CSM1bC_147": 1,
+      "CSM1bC_149": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_257": 3,
+      "CSM1DC_269": 2,
+      "CSM1bC_124": 1,
+      "CSM1DC_247": 4,
+      "CSM1bC_122": 2,
+      "CSM1DC_249": 3,
+      "CSM1DC_228": 1,
+      "CSM1aC_129": 2,
+      "CSM1DC_225": 2,
+      "CSM1DC_324": 3,
+      "CSM1DC_GRA": 2,
+      "CSM1DC_LIG": 2,
+      "CSM1aC_151": 4
+    },
+    "lapras-1": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 3,
+      "CSM1DC_225": 1,
+      "CSM1DC_228": 1,
+      "CSM1DC_230": 2,
+      "CSM1DC_237": 2,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_252": 2,
+      "CSM1DC_255": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_281": 2,
+      "CSM1DC_284": 1,
+      "CSM1DC_285": 1,
+      "CSM1DC_286": 2,
+      "CSM1DC_295": 1,
+      "CSM1DC_300": 3,
+      "CSM1DC_313": 3,
+      "CSM1DC_319": 1,
+      "CSM1DC_WAT": 10,
+      "CSM1aC_077": 3,
+      "CSM1aC_118": 1,
+      "CSM1aC_128": 1,
+      "CSM1aC_129": 2,
+      "CSM1cC_015": 4
+    },
+    "lapras-2": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 4,
+      "CSM1DC_121": 2,
+      "CSM1DC_225": 2,
+      "CSM1DC_228": 1,
+      "CSM1DC_230": 1,
+      "CSM1DC_237": 1,
+      "CSM1DC_240": 3,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_252": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_284": 2,
+      "CSM1DC_295": 1,
+      "CSM1DC_300": 4,
+      "CSM1DC_313": 3,
+      "CSM1DC_319": 1,
+      "CSM1DC_WAT": 9,
+      "CSM1aC_077": 1,
+      "CSM1aC_118": 2,
+      "CSM1aC_128": 3,
+      "CSM1aC_129": 1,
+      "CSM1cC_015": 4
+    },
+    "kyurem-1": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 3,
+      "CSM1DC_202": 3,
+      "CSM1DC_225": 1,
+      "CSM1DC_228": 2,
+      "CSM1DC_230": 2,
+      "CSM1DC_237": 3,
+      "CSM1DC_240": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 3,
+      "CSM1DC_269": 2,
+      "CSM1DC_281": 1,
+      "CSM1DC_284": 2,
+      "CSM1DC_286": 2,
+      "CSM1DC_295": 3,
+      "CSM1DC_300": 3,
+      "CSM1DC_313": 4,
+      "CSM1DC_319": 2,
+      "CSM1DC_WAT": 9,
+      "CSM1aC_118": 3,
+      "CSM1aC_128": 2,
+      "CSM1aC_129": 1,
+      "CSM1cC_015": 1
+    },
+    "kyurem-2": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 3,
+      "CSM1DC_121": 1,
+      "CSM1DC_202": 3,
+      "CSM1DC_228": 1,
+      "CSM1DC_230": 2,
+      "CSM1DC_237": 1,
+      "CSM1DC_240": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_252": 1,
+      "CSM1DC_257": 3,
+      "CSM1DC_264": 2,
+      "CSM1DC_269": 3,
+      "CSM1DC_281": 1,
+      "CSM1DC_284": 2,
+      "CSM1DC_285": 2,
+      "CSM1DC_286": 1,
+      "CSM1DC_295": 1,
+      "CSM1DC_300": 1,
+      "CSM1DC_313": 1,
+      "CSM1DC_319": 1,
+      "CSM1DC_WAT": 9,
+      "CSM1aC_077": 1,
+      "CSM1aC_118": 4,
+      "CSM1aC_128": 1,
+      "CSM1aC_129": 1,
+      "CSM1cC_015": 2
+    },
+    "glaceon-1": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 3,
+      "CSM1DC_121": 2,
+      "CSM1DC_228": 2,
+      "CSM1DC_230": 1,
+      "CSM1DC_237": 2,
+      "CSM1DC_240": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_252": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_281": 2,
+      "CSM1DC_284": 2,
+      "CSM1DC_285": 2,
+      "CSM1DC_295": 2,
+      "CSM1DC_300": 1,
+      "CSM1DC_319": 2,
+      "CSM1DC_WAT": 11,
+      "CSM1aC_118": 3,
+      "CSM1aC_129": 2,
+      "CSM1cC_015": 1,
+      "CSM1cC_026": 3,
+      "CSM1cC_101": 3
+    },
+    "glaceon-2": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 3,
+      "CSM1DC_121": 1,
+      "CSM1DC_225": 1,
+      "CSM1DC_228": 2,
+      "CSM1DC_230": 1,
+      "CSM1DC_240": 2,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_255": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_269": 3,
+      "CSM1DC_281": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_285": 4,
+      "CSM1DC_295": 1,
+      "CSM1DC_300": 2,
+      "CSM1DC_313": 2,
+      "CSM1DC_319": 1,
+      "CSM1DC_WAT": 10,
+      "CSM1aC_077": 1,
+      "CSM1aC_118": 1,
+      "CSM1aC_128": 1,
+      "CSM1aC_129": 2,
+      "CSM1cC_015": 1,
+      "CSM1cC_026": 3,
+      "CSM1cC_101": 3
+    }
+  },
+  "ladder": [
+    {
+      "kind": "deck",
+      "id": "shenzhen-3",
+      "rating": 1311.8,
+      "games": 96,
+      "title": "深圳预选季军 · 爆肌蚊GX／路卡利欧GX",
+      "article": "https://www.iyingdi.com/tz/post/5234044",
+      "wins": 84,
+      "draws": 0,
+      "losses": 12
+    },
+    {
+      "kind": "deck",
+      "id": "shanghai-7-2",
+      "rating": 1224.2,
+      "games": 96,
+      "title": "上海预选 7–2（选手自报） · 具甲武者GX／闪电鸟",
+      "article": "https://www.iyingdi.com/tz/post/5234503",
+      "wins": 76,
+      "draws": 0,
+      "losses": 20
+    },
+    {
+      "kind": "deck",
+      "id": "kyurem-2",
+      "rating": 1086.1,
+      "games": 96,
+      "title": "美纳斯／酋雷姆 2",
+      "source": "milotic-pilot-results.json",
+      "wins": 60,
+      "draws": 0,
+      "losses": 36
+    },
+    {
+      "kind": "deck",
+      "id": "nanjing-1",
+      "rating": 1063.0,
+      "games": 96,
+      "title": "南京预选冠军 · 沙奈朵GX／仙子伊布GX／阿罗拉九尾GX",
+      "article": "https://www.iyingdi.com/tz/post/5233703",
+      "wins": 57,
+      "draws": 0,
+      "losses": 39
+    },
+    {
+      "kind": "deck",
+      "id": "glaceon-1",
+      "rating": 1055.4,
+      "games": 96,
+      "title": "美纳斯／冰伊布GX 1",
+      "source": "milotic-pilot-results.json",
+      "wins": 56,
+      "draws": 0,
+      "losses": 40
+    },
+    {
+      "kind": "deck",
+      "id": "kyurem-1",
+      "rating": 1017.9,
+      "games": 96,
+      "title": "美纳斯／酋雷姆 1",
+      "source": "milotic-pilot-results.json",
+      "wins": 51,
+      "draws": 0,
+      "losses": 45
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-4",
+      "rating": 988.3,
+      "games": 96,
+      "title": "深圳预选第四 · 沙奈朵GX／索罗亚克GX／阿罗拉九尾GX",
+      "article": "https://www.iyingdi.com/tz/post/5234044",
+      "wins": 47,
+      "draws": 0,
+      "losses": 49
+    },
+    {
+      "kind": "deck",
+      "id": "lapras-2",
+      "rating": 958.8,
+      "games": 96,
+      "title": "美纳斯／拉普拉斯GX 2",
+      "source": "milotic-pilot-results.json",
+      "wins": 43,
+      "draws": 0,
+      "losses": 53
+    },
+    {
+      "kind": "deck",
+      "id": "lapras-1",
+      "rating": 906.5,
+      "games": 96,
+      "title": "美纳斯／拉普拉斯GX 1",
+      "source": "milotic-pilot-results.json",
+      "wins": 36,
+      "draws": 0,
+      "losses": 60
+    },
+    {
+      "kind": "deck",
+      "id": "glaceon-2",
+      "rating": 883.4,
+      "games": 96,
+      "title": "美纳斯／冰伊布GX 2",
+      "source": "milotic-pilot-results.json",
+      "wins": 33,
+      "draws": 0,
+      "losses": 63
+    },
+    {
+      "kind": "deck",
+      "id": "shanghai-1",
+      "rating": 851.7,
+      "games": 96,
+      "title": "上海预选冠军 · 索罗亚克GX／鬃岩狼人GX",
+      "article": "https://www.iyingdi.com/tz/post/5240080",
+      "wins": 29,
+      "draws": 0,
+      "losses": 67
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-1",
+      "rating": 851.7,
+      "games": 96,
+      "title": "深圳预选冠军 · 闪电鸟／四颚针龙／卡璞・鸣鸣GX",
+      "article": "https://www.iyingdi.com/tz/post/5234044",
+      "wins": 29,
+      "draws": 0,
+      "losses": 67
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-2",
+      "rating": 801.1,
+      "games": 96,
+      "title": "深圳预选亚军 · 索罗亚克GX／鬃岩狼人GX／灰尘山",
+      "article": "https://www.iyingdi.com/tz/post/5234044",
+      "wins": 23,
+      "draws": 0,
+      "losses": 73
+    }
+  ],
+  "head_to_head": [
+    {
+      "a": "shenzhen-1",
+      "b": "shenzhen-2",
+      "a_wins": 5,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "shenzhen-3",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "shenzhen-4",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "nanjing-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "shanghai-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "shanghai-7-2",
+      "a_wins": 0,
+      "b_wins": 8,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "lapras-1",
+      "a_wins": 4,
+      "b_wins": 4,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "lapras-2",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "kyurem-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "kyurem-2",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "glaceon-1",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "glaceon-2",
+      "a_wins": 4,
+      "b_wins": 4,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "shenzhen-3",
+      "a_wins": 0,
+      "b_wins": 8,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "shenzhen-4",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "nanjing-1",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "shanghai-1",
+      "a_wins": 5,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "shanghai-7-2",
+      "a_wins": 0,
+      "b_wins": 8,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "lapras-1",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "lapras-2",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "kyurem-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "kyurem-2",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "glaceon-1",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "glaceon-2",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "shenzhen-4",
+      "a_wins": 8,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "nanjing-1",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "shanghai-1",
+      "a_wins": 5,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "shanghai-7-2",
+      "a_wins": 4,
+      "b_wins": 4,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "lapras-1",
+      "a_wins": 8,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "lapras-2",
+      "a_wins": 8,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "kyurem-1",
+      "a_wins": 7,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "kyurem-2",
+      "a_wins": 8,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "glaceon-1",
+      "a_wins": 7,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "glaceon-2",
+      "a_wins": 8,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "nanjing-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "shanghai-1",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "shanghai-7-2",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "lapras-1",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "lapras-2",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "kyurem-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "kyurem-2",
+      "a_wins": 4,
+      "b_wins": 4,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "glaceon-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "glaceon-2",
+      "a_wins": 4,
+      "b_wins": 4,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "shanghai-1",
+      "a_wins": 4,
+      "b_wins": 4,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "shanghai-7-2",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "lapras-1",
+      "a_wins": 5,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "lapras-2",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "kyurem-1",
+      "a_wins": 5,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "kyurem-2",
+      "a_wins": 4,
+      "b_wins": 4,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "glaceon-1",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "glaceon-2",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "shanghai-7-2",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "lapras-1",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "lapras-2",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "kyurem-1",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "kyurem-2",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "glaceon-1",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "glaceon-2",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "lapras-1",
+      "a_wins": 5,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "lapras-2",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "kyurem-1",
+      "a_wins": 7,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "kyurem-2",
+      "a_wins": 7,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "glaceon-1",
+      "a_wins": 7,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "glaceon-2",
+      "a_wins": 7,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "lapras-1",
+      "b": "lapras-2",
+      "a_wins": 5,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "lapras-1",
+      "b": "kyurem-1",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "lapras-1",
+      "b": "kyurem-2",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "lapras-1",
+      "b": "glaceon-1",
+      "a_wins": 0,
+      "b_wins": 8,
+      "draws": 0
+    },
+    {
+      "a": "lapras-1",
+      "b": "glaceon-2",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "kyurem-1",
+      "a_wins": 2,
+      "b_wins": 6,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "kyurem-2",
+      "a_wins": 1,
+      "b_wins": 7,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "glaceon-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "glaceon-2",
+      "a_wins": 5,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-1",
+      "b": "kyurem-2",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-1",
+      "b": "glaceon-1",
+      "a_wins": 3,
+      "b_wins": 5,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-1",
+      "b": "glaceon-2",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "glaceon-1",
+      "a_wins": 4,
+      "b_wins": 4,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "glaceon-2",
+      "a_wins": 8,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "glaceon-2",
+      "a_wins": 6,
+      "b_wins": 2,
+      "draws": 0
+    }
+  ],
+  "matches": [
+    {
+      "id": 0,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 1,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 2,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 3,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 4,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 5,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 6,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 7,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 8,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 9,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 10,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 11,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 12,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 13,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 14,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 15,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 16,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 13
+    },
+    {
+      "id": 17,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 18,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 19,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 20,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 21,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 22,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 23,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 24,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 51
+    },
+    {
+      "id": 25,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 26,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 27,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 28,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 29,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 30,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 31,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 32,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 33,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 34,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 35,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 36,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 37,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 13
+    },
+    {
+      "id": 38,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 39,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 40,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 6
+    },
+    {
+      "id": 41,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 42,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 14
+    },
+    {
+      "id": 43,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 44,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 45
+    },
+    {
+      "id": 45,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 45
+    },
+    {
+      "id": 46,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 47,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 48,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 49,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 50,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 51,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 52,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 19
+    },
+    {
+      "id": 53,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 54,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 55,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 56,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 57,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 58,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 59,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 60,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 61,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 62,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 63,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 64,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 48
+    },
+    {
+      "id": 65,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 66,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 67,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 68,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 69,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 70,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 71,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 18
+    },
+    {
+      "id": 72,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 61
+    },
+    {
+      "id": 73,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 54
+    },
+    {
+      "id": 74,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 75,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 76,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 77,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 13
+    },
+    {
+      "id": 78,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 79,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 80,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 81,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 82,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 83,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 16
+    },
+    {
+      "id": 84,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 85,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 18
+    },
+    {
+      "id": 86,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 87,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 53
+    },
+    {
+      "id": 88,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 89,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 55
+    },
+    {
+      "id": 90,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 91,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 92,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 93,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 94,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 95,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 96,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 97,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 98,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 99,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 100,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 101,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 102,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 103,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 104,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 105,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 106,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 107,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 108,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 109,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 110,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 111,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 112,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 113,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 114,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 115,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 116,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 117,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 118,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 119,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 120,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 121,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 19
+    },
+    {
+      "id": 122,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 123,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 124,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 125,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 126,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 127,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 128,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 129,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 130,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 131,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 18
+    },
+    {
+      "id": 132,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 133,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 134,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 135,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 136,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 137,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 138,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 139,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 140,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 141,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 142,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 143,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 144,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 145,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 146,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 147,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 148,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 149,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 150,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 19
+    },
+    {
+      "id": 151,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 152,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 153,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 154,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 155,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 156,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 157,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 158,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 19
+    },
+    {
+      "id": 159,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 160,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 161,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 162,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 163,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 164,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 165,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 166,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 167,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 168,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 169,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 170,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 171,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 172,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 173,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 174,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 175,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 176,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 177,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 178,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 179,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 180,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 181,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 182,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 183,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 184,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 185,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 186,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 187,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 188,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 189,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 190,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 191,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 192,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 193,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 194,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 195,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 196,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 197,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 198,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 199,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 200,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 201,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 202,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 203,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 204,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 205,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 206,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 207,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 208,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 209,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 210,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 211,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 212,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 213,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 214,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 215,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 216,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 217,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 218,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 219,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 220,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 221,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 222,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 223,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 224,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 225,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 226,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 227,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 228,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 229,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 230,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 231,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 232,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 233,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 234,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 235,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 236,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 237,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 238,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 45
+    },
+    {
+      "id": 239,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 240,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 49
+    },
+    {
+      "id": 241,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 242,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 243,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 244,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 245,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 246,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 247,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 248,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 249,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 250,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 251,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 252,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 253,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 254,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 255,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 256,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 257,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 258,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 259,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 260,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 261,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 262,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 263,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 264,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 265,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 266,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 267,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 268,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 269,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 270,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 271,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 272,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 273,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 19
+    },
+    {
+      "id": 274,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 275,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 276,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 277,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 278,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 279,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 280,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 281,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 282,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 283,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 284,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 7
+    },
+    {
+      "id": 285,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 286,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 287,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 288,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 289,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 290,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 291,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 292,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 293,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 294,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 295,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 296,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 297,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 298,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 299,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 300,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 301,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 302,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 303,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 304,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 305,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 306,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 307,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 18
+    },
+    {
+      "id": 308,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 309,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 310,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 311,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 312,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 19
+    },
+    {
+      "id": 313,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 314,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 315,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 316,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 317,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 318,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 319,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 320,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 19
+    },
+    {
+      "id": 321,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 322,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 323,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 324,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 325,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 326,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 327,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 328,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 329,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 330,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 331,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 332,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 333,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 334,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 335,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 336,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 337,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 338,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 339,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 340,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 341,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 342,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 343,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 344,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 345,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 346,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 347,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 348,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 46
+    },
+    {
+      "id": 349,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 350,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 351,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 352,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 353,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 7
+    },
+    {
+      "id": 354,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 355,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 356,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 357,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 358,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 359,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 360,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 361,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 362,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 363,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 364,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 365,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 366,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 50
+    },
+    {
+      "id": 367,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 368,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 369,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 47
+    },
+    {
+      "id": 370,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 371,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 372,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 373,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 374,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 375,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 376,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 45
+    },
+    {
+      "id": 377,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 378,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 379,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 380,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 381,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 382,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 383,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 52
+    },
+    {
+      "id": 384,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 385,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 45
+    },
+    {
+      "id": 386,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 387,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 4
+    },
+    {
+      "id": 388,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 52
+    },
+    {
+      "id": 389,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 390,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 391,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 392,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 393,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 394,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 395,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 396,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 397,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 398,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 399,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 400,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 401,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 402,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 403,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 404,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 405,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 15
+    },
+    {
+      "id": 406,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 407,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 408,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 409,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 410,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 411,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 412,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 413,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 414,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 415,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 416,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 19
+    },
+    {
+      "id": 417,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 18
+    },
+    {
+      "id": 418,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 419,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 420,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 421,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 422,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 423,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 424,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 425,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 426,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 427,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 428,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 429,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 430,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 431,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 432,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 433,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 434,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 435,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 436,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 437,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 438,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 439,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 440,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 441,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 442,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 443,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 444,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 13
+    },
+    {
+      "id": 445,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 446,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 447,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 448,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 449,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 450,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 451,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 452,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 453,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 454,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 455,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 456,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 457,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 458,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 459,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 12
+    },
+    {
+      "id": 460,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 461,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 462,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 463,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 464,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 465,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 45
+    },
+    {
+      "id": 466,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 467,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 468,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 469,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 470,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 46
+    },
+    {
+      "id": 471,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 472,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 473,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 474,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 475,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 476,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 477,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 478,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 11
+    },
+    {
+      "id": 479,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 480,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 481,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 482,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 483,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 484,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 485,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 486,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 487,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 488,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 489,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 490,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 49
+    },
+    {
+      "id": 491,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 4
+    },
+    {
+      "id": 492,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 493,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 494,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 495,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 496,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 497,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 498,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 499,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 500,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 501,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 502,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 503,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 504,
+      "candidate": "lapras-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 505,
+      "candidate": "lapras-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 506,
+      "candidate": "lapras-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 507,
+      "candidate": "lapras-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 508,
+      "candidate": "lapras-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 509,
+      "candidate": "lapras-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 510,
+      "candidate": "lapras-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 511,
+      "candidate": "lapras-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 46
+    },
+    {
+      "id": 512,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 513,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 514,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 515,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 516,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 517,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 518,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 519,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 520,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 521,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 522,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 523,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 524,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 525,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 526,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 527,
+      "candidate": "lapras-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 528,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 529,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 530,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 45
+    },
+    {
+      "id": 531,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 532,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 533,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 534,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 535,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 536,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 537,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 538,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 539,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 540,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 541,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 542,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 543,
+      "candidate": "lapras-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 544,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 545,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 546,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 547,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 548,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 549,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 550,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 551,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 552,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 47
+    },
+    {
+      "id": 553,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 46
+    },
+    {
+      "id": 554,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 555,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 556,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 557,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 558,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 59
+    },
+    {
+      "id": 559,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 48
+    },
+    {
+      "id": 560,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 52
+    },
+    {
+      "id": 561,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 562,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 563,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 564,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 565,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 566,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 567,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 568,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 569,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 570,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 571,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 572,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 573,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 574,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 575,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 576,
+      "candidate": "kyurem-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 577,
+      "candidate": "kyurem-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 578,
+      "candidate": "kyurem-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 579,
+      "candidate": "kyurem-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 580,
+      "candidate": "kyurem-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 581,
+      "candidate": "kyurem-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 582,
+      "candidate": "kyurem-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 583,
+      "candidate": "kyurem-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 584,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 585,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 586,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 587,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 588,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 589,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 590,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 591,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 592,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 593,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 594,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 595,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 596,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 597,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 598,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 599,
+      "candidate": "kyurem-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 600,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 601,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 52
+    },
+    {
+      "id": 602,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 603,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 604,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 605,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 606,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 607,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 608,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 609,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 610,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 611,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 612,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 613,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 614,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 615,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 616,
+      "candidate": "glaceon-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61220,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 617,
+      "candidate": "glaceon-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61220,
+      "winner": 1,
+      "turns": 47
+    },
+    {
+      "id": 618,
+      "candidate": "glaceon-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 4
+    },
+    {
+      "id": 619,
+      "candidate": "glaceon-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61221,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 620,
+      "candidate": "glaceon-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 621,
+      "candidate": "glaceon-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61222,
+      "winner": 1,
+      "turns": 42
+    },
+    {
+      "id": 622,
+      "candidate": "glaceon-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 0,
+      "seed": 61223,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 623,
+      "candidate": "glaceon-1",
+      "opponent": "glaceon-2",
+      "candidate_side": 1,
+      "seed": 61223,
+      "winner": 1,
+      "turns": 25
+    }
+  ],
+  "seed": 61220,
+  "seeds_per_pair": 4,
+  "print_choices": {
+    "阿罗拉 九尾GX": "CSM1cC_068",
+    "小枫与小南": "CSM1DC_300"
+  }
+}
