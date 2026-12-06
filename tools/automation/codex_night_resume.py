@@ -6,6 +6,7 @@ credentials. A launchd timer runs this short-lived checker every ten minutes.
 """
 import argparse
 import asyncio
+from contextlib import asynccontextmanager
 from datetime import datetime
 import fcntl
 import json
@@ -16,6 +17,14 @@ import time
 import uuid
 
 import aiohttp
+
+YOLO_SESSION = {"approvalPolicy": "never", "sandbox": "danger-full-access"}
+
+
+def verify_yolo(result):
+    if (result.get("approvalPolicy") != "never"
+            or (result.get("sandbox") or {}).get("type") != "dangerFullAccess"):
+        raise RuntimeError("Personal daemon did not apply YOLO permissions; no turn sent")
 
 
 def read_json(path, default=None):
@@ -118,7 +127,12 @@ async def inspect_and_continue(rpc, config, state, state_path, dry_run=False):
         return {"action": "quota_wait", "resetAt": (limits.get("rateLimits") or {}).get("primary", {}).get("resetsAt")}
     if dry_run:
         return {"action": "would_continue", "threadId": thread_id, "model": thread.get("model")}
-    resumed = await rpc.call("thread/resume", {"threadId": thread_id, "excludeTurns": True})
+    resume = {"threadId": thread_id, "excludeTurns": True}
+    if config.get("newSessionYolo"):
+        resume.update(YOLO_SESSION)
+    resumed = await rpc.call("thread/resume", resume)
+    if config.get("newSessionYolo"):
+        verify_yolo(resumed)
     if resumed["thread"]["status"]["type"] == "active":
         return {"action": "busy"}
     text = Path(config["promptFile"]).read_text()
@@ -141,6 +155,21 @@ async def inspect_and_continue(rpc, config, state, state_path, dry_run=False):
     return {"action": "started", "turnId": result["turn"]["id"], "turnCount": state["turnCount"]}
 
 
+@asynccontextmanager
+async def personal_rpc(socket):
+    connector = aiohttp.UnixConnector(path=socket)
+    async with aiohttp.ClientSession(connector=connector) as session:
+        async with session.ws_connect("http://localhost/", max_msg_size=32 * 1024 * 1024) as ws:
+            rpc = Rpc(ws)
+            initialized = await rpc.call("initialize", {
+                "clientInfo": {"name": "ptcg_night_scheduler", "version": "1.0"},
+                "capabilities": {"experimentalApi": True}})
+            if Path(initialized["codexHome"]).resolve() != Path.home().joinpath(".codex-personal").resolve():
+                raise RuntimeError("Unexpected Codex account data directory")
+            await ws.send_json({"method": "initialized"})
+            yield rpc
+
+
 async def run(config, dry_run=False):
     root = Path(config["stateDir"])
     state_path = root / "state.json"
@@ -154,17 +183,8 @@ async def run(config, dry_run=False):
             state["stopped"] = action
             save_json(state_path, state)
         return {"action": action}
-    connector = aiohttp.UnixConnector(path=config["socket"])
-    async with aiohttp.ClientSession(connector=connector) as session:
-        async with session.ws_connect("http://localhost/", max_msg_size=32 * 1024 * 1024) as ws:
-            rpc = Rpc(ws)
-            initialized = await rpc.call("initialize", {
-                "clientInfo": {"name": "ptcg_night_scheduler", "version": "1.0"},
-                "capabilities": {"experimentalApi": True}})
-            if Path(initialized["codexHome"]).resolve() != Path.home().joinpath(".codex-personal").resolve():
-                raise RuntimeError("Unexpected Codex account data directory")
-            await ws.send_json({"method": "initialized"})
-            return await inspect_and_continue(rpc, config, state, state_path, dry_run)
+    async with personal_rpc(config["socket"]) as rpc:
+        return await inspect_and_continue(rpc, config, state, state_path, dry_run)
 
 
 def main():

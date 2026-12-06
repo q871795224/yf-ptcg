@@ -1,0 +1,1876 @@
+{
+  "catalog": "data/catalog/launch-pool.json",
+  "decks": [
+    {
+      "event": "深圳预选冠军",
+      "archetype": "闪电鸟／四颚针龙／卡璞・鸣鸣GX",
+      "article": "https://www.iyingdi.com/tz/post/5234044",
+      "decklist_image": "https://pic.iyingdi.com/post/content/2022/11/27/15637237/31a6d76a-d5af-4ef8-a2da-984bc6862128.png",
+      "cards": [
+        {
+          "name": "闪电鸟",
+          "count": 3,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_051"
+          ]
+        },
+        {
+          "name": "基拉祈",
+          "count": 4,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_077"
+          ]
+        },
+        {
+          "name": "卡璞・鸣鸣GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_070",
+            "CSM1bC_166",
+            "CSM1bC_196"
+          ]
+        },
+        {
+          "name": "爆肌蚊",
+          "count": 1,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_063",
+            "CSM1cC_161"
+          ]
+        },
+        {
+          "name": "毒贝比",
+          "count": 2,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_061",
+            "CSM1aC_159"
+          ]
+        },
+        {
+          "name": "四颚针龙",
+          "count": 2,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_062"
+          ]
+        },
+        {
+          "name": "斑斑马",
+          "count": 2,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_061"
+          ]
+        },
+        {
+          "name": "雷电斑马",
+          "count": 2,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_062"
+          ]
+        },
+        {
+          "name": "玛夏多",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_060"
+          ]
+        },
+        {
+          "name": "巢穴球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_247",
+            "CSM1aC_123",
+            "CSM1aC_206"
+          ]
+        },
+        {
+          "name": "高级球",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_249",
+            "CSM1cC_126",
+            "CSM1cC_209"
+          ]
+        },
+        {
+          "name": "宝可梦交替",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_257",
+            "CSM1bC_200"
+          ]
+        },
+        {
+          "name": "救援担架",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_264",
+            "CSM1bC_126",
+            "CSM1bC_201"
+          ]
+        },
+        {
+          "name": "朋友手册",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_246",
+            "CSM1bC_121"
+          ]
+        },
+        {
+          "name": "讲究头带",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_269",
+            "CSM1cC_129",
+            "CSM1cC_210"
+          ]
+        },
+        {
+          "name": "逃脱滑板",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_129",
+            "CSM1aC_209"
+          ]
+        },
+        {
+          "name": "离洞绳",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_225",
+            "CSM1cC_119",
+            "CSM1cC_205"
+          ]
+        },
+        {
+          "name": "能量签",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_228",
+            "CSM1cC_120"
+          ]
+        },
+        {
+          "name": "古兹马",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_281",
+            "CSM1aC_138",
+            "CSM1aC_184"
+          ]
+        },
+        {
+          "name": "莉莉艾",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_313",
+            "CSM1bC_143",
+            "CSM1bC_181"
+          ]
+        },
+        {
+          "name": "库库伊博士",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_280",
+            "CSM1cC_139",
+            "CSM1cC_184"
+          ]
+        },
+        {
+          "name": "小枫与小南",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_300",
+            "CSM1aC_142",
+            "CSM1aC_187"
+          ]
+        },
+        {
+          "name": "究极空间",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1bC_145"
+          ]
+        },
+        {
+          "name": "雷霆山◇",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1bC_147"
+          ]
+        },
+        {
+          "name": "基本雷能量",
+          "count": 6,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_LIG"
+          ]
+        },
+        {
+          "name": "彩虹能量",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_151",
+            "CSM1aC_211"
+          ]
+        },
+        {
+          "name": "异兽能量◇",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_150"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "深圳预选亚军",
+      "archetype": "索罗亚克GX／鬃岩狼人GX／灰尘山",
+      "article": "https://www.iyingdi.com/tz/post/5234044",
+      "decklist_image": "https://pic.iyingdi.com/post/content/2022/11/27/15637237/72974c81-1dfa-4e11-9370-3915cf7c1b83.png",
+      "cards": [
+        {
+          "name": "索罗亚",
+          "count": 4,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_090",
+            "CSM1bC_158"
+          ]
+        },
+        {
+          "name": "索罗亚克GX",
+          "count": 3,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_091",
+            "CSM1bC_170",
+            "CSM1bC_190"
+          ]
+        },
+        {
+          "name": "岩狗狗",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_058",
+            "CSM1cC_160"
+          ]
+        },
+        {
+          "name": "鬃岩狼人GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_060",
+            "CSM1cC_176",
+            "CSM1cC_197"
+          ]
+        },
+        {
+          "name": "破破袋",
+          "count": 2,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_046"
+          ]
+        },
+        {
+          "name": "灰尘山",
+          "count": 2,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_047"
+          ]
+        },
+        {
+          "name": "代欧奇希斯",
+          "count": 1,
+          "source_product_or_uid": "CSM1DC",
+          "matching_launch_uids": [
+            "CSM1DC_106"
+          ]
+        },
+        {
+          "name": "玛夏多",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_060"
+          ]
+        },
+        {
+          "name": "卡璞・蝶蝶GX",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_054",
+            "CSM1aC_174",
+            "CSM1aC_202"
+          ]
+        },
+        {
+          "name": "巢穴球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_247",
+            "CSM1aC_123",
+            "CSM1aC_206"
+          ]
+        },
+        {
+          "name": "高级球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_249",
+            "CSM1cC_126",
+            "CSM1cC_209"
+          ]
+        },
+        {
+          "name": "超级球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_240"
+          ]
+        },
+        {
+          "name": "友友球",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_255"
+          ]
+        },
+        {
+          "name": "救援担架",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_264",
+            "CSM1bC_126",
+            "CSM1bC_201"
+          ]
+        },
+        {
+          "name": "场地吹风机",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_252",
+            "CSM1aC_126",
+            "CSM1aC_207"
+          ]
+        },
+        {
+          "name": "朋友手册",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_246",
+            "CSM1bC_121"
+          ]
+        },
+        {
+          "name": "讲究头带",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_269",
+            "CSM1cC_129",
+            "CSM1cC_210"
+          ]
+        },
+        {
+          "name": "反击增幅器",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_267",
+            "CSM1bC_128"
+          ]
+        },
+        {
+          "name": "竹兰",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_285",
+            "CSM1cC_141",
+            "CSM1cC_186"
+          ]
+        },
+        {
+          "name": "莉莉艾",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_313",
+            "CSM1bC_143",
+            "CSM1bC_181"
+          ]
+        },
+        {
+          "name": "裁判",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_284"
+          ]
+        },
+        {
+          "name": "古兹马",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_281",
+            "CSM1aC_138",
+            "CSM1aC_184"
+          ]
+        },
+        {
+          "name": "阿塞萝拉",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1cC_137",
+            "CSM1cC_182"
+          ]
+        },
+        {
+          "name": "库库伊博士",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_280",
+            "CSM1cC_139",
+            "CSM1cC_184"
+          ]
+        },
+        {
+          "name": "弗拉达利研究所",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_149"
+          ]
+        },
+        {
+          "name": "双重无色能量",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_324",
+            "CSM1cC_149",
+            "CSM1cC_212"
+          ]
+        },
+        {
+          "name": "彩虹能量",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_151",
+            "CSM1aC_211"
+          ]
+        },
+        {
+          "name": "基本斗能量",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_FIG"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "深圳预选季军",
+      "archetype": "爆肌蚊GX／路卡利欧GX",
+      "article": "https://www.iyingdi.com/tz/post/5234044",
+      "decklist_image": "https://pic.iyingdi.com/post/content/2022/11/27/15637237/22088b8e-1268-484f-8f78-c67c3bafed50.png",
+      "cards": [
+        {
+          "name": "爆肌蚊GX",
+          "count": 3,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_064",
+            "CSM1cC_177",
+            "CSM1cC_198"
+          ]
+        },
+        {
+          "name": "爆肌蚊",
+          "count": 1,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_063",
+            "CSM1cC_161"
+          ]
+        },
+        {
+          "name": "利欧路",
+          "count": 3,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_048",
+            "CSM1cC_158"
+          ]
+        },
+        {
+          "name": "路卡利欧GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_050",
+            "CSM1cC_174",
+            "CSM1cC_195"
+          ]
+        },
+        {
+          "name": "基拉祈",
+          "count": 3,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_077"
+          ]
+        },
+        {
+          "name": "蒂安希◇",
+          "count": 1,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_055"
+          ]
+        },
+        {
+          "name": "玛夏多",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_060"
+          ]
+        },
+        {
+          "name": "巢穴球",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_247",
+            "CSM1aC_123",
+            "CSM1aC_206"
+          ]
+        },
+        {
+          "name": "高级球",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_249",
+            "CSM1cC_126",
+            "CSM1cC_209"
+          ]
+        },
+        {
+          "name": "异兽之环",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_125",
+            "CSM1aC_208"
+          ]
+        },
+        {
+          "name": "宝可梦交替",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_257",
+            "CSM1bC_200"
+          ]
+        },
+        {
+          "name": "离洞绳",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_225",
+            "CSM1cC_119",
+            "CSM1cC_205"
+          ]
+        },
+        {
+          "name": "场地吹风机",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_252",
+            "CSM1aC_126",
+            "CSM1aC_207"
+          ]
+        },
+        {
+          "name": "超级宝可梦回收",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_241",
+            "CSM1DC_335"
+          ]
+        },
+        {
+          "name": "讲究头带",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_269",
+            "CSM1cC_129",
+            "CSM1cC_210"
+          ]
+        },
+        {
+          "name": "逃脱滑板",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_129",
+            "CSM1aC_209"
+          ]
+        },
+        {
+          "name": "竹兰",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_285",
+            "CSM1cC_141",
+            "CSM1cC_186"
+          ]
+        },
+        {
+          "name": "莉莉艾",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_313",
+            "CSM1bC_143",
+            "CSM1bC_181"
+          ]
+        },
+        {
+          "name": "古兹马",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_281",
+            "CSM1aC_138",
+            "CSM1aC_184"
+          ]
+        },
+        {
+          "name": "库库伊博士",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_280",
+            "CSM1cC_139",
+            "CSM1cC_184"
+          ]
+        },
+        {
+          "name": "阿塞萝拉",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1cC_137",
+            "CSM1cC_182"
+          ]
+        },
+        {
+          "name": "裁判",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_284"
+          ]
+        },
+        {
+          "name": "潺潺之丘",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_319",
+            "CSM1cC_146",
+            "CSM1cC_211"
+          ]
+        },
+        {
+          "name": "基本斗能量",
+          "count": 9,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_FIG"
+          ]
+        },
+        {
+          "name": "异兽能量◇",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_150"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "深圳预选第四",
+      "archetype": "沙奈朵GX／索罗亚克GX／阿罗拉九尾GX",
+      "article": "https://www.iyingdi.com/tz/post/5234044",
+      "decklist_image": "https://pic.iyingdi.com/post/content/2022/11/27/15637237/f5128645-7f61-4624-96f4-9907c0ff32ec.png",
+      "cards": [
+        {
+          "name": "拉鲁拉丝",
+          "count": 3,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_073",
+            "CSM1cC_162"
+          ]
+        },
+        {
+          "name": "沙奈朵GX",
+          "count": 3,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_076",
+            "CSM1cC_178",
+            "CSM1cC_199"
+          ]
+        },
+        {
+          "name": "索罗亚",
+          "count": 2,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_090",
+            "CSM1bC_158"
+          ]
+        },
+        {
+          "name": "索罗亚克GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_091",
+            "CSM1bC_170",
+            "CSM1bC_190"
+          ]
+        },
+        {
+          "name": "阿罗拉 六尾",
+          "count": 3,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_003",
+            "CSM1cC_152"
+          ]
+        },
+        {
+          "name": "阿罗拉 九尾GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_005",
+            "CSM1cC_068",
+            "CSM1cC_169",
+            "CSM1cC_191"
+          ]
+        },
+        {
+          "name": "玛夏多",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_060"
+          ]
+        },
+        {
+          "name": "卡璞・蝶蝶GX",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_054",
+            "CSM1aC_174",
+            "CSM1aC_202"
+          ]
+        },
+        {
+          "name": "巢穴球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_247",
+            "CSM1aC_123",
+            "CSM1aC_206"
+          ]
+        },
+        {
+          "name": "高级球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_249",
+            "CSM1cC_126",
+            "CSM1cC_209"
+          ]
+        },
+        {
+          "name": "超级球",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_240"
+          ]
+        },
+        {
+          "name": "神奇糖果",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_253",
+            "CSM1bC_123",
+            "CSM1bC_198"
+          ]
+        },
+        {
+          "name": "宝可梦交替",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_257",
+            "CSM1bC_200"
+          ]
+        },
+        {
+          "name": "能量签",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_228",
+            "CSM1cC_120"
+          ]
+        },
+        {
+          "name": "能量回收",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_230",
+            "CSM1aC_120"
+          ]
+        },
+        {
+          "name": "全满药",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_128"
+          ]
+        },
+        {
+          "name": "朋友手册",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_246",
+            "CSM1bC_121"
+          ]
+        },
+        {
+          "name": "救援担架",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_264",
+            "CSM1bC_126",
+            "CSM1bC_201"
+          ]
+        },
+        {
+          "name": "场地吹风机",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_252",
+            "CSM1aC_126",
+            "CSM1aC_207"
+          ]
+        },
+        {
+          "name": "讲究头带",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_269",
+            "CSM1cC_129",
+            "CSM1cC_210"
+          ]
+        },
+        {
+          "name": "竹兰",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_285",
+            "CSM1cC_141",
+            "CSM1cC_186"
+          ]
+        },
+        {
+          "name": "古兹马",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_281",
+            "CSM1aC_138",
+            "CSM1aC_184"
+          ]
+        },
+        {
+          "name": "莉莉艾",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_313",
+            "CSM1bC_143",
+            "CSM1bC_181"
+          ]
+        },
+        {
+          "name": "卡露妮",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_278",
+            "CSM1DC_327"
+          ]
+        },
+        {
+          "name": "阿塞萝拉",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1cC_137",
+            "CSM1cC_182"
+          ]
+        },
+        {
+          "name": "裁判",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_284"
+          ]
+        },
+        {
+          "name": "基本妖能量",
+          "count": 7,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_FAI"
+          ]
+        },
+        {
+          "name": "双重无色能量",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_324",
+            "CSM1cC_149",
+            "CSM1cC_212"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "南京预选冠军",
+      "archetype": "沙奈朵GX／仙子伊布GX／阿罗拉九尾GX",
+      "article": "https://www.iyingdi.com/tz/post/5233703",
+      "decklist_image": "https://pic.iyingdi.com/post/content/2022/11/27/15637237/d4092b46-522f-403f-a335-cc3b74ae1aff.png",
+      "cards": [
+        {
+          "name": "拉鲁拉丝",
+          "count": 3,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_073",
+            "CSM1cC_162"
+          ]
+        },
+        {
+          "name": "沙奈朵GX",
+          "count": 3,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_076",
+            "CSM1cC_178",
+            "CSM1cC_199"
+          ]
+        },
+        {
+          "name": "伊布",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_101",
+            "CSM1cC_166"
+          ]
+        },
+        {
+          "name": "仙子伊布GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_083",
+            "CSM1cC_179",
+            "CSM1cC_200"
+          ]
+        },
+        {
+          "name": "阿罗拉 六尾",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_003",
+            "CSM1cC_152"
+          ]
+        },
+        {
+          "name": "阿罗拉 九尾GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_005",
+            "CSM1cC_068",
+            "CSM1cC_169",
+            "CSM1cC_191"
+          ]
+        },
+        {
+          "name": "哲尔尼亚斯GX",
+          "count": 1,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_084"
+          ]
+        },
+        {
+          "name": "哲尔尼亚斯◇",
+          "count": 1,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_085"
+          ]
+        },
+        {
+          "name": "萌虻",
+          "count": 1,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_087"
+          ]
+        },
+        {
+          "name": "蝶结萌虻",
+          "count": 1,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_088"
+          ]
+        },
+        {
+          "name": "卡璞・蝶蝶GX",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_054",
+            "CSM1aC_174",
+            "CSM1aC_202"
+          ]
+        },
+        {
+          "name": "玛夏多",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_060"
+          ]
+        },
+        {
+          "name": "巢穴球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_247",
+            "CSM1aC_123",
+            "CSM1aC_206"
+          ]
+        },
+        {
+          "name": "高级球",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_249",
+            "CSM1cC_126",
+            "CSM1cC_209"
+          ]
+        },
+        {
+          "name": "神奇糖果",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_253",
+            "CSM1bC_123",
+            "CSM1bC_198"
+          ]
+        },
+        {
+          "name": "宝可梦交替",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_257",
+            "CSM1bC_200"
+          ]
+        },
+        {
+          "name": "离洞绳",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_225",
+            "CSM1cC_119",
+            "CSM1cC_205"
+          ]
+        },
+        {
+          "name": "能量回收",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_230",
+            "CSM1aC_120"
+          ]
+        },
+        {
+          "name": "能量指尖陀螺",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1bC_119"
+          ]
+        },
+        {
+          "name": "场地吹风机",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_252",
+            "CSM1aC_126",
+            "CSM1aC_207"
+          ]
+        },
+        {
+          "name": "救援担架",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_264",
+            "CSM1bC_126",
+            "CSM1bC_201"
+          ]
+        },
+        {
+          "name": "讲究头带",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_269",
+            "CSM1cC_129",
+            "CSM1cC_210"
+          ]
+        },
+        {
+          "name": "竹兰",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_285",
+            "CSM1cC_141",
+            "CSM1cC_186"
+          ]
+        },
+        {
+          "name": "莉莉艾",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_313",
+            "CSM1bC_143",
+            "CSM1bC_181"
+          ]
+        },
+        {
+          "name": "古兹马",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_281",
+            "CSM1aC_138",
+            "CSM1aC_184"
+          ]
+        },
+        {
+          "name": "潺潺之丘",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_319",
+            "CSM1cC_146",
+            "CSM1cC_211"
+          ]
+        },
+        {
+          "name": "双重无色能量",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_324",
+            "CSM1cC_149",
+            "CSM1cC_212"
+          ]
+        },
+        {
+          "name": "基本妖能量",
+          "count": 7,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_FAI"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "上海预选冠军",
+      "archetype": "索罗亚克GX／鬃岩狼人GX",
+      "article": "https://www.iyingdi.com/tz/post/5240080",
+      "decklist_image": "https://pic.iyingdi.com/post/content/2022/12/13/15637237/7c78a000-e699-4ec3-b981-222668e51a49.png",
+      "cards": [
+        {
+          "name": "索罗亚",
+          "count": 4,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_090",
+            "CSM1bC_158"
+          ]
+        },
+        {
+          "name": "索罗亚克GX",
+          "count": 4,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_091",
+            "CSM1bC_170",
+            "CSM1bC_190"
+          ]
+        },
+        {
+          "name": "岩狗狗",
+          "count": 3,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_058",
+            "CSM1cC_160"
+          ]
+        },
+        {
+          "name": "鬃岩狼人GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1cC",
+          "matching_launch_uids": [
+            "CSM1cC_060",
+            "CSM1cC_176",
+            "CSM1cC_197"
+          ]
+        },
+        {
+          "name": "卡璞・蝶蝶GX",
+          "count": 2,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_054",
+            "CSM1aC_174",
+            "CSM1aC_202"
+          ]
+        },
+        {
+          "name": "卡璞・鸣鸣",
+          "count": 1,
+          "source_product_or_uid": "CSM1bC",
+          "matching_launch_uids": [
+            "CSM1bC_069"
+          ]
+        },
+        {
+          "name": "拉帝欧斯",
+          "count": 1,
+          "source_product_or_uid": "CSM1DC",
+          "matching_launch_uids": [
+            "CSM1DC_105"
+          ]
+        },
+        {
+          "name": "玛夏多",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC",
+          "matching_launch_uids": [
+            "CSM1aC_060"
+          ]
+        },
+        {
+          "name": "高级球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_249",
+            "CSM1cC_126",
+            "CSM1cC_209"
+          ]
+        },
+        {
+          "name": "巢穴球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_247",
+            "CSM1aC_123",
+            "CSM1aC_206"
+          ]
+        },
+        {
+          "name": "超级球",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_240"
+          ]
+        },
+        {
+          "name": "讲究头带",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_269",
+            "CSM1cC_129",
+            "CSM1cC_210"
+          ]
+        },
+        {
+          "name": "友友球",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_255"
+          ]
+        },
+        {
+          "name": "宝可梦交替",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_257",
+            "CSM1bC_200"
+          ]
+        },
+        {
+          "name": "反击增幅器",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_267",
+            "CSM1bC_128"
+          ]
+        },
+        {
+          "name": "多重转换",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_127"
+          ]
+        },
+        {
+          "name": "救援担架",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_264",
+            "CSM1bC_126",
+            "CSM1bC_201"
+          ]
+        },
+        {
+          "name": "朋友手册",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_246",
+            "CSM1bC_121"
+          ]
+        },
+        {
+          "name": "场地吹风机",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_252",
+            "CSM1aC_126",
+            "CSM1aC_207"
+          ]
+        },
+        {
+          "name": "改造之锤",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_122"
+          ]
+        },
+        {
+          "name": "竹兰",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_285",
+            "CSM1cC_141",
+            "CSM1cC_186"
+          ]
+        },
+        {
+          "name": "古兹马",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_281",
+            "CSM1aC_138",
+            "CSM1aC_184"
+          ]
+        },
+        {
+          "name": "裁判",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_284"
+          ]
+        },
+        {
+          "name": "阿塞萝拉",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1cC_137",
+            "CSM1cC_182"
+          ]
+        },
+        {
+          "name": "玛奥",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_305",
+            "CSM1bC_138",
+            "CSM1bC_178"
+          ]
+        },
+        {
+          "name": "库库伊博士",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_280",
+            "CSM1cC_139",
+            "CSM1cC_184"
+          ]
+        },
+        {
+          "name": "莉莉艾",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_313",
+            "CSM1bC_143",
+            "CSM1bC_181"
+          ]
+        },
+        {
+          "name": "拉纳基拉山",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_323"
+          ]
+        },
+        {
+          "name": "双重无色能量",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_324",
+            "CSM1cC_149",
+            "CSM1cC_212"
+          ]
+        },
+        {
+          "name": "基本斗能量",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_FIG"
+          ]
+        },
+        {
+          "name": "彩虹能量",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_151",
+            "CSM1aC_211"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "上海预选 7–2（选手自报）",
+      "archetype": "具甲武者GX／闪电鸟",
+      "article": "https://www.iyingdi.com/tz/post/5234503",
+      "decklist_image": "https://pic.iyingdi.com/post/content/2022/11/30/16198858/b69a934f-825c-4e39-8457-c6b5fe248aec.png",
+      "cards": [
+        {
+          "name": "闪电鸟",
+          "count": 3,
+          "source_product_or_uid": "CSM1bC_051",
+          "matching_launch_uids": [
+            "CSM1bC_051"
+          ]
+        },
+        {
+          "name": "具甲武者GX",
+          "count": 3,
+          "source_product_or_uid": "CSM1bC_040",
+          "matching_launch_uids": [
+            "CSM1bC_040"
+          ]
+        },
+        {
+          "name": "胆小虫",
+          "count": 3,
+          "source_product_or_uid": "CSM1bC_038",
+          "matching_launch_uids": [
+            "CSM1bC_038"
+          ]
+        },
+        {
+          "name": "卡璞・蝶蝶GX",
+          "count": 1,
+          "source_product_or_uid": "CSM1DC_121",
+          "matching_launch_uids": [
+            "CSM1DC_121"
+          ]
+        },
+        {
+          "name": "基拉祈",
+          "count": 3,
+          "source_product_or_uid": "CSM1aC_077",
+          "matching_launch_uids": [
+            "CSM1aC_077"
+          ]
+        },
+        {
+          "name": "卡璞・鸣鸣GX",
+          "count": 1,
+          "source_product_or_uid": "CSM1bC_070",
+          "matching_launch_uids": [
+            "CSM1bC_070"
+          ]
+        },
+        {
+          "name": "玛夏多",
+          "count": 1,
+          "source_product_or_uid": "CSM1aC_060",
+          "matching_launch_uids": [
+            "CSM1aC_060"
+          ]
+        },
+        {
+          "name": "爆肌蚊",
+          "count": 1,
+          "source_product_or_uid": "CSM1cC_063",
+          "matching_launch_uids": [
+            "CSM1cC_063"
+          ]
+        },
+        {
+          "name": "莉莉艾",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_313",
+            "CSM1bC_143",
+            "CSM1bC_181"
+          ]
+        },
+        {
+          "name": "竹兰",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_285",
+            "CSM1cC_141",
+            "CSM1cC_186"
+          ]
+        },
+        {
+          "name": "古兹马",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_281",
+            "CSM1aC_138",
+            "CSM1aC_184"
+          ]
+        },
+        {
+          "name": "阿塞萝拉",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1cC_137",
+            "CSM1cC_182"
+          ]
+        },
+        {
+          "name": "小枫与小南",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_300",
+            "CSM1aC_142",
+            "CSM1aC_187"
+          ]
+        },
+        {
+          "name": "雷霆山◇",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1bC_147"
+          ]
+        },
+        {
+          "name": "生命之森◇",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1bC_149"
+          ]
+        },
+        {
+          "name": "救援担架",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_264",
+            "CSM1bC_126",
+            "CSM1bC_201"
+          ]
+        },
+        {
+          "name": "宝可梦交替",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_257",
+            "CSM1bC_200"
+          ]
+        },
+        {
+          "name": "讲究头带",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_269",
+            "CSM1cC_129",
+            "CSM1cC_210"
+          ]
+        },
+        {
+          "name": "冒险包包",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1bC_124",
+            "CSM1bC_199"
+          ]
+        },
+        {
+          "name": "巢穴球",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_247",
+            "CSM1aC_123",
+            "CSM1aC_206"
+          ]
+        },
+        {
+          "name": "捕网球",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1bC_122",
+            "CSM1bC_197"
+          ]
+        },
+        {
+          "name": "高级球",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_249",
+            "CSM1cC_126",
+            "CSM1cC_209"
+          ]
+        },
+        {
+          "name": "能量签",
+          "count": 1,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_228",
+            "CSM1cC_120"
+          ]
+        },
+        {
+          "name": "逃脱滑板",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_129",
+            "CSM1aC_209"
+          ]
+        },
+        {
+          "name": "离洞绳",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_225",
+            "CSM1cC_119",
+            "CSM1cC_205"
+          ]
+        },
+        {
+          "name": "双重无色能量",
+          "count": 3,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_324",
+            "CSM1cC_149",
+            "CSM1cC_212"
+          ]
+        },
+        {
+          "name": "基本草能量",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_GRA"
+          ]
+        },
+        {
+          "name": "基本雷能量",
+          "count": 2,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1DC_LIG"
+          ]
+        },
+        {
+          "name": "彩虹能量",
+          "count": 4,
+          "source_product_or_uid": null,
+          "matching_launch_uids": [
+            "CSM1aC_151",
+            "CSM1aC_211"
+          ]
+        }
+      ],
+      "event_note": "战绩为选手自报，帖子对参赛日期、人数的描述与赛事官方回顾不一致。"
+    }
+  ],
+  "official_sources": {
+    "qualifier_week_1": "https://www.pokemon.cn/tcg/event/16359.html",
+    "qualifier_week_2": "https://www.pokemon.cn/tcg/event/16357.html",
+    "qualifier_results": "https://www.pokemon.cn/tcg/event/16341.html",
+    "first_expansion_release": "https://www.pokemon.cn/tcg/product/16350.html"
+  },
+  "mapping_notes": [
+    "牌表由公开图片转录。保留图中可辨认的商品或卡号。",
+    "候选卡号按中文卡名和来源可辨认的商品或卡号匹配，并非确认参赛者使用的具体印刷。多种候选时仍需按卡图和卡面效果核对。",
+    "此处只核对首发卡池与构筑张数。对战引擎的卡牌效果和 AI 表现尚未验证。"
+  ],
+  "additional_source": {
+    "event": "上海预选，选手自报 6–2",
+    "archetype": "巨金怪GX／索尔迦雷欧GX",
+    "article": "https://www.iyingdi.com/tz/post/5235426",
+    "decklist_image": "https://pic.iyingdi.com/post/content/2022/12/08/129758/fe664af5-e77d-4e86-91ca-bb4d3dd1b3f5.jpg",
+    "status": "已找到 60 张卡图，待逐张转录核对"
+  }
+}

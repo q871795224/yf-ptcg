@@ -1,0 +1,868 @@
+{
+  "catalog": "../../catalog/launch-pool.json",
+  "deck_archive": "gx-exploration.json",
+  "policy": "Count one deck per exact GX name with that card as the designated lead. Merge all printings of the same name; exclude tournament composites and GX used only as partners.",
+  "playable_gx_card_codes": 183,
+  "gx_names": 86,
+  "covered_names": 86,
+  "uncovered_names": 0,
+  "by_type": {
+    "草": {
+      "total": 9,
+      "covered": [
+        {
+          "name": "兰螳花GX",
+          "launch_uids": [
+            "CSM1bC_034"
+          ],
+          "lead": "CSM1bC_034",
+          "deck": "lurantis-1"
+        },
+        {
+          "name": "具甲武者GX",
+          "launch_uids": [
+            "CSM1bC_040",
+            "CSM1bC_163",
+            "CSM1bC_185"
+          ],
+          "lead": "CSM1bC_040",
+          "deck": "golisopod-1"
+        },
+        {
+          "name": "卡璞・哞哞GX",
+          "launch_uids": [
+            "CSM1bC_041",
+            "CSM1bC_164",
+            "CSM1bC_195"
+          ],
+          "lead": "CSM1bC_041",
+          "deck": "tapu-bulu-3"
+        },
+        {
+          "name": "叶伊布GX",
+          "launch_uids": [
+            "CSM1bC_025",
+            "CSM1bC_161",
+            "CSM1bC_183"
+          ],
+          "lead": "CSM1bC_025",
+          "deck": "leafeon-3"
+        },
+        {
+          "name": "壶壶GX",
+          "launch_uids": [
+            "CSM1bC_014"
+          ],
+          "lead": "CSM1bC_014",
+          "deck": "shuckle-3"
+        },
+        {
+          "name": "毕力吉翁GX",
+          "launch_uids": [
+            "CSM1DC_017"
+          ],
+          "lead": "CSM1DC_017",
+          "deck": "virizion-3"
+        },
+        {
+          "name": "狙射树枭GX",
+          "launch_uids": [
+            "CSM1DC_025",
+            "CSM1bC_030",
+            "CSM1bC_162",
+            "CSM1bC_184"
+          ],
+          "lead": "CSM1DC_025",
+          "deck": "decidueye-3"
+        },
+        {
+          "name": "蜥蜴王GX",
+          "launch_uids": [
+            "CSM1bC_018"
+          ],
+          "lead": "CSM1bC_018",
+          "deck": "g1-3"
+        },
+        {
+          "name": "费洛美螂GX",
+          "launch_uids": [
+            "CSM1bC_043"
+          ],
+          "lead": "CSM1bC_043",
+          "deck": "pheromosa-1"
+        }
+      ],
+      "missing": []
+    },
+    "火": {
+      "total": 9,
+      "covered": [
+        {
+          "name": "凤王GX",
+          "launch_uids": [
+            "CSM1aC_014",
+            "CSM1aC_169",
+            "CSM1aC_191"
+          ],
+          "lead": "CSM1aC_014",
+          "deck": "g1-2"
+        },
+        {
+          "name": "喷火龙GX",
+          "launch_uids": [
+            "CSM1aC_004",
+            "CSM1aC_168",
+            "CSM1aC_190"
+          ],
+          "lead": "CSM1aC_004",
+          "deck": "charizard-2"
+        },
+        {
+          "name": "火焰鸡GX",
+          "launch_uids": [
+            "CSM1aC_017"
+          ],
+          "lead": "CSM1aC_017",
+          "deck": "blaziken-2"
+        },
+        {
+          "name": "炎帝GX",
+          "launch_uids": [
+            "CSM1aC_013"
+          ],
+          "lead": "CSM1aC_013",
+          "deck": "entei-2"
+        },
+        {
+          "name": "炽焰咆哮虎GX",
+          "launch_uids": [
+            "CSM1DC_046"
+          ],
+          "lead": "CSM1DC_046",
+          "deck": "incineroar-2"
+        },
+        {
+          "name": "焰后蜥GX",
+          "launch_uids": [
+            "CSM1DC_049"
+          ],
+          "lead": "CSM1DC_049",
+          "deck": "salazzle-3"
+        },
+        {
+          "name": "熔岩蜗牛GX",
+          "launch_uids": [
+            "CSM1aC_012"
+          ],
+          "lead": "CSM1aC_012",
+          "deck": "magcargo-1"
+        },
+        {
+          "name": "爆焰龟兽GX",
+          "launch_uids": [
+            "CSM1aC_030",
+            "CSM1aC_193"
+          ],
+          "lead": "CSM1aC_030",
+          "deck": "turtonator-1"
+        },
+        {
+          "name": "莱希拉姆GX",
+          "launch_uids": [
+            "CSM1aC_024",
+            "CSM1aC_170",
+            "CSM1aC_192"
+          ],
+          "lead": "CSM1aC_024",
+          "deck": "reshiram-3"
+        }
+      ],
+      "missing": []
+    },
+    "水": {
+      "total": 9,
+      "covered": [
+        {
+          "name": "冰伊布GX",
+          "launch_uids": [
+            "CSM1cC_026",
+            "CSM1cC_171",
+            "CSM1cC_193"
+          ],
+          "lead": "CSM1cC_026",
+          "deck": "glaceon-gx-1"
+        },
+        {
+          "name": "卡璞・鳍鳍GX",
+          "launch_uids": [
+            "CSM1cC_036",
+            "CSM1cC_173",
+            "CSM1cC_203"
+          ],
+          "lead": "CSM1cC_036",
+          "deck": "tapu-fini-2"
+        },
+        {
+          "name": "帕路奇亚GX",
+          "launch_uids": [
+            "CSM1cC_029"
+          ],
+          "lead": "CSM1cC_029",
+          "deck": "palkia-3"
+        },
+        {
+          "name": "弱丁鱼GX",
+          "launch_uids": [
+            "CSM1cC_035"
+          ],
+          "lead": "CSM1cC_035",
+          "deck": "wishiwashi-3"
+        },
+        {
+          "name": "急冻鸟GX",
+          "launch_uids": [
+            "CSM1cC_016",
+            "CSM1cC_170",
+            "CSM1cC_192"
+          ],
+          "lead": "CSM1cC_016",
+          "deck": "articuno-1"
+        },
+        {
+          "name": "拉普拉斯GX",
+          "launch_uids": [
+            "CSM1cC_015"
+          ],
+          "lead": "CSM1cC_015",
+          "deck": "lapras-gx-3"
+        },
+        {
+          "name": "水君GX",
+          "launch_uids": [
+            "CSM1cC_021"
+          ],
+          "lead": "CSM1cC_021",
+          "deck": "suicune-3"
+        },
+        {
+          "name": "甲贺忍蛙GX",
+          "launch_uids": [
+            "CSM1DC_073",
+            "CSM1cC_032",
+            "CSM1cC_172",
+            "CSM1cC_194"
+          ],
+          "lead": "CSM1DC_073",
+          "deck": "greninja-2"
+        },
+        {
+          "name": "西狮海壬GX",
+          "launch_uids": [
+            "CSM1DC_077"
+          ],
+          "lead": "CSM1DC_077",
+          "deck": "primarina-1"
+        }
+      ],
+      "missing": []
+    },
+    "雷": {
+      "total": 8,
+      "covered": [
+        {
+          "name": "卡璞・鸣鸣GX",
+          "launch_uids": [
+            "CSM1bC_070",
+            "CSM1bC_166",
+            "CSM1bC_196"
+          ],
+          "lead": "CSM1bC_070",
+          "deck": "tapu-koko-2"
+        },
+        {
+          "name": "捷克罗姆GX",
+          "launch_uids": [
+            "CSM1bC_063"
+          ],
+          "lead": "CSM1bC_063",
+          "deck": "zekrom-1"
+        },
+        {
+          "name": "电束木GX",
+          "launch_uids": [
+            "CSM1bC_072",
+            "CSM1bC_167",
+            "CSM1bC_187"
+          ],
+          "lead": "CSM1bC_072",
+          "deck": "xurkitree-3"
+        },
+        {
+          "name": "电龙GX",
+          "launch_uids": [
+            "CSM1bC_055"
+          ],
+          "lead": "CSM1bC_055",
+          "deck": "ampharos-2"
+        },
+        {
+          "name": "锹农炮虫GX",
+          "launch_uids": [
+            "CSM1bC_066"
+          ],
+          "lead": "CSM1bC_066",
+          "deck": "vikavolt-gx-2"
+        },
+        {
+          "name": "雷丘GX",
+          "launch_uids": [
+            "CSM1DC_079",
+            "CSM1DC_325",
+            "CSM1DC_331"
+          ],
+          "lead": "CSM1DC_079",
+          "deck": "g2-1"
+        },
+        {
+          "name": "雷公GX",
+          "launch_uids": [
+            "CSM1DC_085"
+          ],
+          "lead": "CSM1DC_085",
+          "deck": "raikou-3"
+        },
+        {
+          "name": "顽皮雷弹GX",
+          "launch_uids": [
+            "CSM1bC_050",
+            "CSM1bC_165",
+            "CSM1bC_186"
+          ],
+          "lead": "CSM1bC_050",
+          "deck": "electrode-3"
+        }
+      ],
+      "missing": []
+    },
+    "超": {
+      "total": 9,
+      "covered": [
+        {
+          "name": "卡璞・蝶蝶GX",
+          "launch_uids": [
+            "CSM1DC_121",
+            "CSM1aC_054",
+            "CSM1aC_174",
+            "CSM1aC_202"
+          ],
+          "lead": "CSM1DC_121",
+          "deck": "gx-csm1dc_121-g1-1"
+        },
+        {
+          "name": "四颚针龙GX",
+          "launch_uids": [
+            "CSM1aC_063",
+            "CSM1aC_176",
+            "CSM1aC_197"
+          ],
+          "lead": "CSM1aC_063",
+          "deck": "gx-csm1ac_063-g1-2"
+        },
+        {
+          "name": "太阳伊布GX",
+          "launch_uids": [
+            "CSM1aC_034",
+            "CSM1aC_172",
+            "CSM1aC_195"
+          ],
+          "lead": "CSM1aC_034",
+          "deck": "gx-csm1ac_034-g1-2"
+        },
+        {
+          "name": "奈克洛兹玛GX",
+          "launch_uids": [
+            "CSM1aC_059"
+          ],
+          "lead": "CSM1aC_059",
+          "deck": "gx-csm1ac_059-g1-1"
+        },
+        {
+          "name": "虚吾伊德GX",
+          "launch_uids": [
+            "CSM1aC_058"
+          ],
+          "lead": "CSM1aC_058",
+          "deck": "gx-csm1ac_058-g1-3"
+        },
+        {
+          "name": "诅咒娃娃GX",
+          "launch_uids": [
+            "CSM1aC_041",
+            "CSM1aC_173",
+            "CSM1aC_196"
+          ],
+          "lead": "CSM1aC_041",
+          "deck": "gx-csm1ac_041-g1-2"
+        },
+        {
+          "name": "超坏星GX",
+          "launch_uids": [
+            "CSM1DC_118"
+          ],
+          "lead": "CSM1DC_118",
+          "deck": "gx-csm1dc_118-g1-2"
+        },
+        {
+          "name": "超梦GX",
+          "launch_uids": [
+            "CSM1aC_031",
+            "CSM1aC_171",
+            "CSM1aC_194"
+          ],
+          "lead": "CSM1aC_031",
+          "deck": "mewtwo-3"
+        },
+        {
+          "name": "露奈雅拉GX",
+          "launch_uids": [
+            "CSM1aC_057",
+            "CSM1aC_175",
+            "CSM1aC_203"
+          ],
+          "lead": "CSM1aC_057",
+          "deck": "lunala-1"
+        }
+      ],
+      "missing": []
+    },
+    "斗": {
+      "total": 6,
+      "covered": [
+        {
+          "name": "基格尔德GX",
+          "launch_uids": [
+            "CSM1cC_054",
+            "CSM1cC_175",
+            "CSM1cC_196"
+          ],
+          "lead": "CSM1cC_054",
+          "deck": "g2-3"
+        },
+        {
+          "name": "怪力GX",
+          "launch_uids": [
+            "CSM1DC_125"
+          ],
+          "lead": "CSM1DC_125",
+          "deck": "machamp-2"
+        },
+        {
+          "name": "爆肌蚊GX",
+          "launch_uids": [
+            "CSM1cC_064",
+            "CSM1cC_177",
+            "CSM1cC_198"
+          ],
+          "lead": "CSM1cC_064",
+          "deck": "gx-csm1cc_064-g1-3"
+        },
+        {
+          "name": "玛夏多GX",
+          "launch_uids": [
+            "CSM1cC_065"
+          ],
+          "lead": "CSM1cC_065",
+          "deck": "gx-csm1cc_065-g1-3"
+        },
+        {
+          "name": "路卡利欧GX",
+          "launch_uids": [
+            "CSM1cC_050",
+            "CSM1cC_174",
+            "CSM1cC_195"
+          ],
+          "lead": "CSM1cC_050",
+          "deck": "gx-csm1cc_050-g1-3"
+        },
+        {
+          "name": "鬃岩狼人GX",
+          "launch_uids": [
+            "CSM1DC_143",
+            "CSM1cC_060",
+            "CSM1cC_176",
+            "CSM1cC_197"
+          ],
+          "lead": "CSM1DC_143",
+          "deck": "gx-csm1dc_143-g1-2"
+        }
+      ],
+      "missing": []
+    },
+    "恶": {
+      "total": 8,
+      "covered": [
+        {
+          "name": "伊裴尔塔尔GX",
+          "launch_uids": [
+            "CSM1DC_162"
+          ],
+          "lead": "CSM1DC_162",
+          "deck": "yveltal-3"
+        },
+        {
+          "name": "恶食大王GX",
+          "launch_uids": [
+            "CSM1bC_100",
+            "CSM1bC_171",
+            "CSM1bC_191"
+          ],
+          "lead": "CSM1bC_100",
+          "deck": "gx-csm1bc_100-g1-3"
+        },
+        {
+          "name": "月亮伊布GX",
+          "launch_uids": [
+            "CSM1bC_083",
+            "CSM1bC_168",
+            "CSM1bC_188"
+          ],
+          "lead": "CSM1bC_083",
+          "deck": "gx-csm1bc_083-g1-2"
+        },
+        {
+          "name": "索罗亚克GX",
+          "launch_uids": [
+            "CSM1DC_158",
+            "CSM1bC_091",
+            "CSM1bC_170",
+            "CSM1bC_190"
+          ],
+          "lead": "CSM1DC_158",
+          "deck": "gx-csm1dc_158-g1-3"
+        },
+        {
+          "name": "胡帕GX",
+          "launch_uids": [
+            "CSM1bC_098"
+          ],
+          "lead": "CSM1bC_098",
+          "deck": "gx-csm1bc_098-g1-1"
+        },
+        {
+          "name": "达克莱伊GX",
+          "launch_uids": [
+            "CSM1bC_086",
+            "CSM1bC_169",
+            "CSM1bC_189"
+          ],
+          "lead": "CSM1bC_086",
+          "deck": "gx-csm1bc_086-g1-1"
+        },
+        {
+          "name": "阿罗拉 拉达GX",
+          "launch_uids": [
+            "CSM1bC_076"
+          ],
+          "lead": "CSM1bC_076",
+          "deck": "gx-csm1bc_076-g1-1"
+        },
+        {
+          "name": "阿罗拉 臭臭泥GX",
+          "launch_uids": [
+            "CSM1bC_081"
+          ],
+          "lead": "CSM1bC_081",
+          "deck": "gx-csm1bc_081-g1-2"
+        }
+      ],
+      "missing": []
+    },
+    "钢": {
+      "total": 9,
+      "covered": [
+        {
+          "name": "勾帕路翁GX",
+          "launch_uids": [
+            "CSM1aC_085"
+          ],
+          "lead": "CSM1aC_085",
+          "deck": "gx-csm1ac_085-g1-1"
+        },
+        {
+          "name": "垒磊石GX",
+          "launch_uids": [
+            "CSM1aC_095",
+            "CSM1aC_180",
+            "CSM1aC_201"
+          ],
+          "lead": "CSM1aC_095",
+          "deck": "gx-csm1ac_095-g1-1"
+        },
+        {
+          "name": "巨金怪GX",
+          "launch_uids": [
+            "CSM1aC_076",
+            "CSM1aC_177",
+            "CSM1aC_199"
+          ],
+          "lead": "CSM1aC_076",
+          "deck": "gx-csm1ac_076-g1-2"
+        },
+        {
+          "name": "巨钳螳螂GX",
+          "launch_uids": [
+            "CSM1DC_166",
+            "CSM1aC_070",
+            "CSM1aC_198"
+          ],
+          "lead": "CSM1DC_166",
+          "deck": "scizor-2"
+        },
+        {
+          "name": "帝牙卢卡GX",
+          "launch_uids": [
+            "CSM1aC_081"
+          ],
+          "lead": "CSM1aC_081",
+          "deck": "gx-csm1ac_081-g1-1"
+        },
+        {
+          "name": "盖诺赛克特GX",
+          "launch_uids": [
+            "CSM1aC_086"
+          ],
+          "lead": "CSM1aC_086",
+          "deck": "gx-csm1ac_086-g1-1"
+        },
+        {
+          "name": "索尔迦雷欧GX",
+          "launch_uids": [
+            "CSM1aC_090",
+            "CSM1aC_178",
+            "CSM1aC_204"
+          ],
+          "lead": "CSM1aC_090",
+          "deck": "solgaleo-2"
+        },
+        {
+          "name": "纸御剑GX",
+          "launch_uids": [
+            "CSM1aC_093",
+            "CSM1aC_179",
+            "CSM1aC_200"
+          ],
+          "lead": "CSM1aC_093",
+          "deck": "gx-csm1ac_093-g1-3"
+        },
+        {
+          "name": "铁火辉夜GX",
+          "launch_uids": [
+            "CSM1DC_179"
+          ],
+          "lead": "CSM1DC_179",
+          "deck": "gx-csm1dc_179-g1-2"
+        }
+      ],
+      "missing": []
+    },
+    "妖": {
+      "total": 4,
+      "covered": [
+        {
+          "name": "仙子伊布GX",
+          "launch_uids": [
+            "CSM1cC_083",
+            "CSM1cC_179",
+            "CSM1cC_200"
+          ],
+          "lead": "CSM1cC_083",
+          "deck": "gx-csm1cc_083-g1-2"
+        },
+        {
+          "name": "哲尔尼亚斯GX",
+          "launch_uids": [
+            "CSM1DC_195",
+            "CSM1cC_084"
+          ],
+          "lead": "CSM1DC_195",
+          "deck": "gx-csm1dc_195-g1-3"
+        },
+        {
+          "name": "沙奈朵GX",
+          "launch_uids": [
+            "CSM1cC_076",
+            "CSM1cC_178",
+            "CSM1cC_199"
+          ],
+          "lead": "CSM1cC_076",
+          "deck": "gx-csm1cc_076-g1-1"
+        },
+        {
+          "name": "谜拟丘GX",
+          "launch_uids": [
+            "CSM1cC_093"
+          ],
+          "lead": "CSM1cC_093",
+          "deck": "mimikyu-3"
+        }
+      ],
+      "missing": []
+    },
+    "龙": {
+      "total": 8,
+      "covered": [
+        {
+          "name": "七夕青鸟GX",
+          "launch_uids": [
+            "CSM1cC_096",
+            "CSM1cC_180",
+            "CSM1cC_201"
+          ],
+          "lead": "CSM1cC_096",
+          "deck": "gx-csm1cc_096-g1-3"
+        },
+        {
+          "name": "快龙GX",
+          "launch_uids": [
+            "CSM1bC_103"
+          ],
+          "lead": "CSM1bC_103",
+          "deck": "gx-csm1bc_103-g1-3"
+        },
+        {
+          "name": "暴飞龙GX",
+          "launch_uids": [
+            "CSM1aC_099"
+          ],
+          "lead": "CSM1aC_099",
+          "deck": "gx-csm1ac_099-g1-1"
+        },
+        {
+          "name": "烈空坐GX",
+          "launch_uids": [
+            "CSM1bC_104",
+            "CSM1bC_172",
+            "CSM1bC_192"
+          ],
+          "lead": "CSM1bC_104",
+          "deck": "gx-csm1bc_104-g1-1"
+        },
+        {
+          "name": "焰白酋雷姆GX",
+          "launch_uids": [
+            "CSM1cC_099"
+          ],
+          "lead": "CSM1cC_099",
+          "deck": "white-kyurem-3"
+        },
+        {
+          "name": "究极奈克洛兹玛GX",
+          "launch_uids": [
+            "CSM1aC_106",
+            "CSM1aC_181",
+            "CSM1aC_205"
+          ],
+          "lead": "CSM1aC_106",
+          "deck": "gx-csm1ac_106-g1-1"
+        },
+        {
+          "name": "阿罗拉 椰蛋树GX",
+          "launch_uids": [
+            "CSM1DC_200"
+          ],
+          "lead": "CSM1DC_200",
+          "deck": "gx-csm1dc_200-g1-3"
+        },
+        {
+          "name": "音波龙GX",
+          "launch_uids": [
+            "CSM1bC_105",
+            "CSM1bC_173",
+            "CSM1bC_193"
+          ],
+          "lead": "CSM1bC_105",
+          "deck": "gx-csm1bc_105-g1-2"
+        }
+      ],
+      "missing": []
+    },
+    "无色": {
+      "total": 6,
+      "covered": [
+        {
+          "name": "卡比兽GX",
+          "launch_uids": [
+            "CSM1cC_102"
+          ],
+          "lead": "CSM1cC_102",
+          "deck": "snorlax-1"
+        },
+        {
+          "name": "猫鼬探长GX",
+          "launch_uids": [
+            "CSM1DC_220"
+          ],
+          "lead": "CSM1DC_220",
+          "deck": "gx-csm1dc_220-g1-3"
+        },
+        {
+          "name": "穿着熊GX",
+          "launch_uids": [
+            "CSM1cC_115"
+          ],
+          "lead": "CSM1cC_115",
+          "deck": "bewear-2"
+        },
+        {
+          "name": "老翁龙GX",
+          "launch_uids": [
+            "CSM1bC_117",
+            "CSM1bC_174",
+            "CSM1bC_194"
+          ],
+          "lead": "CSM1bC_117",
+          "deck": "drampa-1"
+        },
+        {
+          "name": "肯泰罗GX",
+          "launch_uids": [
+            "CSM1cC_100"
+          ],
+          "lead": "CSM1cC_100",
+          "deck": "gx-csm1cc_100-g1-1"
+        },
+        {
+          "name": "银伴战兽GX",
+          "launch_uids": [
+            "CSM1cC_117",
+            "CSM1cC_181",
+            "CSM1cC_202"
+          ],
+          "lead": "CSM1cC_117",
+          "deck": "silvally-2"
+        }
+      ],
+      "missing": []
+    },
+    "水／妖": {
+      "total": 1,
+      "covered": [
+        {
+          "name": "阿罗拉 九尾GX",
+          "launch_uids": [
+            "CSM1DC_183",
+            "CSM1DC_326",
+            "CSM1DC_332",
+            "CSM1cC_005",
+            "CSM1cC_068",
+            "CSM1cC_169",
+            "CSM1cC_191"
+          ],
+          "lead": "CSM1cC_005",
+          "deck": "alolan-ninetales-1"
+        }
+      ],
+      "missing": []
+    }
+  }
+}

@@ -1,0 +1,3017 @@
+{
+  "schema": 1,
+  "engine_sha256": "622a7dfbe41933d2ac37ecc516f13839d903402c1b978947a4426d369f835429",
+  "archive": "gx-exploration-ladder-93.json",
+  "selection": "Highest screen rating with both GX each attacking in at least 25% of games; highest screen rating overall if none qualify.",
+  "screen_schedule": "Tournament and original GX decks play each other and every candidate. Candidates do not play other candidates.",
+  "groups": [
+    {
+      "cores": [
+        "CSM1cC_050",
+        "CSM1cC_064"
+      ],
+      "originals": [
+        "gx-csm1cc_050",
+        "gx-csm1cc_064"
+      ],
+      "candidates": [
+        "dual-1-1",
+        "dual-1-2",
+        "dual-1-3"
+      ],
+      "selected": "dual-1-1",
+      "met_attack_threshold": true,
+      "rating_deltas": {
+        "gx-csm1cc_050": 89.7,
+        "gx-csm1cc_064": 67.2
+      }
+    },
+    {
+      "cores": [
+        "CSM1DC_195",
+        "CSM1cC_076"
+      ],
+      "originals": [
+        "gx-csm1dc_195",
+        "gx-csm1cc_076"
+      ],
+      "candidates": [
+        "dual-2-1",
+        "dual-2-2",
+        "dual-2-3"
+      ],
+      "selected": "dual-2-2",
+      "met_attack_threshold": true,
+      "rating_deltas": {
+        "gx-csm1dc_195": -22.4,
+        "gx-csm1cc_076": 44.7
+      }
+    },
+    {
+      "cores": [
+        "CSM1aC_014",
+        "CSM1aC_024"
+      ],
+      "originals": [
+        "ho-oh",
+        "reshiram"
+      ],
+      "candidates": [
+        "dual-3-1",
+        "dual-3-2",
+        "dual-3-3"
+      ],
+      "selected": "dual-3-2",
+      "met_attack_threshold": false,
+      "rating_deltas": {
+        "ho-oh": 111.1,
+        "reshiram": -67.7
+      }
+    }
+  ],
+  "screen": {
+    "engine": "4.6.2-stable (official)",
+    "policy": "Match.opponent_action",
+    "rating": "Regularized Bradley–Terry, Elo scale, centered at 1000",
+    "decks": {
+      "shenzhen-1": {
+        "CSM1bC_051": 3,
+        "CSM1aC_077": 4,
+        "CSM1bC_070": 2,
+        "CSM1cC_063": 1,
+        "CSM1aC_061": 2,
+        "CSM1aC_062": 2,
+        "CSM1bC_061": 2,
+        "CSM1bC_062": 2,
+        "CSM1aC_060": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 3,
+        "CSM1DC_257": 3,
+        "CSM1DC_264": 2,
+        "CSM1DC_246": 1,
+        "CSM1DC_269": 3,
+        "CSM1aC_129": 2,
+        "CSM1DC_225": 2,
+        "CSM1DC_228": 1,
+        "CSM1DC_281": 4,
+        "CSM1DC_313": 2,
+        "CSM1DC_280": 1,
+        "CSM1DC_300": 2,
+        "CSM1bC_145": 1,
+        "CSM1bC_147": 1,
+        "CSM1DC_LIG": 6,
+        "CSM1aC_151": 2,
+        "CSM1aC_150": 1
+      },
+      "shenzhen-2": {
+        "CSM1bC_090": 4,
+        "CSM1bC_091": 3,
+        "CSM1cC_058": 2,
+        "CSM1cC_060": 2,
+        "CSM1aC_046": 2,
+        "CSM1aC_047": 2,
+        "CSM1DC_106": 1,
+        "CSM1aC_060": 1,
+        "CSM1aC_054": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 4,
+        "CSM1DC_240": 4,
+        "CSM1DC_255": 1,
+        "CSM1DC_264": 2,
+        "CSM1DC_252": 1,
+        "CSM1DC_246": 1,
+        "CSM1DC_269": 1,
+        "CSM1DC_267": 1,
+        "CSM1DC_285": 4,
+        "CSM1DC_313": 2,
+        "CSM1DC_284": 2,
+        "CSM1DC_281": 2,
+        "CSM1cC_137": 2,
+        "CSM1DC_280": 1,
+        "CSM1aC_149": 1,
+        "CSM1DC_324": 4,
+        "CSM1aC_151": 4,
+        "CSM1DC_FIG": 1
+      },
+      "shenzhen-3": {
+        "CSM1cC_064": 3,
+        "CSM1cC_063": 1,
+        "CSM1cC_048": 3,
+        "CSM1cC_050": 2,
+        "CSM1aC_077": 3,
+        "CSM1cC_055": 1,
+        "CSM1aC_060": 1,
+        "CSM1DC_247": 2,
+        "CSM1DC_249": 3,
+        "CSM1aC_125": 3,
+        "CSM1DC_257": 3,
+        "CSM1DC_225": 1,
+        "CSM1DC_252": 1,
+        "CSM1DC_241": 1,
+        "CSM1DC_269": 3,
+        "CSM1aC_129": 2,
+        "CSM1DC_285": 4,
+        "CSM1DC_313": 2,
+        "CSM1DC_281": 4,
+        "CSM1DC_280": 3,
+        "CSM1cC_137": 1,
+        "CSM1DC_284": 1,
+        "CSM1DC_319": 2,
+        "CSM1DC_FIG": 9,
+        "CSM1aC_150": 1
+      },
+      "shenzhen-4": {
+        "CSM1cC_073": 3,
+        "CSM1cC_076": 3,
+        "CSM1bC_090": 2,
+        "CSM1bC_091": 2,
+        "CSM1cC_003": 3,
+        "CSM1cC_068": 2,
+        "CSM1aC_060": 1,
+        "CSM1aC_054": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 4,
+        "CSM1DC_240": 3,
+        "CSM1DC_253": 3,
+        "CSM1DC_257": 1,
+        "CSM1DC_228": 1,
+        "CSM1DC_230": 1,
+        "CSM1aC_128": 1,
+        "CSM1DC_246": 1,
+        "CSM1DC_264": 1,
+        "CSM1DC_252": 1,
+        "CSM1DC_269": 2,
+        "CSM1DC_285": 3,
+        "CSM1DC_281": 2,
+        "CSM1DC_313": 1,
+        "CSM1DC_278": 1,
+        "CSM1cC_137": 1,
+        "CSM1DC_284": 1,
+        "CSM1DC_FAI": 7,
+        "CSM1DC_324": 4
+      },
+      "nanjing-1": {
+        "CSM1cC_073": 3,
+        "CSM1cC_076": 3,
+        "CSM1cC_101": 2,
+        "CSM1cC_083": 2,
+        "CSM1cC_003": 2,
+        "CSM1cC_068": 2,
+        "CSM1cC_084": 1,
+        "CSM1cC_085": 1,
+        "CSM1cC_087": 1,
+        "CSM1cC_088": 1,
+        "CSM1aC_054": 1,
+        "CSM1aC_060": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 3,
+        "CSM1DC_253": 4,
+        "CSM1DC_257": 2,
+        "CSM1DC_225": 1,
+        "CSM1DC_230": 1,
+        "CSM1bC_119": 1,
+        "CSM1DC_252": 1,
+        "CSM1DC_264": 1,
+        "CSM1DC_269": 2,
+        "CSM1DC_285": 4,
+        "CSM1DC_313": 2,
+        "CSM1DC_281": 2,
+        "CSM1DC_319": 1,
+        "CSM1DC_324": 4,
+        "CSM1DC_FAI": 7
+      },
+      "shanghai-1": {
+        "CSM1bC_090": 4,
+        "CSM1bC_091": 4,
+        "CSM1cC_058": 3,
+        "CSM1cC_060": 2,
+        "CSM1aC_054": 2,
+        "CSM1bC_069": 1,
+        "CSM1DC_105": 1,
+        "CSM1aC_060": 1,
+        "CSM1DC_249": 4,
+        "CSM1DC_247": 4,
+        "CSM1DC_240": 2,
+        "CSM1DC_269": 2,
+        "CSM1DC_255": 1,
+        "CSM1DC_257": 1,
+        "CSM1DC_267": 1,
+        "CSM1aC_127": 1,
+        "CSM1DC_264": 1,
+        "CSM1DC_246": 1,
+        "CSM1DC_252": 1,
+        "CSM1aC_122": 1,
+        "CSM1DC_285": 3,
+        "CSM1DC_281": 3,
+        "CSM1DC_284": 2,
+        "CSM1cC_137": 2,
+        "CSM1DC_305": 1,
+        "CSM1DC_280": 1,
+        "CSM1DC_313": 1,
+        "CSM1DC_323": 1,
+        "CSM1DC_324": 4,
+        "CSM1DC_FIG": 3,
+        "CSM1aC_151": 1
+      },
+      "shanghai-7-2": {
+        "CSM1bC_051": 3,
+        "CSM1bC_040": 3,
+        "CSM1bC_038": 3,
+        "CSM1DC_121": 1,
+        "CSM1aC_077": 3,
+        "CSM1bC_070": 1,
+        "CSM1aC_060": 1,
+        "CSM1cC_063": 1,
+        "CSM1DC_313": 2,
+        "CSM1DC_285": 2,
+        "CSM1DC_281": 4,
+        "CSM1cC_137": 1,
+        "CSM1DC_300": 1,
+        "CSM1bC_147": 1,
+        "CSM1bC_149": 1,
+        "CSM1DC_264": 1,
+        "CSM1DC_257": 3,
+        "CSM1DC_269": 2,
+        "CSM1bC_124": 1,
+        "CSM1DC_247": 4,
+        "CSM1bC_122": 2,
+        "CSM1DC_249": 3,
+        "CSM1DC_228": 1,
+        "CSM1aC_129": 2,
+        "CSM1DC_225": 2,
+        "CSM1DC_324": 3,
+        "CSM1DC_GRA": 2,
+        "CSM1DC_LIG": 2,
+        "CSM1aC_151": 4
+      },
+      "gx-csm1cc_050": {
+        "CSM1DC_121": 1,
+        "CSM1DC_129": 1,
+        "CSM1DC_131": 1,
+        "CSM1DC_225": 1,
+        "CSM1DC_228": 1,
+        "CSM1DC_231": 1,
+        "CSM1DC_236": 1,
+        "CSM1DC_239": 1,
+        "CSM1DC_245": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 3,
+        "CSM1DC_253": 1,
+        "CSM1DC_256": 1,
+        "CSM1DC_257": 1,
+        "CSM1DC_269": 1,
+        "CSM1DC_270": 1,
+        "CSM1DC_276": 1,
+        "CSM1DC_280": 1,
+        "CSM1DC_286": 1,
+        "CSM1DC_296": 1,
+        "CSM1DC_298": 2,
+        "CSM1DC_303": 1,
+        "CSM1DC_311": 1,
+        "CSM1DC_321": 2,
+        "CSM1DC_FIG": 11,
+        "CSM1aC_064": 1,
+        "CSM1aC_187": 1,
+        "CSM1bC_129": 1,
+        "CSM1cC_040": 1,
+        "CSM1cC_045": 1,
+        "CSM1cC_048": 4,
+        "CSM1cC_050": 4,
+        "CSM1cC_056": 4,
+        "CSM1cC_130": 1
+      },
+      "gx-csm1cc_064": {
+        "CSM1DC_126": 1,
+        "CSM1DC_134": 2,
+        "CSM1DC_141": 2,
+        "CSM1DC_230": 2,
+        "CSM1DC_234": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_249": 3,
+        "CSM1DC_253": 1,
+        "CSM1DC_256": 1,
+        "CSM1DC_257": 1,
+        "CSM1DC_261": 1,
+        "CSM1DC_263": 2,
+        "CSM1DC_264": 1,
+        "CSM1DC_271": 1,
+        "CSM1DC_276": 1,
+        "CSM1DC_277": 2,
+        "CSM1DC_282": 1,
+        "CSM1DC_293": 2,
+        "CSM1DC_296": 2,
+        "CSM1DC_298": 2,
+        "CSM1DC_300": 1,
+        "CSM1DC_309": 1,
+        "CSM1DC_322": 1,
+        "CSM1DC_FIG": 11,
+        "CSM1aC_122": 2,
+        "CSM1aC_129": 1,
+        "CSM1bC_013": 1,
+        "CSM1bC_104": 2,
+        "CSM1bC_149": 1,
+        "CSM1cC_037": 1,
+        "CSM1cC_055": 1,
+        "CSM1cC_063": 1,
+        "CSM1cC_064": 4
+      },
+      "gx-csm1dc_195": {
+        "CSM1DC_116": 1,
+        "CSM1DC_181": 1,
+        "CSM1DC_184": 1,
+        "CSM1DC_195": 4,
+        "CSM1DC_199": 2,
+        "CSM1DC_225": 1,
+        "CSM1DC_228": 1,
+        "CSM1DC_231": 1,
+        "CSM1DC_239": 1,
+        "CSM1DC_242": 1,
+        "CSM1DC_245": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 3,
+        "CSM1DC_253": 1,
+        "CSM1DC_258": 1,
+        "CSM1DC_269": 1,
+        "CSM1DC_270": 1,
+        "CSM1DC_276": 1,
+        "CSM1DC_280": 1,
+        "CSM1DC_286": 1,
+        "CSM1DC_295": 2,
+        "CSM1DC_296": 1,
+        "CSM1DC_298": 1,
+        "CSM1DC_303": 1,
+        "CSM1DC_309": 1,
+        "CSM1DC_312": 1,
+        "CSM1DC_321": 2,
+        "CSM1DC_FAI": 11,
+        "CSM1aC_119": 1,
+        "CSM1aC_139": 1,
+        "CSM1aC_187": 1,
+        "CSM1bC_129": 1,
+        "CSM1cC_071": 1,
+        "CSM1cC_087": 1,
+        "CSM1cC_091": 1,
+        "CSM1cC_093": 3,
+        "CSM1cC_130": 1
+      },
+      "gx-csm1cc_076": {
+        "CSM1DC_181": 1,
+        "CSM1DC_188": 4,
+        "CSM1DC_189": 4,
+        "CSM1DC_195": 3,
+        "CSM1DC_225": 1,
+        "CSM1DC_233": 1,
+        "CSM1DC_242": 1,
+        "CSM1DC_243": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_249": 3,
+        "CSM1DC_252": 1,
+        "CSM1DC_258": 1,
+        "CSM1DC_259": 1,
+        "CSM1DC_262": 1,
+        "CSM1DC_266": 1,
+        "CSM1DC_270": 1,
+        "CSM1DC_285": 2,
+        "CSM1DC_298": 2,
+        "CSM1DC_300": 1,
+        "CSM1DC_310": 1,
+        "CSM1DC_311": 2,
+        "CSM1DC_313": 1,
+        "CSM1DC_318": 1,
+        "CSM1DC_319": 1,
+        "CSM1DC_FAI": 9,
+        "CSM1bC_125": 1,
+        "CSM1bC_142": 1,
+        "CSM1cC_069": 1,
+        "CSM1cC_071": 1,
+        "CSM1cC_076": 4,
+        "CSM1cC_085": 1,
+        "CSM1cC_091": 1,
+        "CSM1cC_131": 2
+      },
+      "ho-oh": {
+        "CSM1DC_038": 1,
+        "CSM1DC_047": 1,
+        "CSM1DC_048": 3,
+        "CSM1DC_116": 1,
+        "CSM1DC_224": 1,
+        "CSM1DC_228": 1,
+        "CSM1DC_229": 1,
+        "CSM1DC_231": 1,
+        "CSM1DC_236": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 4,
+        "CSM1DC_251": 2,
+        "CSM1DC_264": 1,
+        "CSM1DC_265": 1,
+        "CSM1DC_275": 1,
+        "CSM1DC_279": 1,
+        "CSM1DC_281": 1,
+        "CSM1DC_291": 1,
+        "CSM1DC_293": 1,
+        "CSM1DC_298": 1,
+        "CSM1DC_303": 1,
+        "CSM1DC_313": 1,
+        "CSM1DC_FIR": 11,
+        "CSM1aC_002": 1,
+        "CSM1aC_014": 3,
+        "CSM1aC_030": 2,
+        "CSM1aC_077": 1,
+        "CSM1aC_118": 1,
+        "CSM1aC_129": 1,
+        "CSM1aC_131": 1,
+        "CSM1aC_133": 1,
+        "CSM1aC_136": 1,
+        "CSM1aC_187": 2,
+        "CSM1bC_013": 1,
+        "CSM1bC_120": 1,
+        "CSM1bC_124": 1,
+        "CSM1bC_127": 1
+      },
+      "reshiram": {
+        "CSM1DC_035": 1,
+        "CSM1DC_042": 2,
+        "CSM1DC_116": 2,
+        "CSM1DC_230": 1,
+        "CSM1DC_234": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 3,
+        "CSM1DC_254": 1,
+        "CSM1DC_260": 1,
+        "CSM1DC_264": 2,
+        "CSM1DC_265": 1,
+        "CSM1DC_267": 1,
+        "CSM1DC_271": 1,
+        "CSM1DC_276": 1,
+        "CSM1DC_277": 1,
+        "CSM1DC_279": 2,
+        "CSM1DC_282": 1,
+        "CSM1DC_290": 1,
+        "CSM1DC_296": 1,
+        "CSM1DC_297": 1,
+        "CSM1DC_298": 2,
+        "CSM1DC_300": 1,
+        "CSM1DC_303": 1,
+        "CSM1DC_319": 1,
+        "CSM1DC_323": 1,
+        "CSM1DC_FIR": 11,
+        "CSM1aC_014": 1,
+        "CSM1aC_015": 2,
+        "CSM1aC_021": 3,
+        "CSM1aC_024": 4,
+        "CSM1aC_125": 1,
+        "CSM1aC_129": 1,
+        "CSM1bC_120": 1,
+        "CSM1cC_128": 1
+      },
+      "dual-1-1": {
+        "CSM1DC_100": 1,
+        "CSM1DC_176": 1,
+        "CSM1DC_211": 1,
+        "CSM1DC_225": 1,
+        "CSM1DC_235": 1,
+        "CSM1DC_236": 1,
+        "CSM1DC_238": 1,
+        "CSM1DC_240": 1,
+        "CSM1DC_242": 1,
+        "CSM1DC_243": 1,
+        "CSM1DC_244": 1,
+        "CSM1DC_246": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_249": 3,
+        "CSM1DC_258": 1,
+        "CSM1DC_263": 2,
+        "CSM1DC_264": 1,
+        "CSM1DC_273": 1,
+        "CSM1DC_286": 1,
+        "CSM1DC_290": 1,
+        "CSM1DC_291": 2,
+        "CSM1DC_294": 1,
+        "CSM1DC_298": 2,
+        "CSM1DC_299": 1,
+        "CSM1DC_301": 1,
+        "CSM1DC_304": 1,
+        "CSM1DC_306": 1,
+        "CSM1DC_308": 1,
+        "CSM1DC_313": 1,
+        "CSM1DC_FIG": 10,
+        "CSM1aC_119": 1,
+        "CSM1aC_135": 1,
+        "CSM1bC_079": 1,
+        "CSM1cC_048": 3,
+        "CSM1cC_050": 3,
+        "CSM1cC_064": 3,
+        "CSM1cC_114": 1,
+        "CSM1cC_125": 1
+      },
+      "dual-1-2": {
+        "CSM1DC_011": 1,
+        "CSM1DC_033": 1,
+        "CSM1DC_036": 1,
+        "CSM1DC_102": 1,
+        "CSM1DC_141": 1,
+        "CSM1DC_227": 3,
+        "CSM1DC_230": 1,
+        "CSM1DC_242": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_249": 3,
+        "CSM1DC_250": 1,
+        "CSM1DC_263": 1,
+        "CSM1DC_265": 1,
+        "CSM1DC_271": 1,
+        "CSM1DC_276": 1,
+        "CSM1DC_285": 1,
+        "CSM1DC_291": 1,
+        "CSM1DC_293": 1,
+        "CSM1DC_294": 2,
+        "CSM1DC_296": 1,
+        "CSM1DC_298": 2,
+        "CSM1DC_299": 1,
+        "CSM1DC_300": 1,
+        "CSM1DC_305": 1,
+        "CSM1DC_313": 1,
+        "CSM1DC_321": 1,
+        "CSM1DC_FIG": 9,
+        "CSM1aC_055": 1,
+        "CSM1aC_127": 1,
+        "CSM1aC_135": 1,
+        "CSM1bC_004": 1,
+        "CSM1bC_113": 1,
+        "CSM1bC_122": 2,
+        "CSM1bC_142": 1,
+        "CSM1cC_048": 3,
+        "CSM1cC_050": 2,
+        "CSM1cC_064": 3,
+        "CSM1cC_106": 1
+      },
+      "dual-1-3": {
+        "CSM1DC_086": 1,
+        "CSM1DC_122": 1,
+        "CSM1DC_135": 1,
+        "CSM1DC_202": 1,
+        "CSM1DC_225": 1,
+        "CSM1DC_227": 1,
+        "CSM1DC_240": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_249": 3,
+        "CSM1DC_250": 2,
+        "CSM1DC_258": 1,
+        "CSM1DC_262": 1,
+        "CSM1DC_264": 1,
+        "CSM1DC_266": 1,
+        "CSM1DC_271": 1,
+        "CSM1DC_272": 1,
+        "CSM1DC_273": 1,
+        "CSM1DC_279": 1,
+        "CSM1DC_285": 1,
+        "CSM1DC_293": 2,
+        "CSM1DC_294": 1,
+        "CSM1DC_295": 1,
+        "CSM1DC_298": 2,
+        "CSM1DC_300": 1,
+        "CSM1DC_303": 1,
+        "CSM1DC_309": 1,
+        "CSM1DC_313": 1,
+        "CSM1DC_314": 1,
+        "CSM1DC_FIG": 9,
+        "CSM1aC_122": 1,
+        "CSM1aC_134": 1,
+        "CSM1bC_119": 1,
+        "CSM1bC_122": 1,
+        "CSM1bC_134": 1,
+        "CSM1cC_048": 3,
+        "CSM1cC_050": 3,
+        "CSM1cC_058": 1,
+        "CSM1cC_064": 3,
+        "CSM1cC_069": 1
+      },
+      "dual-2-1": {
+        "CSM1DC_011": 1,
+        "CSM1DC_051": 1,
+        "CSM1DC_181": 1,
+        "CSM1DC_188": 3,
+        "CSM1DC_189": 2,
+        "CSM1DC_195": 3,
+        "CSM1DC_216": 1,
+        "CSM1DC_227": 1,
+        "CSM1DC_242": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_249": 4,
+        "CSM1DC_252": 3,
+        "CSM1DC_253": 2,
+        "CSM1DC_255": 1,
+        "CSM1DC_257": 1,
+        "CSM1DC_261": 1,
+        "CSM1DC_268": 1,
+        "CSM1DC_270": 1,
+        "CSM1DC_279": 1,
+        "CSM1DC_280": 3,
+        "CSM1DC_288": 1,
+        "CSM1DC_307": 1,
+        "CSM1DC_309": 2,
+        "CSM1DC_311": 1,
+        "CSM1DC_320": 1,
+        "CSM1DC_FAI": 9,
+        "CSM1aC_001": 1,
+        "CSM1aC_065": 1,
+        "CSM1bC_032": 1,
+        "CSM1bC_052": 1,
+        "CSM1bC_119": 1,
+        "CSM1bC_120": 1,
+        "CSM1cC_003": 1,
+        "CSM1cC_076": 2,
+        "CSM1cC_131": 1
+      },
+      "dual-2-2": {
+        "CSM1DC_033": 1,
+        "CSM1DC_188": 3,
+        "CSM1DC_189": 2,
+        "CSM1DC_195": 3,
+        "CSM1DC_221": 1,
+        "CSM1DC_225": 1,
+        "CSM1DC_235": 2,
+        "CSM1DC_240": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_248": 1,
+        "CSM1DC_249": 3,
+        "CSM1DC_253": 2,
+        "CSM1DC_255": 1,
+        "CSM1DC_257": 1,
+        "CSM1DC_267": 1,
+        "CSM1DC_276": 1,
+        "CSM1DC_284": 1,
+        "CSM1DC_291": 2,
+        "CSM1DC_294": 1,
+        "CSM1DC_295": 1,
+        "CSM1DC_296": 1,
+        "CSM1DC_309": 2,
+        "CSM1DC_313": 1,
+        "CSM1DC_FAI": 10,
+        "CSM1aC_127": 1,
+        "CSM1bC_031": 1,
+        "CSM1bC_113": 1,
+        "CSM1bC_120": 2,
+        "CSM1bC_125": 1,
+        "CSM1bC_129": 1,
+        "CSM1bC_149": 1,
+        "CSM1cC_076": 3,
+        "CSM1cC_109": 1,
+        "CSM1cC_130": 1,
+        "CSM1cC_145": 1
+      },
+      "dual-2-3": {
+        "CSM1DC_051": 1,
+        "CSM1DC_105": 1,
+        "CSM1DC_126": 1,
+        "CSM1DC_163": 1,
+        "CSM1DC_188": 3,
+        "CSM1DC_189": 2,
+        "CSM1DC_195": 2,
+        "CSM1DC_228": 2,
+        "CSM1DC_234": 1,
+        "CSM1DC_241": 1,
+        "CSM1DC_246": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_249": 4,
+        "CSM1DC_253": 2,
+        "CSM1DC_254": 1,
+        "CSM1DC_255": 1,
+        "CSM1DC_261": 1,
+        "CSM1DC_263": 2,
+        "CSM1DC_273": 1,
+        "CSM1DC_274": 1,
+        "CSM1DC_284": 1,
+        "CSM1DC_285": 1,
+        "CSM1DC_292": 1,
+        "CSM1DC_296": 1,
+        "CSM1DC_297": 1,
+        "CSM1DC_300": 2,
+        "CSM1DC_301": 1,
+        "CSM1DC_304": 1,
+        "CSM1DC_309": 2,
+        "CSM1DC_FAI": 8,
+        "CSM1aC_053": 1,
+        "CSM1aC_187": 1,
+        "CSM1bC_068": 1,
+        "CSM1bC_125": 1,
+        "CSM1bC_134": 1,
+        "CSM1cC_076": 2,
+        "CSM1cC_106": 1,
+        "CSM1cC_133": 1
+      },
+      "dual-3-1": {
+        "CSM1DC_018": 1,
+        "CSM1DC_038": 1,
+        "CSM1DC_100": 1,
+        "CSM1DC_144": 1,
+        "CSM1DC_159": 1,
+        "CSM1DC_217": 1,
+        "CSM1DC_229": 1,
+        "CSM1DC_230": 1,
+        "CSM1DC_234": 1,
+        "CSM1DC_235": 1,
+        "CSM1DC_236": 1,
+        "CSM1DC_247": 3,
+        "CSM1DC_249": 3,
+        "CSM1DC_250": 1,
+        "CSM1DC_253": 1,
+        "CSM1DC_256": 1,
+        "CSM1DC_259": 1,
+        "CSM1DC_260": 1,
+        "CSM1DC_275": 1,
+        "CSM1DC_280": 2,
+        "CSM1DC_281": 1,
+        "CSM1DC_284": 1,
+        "CSM1DC_285": 1,
+        "CSM1DC_290": 1,
+        "CSM1DC_293": 1,
+        "CSM1DC_294": 1,
+        "CSM1DC_298": 1,
+        "CSM1DC_299": 1,
+        "CSM1DC_300": 1,
+        "CSM1DC_303": 1,
+        "CSM1DC_308": 1,
+        "CSM1DC_322": 1,
+        "CSM1DC_FIR": 9,
+        "CSM1aC_014": 2,
+        "CSM1aC_024": 2,
+        "CSM1aC_096": 1,
+        "CSM1aC_115": 1,
+        "CSM1aC_134": 2,
+        "CSM1bC_116": 1,
+        "CSM1bC_120": 1,
+        "CSM1cC_069": 1,
+        "CSM1cC_077": 1,
+        "CSM1cC_128": 1,
+        "CSM1cC_135": 1
+      },
+      "dual-3-2": {
+        "CSM1DC_070": 1,
+        "CSM1DC_105": 1,
+        "CSM1DC_106": 1,
+        "CSM1DC_196": 1,
+        "CSM1DC_207": 1,
+        "CSM1DC_225": 2,
+        "CSM1DC_242": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 3,
+        "CSM1DC_261": 2,
+        "CSM1DC_262": 1,
+        "CSM1DC_269": 1,
+        "CSM1DC_275": 1,
+        "CSM1DC_276": 2,
+        "CSM1DC_279": 1,
+        "CSM1DC_289": 1,
+        "CSM1DC_293": 1,
+        "CSM1DC_298": 1,
+        "CSM1DC_303": 1,
+        "CSM1DC_310": 1,
+        "CSM1DC_311": 1,
+        "CSM1DC_319": 1,
+        "CSM1DC_FIR": 9,
+        "CSM1aC_014": 2,
+        "CSM1aC_024": 2,
+        "CSM1aC_122": 1,
+        "CSM1aC_133": 1,
+        "CSM1aC_136": 1,
+        "CSM1aC_187": 1,
+        "CSM1bC_031": 1,
+        "CSM1bC_032": 1,
+        "CSM1bC_074": 1,
+        "CSM1bC_097": 1,
+        "CSM1bC_115": 1,
+        "CSM1bC_119": 1,
+        "CSM1bC_120": 1,
+        "CSM1bC_122": 1,
+        "CSM1bC_124": 1,
+        "CSM1bC_132": 1,
+        "CSM1bC_133": 1,
+        "CSM1bC_147": 1,
+        "CSM1cC_116": 1
+      },
+      "dual-3-3": {
+        "CSM1DC_010": 1,
+        "CSM1DC_031": 1,
+        "CSM1DC_033": 1,
+        "CSM1DC_209": 1,
+        "CSM1DC_225": 1,
+        "CSM1DC_247": 4,
+        "CSM1DC_249": 3,
+        "CSM1DC_256": 1,
+        "CSM1DC_259": 1,
+        "CSM1DC_262": 1,
+        "CSM1DC_265": 1,
+        "CSM1DC_266": 1,
+        "CSM1DC_267": 1,
+        "CSM1DC_269": 1,
+        "CSM1DC_274": 1,
+        "CSM1DC_275": 1,
+        "CSM1DC_287": 1,
+        "CSM1DC_290": 1,
+        "CSM1DC_293": 2,
+        "CSM1DC_298": 1,
+        "CSM1DC_300": 1,
+        "CSM1DC_303": 1,
+        "CSM1DC_305": 1,
+        "CSM1DC_309": 1,
+        "CSM1DC_310": 1,
+        "CSM1DC_313": 1,
+        "CSM1DC_FIR": 11,
+        "CSM1aC_014": 3,
+        "CSM1aC_024": 2,
+        "CSM1aC_025": 1,
+        "CSM1aC_096": 1,
+        "CSM1aC_133": 2,
+        "CSM1aC_143": 1,
+        "CSM1bC_088": 1,
+        "CSM1bC_116": 1,
+        "CSM1bC_120": 2,
+        "CSM1bC_127": 1,
+        "CSM1cC_109": 1,
+        "CSM1cC_132": 1
+      }
+    },
+    "ladder": [
+      {
+        "kind": "deck",
+        "id": "shanghai-7-2",
+        "rating": 1206.0,
+        "games": 42,
+        "title": "上海预选 7–2（选手自报） · 具甲武者GX／闪电鸟",
+        "origin": "tournament",
+        "wins": 33,
+        "draws": 0,
+        "losses": 9
+      },
+      {
+        "kind": "deck",
+        "id": "dual-1-1",
+        "rating": 1189.7,
+        "games": 26,
+        "title": "路卡利欧GX／爆肌蚊GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1cC_050",
+          "CSM1cC_064"
+        ],
+        "wins": 20,
+        "draws": 0,
+        "losses": 6,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1cC_050": {
+              "games": 20,
+              "median_first_turn": 6.5
+            },
+            "CSM1cC_064": {
+              "games": 16,
+              "median_first_turn": 5.0
+            }
+          },
+          "both_cores_attacked": 10
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "gx-csm1dc_195",
+        "rating": 1167.5,
+        "games": 42,
+        "title": "哲尔尼亚斯GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1DC_195"
+        ],
+        "archived_93_deck_rating": 1224.7,
+        "wins": 31,
+        "draws": 0,
+        "losses": 11,
+        "attack_summary": {
+          "games": 42,
+          "cores": {
+            "CSM1DC_195": {
+              "games": 38,
+              "median_first_turn": 5.5
+            }
+          },
+          "both_cores_attacked": 38
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "dual-1-2",
+        "rating": 1131.6,
+        "games": 26,
+        "title": "路卡利欧GX／爆肌蚊GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1cC_050",
+          "CSM1cC_064"
+        ],
+        "wins": 18,
+        "draws": 0,
+        "losses": 8,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1cC_050": {
+              "games": 21,
+              "median_first_turn": 4
+            },
+            "CSM1cC_064": {
+              "games": 17,
+              "median_first_turn": 6
+            }
+          },
+          "both_cores_attacked": 13
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "gx-csm1cc_064",
+        "rating": 1131.5,
+        "games": 42,
+        "title": "爆肌蚊GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1cC_064"
+        ],
+        "archived_93_deck_rating": 1207.3,
+        "wins": 29,
+        "draws": 0,
+        "losses": 13,
+        "attack_summary": {
+          "games": 42,
+          "cores": {
+            "CSM1cC_064": {
+              "games": 28,
+              "median_first_turn": 7.0
+            }
+          },
+          "both_cores_attacked": 28
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "shenzhen-3",
+        "rating": 1097.3,
+        "games": 42,
+        "title": "深圳预选季军 · 爆肌蚊GX／路卡利欧GX",
+        "origin": "tournament",
+        "wins": 27,
+        "draws": 0,
+        "losses": 15
+      },
+      {
+        "kind": "deck",
+        "id": "dual-2-2",
+        "rating": 1051.5,
+        "games": 26,
+        "title": "哲尔尼亚斯GX／沙奈朵GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1DC_195",
+          "CSM1cC_076"
+        ],
+        "wins": 15,
+        "draws": 0,
+        "losses": 11,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1DC_195": {
+              "games": 16,
+              "median_first_turn": 12.5
+            },
+            "CSM1cC_076": {
+              "games": 13,
+              "median_first_turn": 17
+            }
+          },
+          "both_cores_attacked": 7
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "nanjing-1",
+        "rating": 1048.1,
+        "games": 42,
+        "title": "南京预选冠军 · 沙奈朵GX／仙子伊布GX／阿罗拉九尾GX",
+        "origin": "tournament",
+        "wins": 24,
+        "draws": 0,
+        "losses": 18
+      },
+      {
+        "kind": "deck",
+        "id": "dual-1-3",
+        "rating": 1025.8,
+        "games": 26,
+        "title": "路卡利欧GX／爆肌蚊GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1cC_050",
+          "CSM1cC_064"
+        ],
+        "wins": 14,
+        "draws": 0,
+        "losses": 12,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1cC_050": {
+              "games": 18,
+              "median_first_turn": 10.0
+            },
+            "CSM1cC_064": {
+              "games": 20,
+              "median_first_turn": 11.5
+            }
+          },
+          "both_cores_attacked": 14
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "shanghai-1",
+        "rating": 1016.0,
+        "games": 42,
+        "title": "上海预选冠军 · 索罗亚克GX／鬃岩狼人GX",
+        "origin": "tournament",
+        "wins": 22,
+        "draws": 0,
+        "losses": 20
+      },
+      {
+        "kind": "deck",
+        "id": "gx-csm1cc_050",
+        "rating": 1000.1,
+        "games": 42,
+        "title": "路卡利欧GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1cC_050"
+        ],
+        "archived_93_deck_rating": 1192.6,
+        "wins": 21,
+        "draws": 0,
+        "losses": 21,
+        "attack_summary": {
+          "games": 42,
+          "cores": {
+            "CSM1cC_050": {
+              "games": 30,
+              "median_first_turn": 21.0
+            }
+          },
+          "both_cores_attacked": 30
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "dual-2-3",
+        "rating": 974.6,
+        "games": 26,
+        "title": "哲尔尼亚斯GX／沙奈朵GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1DC_195",
+          "CSM1cC_076"
+        ],
+        "wins": 12,
+        "draws": 0,
+        "losses": 14,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1DC_195": {
+              "games": 15,
+              "median_first_turn": 8
+            },
+            "CSM1cC_076": {
+              "games": 8,
+              "median_first_turn": 19.5
+            }
+          },
+          "both_cores_attacked": 3
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "dual-3-2",
+        "rating": 974.6,
+        "games": 26,
+        "title": "凤王GX／莱希拉姆GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1aC_014",
+          "CSM1aC_024"
+        ],
+        "wins": 12,
+        "draws": 0,
+        "losses": 14,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1aC_014": {
+              "games": 5,
+              "median_first_turn": 17
+            },
+            "CSM1aC_024": {
+              "games": 13,
+              "median_first_turn": 2
+            }
+          },
+          "both_cores_attacked": 2
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "reshiram",
+        "rating": 968.2,
+        "games": 42,
+        "title": "莱希拉姆GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1aC_024"
+        ],
+        "archived_93_deck_rating": 1094.9,
+        "wins": 19,
+        "draws": 0,
+        "losses": 23,
+        "attack_summary": {
+          "games": 42,
+          "cores": {
+            "CSM1aC_024": {
+              "games": 35,
+              "median_first_turn": 15
+            }
+          },
+          "both_cores_attacked": 35
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "dual-2-1",
+        "rating": 948.8,
+        "games": 26,
+        "title": "哲尔尼亚斯GX／沙奈朵GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1DC_195",
+          "CSM1cC_076"
+        ],
+        "wins": 11,
+        "draws": 0,
+        "losses": 15,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1DC_195": {
+              "games": 10,
+              "median_first_turn": 11.0
+            },
+            "CSM1cC_076": {
+              "games": 10,
+              "median_first_turn": 18.0
+            }
+          },
+          "both_cores_attacked": 3
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "gx-csm1cc_076",
+        "rating": 935.9,
+        "games": 42,
+        "title": "沙奈朵GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1cC_076"
+        ],
+        "archived_93_deck_rating": 1104.7,
+        "wins": 17,
+        "draws": 0,
+        "losses": 25,
+        "attack_summary": {
+          "games": 42,
+          "cores": {
+            "CSM1cC_076": {
+              "games": 19,
+              "median_first_turn": 23
+            }
+          },
+          "both_cores_attacked": 19
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "shenzhen-2",
+        "rating": 919.5,
+        "games": 42,
+        "title": "深圳预选亚军 · 索罗亚克GX／鬃岩狼人GX／灰尘山",
+        "origin": "tournament",
+        "wins": 16,
+        "draws": 0,
+        "losses": 26
+      },
+      {
+        "kind": "deck",
+        "id": "dual-3-3",
+        "rating": 896.0,
+        "games": 26,
+        "title": "凤王GX／莱希拉姆GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1aC_014",
+          "CSM1aC_024"
+        ],
+        "wins": 9,
+        "draws": 0,
+        "losses": 17,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1aC_014": {
+              "games": 6,
+              "median_first_turn": 16.0
+            },
+            "CSM1aC_024": {
+              "games": 16,
+              "median_first_turn": 2.0
+            }
+          },
+          "both_cores_attacked": 3
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "shenzhen-4",
+        "rating": 886.0,
+        "games": 42,
+        "title": "深圳预选第四 · 沙奈朵GX／索罗亚克GX／阿罗拉九尾GX",
+        "origin": "tournament",
+        "wins": 14,
+        "draws": 0,
+        "losses": 28
+      },
+      {
+        "kind": "deck",
+        "id": "ho-oh",
+        "rating": 868.7,
+        "games": 42,
+        "title": "凤王GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1aC_014"
+        ],
+        "archived_93_deck_rating": 826.8,
+        "wins": 13,
+        "draws": 0,
+        "losses": 29,
+        "attack_summary": {
+          "games": 42,
+          "cores": {
+            "CSM1aC_014": {
+              "games": 2,
+              "median_first_turn": 15.0
+            }
+          },
+          "both_cores_attacked": 2
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "dual-3-1",
+        "rating": 810.3,
+        "games": 26,
+        "title": "凤王GX／莱希拉姆GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1aC_014",
+          "CSM1aC_024"
+        ],
+        "wins": 6,
+        "draws": 0,
+        "losses": 20,
+        "attack_summary": {
+          "games": 26,
+          "cores": {
+            "CSM1aC_014": {
+              "games": 6,
+              "median_first_turn": 20.0
+            },
+            "CSM1aC_024": {
+              "games": 14,
+              "median_first_turn": 13.5
+            }
+          },
+          "both_cores_attacked": 1
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "shenzhen-1",
+        "rating": 752.2,
+        "games": 42,
+        "title": "深圳预选冠军 · 闪电鸟／四颚针龙／卡璞・鸣鸣GX",
+        "origin": "tournament",
+        "wins": 7,
+        "draws": 0,
+        "losses": 35
+      }
+    ],
+    "card_usage": {
+      "shenzhen-1": {
+        "tracked_games": 42,
+        "never_used": []
+      },
+      "shenzhen-2": {
+        "tracked_games": 42,
+        "never_used": []
+      },
+      "shenzhen-3": {
+        "tracked_games": 42,
+        "never_used": []
+      },
+      "shenzhen-4": {
+        "tracked_games": 42,
+        "never_used": []
+      },
+      "nanjing-1": {
+        "tracked_games": 42,
+        "never_used": []
+      },
+      "shanghai-1": {
+        "tracked_games": 42,
+        "never_used": []
+      },
+      "shanghai-7-2": {
+        "tracked_games": 42,
+        "never_used": []
+      },
+      "gx-csm1cc_050": {
+        "tracked_games": 42,
+        "never_used": [
+          {
+            "uid": "CSM1DC_245",
+            "name": "危险钻头",
+            "copies": 1,
+            "games_seen_in_hand": 31
+          },
+          {
+            "uid": "CSM1DC_253",
+            "name": "神奇糖果",
+            "copies": 1,
+            "games_seen_in_hand": 22
+          },
+          {
+            "uid": "CSM1DC_286",
+            "name": "水莲",
+            "copies": 1,
+            "games_seen_in_hand": 34
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 41
+          }
+        ]
+      },
+      "gx-csm1cc_064": {
+        "tracked_games": 42,
+        "never_used": [
+          {
+            "uid": "CSM1DC_253",
+            "name": "神奇糖果",
+            "copies": 1,
+            "games_seen_in_hand": 33
+          },
+          {
+            "uid": "CSM1DC_282",
+            "name": "默丹",
+            "copies": 1,
+            "games_seen_in_hand": 26
+          }
+        ]
+      },
+      "gx-csm1dc_195": {
+        "tracked_games": 42,
+        "never_used": [
+          {
+            "uid": "CSM1DC_245",
+            "name": "危险钻头",
+            "copies": 1,
+            "games_seen_in_hand": 34
+          },
+          {
+            "uid": "CSM1DC_253",
+            "name": "神奇糖果",
+            "copies": 1,
+            "games_seen_in_hand": 20
+          },
+          {
+            "uid": "CSM1DC_286",
+            "name": "水莲",
+            "copies": 1,
+            "games_seen_in_hand": 33
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 1,
+            "games_seen_in_hand": 30
+          }
+        ]
+      },
+      "gx-csm1cc_076": {
+        "tracked_games": 42,
+        "never_used": [
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 23
+          }
+        ]
+      },
+      "ho-oh": {
+        "tracked_games": 42,
+        "never_used": [
+          {
+            "uid": "CSM1DC_224",
+            "name": "慢出重锤",
+            "copies": 1,
+            "games_seen_in_hand": 34
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 1,
+            "games_seen_in_hand": 30
+          }
+        ]
+      },
+      "reshiram": {
+        "tracked_games": 42,
+        "never_used": [
+          {
+            "uid": "CSM1DC_282",
+            "name": "默丹",
+            "copies": 1,
+            "games_seen_in_hand": 30
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 37
+          },
+          {
+            "uid": "CSM1aC_125",
+            "name": "异兽之环",
+            "copies": 1,
+            "games_seen_in_hand": 37
+          }
+        ]
+      },
+      "dual-1-1": {
+        "tracked_games": 26,
+        "never_used": [
+          {
+            "uid": "CSM1DC_286",
+            "name": "水莲",
+            "copies": 1,
+            "games_seen_in_hand": 19
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 24
+          },
+          {
+            "uid": "CSM1DC_306",
+            "name": "吉宪",
+            "copies": 1,
+            "games_seen_in_hand": 20
+          }
+        ]
+      },
+      "dual-1-2": {
+        "tracked_games": 26,
+        "never_used": [
+          {
+            "uid": "CSM1DC_227",
+            "name": "交替泳圈",
+            "copies": 3,
+            "games_seen_in_hand": 26
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 23
+          }
+        ]
+      },
+      "dual-1-3": {
+        "tracked_games": 26,
+        "never_used": [
+          {
+            "uid": "CSM1DC_227",
+            "name": "交替泳圈",
+            "copies": 1,
+            "games_seen_in_hand": 23
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 25
+          }
+        ]
+      },
+      "dual-2-1": {
+        "tracked_games": 26,
+        "never_used": []
+      },
+      "dual-2-2": {
+        "tracked_games": 26,
+        "never_used": []
+      },
+      "dual-2-3": {
+        "tracked_games": 26,
+        "never_used": [
+          {
+            "uid": "CSM1DC_292",
+            "name": "菜种",
+            "copies": 1,
+            "games_seen_in_hand": 17
+          }
+        ]
+      },
+      "dual-3-1": {
+        "tracked_games": 26,
+        "never_used": [
+          {
+            "uid": "CSM1DC_253",
+            "name": "神奇糖果",
+            "copies": 1,
+            "games_seen_in_hand": 23
+          },
+          {
+            "uid": "CSM1DC_308",
+            "name": "松叶",
+            "copies": 1,
+            "games_seen_in_hand": 20
+          }
+        ]
+      },
+      "dual-3-2": {
+        "tracked_games": 26,
+        "never_used": [
+          {
+            "uid": "CSM1DC_262",
+            "name": "诱饵球",
+            "copies": 1,
+            "games_seen_in_hand": 14
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 1,
+            "games_seen_in_hand": 17
+          }
+        ]
+      },
+      "dual-3-3": {
+        "tracked_games": 26,
+        "never_used": [
+          {
+            "uid": "CSM1DC_262",
+            "name": "诱饵球",
+            "copies": 1,
+            "games_seen_in_hand": 22
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 1,
+            "games_seen_in_hand": 20
+          }
+        ]
+      }
+    },
+    "games": 390,
+    "seed": 61300,
+    "seeds_per_pair": 1
+  },
+  "holdout": {
+    "engine": "4.6.2-stable (official)",
+    "policy": "Match.opponent_action",
+    "rating": "Regularized Bradley–Terry, Elo scale, centered at 1000",
+    "ladder": [
+      {
+        "kind": "deck",
+        "id": "shenzhen-3",
+        "rating": 1323.5,
+        "games": 60,
+        "title": "深圳预选季军 · 爆肌蚊GX／路卡利欧GX",
+        "origin": "tournament",
+        "wins": 54,
+        "draws": 0,
+        "losses": 6
+      },
+      {
+        "kind": "deck",
+        "id": "shanghai-7-2",
+        "rating": 1163.0,
+        "games": 60,
+        "title": "上海预选 7–2（选手自报） · 具甲武者GX／闪电鸟",
+        "origin": "tournament",
+        "wins": 44,
+        "draws": 0,
+        "losses": 16
+      },
+      {
+        "kind": "deck",
+        "id": "nanjing-1",
+        "rating": 1112.0,
+        "games": 60,
+        "title": "南京预选冠军 · 沙奈朵GX／仙子伊布GX／阿罗拉九尾GX",
+        "origin": "tournament",
+        "wins": 40,
+        "draws": 0,
+        "losses": 20
+      },
+      {
+        "kind": "deck",
+        "id": "shenzhen-4",
+        "rating": 1052.9,
+        "games": 60,
+        "title": "深圳预选第四 · 沙奈朵GX／索罗亚克GX／阿罗拉九尾GX",
+        "origin": "tournament",
+        "wins": 35,
+        "draws": 0,
+        "losses": 25
+      },
+      {
+        "kind": "deck",
+        "id": "dual-1-1",
+        "rating": 1030.2,
+        "games": 60,
+        "title": "路卡利欧GX／爆肌蚊GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1cC_050",
+          "CSM1cC_064"
+        ],
+        "wins": 33,
+        "draws": 0,
+        "losses": 27,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1cC_050": {
+              "games": 31,
+              "median_first_turn": 18
+            },
+            "CSM1cC_064": {
+              "games": 52,
+              "median_first_turn": 9.0
+            }
+          },
+          "both_cores_attacked": 26
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "gx-csm1dc_195",
+        "rating": 1018.9,
+        "games": 60,
+        "title": "哲尔尼亚斯GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1DC_195"
+        ],
+        "archived_93_deck_rating": 1224.7,
+        "wins": 32,
+        "draws": 0,
+        "losses": 28,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1DC_195": {
+              "games": 44,
+              "median_first_turn": 8.0
+            }
+          },
+          "both_cores_attacked": 44
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "dual-2-2",
+        "rating": 996.5,
+        "games": 60,
+        "title": "哲尔尼亚斯GX／沙奈朵GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1DC_195",
+          "CSM1cC_076"
+        ],
+        "wins": 30,
+        "draws": 0,
+        "losses": 30,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1DC_195": {
+              "games": 48,
+              "median_first_turn": 3.0
+            },
+            "CSM1cC_076": {
+              "games": 28,
+              "median_first_turn": 18.0
+            }
+          },
+          "both_cores_attacked": 22
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "reshiram",
+        "rating": 985.4,
+        "games": 60,
+        "title": "莱希拉姆GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1aC_024"
+        ],
+        "archived_93_deck_rating": 1094.9,
+        "wins": 29,
+        "draws": 0,
+        "losses": 31,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1aC_024": {
+              "games": 43,
+              "median_first_turn": 11
+            }
+          },
+          "both_cores_attacked": 43
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "gx-csm1cc_064",
+        "rating": 963.0,
+        "games": 60,
+        "title": "爆肌蚊GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1cC_064"
+        ],
+        "archived_93_deck_rating": 1207.3,
+        "wins": 27,
+        "draws": 0,
+        "losses": 33,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1cC_064": {
+              "games": 40,
+              "median_first_turn": 18.0
+            }
+          },
+          "both_cores_attacked": 40
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "shenzhen-1",
+        "rating": 963.0,
+        "games": 60,
+        "title": "深圳预选冠军 · 闪电鸟／四颚针龙／卡璞・鸣鸣GX",
+        "origin": "tournament",
+        "wins": 27,
+        "draws": 0,
+        "losses": 33
+      },
+      {
+        "kind": "deck",
+        "id": "gx-csm1cc_076",
+        "rating": 951.8,
+        "games": 60,
+        "title": "沙奈朵GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1cC_076"
+        ],
+        "archived_93_deck_rating": 1104.7,
+        "wins": 26,
+        "draws": 0,
+        "losses": 34,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1cC_076": {
+              "games": 32,
+              "median_first_turn": 22.5
+            }
+          },
+          "both_cores_attacked": 32
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "gx-csm1cc_050",
+        "rating": 940.5,
+        "games": 60,
+        "title": "路卡利欧GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1cC_050"
+        ],
+        "archived_93_deck_rating": 1192.6,
+        "wins": 25,
+        "draws": 0,
+        "losses": 35,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1cC_050": {
+              "games": 35,
+              "median_first_turn": 14
+            }
+          },
+          "both_cores_attacked": 35
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "shanghai-1",
+        "rating": 929.2,
+        "games": 60,
+        "title": "上海预选冠军 · 索罗亚克GX／鬃岩狼人GX",
+        "origin": "tournament",
+        "wins": 24,
+        "draws": 0,
+        "losses": 36
+      },
+      {
+        "kind": "deck",
+        "id": "dual-3-2",
+        "rating": 917.7,
+        "games": 60,
+        "title": "凤王GX／莱希拉姆GX",
+        "origin": "dual_gx",
+        "cores": [
+          "CSM1aC_014",
+          "CSM1aC_024"
+        ],
+        "wins": 23,
+        "draws": 0,
+        "losses": 37,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1aC_014": {
+              "games": 5,
+              "median_first_turn": 24
+            },
+            "CSM1aC_024": {
+              "games": 48,
+              "median_first_turn": 12.0
+            }
+          },
+          "both_cores_attacked": 5
+        }
+      },
+      {
+        "kind": "deck",
+        "id": "shenzhen-2",
+        "rating": 845.8,
+        "games": 60,
+        "title": "深圳预选亚军 · 索罗亚克GX／鬃岩狼人GX／灰尘山",
+        "origin": "tournament",
+        "wins": 17,
+        "draws": 0,
+        "losses": 43
+      },
+      {
+        "kind": "deck",
+        "id": "ho-oh",
+        "rating": 806.6,
+        "games": 60,
+        "title": "凤王GX",
+        "origin": "original_gx",
+        "cores": [
+          "CSM1aC_014"
+        ],
+        "archived_93_deck_rating": 826.8,
+        "wins": 14,
+        "draws": 0,
+        "losses": 46,
+        "attack_summary": {
+          "games": 60,
+          "cores": {
+            "CSM1aC_014": {
+              "games": 12,
+              "median_first_turn": 16.0
+            }
+          },
+          "both_cores_attacked": 12
+        }
+      }
+    ],
+    "head_to_head": [
+      {
+        "a": "shenzhen-1",
+        "b": "shenzhen-2",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "shenzhen-3",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "shenzhen-4",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "nanjing-1",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "shanghai-1",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "shanghai-7-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "gx-csm1cc_050",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "gx-csm1cc_064",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "gx-csm1dc_195",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "gx-csm1cc_076",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "ho-oh",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "reshiram",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "dual-1-1",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "dual-2-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-1",
+        "b": "dual-3-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "shenzhen-3",
+        "a_wins": 0,
+        "b_wins": 4,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "shenzhen-4",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "nanjing-1",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "shanghai-1",
+        "a_wins": 0,
+        "b_wins": 4,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "shanghai-7-2",
+        "a_wins": 0,
+        "b_wins": 4,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "gx-csm1cc_050",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "gx-csm1cc_064",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "gx-csm1dc_195",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "gx-csm1cc_076",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "ho-oh",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "reshiram",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "dual-1-1",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "dual-2-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-2",
+        "b": "dual-3-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "shenzhen-4",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "nanjing-1",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "shanghai-1",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "shanghai-7-2",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "gx-csm1cc_050",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "gx-csm1cc_064",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "gx-csm1dc_195",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "gx-csm1cc_076",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "ho-oh",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "reshiram",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "dual-1-1",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "dual-2-2",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-3",
+        "b": "dual-3-2",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "nanjing-1",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "shanghai-1",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "shanghai-7-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "gx-csm1cc_050",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "gx-csm1cc_064",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "gx-csm1dc_195",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "gx-csm1cc_076",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "ho-oh",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "reshiram",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "dual-1-1",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "dual-2-2",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shenzhen-4",
+        "b": "dual-3-2",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "shanghai-1",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "shanghai-7-2",
+        "a_wins": 0,
+        "b_wins": 4,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "gx-csm1cc_050",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "gx-csm1cc_064",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "gx-csm1dc_195",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "gx-csm1cc_076",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "ho-oh",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "reshiram",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "dual-1-1",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "dual-2-2",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "nanjing-1",
+        "b": "dual-3-2",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "shanghai-7-2",
+        "a_wins": 0,
+        "b_wins": 4,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "gx-csm1cc_050",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "gx-csm1cc_064",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "gx-csm1dc_195",
+        "a_wins": 0,
+        "b_wins": 4,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "gx-csm1cc_076",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "ho-oh",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "reshiram",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "dual-1-1",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "dual-2-2",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-1",
+        "b": "dual-3-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "gx-csm1cc_050",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "gx-csm1cc_064",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "gx-csm1dc_195",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "gx-csm1cc_076",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "ho-oh",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "reshiram",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "dual-1-1",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "dual-2-2",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "shanghai-7-2",
+        "b": "dual-3-2",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_050",
+        "b": "gx-csm1cc_064",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_050",
+        "b": "gx-csm1dc_195",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_050",
+        "b": "gx-csm1cc_076",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_050",
+        "b": "ho-oh",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_050",
+        "b": "reshiram",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_050",
+        "b": "dual-1-1",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_050",
+        "b": "dual-2-2",
+        "a_wins": 0,
+        "b_wins": 4,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_050",
+        "b": "dual-3-2",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_064",
+        "b": "gx-csm1dc_195",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_064",
+        "b": "gx-csm1cc_076",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_064",
+        "b": "ho-oh",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_064",
+        "b": "reshiram",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_064",
+        "b": "dual-1-1",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_064",
+        "b": "dual-2-2",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_064",
+        "b": "dual-3-2",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1dc_195",
+        "b": "gx-csm1cc_076",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1dc_195",
+        "b": "ho-oh",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1dc_195",
+        "b": "reshiram",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1dc_195",
+        "b": "dual-1-1",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1dc_195",
+        "b": "dual-2-2",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1dc_195",
+        "b": "dual-3-2",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_076",
+        "b": "ho-oh",
+        "a_wins": 4,
+        "b_wins": 0,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_076",
+        "b": "reshiram",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_076",
+        "b": "dual-1-1",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_076",
+        "b": "dual-2-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "gx-csm1cc_076",
+        "b": "dual-3-2",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "ho-oh",
+        "b": "reshiram",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "ho-oh",
+        "b": "dual-1-1",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "ho-oh",
+        "b": "dual-2-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "ho-oh",
+        "b": "dual-3-2",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "reshiram",
+        "b": "dual-1-1",
+        "a_wins": 1,
+        "b_wins": 3,
+        "draws": 0
+      },
+      {
+        "a": "reshiram",
+        "b": "dual-2-2",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "reshiram",
+        "b": "dual-3-2",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "dual-1-1",
+        "b": "dual-2-2",
+        "a_wins": 2,
+        "b_wins": 2,
+        "draws": 0
+      },
+      {
+        "a": "dual-1-1",
+        "b": "dual-3-2",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      },
+      {
+        "a": "dual-2-2",
+        "b": "dual-3-2",
+        "a_wins": 3,
+        "b_wins": 1,
+        "draws": 0
+      }
+    ],
+    "card_usage": {
+      "shenzhen-1": {
+        "tracked_games": 60,
+        "never_used": []
+      },
+      "shenzhen-2": {
+        "tracked_games": 60,
+        "never_used": []
+      },
+      "shenzhen-3": {
+        "tracked_games": 60,
+        "never_used": []
+      },
+      "shenzhen-4": {
+        "tracked_games": 60,
+        "never_used": []
+      },
+      "nanjing-1": {
+        "tracked_games": 60,
+        "never_used": []
+      },
+      "shanghai-1": {
+        "tracked_games": 60,
+        "never_used": []
+      },
+      "shanghai-7-2": {
+        "tracked_games": 60,
+        "never_used": []
+      },
+      "gx-csm1cc_050": {
+        "tracked_games": 60,
+        "never_used": [
+          {
+            "uid": "CSM1DC_245",
+            "name": "危险钻头",
+            "copies": 1,
+            "games_seen_in_hand": 30
+          },
+          {
+            "uid": "CSM1DC_253",
+            "name": "神奇糖果",
+            "copies": 1,
+            "games_seen_in_hand": 37
+          },
+          {
+            "uid": "CSM1DC_286",
+            "name": "水莲",
+            "copies": 1,
+            "games_seen_in_hand": 27
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 49
+          }
+        ]
+      },
+      "gx-csm1cc_064": {
+        "tracked_games": 60,
+        "never_used": [
+          {
+            "uid": "CSM1DC_253",
+            "name": "神奇糖果",
+            "copies": 1,
+            "games_seen_in_hand": 45
+          },
+          {
+            "uid": "CSM1DC_282",
+            "name": "默丹",
+            "copies": 1,
+            "games_seen_in_hand": 46
+          }
+        ]
+      },
+      "gx-csm1dc_195": {
+        "tracked_games": 60,
+        "never_used": [
+          {
+            "uid": "CSM1DC_245",
+            "name": "危险钻头",
+            "copies": 1,
+            "games_seen_in_hand": 35
+          },
+          {
+            "uid": "CSM1DC_253",
+            "name": "神奇糖果",
+            "copies": 1,
+            "games_seen_in_hand": 42
+          },
+          {
+            "uid": "CSM1DC_286",
+            "name": "水莲",
+            "copies": 1,
+            "games_seen_in_hand": 37
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 1,
+            "games_seen_in_hand": 43
+          }
+        ]
+      },
+      "gx-csm1cc_076": {
+        "tracked_games": 60,
+        "never_used": [
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 58
+          }
+        ]
+      },
+      "ho-oh": {
+        "tracked_games": 60,
+        "never_used": [
+          {
+            "uid": "CSM1DC_224",
+            "name": "慢出重锤",
+            "copies": 1,
+            "games_seen_in_hand": 43
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 1,
+            "games_seen_in_hand": 49
+          }
+        ]
+      },
+      "reshiram": {
+        "tracked_games": 60,
+        "never_used": [
+          {
+            "uid": "CSM1DC_282",
+            "name": "默丹",
+            "copies": 1,
+            "games_seen_in_hand": 42
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 51
+          },
+          {
+            "uid": "CSM1aC_125",
+            "name": "异兽之环",
+            "copies": 1,
+            "games_seen_in_hand": 42
+          }
+        ]
+      },
+      "dual-1-1": {
+        "tracked_games": 60,
+        "never_used": [
+          {
+            "uid": "CSM1DC_286",
+            "name": "水莲",
+            "copies": 1,
+            "games_seen_in_hand": 31
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 2,
+            "games_seen_in_hand": 51
+          },
+          {
+            "uid": "CSM1DC_306",
+            "name": "吉宪",
+            "copies": 1,
+            "games_seen_in_hand": 37
+          }
+        ]
+      },
+      "dual-2-2": {
+        "tracked_games": 60,
+        "never_used": []
+      },
+      "dual-3-2": {
+        "tracked_games": 60,
+        "never_used": [
+          {
+            "uid": "CSM1DC_262",
+            "name": "诱饵球",
+            "copies": 1,
+            "games_seen_in_hand": 43
+          },
+          {
+            "uid": "CSM1DC_298",
+            "name": "希嘉娜",
+            "copies": 1,
+            "games_seen_in_hand": 43
+          }
+        ]
+      }
+    },
+    "games": 480,
+    "seed": 61301,
+    "seeds_per_pair": 2
+  }
+}

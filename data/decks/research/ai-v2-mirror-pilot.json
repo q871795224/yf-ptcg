@@ -1,0 +1,964 @@
+{
+  "engine": "4.6.2-stable (official)",
+  "policy": "V1 versus fixed-budget V2 Alpha-Beta on identical lists",
+  "rating": "Regularized Bradley–Terry, Elo scale, centered at 1000",
+  "decks": {
+    "shenzhen-1/v1": {
+      "CSM1bC_051": 3,
+      "CSM1aC_077": 4,
+      "CSM1bC_070": 2,
+      "CSM1cC_063": 1,
+      "CSM1aC_061": 2,
+      "CSM1aC_062": 2,
+      "CSM1bC_061": 2,
+      "CSM1bC_062": 2,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_257": 3,
+      "CSM1DC_264": 2,
+      "CSM1DC_246": 1,
+      "CSM1DC_269": 3,
+      "CSM1aC_129": 2,
+      "CSM1DC_225": 2,
+      "CSM1DC_228": 1,
+      "CSM1DC_281": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_280": 1,
+      "CSM1DC_300": 2,
+      "CSM1bC_145": 1,
+      "CSM1bC_147": 1,
+      "CSM1DC_LIG": 6,
+      "CSM1aC_151": 2,
+      "CSM1aC_150": 1
+    },
+    "shenzhen-1/v2": {
+      "CSM1bC_051": 3,
+      "CSM1aC_077": 4,
+      "CSM1bC_070": 2,
+      "CSM1cC_063": 1,
+      "CSM1aC_061": 2,
+      "CSM1aC_062": 2,
+      "CSM1bC_061": 2,
+      "CSM1bC_062": 2,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_257": 3,
+      "CSM1DC_264": 2,
+      "CSM1DC_246": 1,
+      "CSM1DC_269": 3,
+      "CSM1aC_129": 2,
+      "CSM1DC_225": 2,
+      "CSM1DC_228": 1,
+      "CSM1DC_281": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_280": 1,
+      "CSM1DC_300": 2,
+      "CSM1bC_145": 1,
+      "CSM1bC_147": 1,
+      "CSM1DC_LIG": 6,
+      "CSM1aC_151": 2,
+      "CSM1aC_150": 1
+    },
+    "nanjing-1/v1": {
+      "CSM1cC_073": 3,
+      "CSM1cC_076": 3,
+      "CSM1cC_101": 2,
+      "CSM1cC_083": 2,
+      "CSM1cC_003": 2,
+      "CSM1cC_068": 2,
+      "CSM1cC_084": 1,
+      "CSM1cC_085": 1,
+      "CSM1cC_087": 1,
+      "CSM1cC_088": 1,
+      "CSM1aC_054": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_253": 4,
+      "CSM1DC_257": 2,
+      "CSM1DC_225": 1,
+      "CSM1DC_230": 1,
+      "CSM1bC_119": 1,
+      "CSM1DC_252": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 2,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_281": 2,
+      "CSM1DC_319": 1,
+      "CSM1DC_324": 4,
+      "CSM1DC_FAI": 7
+    },
+    "nanjing-1/v2": {
+      "CSM1cC_073": 3,
+      "CSM1cC_076": 3,
+      "CSM1cC_101": 2,
+      "CSM1cC_083": 2,
+      "CSM1cC_003": 2,
+      "CSM1cC_068": 2,
+      "CSM1cC_084": 1,
+      "CSM1cC_085": 1,
+      "CSM1cC_087": 1,
+      "CSM1cC_088": 1,
+      "CSM1aC_054": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_253": 4,
+      "CSM1DC_257": 2,
+      "CSM1DC_225": 1,
+      "CSM1DC_230": 1,
+      "CSM1bC_119": 1,
+      "CSM1DC_252": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 2,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_281": 2,
+      "CSM1DC_319": 1,
+      "CSM1DC_324": 4,
+      "CSM1DC_FAI": 7
+    },
+    "shanghai-1/v1": {
+      "CSM1bC_090": 4,
+      "CSM1bC_091": 4,
+      "CSM1cC_058": 3,
+      "CSM1cC_060": 2,
+      "CSM1aC_054": 2,
+      "CSM1bC_069": 1,
+      "CSM1DC_105": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_249": 4,
+      "CSM1DC_247": 4,
+      "CSM1DC_240": 2,
+      "CSM1DC_269": 2,
+      "CSM1DC_255": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_267": 1,
+      "CSM1aC_127": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_246": 1,
+      "CSM1DC_252": 1,
+      "CSM1aC_122": 1,
+      "CSM1DC_285": 3,
+      "CSM1DC_281": 3,
+      "CSM1DC_284": 2,
+      "CSM1cC_137": 2,
+      "CSM1DC_305": 1,
+      "CSM1DC_280": 1,
+      "CSM1DC_313": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_324": 4,
+      "CSM1DC_FIG": 3,
+      "CSM1aC_151": 1
+    },
+    "shanghai-1/v2": {
+      "CSM1bC_090": 4,
+      "CSM1bC_091": 4,
+      "CSM1cC_058": 3,
+      "CSM1cC_060": 2,
+      "CSM1aC_054": 2,
+      "CSM1bC_069": 1,
+      "CSM1DC_105": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_249": 4,
+      "CSM1DC_247": 4,
+      "CSM1DC_240": 2,
+      "CSM1DC_269": 2,
+      "CSM1DC_255": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_267": 1,
+      "CSM1aC_127": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_246": 1,
+      "CSM1DC_252": 1,
+      "CSM1aC_122": 1,
+      "CSM1DC_285": 3,
+      "CSM1DC_281": 3,
+      "CSM1DC_284": 2,
+      "CSM1cC_137": 2,
+      "CSM1DC_305": 1,
+      "CSM1DC_280": 1,
+      "CSM1DC_313": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_324": 4,
+      "CSM1DC_FIG": 3,
+      "CSM1aC_151": 1
+    },
+    "lurantis-golisopod/v1": {
+      "CSM1DC_116": 2,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 4,
+      "CSM1DC_252": 4,
+      "CSM1DC_257": 4,
+      "CSM1DC_264": 4,
+      "CSM1DC_269": 3,
+      "CSM1DC_281": 3,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 4,
+      "CSM1DC_GRA": 10,
+      "CSM1aC_129": 4,
+      "CSM1bC_032": 3,
+      "CSM1bC_034": 2,
+      "CSM1bC_038": 3,
+      "CSM1bC_040": 2
+    },
+    "lurantis-golisopod/v2": {
+      "CSM1DC_116": 2,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 4,
+      "CSM1DC_252": 4,
+      "CSM1DC_257": 4,
+      "CSM1DC_264": 4,
+      "CSM1DC_269": 3,
+      "CSM1DC_281": 3,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 4,
+      "CSM1DC_GRA": 10,
+      "CSM1aC_129": 4,
+      "CSM1bC_032": 3,
+      "CSM1bC_034": 2,
+      "CSM1bC_038": 3,
+      "CSM1bC_040": 2
+    }
+  },
+  "ladder": [
+    {
+      "kind": "deck",
+      "id": "shanghai-1/v2",
+      "rating": 1092.8,
+      "games": 6,
+      "wins": 5,
+      "draws": 0,
+      "losses": 1
+    },
+    {
+      "kind": "deck",
+      "id": "nanjing-1/v2",
+      "rating": 1044.1,
+      "games": 6,
+      "wins": 4,
+      "draws": 0,
+      "losses": 2
+    },
+    {
+      "kind": "deck",
+      "id": "lurantis-golisopod/v1",
+      "rating": 1000.0,
+      "games": 6,
+      "wins": 3,
+      "draws": 0,
+      "losses": 3
+    },
+    {
+      "kind": "deck",
+      "id": "lurantis-golisopod/v2",
+      "rating": 1000.0,
+      "games": 6,
+      "wins": 3,
+      "draws": 0,
+      "losses": 3
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-1/v1",
+      "rating": 1000.0,
+      "games": 6,
+      "wins": 3,
+      "draws": 0,
+      "losses": 3
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-1/v2",
+      "rating": 1000.0,
+      "games": 6,
+      "wins": 3,
+      "draws": 0,
+      "losses": 3
+    },
+    {
+      "kind": "deck",
+      "id": "nanjing-1/v1",
+      "rating": 955.9,
+      "games": 6,
+      "wins": 2,
+      "draws": 0,
+      "losses": 4
+    },
+    {
+      "kind": "deck",
+      "id": "shanghai-1/v1",
+      "rating": 907.2,
+      "games": 6,
+      "wins": 1,
+      "draws": 0,
+      "losses": 5
+    }
+  ],
+  "head_to_head": [
+    {
+      "a": "shenzhen-1/v2",
+      "b": "shenzhen-1/v1",
+      "a_wins": 3,
+      "b_wins": 3,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1/v2",
+      "b": "nanjing-1/v1",
+      "a_wins": 4,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1/v2",
+      "b": "shanghai-1/v1",
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "lurantis-golisopod/v2",
+      "b": "lurantis-golisopod/v1",
+      "a_wins": 3,
+      "b_wins": 3,
+      "draws": 0
+    }
+  ],
+  "matches": [
+    {
+      "id": 0,
+      "candidate": "shenzhen-1/v2",
+      "opponent": "shenzhen-1/v1",
+      "candidate_side": 0,
+      "seed": 64420,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "turns": 18,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        14000696,
+        71768
+      ],
+      "decision_count": [
+        75,
+        96
+      ]
+    },
+    {
+      "id": 1,
+      "candidate": "shenzhen-1/v2",
+      "opponent": "shenzhen-1/v1",
+      "candidate_side": 1,
+      "seed": 64420,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 0,
+      "turns": 47,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        135637,
+        30245309
+      ],
+      "decision_count": [
+        117,
+        142
+      ]
+    },
+    {
+      "id": 2,
+      "candidate": "shenzhen-1/v2",
+      "opponent": "shenzhen-1/v1",
+      "candidate_side": 0,
+      "seed": 64421,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 1,
+      "turns": 36,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        24185162,
+        151060
+      ],
+      "decision_count": [
+        126,
+        107
+      ]
+    },
+    {
+      "id": 3,
+      "candidate": "shenzhen-1/v2",
+      "opponent": "shenzhen-1/v1",
+      "candidate_side": 1,
+      "seed": 64421,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 1,
+      "turns": 19,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        73318,
+        10662392
+      ],
+      "decision_count": [
+        76,
+        41
+      ]
+    },
+    {
+      "id": 4,
+      "candidate": "shenzhen-1/v2",
+      "opponent": "shenzhen-1/v1",
+      "candidate_side": 0,
+      "seed": 64422,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "turns": 17,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        14411422,
+        55023
+      ],
+      "decision_count": [
+        66,
+        61
+      ]
+    },
+    {
+      "id": 5,
+      "candidate": "shenzhen-1/v2",
+      "opponent": "shenzhen-1/v1",
+      "candidate_side": 1,
+      "seed": 64422,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 0,
+      "turns": 46,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        160603,
+        29990800
+      ],
+      "decision_count": [
+        148,
+        130
+      ]
+    },
+    {
+      "id": 6,
+      "candidate": "nanjing-1/v2",
+      "opponent": "nanjing-1/v1",
+      "candidate_side": 0,
+      "seed": 64420,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "turns": 35,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        33018536,
+        172912
+      ],
+      "decision_count": [
+        96,
+        100
+      ]
+    },
+    {
+      "id": 7,
+      "candidate": "nanjing-1/v2",
+      "opponent": "nanjing-1/v1",
+      "candidate_side": 1,
+      "seed": 64420,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 1,
+      "turns": 26,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        121548,
+        26020669
+      ],
+      "decision_count": [
+        88,
+        96
+      ]
+    },
+    {
+      "id": 8,
+      "candidate": "nanjing-1/v2",
+      "opponent": "nanjing-1/v1",
+      "candidate_side": 0,
+      "seed": 64421,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 1,
+      "turns": 24,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        15388055,
+        99517
+      ],
+      "decision_count": [
+        61,
+        81
+      ]
+    },
+    {
+      "id": 9,
+      "candidate": "nanjing-1/v2",
+      "opponent": "nanjing-1/v1",
+      "candidate_side": 1,
+      "seed": 64421,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 0,
+      "turns": 58,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        307506,
+        41838500
+      ],
+      "decision_count": [
+        103,
+        111
+      ]
+    },
+    {
+      "id": 10,
+      "candidate": "nanjing-1/v2",
+      "opponent": "nanjing-1/v1",
+      "candidate_side": 0,
+      "seed": 64422,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "turns": 48,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        29419624,
+        276996
+      ],
+      "decision_count": [
+        106,
+        125
+      ]
+    },
+    {
+      "id": 11,
+      "candidate": "nanjing-1/v2",
+      "opponent": "nanjing-1/v1",
+      "candidate_side": 1,
+      "seed": 64422,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 1,
+      "turns": 24,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        116791,
+        9596026
+      ],
+      "decision_count": [
+        61,
+        37
+      ]
+    },
+    {
+      "id": 12,
+      "candidate": "shanghai-1/v2",
+      "opponent": "shanghai-1/v1",
+      "candidate_side": 0,
+      "seed": 64420,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "turns": 21,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        9352174,
+        58386
+      ],
+      "decision_count": [
+        51,
+        84
+      ]
+    },
+    {
+      "id": 13,
+      "candidate": "shanghai-1/v2",
+      "opponent": "shanghai-1/v1",
+      "candidate_side": 1,
+      "seed": 64420,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 1,
+      "turns": 27,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        142629,
+        10631930
+      ],
+      "decision_count": [
+        112,
+        72
+      ]
+    },
+    {
+      "id": 14,
+      "candidate": "shanghai-1/v2",
+      "opponent": "shanghai-1/v1",
+      "candidate_side": 0,
+      "seed": 64421,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "turns": 30,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        18791728,
+        106495
+      ],
+      "decision_count": [
+        89,
+        99
+      ]
+    },
+    {
+      "id": 15,
+      "candidate": "shanghai-1/v2",
+      "opponent": "shanghai-1/v1",
+      "candidate_side": 1,
+      "seed": 64421,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 1,
+      "turns": 20,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        28570,
+        10607680
+      ],
+      "decision_count": [
+        48,
+        56
+      ]
+    },
+    {
+      "id": 16,
+      "candidate": "shanghai-1/v2",
+      "opponent": "shanghai-1/v1",
+      "candidate_side": 0,
+      "seed": 64422,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "turns": 24,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        16968395,
+        95461
+      ],
+      "decision_count": [
+        92,
+        98
+      ]
+    },
+    {
+      "id": 17,
+      "candidate": "shanghai-1/v2",
+      "opponent": "shanghai-1/v1",
+      "candidate_side": 1,
+      "seed": 64422,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 0,
+      "turns": 15,
+      "first_core_attacks": [
+        {},
+        {}
+      ],
+      "decision_time_usec": [
+        68363,
+        8822841
+      ],
+      "decision_count": [
+        71,
+        46
+      ]
+    },
+    {
+      "id": 18,
+      "candidate": "lurantis-golisopod/v2",
+      "opponent": "lurantis-golisopod/v1",
+      "candidate_side": 0,
+      "seed": 64420,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 1,
+      "turns": 34,
+      "first_core_attacks": [
+        {
+          "CSM1bC_034": 17,
+          "CSM1bC_040": 3
+        },
+        {
+          "CSM1bC_034": 10,
+          "CSM1bC_040": 20
+        }
+      ],
+      "decision_time_usec": [
+        15800631,
+        94268
+      ],
+      "decision_count": [
+        100,
+        85
+      ]
+    },
+    {
+      "id": 19,
+      "candidate": "lurantis-golisopod/v2",
+      "opponent": "lurantis-golisopod/v1",
+      "candidate_side": 1,
+      "seed": 64420,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 1,
+      "turns": 18,
+      "first_core_attacks": [
+        {
+          "CSM1bC_040": 9
+        },
+        {
+          "CSM1bC_034": 6
+        }
+      ],
+      "decision_time_usec": [
+        23688,
+        5748123
+      ],
+      "decision_count": [
+        43,
+        33
+      ]
+    },
+    {
+      "id": 20,
+      "candidate": "lurantis-golisopod/v2",
+      "opponent": "lurantis-golisopod/v1",
+      "candidate_side": 0,
+      "seed": 64421,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "turns": 29,
+      "first_core_attacks": [
+        {
+          "CSM1bC_034": 19,
+          "CSM1bC_040": 3
+        },
+        {
+          "CSM1bC_034": 16,
+          "CSM1bC_040": 12
+        }
+      ],
+      "decision_time_usec": [
+        19131359,
+        101849
+      ],
+      "decision_count": [
+        92,
+        98
+      ]
+    },
+    {
+      "id": 21,
+      "candidate": "lurantis-golisopod/v2",
+      "opponent": "lurantis-golisopod/v1",
+      "candidate_side": 1,
+      "seed": 64421,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 0,
+      "turns": 17,
+      "first_core_attacks": [
+        {
+          "CSM1bC_034": 7
+        },
+        {
+          "CSM1bC_034": 12
+        }
+      ],
+      "decision_time_usec": [
+        43723,
+        5197446
+      ],
+      "decision_count": [
+        67,
+        64
+      ]
+    },
+    {
+      "id": 22,
+      "candidate": "lurantis-golisopod/v2",
+      "opponent": "lurantis-golisopod/v1",
+      "candidate_side": 0,
+      "seed": 64422,
+      "ai_versions": [
+        2,
+        1
+      ],
+      "winner": 1,
+      "turns": 34,
+      "first_core_attacks": [
+        {
+          "CSM1bC_034": 23
+        },
+        {
+          "CSM1bC_034": 12
+        }
+      ],
+      "decision_time_usec": [
+        17323769,
+        94799
+      ],
+      "decision_count": [
+        103,
+        82
+      ]
+    },
+    {
+      "id": 23,
+      "candidate": "lurantis-golisopod/v2",
+      "opponent": "lurantis-golisopod/v1",
+      "candidate_side": 1,
+      "seed": 64422,
+      "ai_versions": [
+        1,
+        2
+      ],
+      "winner": 1,
+      "turns": 14,
+      "first_core_attacks": [
+        {
+          "CSM1bC_040": 7
+        },
+        {
+          "CSM1bC_034": 8
+        }
+      ],
+      "decision_time_usec": [
+        24173,
+        7154279
+      ],
+      "decision_count": [
+        44,
+        32
+      ]
+    }
+  ],
+  "seed": 64420,
+  "seeds_per_deck": 3,
+  "engine_sha256": "842ef58b5638a5c7ede4f2791204b458a94a6de6ae43ed90032e2c05c18878c7"
+}

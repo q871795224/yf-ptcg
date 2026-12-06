@@ -288,10 +288,7 @@ func versus(opponent: Dictionary) -> void:
 	var own:=signature(run.deck)
 	var upper: Panel=host.collection_panel(self,ROUTE_LEFT,126,ROUTE_WIDTH,316)
 	upper.name="OpponentRegion"
-	var card_rect:=Rect2(20,23,190,270)
-	display_card(upper,enemy,card_rect)
-	var signature_card:=picture_button(upper,"OpponentSignature",card_rect,reward_inspect.bind(enemy))
-	signature_card.tooltip_text=enemy.name
+	signature_preview(upper,"OpponentSignature",enemy,Rect2(20,23,190,270))
 	var trainer: Label=host.label(upper,trainer_name(run),233,19,245,50,29,host.NAVY,true)
 	var progress: String="第 %d 关"%int(run.step)
 	if Route.number(run)>1:
@@ -312,11 +309,16 @@ func versus(opponent: Dictionary) -> void:
 	lower.name="PlayerRegion"
 	host.label(lower,str(run.player_name),18,19,242,50,29,host.NAVY,true)
 	portrait(lower,str(run.get("player_portrait","red")),Rect2(32,75,210,218))
-	display_card(lower,own,Rect2(284,23,190,270))
+	signature_preview(lower,"PlayerSignature",own,Rect2(284,23,190,270))
 	var caption:="继续挑战" if run.has("battle_seed") else "开始战斗"
-	host.button(self,caption,ROUTE_LEFT,889,ROUTE_WIDTH,69,battle,true)
-	if not run.has("battle_seed"): deck_buttons(983)
+	host.button(self,caption,ROUTE_LEFT,890,ROUTE_WIDTH,69,battle,true)
+	if not run.has("battle_seed"): deck_buttons(977)
 	open_pack_button(1057)
+
+func signature_preview(parent: Control,node_name: String,card: Dictionary,rect: Rect2) -> void:
+	display_card(parent,card,rect)
+	var target:=picture_button(parent,node_name,rect,reward_inspect.bind(card))
+	target.tooltip_text=card.name
 
 func picture_button(parent: Control,node_name: String,rect: Rect2,action: Callable) -> Button:
 	var target:=Button.new()

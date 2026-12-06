@@ -9,8 +9,9 @@ from codex_night_resume import RpcError, decision, inspect_and_continue
 
 
 class FakeRpc:
-    def __init__(self, cwd, status="idle", quota=True, fail_send=False):
+    def __init__(self, cwd, status="idle", quota=True, fail_send=False, yolo_applied=False):
         self.cwd, self.status, self.quota, self.fail_send = cwd, status, quota, fail_send
+        self.yolo_applied = yolo_applied
         self.calls = []
 
     async def call(self, method, params):
@@ -22,7 +23,11 @@ class FakeRpc:
         if method == "account/rateLimits/read":
             return {"ordinaryUsageAllowed": self.quota}
         if method == "thread/resume":
-            return {"thread": {"status": {"type": "idle"}}}
+            return {
+                "thread": {"status": {"type": "idle"}},
+                "approvalPolicy": "never" if self.yolo_applied else "on-request",
+                "sandbox": {"type": "dangerFullAccess" if self.yolo_applied else "workspaceWrite"},
+            }
         if method == "turn/start":
             if self.fail_send == "reject":
                 raise RpcError("quota changed before send")
@@ -75,6 +80,23 @@ class SchedulerTests(unittest.TestCase):
         self.assertNotIn("model", start)
         self.assertNotIn("approvalPolicy", start)
         self.assertNotIn("sandboxPolicy", start)
+        resume = next(p for m, p in rpc.calls if m == "thread/resume")
+        self.assertNotIn("approvalPolicy", resume)
+        self.assertNotIn("sandbox", resume)
+
+    def test_new_yolo_session_sends_only_after_effective_permissions_are_verified(self):
+        self.config["newSessionYolo"] = True
+        denied = FakeRpc(str(self.root))
+        with self.assertRaisesRegex(RuntimeError, "did not apply YOLO"):
+            self.inspect(denied)
+        self.assertFalse(any(m == "turn/start" for m, _ in denied.calls))
+        self.assertFalse((self.root / "state.json").exists())
+
+        allowed = FakeRpc(str(self.root), yolo_applied=True)
+        self.assertEqual(self.inspect(allowed)["action"], "started")
+        resume = next(p for m, p in allowed.calls if m == "thread/resume")
+        self.assertEqual(resume["approvalPolicy"], "never")
+        self.assertEqual(resume["sandbox"], "danger-full-access")
 
     def test_dry_run_does_not_send_or_write(self):
         rpc = FakeRpc(str(self.root))

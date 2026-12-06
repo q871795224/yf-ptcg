@@ -1,0 +1,8011 @@
+{
+  "engine": "4.6.2-stable (official)",
+  "policy": "Match.opponent_action",
+  "rating": "Regularized Bradley–Terry, Elo scale, centered at 1000",
+  "decks": {
+    "shenzhen-1": {
+      "CSM1bC_051": 3,
+      "CSM1aC_077": 4,
+      "CSM1bC_070": 2,
+      "CSM1cC_063": 1,
+      "CSM1aC_061": 2,
+      "CSM1aC_062": 2,
+      "CSM1bC_061": 2,
+      "CSM1bC_062": 2,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_257": 3,
+      "CSM1DC_264": 2,
+      "CSM1DC_246": 1,
+      "CSM1DC_269": 3,
+      "CSM1aC_129": 2,
+      "CSM1DC_225": 2,
+      "CSM1DC_228": 1,
+      "CSM1DC_281": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_280": 1,
+      "CSM1DC_300": 2,
+      "CSM1bC_145": 1,
+      "CSM1bC_147": 1,
+      "CSM1DC_LIG": 6,
+      "CSM1aC_151": 2,
+      "CSM1aC_150": 1
+    },
+    "shenzhen-2": {
+      "CSM1bC_090": 4,
+      "CSM1bC_091": 3,
+      "CSM1cC_058": 2,
+      "CSM1cC_060": 2,
+      "CSM1aC_046": 2,
+      "CSM1aC_047": 2,
+      "CSM1DC_106": 1,
+      "CSM1aC_060": 1,
+      "CSM1aC_054": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 4,
+      "CSM1DC_240": 4,
+      "CSM1DC_255": 1,
+      "CSM1DC_264": 2,
+      "CSM1DC_252": 1,
+      "CSM1DC_246": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_267": 1,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_284": 2,
+      "CSM1DC_281": 2,
+      "CSM1cC_137": 2,
+      "CSM1DC_280": 1,
+      "CSM1aC_149": 1,
+      "CSM1DC_324": 4,
+      "CSM1aC_151": 4,
+      "CSM1DC_FIG": 1
+    },
+    "shenzhen-3": {
+      "CSM1cC_064": 3,
+      "CSM1cC_063": 1,
+      "CSM1cC_048": 3,
+      "CSM1cC_050": 2,
+      "CSM1aC_077": 3,
+      "CSM1cC_055": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 2,
+      "CSM1DC_249": 3,
+      "CSM1aC_125": 3,
+      "CSM1DC_257": 3,
+      "CSM1DC_225": 1,
+      "CSM1DC_252": 1,
+      "CSM1DC_241": 1,
+      "CSM1DC_269": 3,
+      "CSM1aC_129": 2,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_281": 4,
+      "CSM1DC_280": 3,
+      "CSM1cC_137": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_319": 2,
+      "CSM1DC_FIG": 9,
+      "CSM1aC_150": 1
+    },
+    "shenzhen-4": {
+      "CSM1cC_073": 3,
+      "CSM1cC_076": 3,
+      "CSM1bC_090": 2,
+      "CSM1bC_091": 2,
+      "CSM1cC_003": 3,
+      "CSM1cC_068": 2,
+      "CSM1aC_060": 1,
+      "CSM1aC_054": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 4,
+      "CSM1DC_240": 3,
+      "CSM1DC_253": 3,
+      "CSM1DC_257": 1,
+      "CSM1DC_228": 1,
+      "CSM1DC_230": 1,
+      "CSM1aC_128": 1,
+      "CSM1DC_246": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_252": 1,
+      "CSM1DC_269": 2,
+      "CSM1DC_285": 3,
+      "CSM1DC_281": 2,
+      "CSM1DC_313": 1,
+      "CSM1DC_278": 1,
+      "CSM1cC_137": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_FAI": 7,
+      "CSM1DC_324": 4
+    },
+    "nanjing-1": {
+      "CSM1cC_073": 3,
+      "CSM1cC_076": 3,
+      "CSM1cC_101": 2,
+      "CSM1cC_083": 2,
+      "CSM1cC_003": 2,
+      "CSM1cC_068": 2,
+      "CSM1cC_084": 1,
+      "CSM1cC_085": 1,
+      "CSM1cC_087": 1,
+      "CSM1cC_088": 1,
+      "CSM1aC_054": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_253": 4,
+      "CSM1DC_257": 2,
+      "CSM1DC_225": 1,
+      "CSM1DC_230": 1,
+      "CSM1bC_119": 1,
+      "CSM1DC_252": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 2,
+      "CSM1DC_285": 4,
+      "CSM1DC_313": 2,
+      "CSM1DC_281": 2,
+      "CSM1DC_319": 1,
+      "CSM1DC_324": 4,
+      "CSM1DC_FAI": 7
+    },
+    "shanghai-1": {
+      "CSM1bC_090": 4,
+      "CSM1bC_091": 4,
+      "CSM1cC_058": 3,
+      "CSM1cC_060": 2,
+      "CSM1aC_054": 2,
+      "CSM1bC_069": 1,
+      "CSM1DC_105": 1,
+      "CSM1aC_060": 1,
+      "CSM1DC_249": 4,
+      "CSM1DC_247": 4,
+      "CSM1DC_240": 2,
+      "CSM1DC_269": 2,
+      "CSM1DC_255": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_267": 1,
+      "CSM1aC_127": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_246": 1,
+      "CSM1DC_252": 1,
+      "CSM1aC_122": 1,
+      "CSM1DC_285": 3,
+      "CSM1DC_281": 3,
+      "CSM1DC_284": 2,
+      "CSM1cC_137": 2,
+      "CSM1DC_305": 1,
+      "CSM1DC_280": 1,
+      "CSM1DC_313": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_324": 4,
+      "CSM1DC_FIG": 3,
+      "CSM1aC_151": 1
+    },
+    "shanghai-7-2": {
+      "CSM1bC_051": 3,
+      "CSM1bC_040": 3,
+      "CSM1bC_038": 3,
+      "CSM1DC_121": 1,
+      "CSM1aC_077": 3,
+      "CSM1bC_070": 1,
+      "CSM1aC_060": 1,
+      "CSM1cC_063": 1,
+      "CSM1DC_313": 2,
+      "CSM1DC_285": 2,
+      "CSM1DC_281": 4,
+      "CSM1cC_137": 1,
+      "CSM1DC_300": 1,
+      "CSM1bC_147": 1,
+      "CSM1bC_149": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_257": 3,
+      "CSM1DC_269": 2,
+      "CSM1bC_124": 1,
+      "CSM1DC_247": 4,
+      "CSM1bC_122": 2,
+      "CSM1DC_249": 3,
+      "CSM1DC_228": 1,
+      "CSM1aC_129": 2,
+      "CSM1DC_225": 2,
+      "CSM1DC_324": 3,
+      "CSM1DC_GRA": 2,
+      "CSM1DC_LIG": 2,
+      "CSM1aC_151": 4
+    },
+    "lapras-2": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 4,
+      "CSM1DC_121": 2,
+      "CSM1DC_225": 2,
+      "CSM1DC_228": 1,
+      "CSM1DC_230": 1,
+      "CSM1DC_237": 1,
+      "CSM1DC_240": 3,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_252": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_284": 2,
+      "CSM1DC_295": 1,
+      "CSM1DC_300": 4,
+      "CSM1DC_313": 3,
+      "CSM1DC_319": 1,
+      "CSM1DC_WAT": 9,
+      "CSM1aC_077": 1,
+      "CSM1aC_118": 2,
+      "CSM1aC_128": 3,
+      "CSM1aC_129": 1,
+      "CSM1cC_015": 4
+    },
+    "kyurem-2": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 3,
+      "CSM1DC_121": 1,
+      "CSM1DC_202": 3,
+      "CSM1DC_228": 1,
+      "CSM1DC_230": 2,
+      "CSM1DC_237": 1,
+      "CSM1DC_240": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_252": 1,
+      "CSM1DC_257": 3,
+      "CSM1DC_264": 2,
+      "CSM1DC_269": 3,
+      "CSM1DC_281": 1,
+      "CSM1DC_284": 2,
+      "CSM1DC_285": 2,
+      "CSM1DC_286": 1,
+      "CSM1DC_295": 1,
+      "CSM1DC_300": 1,
+      "CSM1DC_313": 1,
+      "CSM1DC_319": 1,
+      "CSM1DC_WAT": 9,
+      "CSM1aC_077": 1,
+      "CSM1aC_118": 4,
+      "CSM1aC_128": 1,
+      "CSM1aC_129": 1,
+      "CSM1cC_015": 2
+    },
+    "glaceon-1": {
+      "CSM1DC_059": 4,
+      "CSM1DC_060": 3,
+      "CSM1DC_121": 2,
+      "CSM1DC_228": 2,
+      "CSM1DC_230": 1,
+      "CSM1DC_237": 2,
+      "CSM1DC_240": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_252": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_281": 2,
+      "CSM1DC_284": 2,
+      "CSM1DC_285": 2,
+      "CSM1DC_295": 2,
+      "CSM1DC_300": 1,
+      "CSM1DC_319": 2,
+      "CSM1DC_WAT": 11,
+      "CSM1aC_118": 3,
+      "CSM1aC_129": 2,
+      "CSM1cC_015": 1,
+      "CSM1cC_026": 3,
+      "CSM1cC_101": 3
+    },
+    "ho-oh": {
+      "CSM1DC_038": 1,
+      "CSM1DC_047": 1,
+      "CSM1DC_048": 3,
+      "CSM1DC_116": 1,
+      "CSM1DC_224": 1,
+      "CSM1DC_228": 1,
+      "CSM1DC_229": 1,
+      "CSM1DC_231": 1,
+      "CSM1DC_236": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 4,
+      "CSM1DC_251": 2,
+      "CSM1DC_264": 1,
+      "CSM1DC_265": 1,
+      "CSM1DC_275": 1,
+      "CSM1DC_279": 1,
+      "CSM1DC_281": 1,
+      "CSM1DC_291": 1,
+      "CSM1DC_293": 1,
+      "CSM1DC_298": 1,
+      "CSM1DC_303": 1,
+      "CSM1DC_313": 1,
+      "CSM1DC_FIR": 11,
+      "CSM1aC_002": 1,
+      "CSM1aC_014": 3,
+      "CSM1aC_030": 2,
+      "CSM1aC_077": 1,
+      "CSM1aC_118": 1,
+      "CSM1aC_129": 1,
+      "CSM1aC_131": 1,
+      "CSM1aC_133": 1,
+      "CSM1aC_136": 1,
+      "CSM1aC_187": 2,
+      "CSM1bC_013": 1,
+      "CSM1bC_120": 1,
+      "CSM1bC_124": 1,
+      "CSM1bC_127": 1
+    },
+    "raichu": {
+      "CSM1DC_078": 4,
+      "CSM1DC_079": 4,
+      "CSM1DC_084": 1,
+      "CSM1DC_085": 1,
+      "CSM1DC_086": 1,
+      "CSM1DC_091": 3,
+      "CSM1DC_093": 1,
+      "CSM1DC_097": 1,
+      "CSM1DC_231": 1,
+      "CSM1DC_235": 1,
+      "CSM1DC_245": 1,
+      "CSM1DC_246": 2,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 3,
+      "CSM1DC_250": 1,
+      "CSM1DC_255": 1,
+      "CSM1DC_257": 2,
+      "CSM1DC_261": 1,
+      "CSM1DC_266": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_296": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_300": 1,
+      "CSM1DC_304": 2,
+      "CSM1DC_310": 1,
+      "CSM1DC_311": 1,
+      "CSM1DC_318": 1,
+      "CSM1DC_LIG": 8,
+      "CSM1aC_118": 1,
+      "CSM1aC_122": 1,
+      "CSM1aC_136": 1,
+      "CSM1aC_187": 1,
+      "CSM1bC_049": 1,
+      "CSM1bC_070": 1,
+      "CSM1bC_132": 1,
+      "CSM1cC_130": 1
+    },
+    "sceptile": {
+      "CSM1DC_013": 3,
+      "CSM1DC_016": 1,
+      "CSM1DC_226": 1,
+      "CSM1DC_231": 1,
+      "CSM1DC_243": 1,
+      "CSM1DC_244": 2,
+      "CSM1DC_245": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 3,
+      "CSM1DC_251": 1,
+      "CSM1DC_255": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_258": 1,
+      "CSM1DC_265": 2,
+      "CSM1DC_273": 2,
+      "CSM1DC_274": 1,
+      "CSM1DC_277": 1,
+      "CSM1DC_279": 1,
+      "CSM1DC_293": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_302": 1,
+      "CSM1DC_307": 1,
+      "CSM1DC_311": 1,
+      "CSM1DC_GRA": 9,
+      "CSM1aC_143": 1,
+      "CSM1bC_015": 4,
+      "CSM1bC_016": 4,
+      "CSM1bC_018": 4,
+      "CSM1bC_042": 1,
+      "CSM1bC_104": 1,
+      "CSM1bC_119": 1,
+      "CSM1bC_120": 1,
+      "CSM1cC_132": 1
+    },
+    "zygarde": {
+      "CSM1DC_126": 1,
+      "CSM1DC_134": 1,
+      "CSM1DC_141": 2,
+      "CSM1DC_230": 1,
+      "CSM1DC_236": 1,
+      "CSM1DC_237": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_256": 1,
+      "CSM1DC_267": 1,
+      "CSM1DC_271": 1,
+      "CSM1DC_276": 1,
+      "CSM1DC_277": 1,
+      "CSM1DC_279": 2,
+      "CSM1DC_284": 1,
+      "CSM1DC_290": 1,
+      "CSM1DC_296": 2,
+      "CSM1DC_298": 2,
+      "CSM1DC_303": 2,
+      "CSM1DC_317": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_FIG": 11,
+      "CSM1aC_119": 1,
+      "CSM1aC_125": 2,
+      "CSM1aC_135": 1,
+      "CSM1bC_013": 1,
+      "CSM1bC_104": 2,
+      "CSM1bC_119": 1,
+      "CSM1bC_120": 1,
+      "CSM1cC_054": 4,
+      "CSM1cC_056": 3,
+      "CSM1cC_101": 1,
+      "CSM1cC_128": 1
+    },
+    "decidueye": {
+      "CSM1DC_013": 3,
+      "CSM1DC_016": 1,
+      "CSM1DC_022": 4,
+      "CSM1DC_023": 4,
+      "CSM1DC_025": 4,
+      "CSM1DC_226": 1,
+      "CSM1DC_231": 1,
+      "CSM1DC_243": 1,
+      "CSM1DC_244": 2,
+      "CSM1DC_245": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 3,
+      "CSM1DC_251": 1,
+      "CSM1DC_255": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_258": 1,
+      "CSM1DC_265": 2,
+      "CSM1DC_273": 2,
+      "CSM1DC_274": 1,
+      "CSM1DC_277": 1,
+      "CSM1DC_279": 1,
+      "CSM1DC_293": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_302": 1,
+      "CSM1DC_307": 1,
+      "CSM1DC_311": 1,
+      "CSM1DC_GRA": 9,
+      "CSM1aC_143": 1,
+      "CSM1bC_042": 1,
+      "CSM1bC_104": 1,
+      "CSM1bC_119": 1,
+      "CSM1bC_120": 1,
+      "CSM1cC_132": 1
+    },
+    "incineroar": {
+      "CSM1DC_043": 4,
+      "CSM1DC_044": 4,
+      "CSM1DC_046": 4,
+      "CSM1DC_116": 1,
+      "CSM1DC_232": 1,
+      "CSM1DC_238": 1,
+      "CSM1DC_239": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_256": 2,
+      "CSM1DC_257": 1,
+      "CSM1DC_266": 1,
+      "CSM1DC_279": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_291": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_300": 1,
+      "CSM1DC_302": 1,
+      "CSM1DC_306": 1,
+      "CSM1DC_307": 1,
+      "CSM1DC_309": 1,
+      "CSM1DC_317": 1,
+      "CSM1DC_319": 1,
+      "CSM1DC_FIR": 10,
+      "CSM1aC_021": 1,
+      "CSM1aC_022": 2,
+      "CSM1aC_023": 1,
+      "CSM1aC_028": 1,
+      "CSM1aC_128": 1,
+      "CSM1bC_120": 1,
+      "CSM1bC_134": 1,
+      "CSM1cC_125": 1,
+      "CSM1cC_128": 1,
+      "CSM1cC_131": 1
+    },
+    "greninja": {
+      "CSM1DC_062": 3,
+      "CSM1DC_068": 1,
+      "CSM1DC_071": 4,
+      "CSM1DC_072": 4,
+      "CSM1DC_073": 3,
+      "CSM1DC_232": 1,
+      "CSM1DC_238": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 3,
+      "CSM1DC_254": 1,
+      "CSM1DC_255": 1,
+      "CSM1DC_256": 1,
+      "CSM1DC_257": 1,
+      "CSM1DC_260": 1,
+      "CSM1DC_265": 1,
+      "CSM1DC_268": 1,
+      "CSM1DC_279": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_291": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_300": 2,
+      "CSM1DC_305": 1,
+      "CSM1DC_307": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_WAT": 11,
+      "CSM1aC_127": 1,
+      "CSM1aC_133": 1,
+      "CSM1bC_124": 1,
+      "CSM1bC_127": 1,
+      "CSM1bC_134": 1,
+      "CSM1cC_001": 1,
+      "CSM1cC_003": 1,
+      "CSM1cC_012": 1,
+      "CSM1cC_131": 1
+    },
+    "machamp": {
+      "CSM1DC_122": 4,
+      "CSM1DC_123": 4,
+      "CSM1DC_125": 4,
+      "CSM1DC_141": 1,
+      "CSM1DC_232": 1,
+      "CSM1DC_238": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_256": 1,
+      "CSM1DC_260": 2,
+      "CSM1DC_261": 1,
+      "CSM1DC_268": 1,
+      "CSM1DC_279": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_291": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_300": 2,
+      "CSM1DC_305": 1,
+      "CSM1DC_306": 1,
+      "CSM1DC_307": 1,
+      "CSM1DC_317": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_FIG": 10,
+      "CSM1aC_128": 1,
+      "CSM1bC_134": 1,
+      "CSM1cC_040": 1,
+      "CSM1cC_054": 1,
+      "CSM1cC_058": 3,
+      "CSM1cC_125": 1,
+      "CSM1cC_128": 1,
+      "CSM1cC_131": 1,
+      "CSM1cC_135": 1
+    },
+    "yveltal": {
+      "CSM1DC_116": 1,
+      "CSM1DC_146": 1,
+      "CSM1DC_148": 1,
+      "CSM1DC_162": 4,
+      "CSM1DC_225": 1,
+      "CSM1DC_228": 1,
+      "CSM1DC_231": 1,
+      "CSM1DC_239": 1,
+      "CSM1DC_242": 1,
+      "CSM1DC_245": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_253": 1,
+      "CSM1DC_258": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_270": 1,
+      "CSM1DC_276": 1,
+      "CSM1DC_280": 1,
+      "CSM1DC_286": 1,
+      "CSM1DC_295": 2,
+      "CSM1DC_296": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_303": 1,
+      "CSM1DC_312": 1,
+      "CSM1DC_321": 2,
+      "CSM1DC_DAR": 11,
+      "CSM1aC_077": 2,
+      "CSM1aC_119": 1,
+      "CSM1aC_139": 1,
+      "CSM1aC_187": 1,
+      "CSM1bC_086": 1,
+      "CSM1bC_098": 1,
+      "CSM1bC_099": 1,
+      "CSM1bC_100": 3,
+      "CSM1bC_129": 1,
+      "CSM1cC_130": 1
+    },
+    "scizor": {
+      "CSM1DC_009": 4,
+      "CSM1DC_166": 4,
+      "CSM1DC_227": 1,
+      "CSM1DC_232": 1,
+      "CSM1DC_238": 1,
+      "CSM1DC_240": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 3,
+      "CSM1DC_257": 1,
+      "CSM1DC_262": 1,
+      "CSM1DC_264": 1,
+      "CSM1DC_270": 2,
+      "CSM1DC_276": 1,
+      "CSM1DC_280": 1,
+      "CSM1DC_289": 1,
+      "CSM1DC_294": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_302": 1,
+      "CSM1DC_304": 1,
+      "CSM1DC_MET": 11,
+      "CSM1aC_065": 1,
+      "CSM1aC_082": 3,
+      "CSM1aC_084": 1,
+      "CSM1aC_093": 1,
+      "CSM1aC_095": 1,
+      "CSM1aC_125": 1,
+      "CSM1aC_163": 1,
+      "CSM1aC_187": 1,
+      "CSM1bC_119": 1,
+      "CSM1bC_120": 1,
+      "CSM1bC_122": 2,
+      "CSM1bC_145": 1,
+      "CSM1bC_148": 1,
+      "CSM1cC_135": 2
+    },
+    "mewtwo": {
+      "CSM1DC_103": 1,
+      "CSM1DC_110": 1,
+      "CSM1DC_119": 4,
+      "CSM1DC_230": 2,
+      "CSM1DC_234": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_254": 1,
+      "CSM1DC_260": 1,
+      "CSM1DC_264": 2,
+      "CSM1DC_265": 1,
+      "CSM1DC_267": 1,
+      "CSM1DC_271": 1,
+      "CSM1DC_276": 1,
+      "CSM1DC_277": 1,
+      "CSM1DC_279": 2,
+      "CSM1DC_282": 1,
+      "CSM1DC_290": 1,
+      "CSM1DC_293": 1,
+      "CSM1DC_296": 1,
+      "CSM1DC_297": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_300": 1,
+      "CSM1DC_303": 1,
+      "CSM1DC_309": 1,
+      "CSM1DC_PSY": 11,
+      "CSM1aC_031": 4,
+      "CSM1aC_042": 1,
+      "CSM1aC_043": 1,
+      "CSM1aC_044": 1,
+      "CSM1aC_125": 1,
+      "CSM1aC_129": 1,
+      "CSM1bC_104": 1,
+      "CSM1bC_120": 1,
+      "CSM1cC_128": 1
+    },
+    "ampharos": {
+      "CSM1DC_116": 1,
+      "CSM1DC_232": 1,
+      "CSM1DC_238": 1,
+      "CSM1DC_247": 3,
+      "CSM1DC_249": 4,
+      "CSM1DC_256": 1,
+      "CSM1DC_260": 2,
+      "CSM1DC_261": 1,
+      "CSM1DC_268": 1,
+      "CSM1DC_279": 1,
+      "CSM1DC_284": 1,
+      "CSM1DC_291": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_300": 2,
+      "CSM1DC_305": 1,
+      "CSM1DC_306": 1,
+      "CSM1DC_307": 1,
+      "CSM1DC_317": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_LIG": 10,
+      "CSM1aC_128": 1,
+      "CSM1bC_052": 4,
+      "CSM1bC_053": 4,
+      "CSM1bC_055": 4,
+      "CSM1bC_057": 1,
+      "CSM1bC_063": 1,
+      "CSM1bC_068": 3,
+      "CSM1bC_134": 1,
+      "CSM1cC_125": 1,
+      "CSM1cC_128": 1,
+      "CSM1cC_131": 1,
+      "CSM1cC_135": 1
+    },
+    "mimikyu": {
+      "CSM1DC_116": 1,
+      "CSM1DC_181": 1,
+      "CSM1DC_184": 1,
+      "CSM1DC_198": 2,
+      "CSM1DC_225": 1,
+      "CSM1DC_228": 1,
+      "CSM1DC_231": 1,
+      "CSM1DC_239": 1,
+      "CSM1DC_242": 1,
+      "CSM1DC_245": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_253": 1,
+      "CSM1DC_258": 1,
+      "CSM1DC_269": 1,
+      "CSM1DC_270": 1,
+      "CSM1DC_276": 1,
+      "CSM1DC_280": 1,
+      "CSM1DC_286": 1,
+      "CSM1DC_295": 2,
+      "CSM1DC_296": 1,
+      "CSM1DC_298": 1,
+      "CSM1DC_303": 1,
+      "CSM1DC_309": 1,
+      "CSM1DC_312": 1,
+      "CSM1DC_321": 2,
+      "CSM1DC_FAI": 11,
+      "CSM1aC_119": 1,
+      "CSM1aC_139": 1,
+      "CSM1aC_187": 1,
+      "CSM1bC_129": 1,
+      "CSM1cC_069": 1,
+      "CSM1cC_086": 1,
+      "CSM1cC_087": 1,
+      "CSM1cC_092": 3,
+      "CSM1cC_093": 4,
+      "CSM1cC_130": 1
+    },
+    "white-kyurem": {
+      "CSM1DC_038": 1,
+      "CSM1DC_056": 1,
+      "CSM1DC_057": 3,
+      "CSM1DC_071": 2,
+      "CSM1DC_230": 1,
+      "CSM1DC_234": 1,
+      "CSM1DC_247": 4,
+      "CSM1DC_249": 3,
+      "CSM1DC_254": 1,
+      "CSM1DC_260": 1,
+      "CSM1DC_264": 2,
+      "CSM1DC_265": 1,
+      "CSM1DC_267": 1,
+      "CSM1DC_271": 1,
+      "CSM1DC_276": 1,
+      "CSM1DC_277": 1,
+      "CSM1DC_279": 2,
+      "CSM1DC_282": 1,
+      "CSM1DC_290": 1,
+      "CSM1DC_296": 1,
+      "CSM1DC_297": 1,
+      "CSM1DC_298": 2,
+      "CSM1DC_300": 1,
+      "CSM1DC_303": 1,
+      "CSM1DC_319": 1,
+      "CSM1DC_323": 1,
+      "CSM1DC_FIR": 6,
+      "CSM1DC_WAT": 5,
+      "CSM1aC_023": 1,
+      "CSM1aC_025": 1,
+      "CSM1aC_028": 1,
+      "CSM1aC_125": 1,
+      "CSM1aC_129": 1,
+      "CSM1bC_120": 1,
+      "CSM1cC_099": 4,
+      "CSM1cC_101": 1,
+      "CSM1cC_128": 1
+    }
+  },
+  "ladder": [
+    {
+      "kind": "deck",
+      "id": "shanghai-7-2",
+      "rating": 1201.3,
+      "games": 46,
+      "title": "上海预选 7–2（选手自报） · 具甲武者GX／闪电鸟",
+      "origin": "baseline",
+      "wins": 36,
+      "draws": 0,
+      "losses": 10,
+      "rank": 1
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-3",
+      "rating": 1201.3,
+      "games": 46,
+      "title": "深圳预选季军 · 爆肌蚊GX／路卡利欧GX",
+      "origin": "baseline",
+      "wins": 36,
+      "draws": 0,
+      "losses": 10,
+      "rank": 1
+    },
+    {
+      "kind": "deck",
+      "id": "nanjing-1",
+      "rating": 1166.0,
+      "games": 46,
+      "title": "南京预选冠军 · 沙奈朵GX／仙子伊布GX／阿罗拉九尾GX",
+      "origin": "baseline",
+      "wins": 34,
+      "draws": 0,
+      "losses": 12,
+      "rank": 3
+    },
+    {
+      "kind": "deck",
+      "id": "kyurem-2",
+      "rating": 1133.1,
+      "games": 46,
+      "title": "美纳斯／酋雷姆",
+      "origin": "baseline",
+      "wins": 32,
+      "draws": 0,
+      "losses": 14,
+      "rank": 4
+    },
+    {
+      "kind": "deck",
+      "id": "glaceon-1",
+      "rating": 1086.5,
+      "games": 46,
+      "title": "美纳斯／冰伊布GX",
+      "origin": "baseline",
+      "wins": 29,
+      "draws": 0,
+      "losses": 17,
+      "rank": 5
+    },
+    {
+      "kind": "deck",
+      "id": "sceptile",
+      "rating": 1071.6,
+      "games": 46,
+      "title": "蜥蜴王GX",
+      "origin": "candidate",
+      "wins": 28,
+      "draws": 0,
+      "losses": 18,
+      "rank": 6
+    },
+    {
+      "kind": "deck",
+      "id": "incineroar",
+      "rating": 1056.8,
+      "games": 46,
+      "title": "炽焰咆哮虎GX",
+      "origin": "new-gx",
+      "wins": 27,
+      "draws": 0,
+      "losses": 19,
+      "rank": 7
+    },
+    {
+      "kind": "deck",
+      "id": "mewtwo",
+      "rating": 1013.4,
+      "games": 46,
+      "title": "超梦GX",
+      "origin": "new-gx",
+      "wins": 24,
+      "draws": 0,
+      "losses": 22,
+      "rank": 8
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-4",
+      "rating": 1013.4,
+      "games": 46,
+      "title": "深圳预选第四 · 沙奈朵GX／索罗亚克GX／阿罗拉九尾GX",
+      "origin": "baseline",
+      "wins": 24,
+      "draws": 0,
+      "losses": 22,
+      "rank": 8
+    },
+    {
+      "kind": "deck",
+      "id": "zygarde",
+      "rating": 1013.4,
+      "games": 46,
+      "title": "基格尔德GX",
+      "origin": "candidate",
+      "wins": 24,
+      "draws": 0,
+      "losses": 22,
+      "rank": 8
+    },
+    {
+      "kind": "deck",
+      "id": "white-kyurem",
+      "rating": 984.8,
+      "games": 46,
+      "title": "焰白酋雷姆GX",
+      "origin": "new-gx",
+      "wins": 22,
+      "draws": 0,
+      "losses": 24,
+      "rank": 11
+    },
+    {
+      "kind": "deck",
+      "id": "scizor",
+      "rating": 970.4,
+      "games": 46,
+      "title": "巨钳螳螂GX",
+      "origin": "new-gx",
+      "wins": 21,
+      "draws": 0,
+      "losses": 25,
+      "rank": 12
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-1",
+      "rating": 970.4,
+      "games": 46,
+      "title": "深圳预选冠军 · 闪电鸟／四颚针龙／卡璞・鸣鸣GX",
+      "origin": "baseline",
+      "wins": 21,
+      "draws": 0,
+      "losses": 25,
+      "rank": 12
+    },
+    {
+      "kind": "deck",
+      "id": "machamp",
+      "rating": 956.0,
+      "games": 46,
+      "title": "怪力GX",
+      "origin": "new-gx",
+      "wins": 20,
+      "draws": 0,
+      "losses": 26,
+      "rank": 14
+    },
+    {
+      "kind": "deck",
+      "id": "raichu",
+      "rating": 956.0,
+      "games": 46,
+      "title": "雷丘GX",
+      "origin": "candidate",
+      "wins": 20,
+      "draws": 0,
+      "losses": 26,
+      "rank": 14
+    },
+    {
+      "kind": "deck",
+      "id": "shanghai-1",
+      "rating": 956.0,
+      "games": 46,
+      "title": "上海预选冠军 · 索罗亚克GX／鬃岩狼人GX",
+      "origin": "baseline",
+      "wins": 20,
+      "draws": 0,
+      "losses": 26,
+      "rank": 14
+    },
+    {
+      "kind": "deck",
+      "id": "shenzhen-2",
+      "rating": 956.0,
+      "games": 46,
+      "title": "深圳预选亚军 · 索罗亚克GX／鬃岩狼人GX／灰尘山",
+      "origin": "baseline",
+      "wins": 20,
+      "draws": 0,
+      "losses": 26,
+      "rank": 14
+    },
+    {
+      "kind": "deck",
+      "id": "ho-oh",
+      "rating": 941.5,
+      "games": 46,
+      "title": "凤王GX",
+      "origin": "candidate",
+      "wins": 19,
+      "draws": 0,
+      "losses": 27,
+      "rank": 18
+    },
+    {
+      "kind": "deck",
+      "id": "mimikyu",
+      "rating": 941.5,
+      "games": 46,
+      "title": "谜拟丘GX",
+      "origin": "new-gx",
+      "wins": 19,
+      "draws": 0,
+      "losses": 27,
+      "rank": 18
+    },
+    {
+      "kind": "deck",
+      "id": "yveltal",
+      "rating": 941.5,
+      "games": 46,
+      "title": "伊裴尔塔尔GX",
+      "origin": "new-gx",
+      "wins": 19,
+      "draws": 0,
+      "losses": 27,
+      "rank": 18
+    },
+    {
+      "kind": "deck",
+      "id": "lapras-2",
+      "rating": 926.8,
+      "games": 46,
+      "title": "美纳斯／拉普拉斯GX",
+      "origin": "baseline",
+      "wins": 18,
+      "draws": 0,
+      "losses": 28,
+      "rank": 21
+    },
+    {
+      "kind": "deck",
+      "id": "greninja",
+      "rating": 896.9,
+      "games": 46,
+      "title": "甲贺忍蛙GX",
+      "origin": "new-gx",
+      "wins": 16,
+      "draws": 0,
+      "losses": 30,
+      "rank": 22
+    },
+    {
+      "kind": "deck",
+      "id": "ampharos",
+      "rating": 865.8,
+      "games": 46,
+      "title": "电龙GX",
+      "origin": "new-gx",
+      "wins": 14,
+      "draws": 0,
+      "losses": 32,
+      "rank": 23
+    },
+    {
+      "kind": "deck",
+      "id": "decidueye",
+      "rating": 779.8,
+      "games": 46,
+      "title": "狙射树枭GX",
+      "origin": "new-gx",
+      "wins": 9,
+      "draws": 0,
+      "losses": 37,
+      "rank": 24
+    }
+  ],
+  "head_to_head": [
+    {
+      "a": "shenzhen-1",
+      "b": "shenzhen-2",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "shenzhen-3",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "shenzhen-4",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "nanjing-1",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "shanghai-1",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "shanghai-7-2",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "lapras-2",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "kyurem-2",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "glaceon-1",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "ho-oh",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "raichu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "sceptile",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "zygarde",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "incineroar",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "greninja",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "yveltal",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "scizor",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-1",
+      "b": "white-kyurem",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "shenzhen-3",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "shenzhen-4",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "nanjing-1",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "shanghai-1",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "shanghai-7-2",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "lapras-2",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "kyurem-2",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "glaceon-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "ho-oh",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "raichu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "sceptile",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "zygarde",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "incineroar",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "greninja",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "yveltal",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "scizor",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "mewtwo",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-2",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "shenzhen-4",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "nanjing-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "shanghai-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "shanghai-7-2",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "lapras-2",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "kyurem-2",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "glaceon-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "ho-oh",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "raichu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "sceptile",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "zygarde",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "incineroar",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "greninja",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "machamp",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "yveltal",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "scizor",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-3",
+      "b": "white-kyurem",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "nanjing-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "shanghai-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "shanghai-7-2",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "lapras-2",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "kyurem-2",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "glaceon-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "ho-oh",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "raichu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "sceptile",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "zygarde",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "decidueye",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "incineroar",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "greninja",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "yveltal",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "scizor",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "mewtwo",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "mimikyu",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shenzhen-4",
+      "b": "white-kyurem",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "shanghai-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "shanghai-7-2",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "lapras-2",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "kyurem-2",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "glaceon-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "ho-oh",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "raichu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "sceptile",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "zygarde",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "incineroar",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "greninja",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "yveltal",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "scizor",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "nanjing-1",
+      "b": "white-kyurem",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "shanghai-7-2",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "lapras-2",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "kyurem-2",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "glaceon-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "ho-oh",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "raichu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "sceptile",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "zygarde",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "decidueye",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "incineroar",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "greninja",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "yveltal",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "scizor",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "mewtwo",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "mimikyu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-1",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "lapras-2",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "kyurem-2",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "glaceon-1",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "ho-oh",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "raichu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "sceptile",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "zygarde",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "incineroar",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "greninja",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "machamp",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "yveltal",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "scizor",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "shanghai-7-2",
+      "b": "white-kyurem",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "kyurem-2",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "glaceon-1",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "ho-oh",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "raichu",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "sceptile",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "zygarde",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "incineroar",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "greninja",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "yveltal",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "scizor",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "lapras-2",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "glaceon-1",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "ho-oh",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "raichu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "sceptile",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "zygarde",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "incineroar",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "greninja",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "machamp",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "yveltal",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "scizor",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "mewtwo",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "kyurem-2",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "ho-oh",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "raichu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "sceptile",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "zygarde",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "incineroar",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "greninja",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "machamp",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "yveltal",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "scizor",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "mewtwo",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "mimikyu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "glaceon-1",
+      "b": "white-kyurem",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "raichu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "sceptile",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "zygarde",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "incineroar",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "greninja",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "yveltal",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "scizor",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "mimikyu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "ho-oh",
+      "b": "white-kyurem",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "sceptile",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "zygarde",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "incineroar",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "greninja",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "machamp",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "yveltal",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "scizor",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "mimikyu",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "raichu",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "zygarde",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "incineroar",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "greninja",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "yveltal",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "scizor",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "mewtwo",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "mimikyu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "sceptile",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "decidueye",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "incineroar",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "greninja",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "machamp",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "yveltal",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "scizor",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "mewtwo",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "mimikyu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "zygarde",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "incineroar",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "greninja",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "yveltal",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "scizor",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "mimikyu",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "decidueye",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "incineroar",
+      "b": "greninja",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "incineroar",
+      "b": "machamp",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "incineroar",
+      "b": "yveltal",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "incineroar",
+      "b": "scizor",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "incineroar",
+      "b": "mewtwo",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "incineroar",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "incineroar",
+      "b": "mimikyu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "incineroar",
+      "b": "white-kyurem",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "greninja",
+      "b": "machamp",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "greninja",
+      "b": "yveltal",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "greninja",
+      "b": "scizor",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "greninja",
+      "b": "mewtwo",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "greninja",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "greninja",
+      "b": "mimikyu",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "greninja",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "machamp",
+      "b": "yveltal",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "machamp",
+      "b": "scizor",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "machamp",
+      "b": "mewtwo",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "machamp",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "machamp",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "machamp",
+      "b": "white-kyurem",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "yveltal",
+      "b": "scizor",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "yveltal",
+      "b": "mewtwo",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "yveltal",
+      "b": "ampharos",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "yveltal",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "yveltal",
+      "b": "white-kyurem",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "scizor",
+      "b": "mewtwo",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "scizor",
+      "b": "ampharos",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "scizor",
+      "b": "mimikyu",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "scizor",
+      "b": "white-kyurem",
+      "a_wins": 0,
+      "b_wins": 2,
+      "draws": 0
+    },
+    {
+      "a": "mewtwo",
+      "b": "ampharos",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "mewtwo",
+      "b": "mimikyu",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "mewtwo",
+      "b": "white-kyurem",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "ampharos",
+      "b": "mimikyu",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    },
+    {
+      "a": "ampharos",
+      "b": "white-kyurem",
+      "a_wins": 1,
+      "b_wins": 1,
+      "draws": 0
+    },
+    {
+      "a": "mimikyu",
+      "b": "white-kyurem",
+      "a_wins": 2,
+      "b_wins": 0,
+      "draws": 0
+    }
+  ],
+  "matches": [
+    {
+      "id": 0,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 1,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 2,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 3,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 18
+    },
+    {
+      "id": 4,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 5,
+      "candidate": "shenzhen-1",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 6,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 7,
+      "candidate": "shenzhen-1",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 8,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 9,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 10,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 11,
+      "candidate": "shenzhen-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 12,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 68
+    },
+    {
+      "id": 13,
+      "candidate": "shenzhen-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 14,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 15,
+      "candidate": "shenzhen-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 16,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 17,
+      "candidate": "shenzhen-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 53
+    },
+    {
+      "id": 18,
+      "candidate": "shenzhen-1",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 19,
+      "candidate": "shenzhen-1",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 20,
+      "candidate": "shenzhen-1",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 21,
+      "candidate": "shenzhen-1",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 22,
+      "candidate": "shenzhen-1",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 23,
+      "candidate": "shenzhen-1",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 24,
+      "candidate": "shenzhen-1",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 25,
+      "candidate": "shenzhen-1",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 26,
+      "candidate": "shenzhen-1",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 27,
+      "candidate": "shenzhen-1",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 28,
+      "candidate": "shenzhen-1",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 29,
+      "candidate": "shenzhen-1",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 30,
+      "candidate": "shenzhen-1",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 31,
+      "candidate": "shenzhen-1",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 56
+    },
+    {
+      "id": 32,
+      "candidate": "shenzhen-1",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 33,
+      "candidate": "shenzhen-1",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 34,
+      "candidate": "shenzhen-1",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 35,
+      "candidate": "shenzhen-1",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 27
+    },
+    {
+      "id": 36,
+      "candidate": "shenzhen-1",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 37,
+      "candidate": "shenzhen-1",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 63
+    },
+    {
+      "id": 38,
+      "candidate": "shenzhen-1",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 39,
+      "candidate": "shenzhen-1",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 40,
+      "candidate": "shenzhen-1",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 41,
+      "candidate": "shenzhen-1",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 42,
+      "candidate": "shenzhen-1",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 68
+    },
+    {
+      "id": 43,
+      "candidate": "shenzhen-1",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 44,
+      "candidate": "shenzhen-1",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 45,
+      "candidate": "shenzhen-1",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 46,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 47,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-3",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 14
+    },
+    {
+      "id": 48,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 49,
+      "candidate": "shenzhen-2",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 50,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 51,
+      "candidate": "shenzhen-2",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 52,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 23
+    },
+    {
+      "id": 53,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 54,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 55,
+      "candidate": "shenzhen-2",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 56,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 57,
+      "candidate": "shenzhen-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 58,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 59,
+      "candidate": "shenzhen-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 60,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 45
+    },
+    {
+      "id": 61,
+      "candidate": "shenzhen-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 62,
+      "candidate": "shenzhen-2",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 63,
+      "candidate": "shenzhen-2",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 64,
+      "candidate": "shenzhen-2",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 65,
+      "candidate": "shenzhen-2",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 66,
+      "candidate": "shenzhen-2",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 67,
+      "candidate": "shenzhen-2",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 68,
+      "candidate": "shenzhen-2",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 47
+    },
+    {
+      "id": 69,
+      "candidate": "shenzhen-2",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 70,
+      "candidate": "shenzhen-2",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 71,
+      "candidate": "shenzhen-2",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 72,
+      "candidate": "shenzhen-2",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 73,
+      "candidate": "shenzhen-2",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 74,
+      "candidate": "shenzhen-2",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 75,
+      "candidate": "shenzhen-2",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 76,
+      "candidate": "shenzhen-2",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 77,
+      "candidate": "shenzhen-2",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 14
+    },
+    {
+      "id": 78,
+      "candidate": "shenzhen-2",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 79,
+      "candidate": "shenzhen-2",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 80,
+      "candidate": "shenzhen-2",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 81,
+      "candidate": "shenzhen-2",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 82,
+      "candidate": "shenzhen-2",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 83,
+      "candidate": "shenzhen-2",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 84,
+      "candidate": "shenzhen-2",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 85,
+      "candidate": "shenzhen-2",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 86,
+      "candidate": "shenzhen-2",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 87,
+      "candidate": "shenzhen-2",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 88,
+      "candidate": "shenzhen-2",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 89,
+      "candidate": "shenzhen-2",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 90,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 91,
+      "candidate": "shenzhen-3",
+      "opponent": "shenzhen-4",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 92,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 93,
+      "candidate": "shenzhen-3",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 94,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 95,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 96,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 97,
+      "candidate": "shenzhen-3",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 98,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 99,
+      "candidate": "shenzhen-3",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 100,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 101,
+      "candidate": "shenzhen-3",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 102,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 103,
+      "candidate": "shenzhen-3",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 104,
+      "candidate": "shenzhen-3",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 105,
+      "candidate": "shenzhen-3",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 106,
+      "candidate": "shenzhen-3",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 107,
+      "candidate": "shenzhen-3",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 108,
+      "candidate": "shenzhen-3",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 109,
+      "candidate": "shenzhen-3",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 110,
+      "candidate": "shenzhen-3",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 111,
+      "candidate": "shenzhen-3",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 112,
+      "candidate": "shenzhen-3",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 113,
+      "candidate": "shenzhen-3",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 114,
+      "candidate": "shenzhen-3",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 115,
+      "candidate": "shenzhen-3",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 116,
+      "candidate": "shenzhen-3",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 117,
+      "candidate": "shenzhen-3",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 118,
+      "candidate": "shenzhen-3",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 119,
+      "candidate": "shenzhen-3",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 120,
+      "candidate": "shenzhen-3",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 121,
+      "candidate": "shenzhen-3",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 122,
+      "candidate": "shenzhen-3",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 123,
+      "candidate": "shenzhen-3",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 124,
+      "candidate": "shenzhen-3",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 125,
+      "candidate": "shenzhen-3",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 126,
+      "candidate": "shenzhen-3",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 127,
+      "candidate": "shenzhen-3",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 128,
+      "candidate": "shenzhen-3",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 129,
+      "candidate": "shenzhen-3",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 130,
+      "candidate": "shenzhen-3",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 131,
+      "candidate": "shenzhen-3",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 132,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 133,
+      "candidate": "shenzhen-4",
+      "opponent": "nanjing-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 134,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 135,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 136,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 137,
+      "candidate": "shenzhen-4",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 138,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 139,
+      "candidate": "shenzhen-4",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 46
+    },
+    {
+      "id": 140,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 141,
+      "candidate": "shenzhen-4",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 142,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 143,
+      "candidate": "shenzhen-4",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 144,
+      "candidate": "shenzhen-4",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 145,
+      "candidate": "shenzhen-4",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 146,
+      "candidate": "shenzhen-4",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 147,
+      "candidate": "shenzhen-4",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 148,
+      "candidate": "shenzhen-4",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 149,
+      "candidate": "shenzhen-4",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 150,
+      "candidate": "shenzhen-4",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 151,
+      "candidate": "shenzhen-4",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 152,
+      "candidate": "shenzhen-4",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 153,
+      "candidate": "shenzhen-4",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 154,
+      "candidate": "shenzhen-4",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 155,
+      "candidate": "shenzhen-4",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 156,
+      "candidate": "shenzhen-4",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 7
+    },
+    {
+      "id": 157,
+      "candidate": "shenzhen-4",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 158,
+      "candidate": "shenzhen-4",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 159,
+      "candidate": "shenzhen-4",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 160,
+      "candidate": "shenzhen-4",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 161,
+      "candidate": "shenzhen-4",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 162,
+      "candidate": "shenzhen-4",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 13
+    },
+    {
+      "id": 163,
+      "candidate": "shenzhen-4",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 164,
+      "candidate": "shenzhen-4",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 165,
+      "candidate": "shenzhen-4",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 166,
+      "candidate": "shenzhen-4",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 15
+    },
+    {
+      "id": 167,
+      "candidate": "shenzhen-4",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 168,
+      "candidate": "shenzhen-4",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 25
+    },
+    {
+      "id": 169,
+      "candidate": "shenzhen-4",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 170,
+      "candidate": "shenzhen-4",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 171,
+      "candidate": "shenzhen-4",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 172,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 173,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 174,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 175,
+      "candidate": "nanjing-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 176,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 177,
+      "candidate": "nanjing-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 178,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 179,
+      "candidate": "nanjing-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 180,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 181,
+      "candidate": "nanjing-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 182,
+      "candidate": "nanjing-1",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 183,
+      "candidate": "nanjing-1",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 184,
+      "candidate": "nanjing-1",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 185,
+      "candidate": "nanjing-1",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 15
+    },
+    {
+      "id": 186,
+      "candidate": "nanjing-1",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 187,
+      "candidate": "nanjing-1",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 188,
+      "candidate": "nanjing-1",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 189,
+      "candidate": "nanjing-1",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 190,
+      "candidate": "nanjing-1",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 191,
+      "candidate": "nanjing-1",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 192,
+      "candidate": "nanjing-1",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 193,
+      "candidate": "nanjing-1",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 194,
+      "candidate": "nanjing-1",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 49
+    },
+    {
+      "id": 195,
+      "candidate": "nanjing-1",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 196,
+      "candidate": "nanjing-1",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 197,
+      "candidate": "nanjing-1",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 198,
+      "candidate": "nanjing-1",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 199,
+      "candidate": "nanjing-1",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 200,
+      "candidate": "nanjing-1",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 201,
+      "candidate": "nanjing-1",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 202,
+      "candidate": "nanjing-1",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 203,
+      "candidate": "nanjing-1",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 204,
+      "candidate": "nanjing-1",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 205,
+      "candidate": "nanjing-1",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 206,
+      "candidate": "nanjing-1",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 207,
+      "candidate": "nanjing-1",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 208,
+      "candidate": "nanjing-1",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 209,
+      "candidate": "nanjing-1",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 210,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 211,
+      "candidate": "shanghai-1",
+      "opponent": "shanghai-7-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 212,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 213,
+      "candidate": "shanghai-1",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 214,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 215,
+      "candidate": "shanghai-1",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 216,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 217,
+      "candidate": "shanghai-1",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 218,
+      "candidate": "shanghai-1",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 219,
+      "candidate": "shanghai-1",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 220,
+      "candidate": "shanghai-1",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 221,
+      "candidate": "shanghai-1",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 222,
+      "candidate": "shanghai-1",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 223,
+      "candidate": "shanghai-1",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 224,
+      "candidate": "shanghai-1",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 225,
+      "candidate": "shanghai-1",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 226,
+      "candidate": "shanghai-1",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 227,
+      "candidate": "shanghai-1",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 228,
+      "candidate": "shanghai-1",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 229,
+      "candidate": "shanghai-1",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 230,
+      "candidate": "shanghai-1",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 231,
+      "candidate": "shanghai-1",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 232,
+      "candidate": "shanghai-1",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 233,
+      "candidate": "shanghai-1",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 234,
+      "candidate": "shanghai-1",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 22
+    },
+    {
+      "id": 235,
+      "candidate": "shanghai-1",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 236,
+      "candidate": "shanghai-1",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 237,
+      "candidate": "shanghai-1",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 238,
+      "candidate": "shanghai-1",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 239,
+      "candidate": "shanghai-1",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 240,
+      "candidate": "shanghai-1",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 241,
+      "candidate": "shanghai-1",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 242,
+      "candidate": "shanghai-1",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 243,
+      "candidate": "shanghai-1",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 244,
+      "candidate": "shanghai-1",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 245,
+      "candidate": "shanghai-1",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 246,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 247,
+      "candidate": "shanghai-7-2",
+      "opponent": "lapras-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 21
+    },
+    {
+      "id": 248,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 249,
+      "candidate": "shanghai-7-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 250,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 251,
+      "candidate": "shanghai-7-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 252,
+      "candidate": "shanghai-7-2",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 253,
+      "candidate": "shanghai-7-2",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 254,
+      "candidate": "shanghai-7-2",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 255,
+      "candidate": "shanghai-7-2",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 15
+    },
+    {
+      "id": 256,
+      "candidate": "shanghai-7-2",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 257,
+      "candidate": "shanghai-7-2",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 45
+    },
+    {
+      "id": 258,
+      "candidate": "shanghai-7-2",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 259,
+      "candidate": "shanghai-7-2",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 260,
+      "candidate": "shanghai-7-2",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 261,
+      "candidate": "shanghai-7-2",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 262,
+      "candidate": "shanghai-7-2",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 263,
+      "candidate": "shanghai-7-2",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 264,
+      "candidate": "shanghai-7-2",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 265,
+      "candidate": "shanghai-7-2",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 266,
+      "candidate": "shanghai-7-2",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 267,
+      "candidate": "shanghai-7-2",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 268,
+      "candidate": "shanghai-7-2",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 16
+    },
+    {
+      "id": 269,
+      "candidate": "shanghai-7-2",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 270,
+      "candidate": "shanghai-7-2",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 271,
+      "candidate": "shanghai-7-2",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 272,
+      "candidate": "shanghai-7-2",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 273,
+      "candidate": "shanghai-7-2",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 274,
+      "candidate": "shanghai-7-2",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 9
+    },
+    {
+      "id": 275,
+      "candidate": "shanghai-7-2",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 2
+    },
+    {
+      "id": 276,
+      "candidate": "shanghai-7-2",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 277,
+      "candidate": "shanghai-7-2",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 278,
+      "candidate": "shanghai-7-2",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 279,
+      "candidate": "shanghai-7-2",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 280,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 281,
+      "candidate": "lapras-2",
+      "opponent": "kyurem-2",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 282,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 283,
+      "candidate": "lapras-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 284,
+      "candidate": "lapras-2",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 285,
+      "candidate": "lapras-2",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 286,
+      "candidate": "lapras-2",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 287,
+      "candidate": "lapras-2",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 288,
+      "candidate": "lapras-2",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 289,
+      "candidate": "lapras-2",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 290,
+      "candidate": "lapras-2",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 291,
+      "candidate": "lapras-2",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 292,
+      "candidate": "lapras-2",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 293,
+      "candidate": "lapras-2",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 294,
+      "candidate": "lapras-2",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 295,
+      "candidate": "lapras-2",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 296,
+      "candidate": "lapras-2",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 297,
+      "candidate": "lapras-2",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 298,
+      "candidate": "lapras-2",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 45
+    },
+    {
+      "id": 299,
+      "candidate": "lapras-2",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 49
+    },
+    {
+      "id": 300,
+      "candidate": "lapras-2",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 301,
+      "candidate": "lapras-2",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 302,
+      "candidate": "lapras-2",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 50
+    },
+    {
+      "id": 303,
+      "candidate": "lapras-2",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 304,
+      "candidate": "lapras-2",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 305,
+      "candidate": "lapras-2",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 306,
+      "candidate": "lapras-2",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 307,
+      "candidate": "lapras-2",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 46
+    },
+    {
+      "id": 308,
+      "candidate": "lapras-2",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 309,
+      "candidate": "lapras-2",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 310,
+      "candidate": "lapras-2",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 311,
+      "candidate": "lapras-2",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 312,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 313,
+      "candidate": "kyurem-2",
+      "opponent": "glaceon-1",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 38
+    },
+    {
+      "id": 314,
+      "candidate": "kyurem-2",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 315,
+      "candidate": "kyurem-2",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 316,
+      "candidate": "kyurem-2",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 317,
+      "candidate": "kyurem-2",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 318,
+      "candidate": "kyurem-2",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 48
+    },
+    {
+      "id": 319,
+      "candidate": "kyurem-2",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 320,
+      "candidate": "kyurem-2",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 321,
+      "candidate": "kyurem-2",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 322,
+      "candidate": "kyurem-2",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 30
+    },
+    {
+      "id": 323,
+      "candidate": "kyurem-2",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 324,
+      "candidate": "kyurem-2",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 325,
+      "candidate": "kyurem-2",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 326,
+      "candidate": "kyurem-2",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 327,
+      "candidate": "kyurem-2",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 47
+    },
+    {
+      "id": 328,
+      "candidate": "kyurem-2",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 46
+    },
+    {
+      "id": 329,
+      "candidate": "kyurem-2",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 330,
+      "candidate": "kyurem-2",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 20
+    },
+    {
+      "id": 331,
+      "candidate": "kyurem-2",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 332,
+      "candidate": "kyurem-2",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 49
+    },
+    {
+      "id": 333,
+      "candidate": "kyurem-2",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 334,
+      "candidate": "kyurem-2",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 335,
+      "candidate": "kyurem-2",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 336,
+      "candidate": "kyurem-2",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 48
+    },
+    {
+      "id": 337,
+      "candidate": "kyurem-2",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 338,
+      "candidate": "kyurem-2",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 55
+    },
+    {
+      "id": 339,
+      "candidate": "kyurem-2",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 340,
+      "candidate": "kyurem-2",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 341,
+      "candidate": "kyurem-2",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 342,
+      "candidate": "glaceon-1",
+      "opponent": "ho-oh",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 32
+    },
+    {
+      "id": 343,
+      "candidate": "glaceon-1",
+      "opponent": "ho-oh",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 344,
+      "candidate": "glaceon-1",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 10
+    },
+    {
+      "id": 345,
+      "candidate": "glaceon-1",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 346,
+      "candidate": "glaceon-1",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 347,
+      "candidate": "glaceon-1",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 348,
+      "candidate": "glaceon-1",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 349,
+      "candidate": "glaceon-1",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 350,
+      "candidate": "glaceon-1",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 351,
+      "candidate": "glaceon-1",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 352,
+      "candidate": "glaceon-1",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 353,
+      "candidate": "glaceon-1",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 354,
+      "candidate": "glaceon-1",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 40
+    },
+    {
+      "id": 355,
+      "candidate": "glaceon-1",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 356,
+      "candidate": "glaceon-1",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 6
+    },
+    {
+      "id": 357,
+      "candidate": "glaceon-1",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 358,
+      "candidate": "glaceon-1",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 24
+    },
+    {
+      "id": 359,
+      "candidate": "glaceon-1",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 360,
+      "candidate": "glaceon-1",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 361,
+      "candidate": "glaceon-1",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 362,
+      "candidate": "glaceon-1",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 363,
+      "candidate": "glaceon-1",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 364,
+      "candidate": "glaceon-1",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 39
+    },
+    {
+      "id": 365,
+      "candidate": "glaceon-1",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 366,
+      "candidate": "glaceon-1",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 367,
+      "candidate": "glaceon-1",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 368,
+      "candidate": "glaceon-1",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 51
+    },
+    {
+      "id": 369,
+      "candidate": "glaceon-1",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 370,
+      "candidate": "ho-oh",
+      "opponent": "raichu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 371,
+      "candidate": "ho-oh",
+      "opponent": "raichu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 372,
+      "candidate": "ho-oh",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 373,
+      "candidate": "ho-oh",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 49
+    },
+    {
+      "id": 374,
+      "candidate": "ho-oh",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 375,
+      "candidate": "ho-oh",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 376,
+      "candidate": "ho-oh",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 50
+    },
+    {
+      "id": 377,
+      "candidate": "ho-oh",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 378,
+      "candidate": "ho-oh",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 379,
+      "candidate": "ho-oh",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 36
+    },
+    {
+      "id": 380,
+      "candidate": "ho-oh",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 57
+    },
+    {
+      "id": 381,
+      "candidate": "ho-oh",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 382,
+      "candidate": "ho-oh",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 383,
+      "candidate": "ho-oh",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 384,
+      "candidate": "ho-oh",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 18
+    },
+    {
+      "id": 385,
+      "candidate": "ho-oh",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 386,
+      "candidate": "ho-oh",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 387,
+      "candidate": "ho-oh",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 28
+    },
+    {
+      "id": 388,
+      "candidate": "ho-oh",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 389,
+      "candidate": "ho-oh",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 390,
+      "candidate": "ho-oh",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 54
+    },
+    {
+      "id": 391,
+      "candidate": "ho-oh",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 46
+    },
+    {
+      "id": 392,
+      "candidate": "ho-oh",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 393,
+      "candidate": "ho-oh",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 394,
+      "candidate": "ho-oh",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 395,
+      "candidate": "ho-oh",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 26
+    },
+    {
+      "id": 396,
+      "candidate": "raichu",
+      "opponent": "sceptile",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 397,
+      "candidate": "raichu",
+      "opponent": "sceptile",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 398,
+      "candidate": "raichu",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 399,
+      "candidate": "raichu",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 400,
+      "candidate": "raichu",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 401,
+      "candidate": "raichu",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 402,
+      "candidate": "raichu",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 45
+    },
+    {
+      "id": 403,
+      "candidate": "raichu",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 404,
+      "candidate": "raichu",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 405,
+      "candidate": "raichu",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 406,
+      "candidate": "raichu",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 407,
+      "candidate": "raichu",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 408,
+      "candidate": "raichu",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 18
+    },
+    {
+      "id": 409,
+      "candidate": "raichu",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 33
+    },
+    {
+      "id": 410,
+      "candidate": "raichu",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 411,
+      "candidate": "raichu",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 412,
+      "candidate": "raichu",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 413,
+      "candidate": "raichu",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 51
+    },
+    {
+      "id": 414,
+      "candidate": "raichu",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 415,
+      "candidate": "raichu",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 416,
+      "candidate": "raichu",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 42
+    },
+    {
+      "id": 417,
+      "candidate": "raichu",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 418,
+      "candidate": "raichu",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 419,
+      "candidate": "raichu",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 420,
+      "candidate": "sceptile",
+      "opponent": "zygarde",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 421,
+      "candidate": "sceptile",
+      "opponent": "zygarde",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 422,
+      "candidate": "sceptile",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 25
+    },
+    {
+      "id": 423,
+      "candidate": "sceptile",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 424,
+      "candidate": "sceptile",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 425,
+      "candidate": "sceptile",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 426,
+      "candidate": "sceptile",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 427,
+      "candidate": "sceptile",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 428,
+      "candidate": "sceptile",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 429,
+      "candidate": "sceptile",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 430,
+      "candidate": "sceptile",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 431,
+      "candidate": "sceptile",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 56
+    },
+    {
+      "id": 432,
+      "candidate": "sceptile",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 433,
+      "candidate": "sceptile",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 434,
+      "candidate": "sceptile",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 435,
+      "candidate": "sceptile",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 39
+    },
+    {
+      "id": 436,
+      "candidate": "sceptile",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 437,
+      "candidate": "sceptile",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 45
+    },
+    {
+      "id": 438,
+      "candidate": "sceptile",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 439,
+      "candidate": "sceptile",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 44
+    },
+    {
+      "id": 440,
+      "candidate": "sceptile",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 15
+    },
+    {
+      "id": 441,
+      "candidate": "sceptile",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 45
+    },
+    {
+      "id": 442,
+      "candidate": "zygarde",
+      "opponent": "decidueye",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 443,
+      "candidate": "zygarde",
+      "opponent": "decidueye",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 444,
+      "candidate": "zygarde",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 445,
+      "candidate": "zygarde",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 446,
+      "candidate": "zygarde",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 447,
+      "candidate": "zygarde",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 448,
+      "candidate": "zygarde",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 449,
+      "candidate": "zygarde",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 36
+    },
+    {
+      "id": 450,
+      "candidate": "zygarde",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 451,
+      "candidate": "zygarde",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 49
+    },
+    {
+      "id": 452,
+      "candidate": "zygarde",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 453,
+      "candidate": "zygarde",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 454,
+      "candidate": "zygarde",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 30
+    },
+    {
+      "id": 455,
+      "candidate": "zygarde",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 456,
+      "candidate": "zygarde",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 457,
+      "candidate": "zygarde",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 34
+    },
+    {
+      "id": 458,
+      "candidate": "zygarde",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 459,
+      "candidate": "zygarde",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 56
+    },
+    {
+      "id": 460,
+      "candidate": "zygarde",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 29
+    },
+    {
+      "id": 461,
+      "candidate": "zygarde",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 462,
+      "candidate": "decidueye",
+      "opponent": "incineroar",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 463,
+      "candidate": "decidueye",
+      "opponent": "incineroar",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 464,
+      "candidate": "decidueye",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 465,
+      "candidate": "decidueye",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 466,
+      "candidate": "decidueye",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 467,
+      "candidate": "decidueye",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 46
+    },
+    {
+      "id": 468,
+      "candidate": "decidueye",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 469,
+      "candidate": "decidueye",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 470,
+      "candidate": "decidueye",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 55
+    },
+    {
+      "id": 471,
+      "candidate": "decidueye",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 49
+    },
+    {
+      "id": 472,
+      "candidate": "decidueye",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 473,
+      "candidate": "decidueye",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 474,
+      "candidate": "decidueye",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 31
+    },
+    {
+      "id": 475,
+      "candidate": "decidueye",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 57
+    },
+    {
+      "id": 476,
+      "candidate": "decidueye",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 41
+    },
+    {
+      "id": 477,
+      "candidate": "decidueye",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 11
+    },
+    {
+      "id": 478,
+      "candidate": "decidueye",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 42
+    },
+    {
+      "id": 479,
+      "candidate": "decidueye",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 480,
+      "candidate": "incineroar",
+      "opponent": "greninja",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 481,
+      "candidate": "incineroar",
+      "opponent": "greninja",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 19
+    },
+    {
+      "id": 482,
+      "candidate": "incineroar",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 483,
+      "candidate": "incineroar",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 484,
+      "candidate": "incineroar",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 485,
+      "candidate": "incineroar",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 37
+    },
+    {
+      "id": 486,
+      "candidate": "incineroar",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 487,
+      "candidate": "incineroar",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 488,
+      "candidate": "incineroar",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 489,
+      "candidate": "incineroar",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 42
+    },
+    {
+      "id": 490,
+      "candidate": "incineroar",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 491,
+      "candidate": "incineroar",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 52
+    },
+    {
+      "id": 492,
+      "candidate": "incineroar",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 38
+    },
+    {
+      "id": 493,
+      "candidate": "incineroar",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 34
+    },
+    {
+      "id": 494,
+      "candidate": "incineroar",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 18
+    },
+    {
+      "id": 495,
+      "candidate": "incineroar",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 496,
+      "candidate": "greninja",
+      "opponent": "machamp",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 497,
+      "candidate": "greninja",
+      "opponent": "machamp",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 498,
+      "candidate": "greninja",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 16
+    },
+    {
+      "id": 499,
+      "candidate": "greninja",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 57
+    },
+    {
+      "id": 500,
+      "candidate": "greninja",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 9
+    },
+    {
+      "id": 501,
+      "candidate": "greninja",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 5
+    },
+    {
+      "id": 502,
+      "candidate": "greninja",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 503,
+      "candidate": "greninja",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 504,
+      "candidate": "greninja",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 505,
+      "candidate": "greninja",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 3
+    },
+    {
+      "id": 506,
+      "candidate": "greninja",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 69
+    },
+    {
+      "id": 507,
+      "candidate": "greninja",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 6
+    },
+    {
+      "id": 508,
+      "candidate": "greninja",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 509,
+      "candidate": "greninja",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 510,
+      "candidate": "machamp",
+      "opponent": "yveltal",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 511,
+      "candidate": "machamp",
+      "opponent": "yveltal",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 35
+    },
+    {
+      "id": 512,
+      "candidate": "machamp",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 23
+    },
+    {
+      "id": 513,
+      "candidate": "machamp",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 13
+    },
+    {
+      "id": 514,
+      "candidate": "machamp",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 26
+    },
+    {
+      "id": 515,
+      "candidate": "machamp",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 516,
+      "candidate": "machamp",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 517,
+      "candidate": "machamp",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 44
+    },
+    {
+      "id": 518,
+      "candidate": "machamp",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 519,
+      "candidate": "machamp",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 32
+    },
+    {
+      "id": 520,
+      "candidate": "machamp",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 24
+    },
+    {
+      "id": 521,
+      "candidate": "machamp",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 33
+    },
+    {
+      "id": 522,
+      "candidate": "yveltal",
+      "opponent": "scizor",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 31
+    },
+    {
+      "id": 523,
+      "candidate": "yveltal",
+      "opponent": "scizor",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 21
+    },
+    {
+      "id": 524,
+      "candidate": "yveltal",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 525,
+      "candidate": "yveltal",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 20
+    },
+    {
+      "id": 526,
+      "candidate": "yveltal",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 50
+    },
+    {
+      "id": 527,
+      "candidate": "yveltal",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 16
+    },
+    {
+      "id": 528,
+      "candidate": "yveltal",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 47
+    },
+    {
+      "id": 529,
+      "candidate": "yveltal",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 530,
+      "candidate": "yveltal",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 531,
+      "candidate": "yveltal",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 14
+    },
+    {
+      "id": 532,
+      "candidate": "scizor",
+      "opponent": "mewtwo",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 533,
+      "candidate": "scizor",
+      "opponent": "mewtwo",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 43
+    },
+    {
+      "id": 534,
+      "candidate": "scizor",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 43
+    },
+    {
+      "id": 535,
+      "candidate": "scizor",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 11
+    },
+    {
+      "id": 536,
+      "candidate": "scizor",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 49
+    },
+    {
+      "id": 537,
+      "candidate": "scizor",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 45
+    },
+    {
+      "id": 538,
+      "candidate": "scizor",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 22
+    },
+    {
+      "id": 539,
+      "candidate": "scizor",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 29
+    },
+    {
+      "id": 540,
+      "candidate": "mewtwo",
+      "opponent": "ampharos",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 17
+    },
+    {
+      "id": 541,
+      "candidate": "mewtwo",
+      "opponent": "ampharos",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 47
+    },
+    {
+      "id": 542,
+      "candidate": "mewtwo",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 49
+    },
+    {
+      "id": 543,
+      "candidate": "mewtwo",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 40
+    },
+    {
+      "id": 544,
+      "candidate": "mewtwo",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 41
+    },
+    {
+      "id": 545,
+      "candidate": "mewtwo",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 28
+    },
+    {
+      "id": 546,
+      "candidate": "ampharos",
+      "opponent": "mimikyu",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 27
+    },
+    {
+      "id": 547,
+      "candidate": "ampharos",
+      "opponent": "mimikyu",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 45
+    },
+    {
+      "id": 548,
+      "candidate": "ampharos",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 549,
+      "candidate": "ampharos",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 35
+    },
+    {
+      "id": 550,
+      "candidate": "mimikyu",
+      "opponent": "white-kyurem",
+      "candidate_side": 0,
+      "seed": 61260,
+      "winner": 0,
+      "turns": 37
+    },
+    {
+      "id": 551,
+      "candidate": "mimikyu",
+      "opponent": "white-kyurem",
+      "candidate_side": 1,
+      "seed": 61260,
+      "winner": 1,
+      "turns": 55
+    }
+  ],
+  "seed": 61260,
+  "seeds_per_pair": 1,
+  "newly_played": 170,
+  "reused": 382
+}

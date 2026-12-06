@@ -177,7 +177,8 @@ Procedural fire from 0.17.1 is retained as a disabled reserve effect.
 See docs/ASSET-PROVENANCE.md and game/asset-provenance.json.
 This is an unofficial, noncommercial fan project.
 ''')
-    (source_repo/'AGENTS.md').write_text('''# yf-ptcg 工作约定
+    if not (source_repo/'AGENTS.md').exists():
+        (source_repo/'AGENTS.md').write_text('''# yf-ptcg 工作约定
 
 - 游戏内原版硬币、能量动效、火焰、属性底纹及独立插画由项目美工提供，维护者于 2026-11-30 确认。此前 Pocket 提取来源记录有误，详见 docs/ASSET-PROVENANCE.md。
 - 0.17.2 的视觉基线为 0.16；0.17.1 程序火焰作为储备默认不启用。不得因历史路径、文件名或外观相似而替换视觉资源。
@@ -187,7 +188,8 @@ This is an unofficial, noncommercial fan project.
 - 发布、查询和恢复任务优先使用 `.agents/skills/yf-ptcg-release/SKILL.md` 与 `python3 tools/release/release.py`；后台任务无需持续轮询。
 - 密钥、存档、Godot 缓存和临时产物不进入源码提交。
 ''')
-    (source_repo/'.gitignore').write_text('''game/.godot/
+    if not (source_repo/'.gitignore').exists():
+        (source_repo/'.gitignore').write_text('''game/.godot/
 game/native-battle-rules.json
 game/ptcg.gdextension
 game/ptcg.gdextension.uid
