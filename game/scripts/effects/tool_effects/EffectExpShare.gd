@@ -16,7 +16,7 @@ static func find_exp_share_slots(player: PlayerState) -> Array[PokemonSlot]:
 	var result: Array[PokemonSlot] = []
 	for slot: PokemonSlot in player.bench:
 		for tool: CardInstance in slot.get_attached_tools():
-			if tool.card_data != null and tool.card_data.effect_id == EFFECT_ID:
+			if tool.card_data != null and (tool.card_data.effect_id == EFFECT_ID or tool.card_data.name == "学习装置"):
 				result.append(slot)
 	return result
 
@@ -27,7 +27,7 @@ static func find_exp_share_entries(player: PlayerState, state: GameState, proces
 		if slot == null or processor.is_effectively_knocked_out(slot, state) or processor.is_tool_effect_suppressed(slot, state):
 			continue
 		for tool: CardInstance in slot.get_attached_tools():
-			if tool.card_data != null and tool.card_data.effect_id == EFFECT_ID:
+			if tool.card_data != null and processor.get_effect(tool.card_data.effect_id) is EffectExpShare:
 				result.append({"target": slot, "tool": tool})
 	return result
 

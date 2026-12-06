@@ -13,6 +13,7 @@ func partners(card: CardInstance,state: GameState) -> Array:
 
 func single_effect() -> BaseEffect: return heal.new(0,false,true,1)
 func paired_effect() -> BaseEffect: return heal.new(90,false,true,-1) if herb else gust
+func preserves_opponent_trainer_choices() -> bool: return not herb
 
 func allowed(card: CardInstance,state: GameState,count: int) -> bool:
 	if count==2: return not partners(card,state).is_empty() and paired_effect().can_execute(card,state)

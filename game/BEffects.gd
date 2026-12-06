@@ -17,7 +17,7 @@ class FreeRetreatWithEnergy extends BaseEffect:
 	func _init(type: String="") -> void:
 		energy_type=type
 
-	func get_retreat_modifier(slot: PokemonSlot,state: GameState) -> int:
+	func get_retreat_cost_modifier(slot: PokemonSlot,state: GameState) -> int:
 		var processor: EffectProcessor=state.shared_turn_flags["_draw_effect_processor"]
 		for energy: CardInstance in slot.attached_energy:
 			var types:=processor.get_energy_types(energy,state)
@@ -46,7 +46,10 @@ class ToolDiscardAttackCost extends BaseEffect:
 		var tools:=0
 		for discarded: CardInstance in state.players[slot.get_top_card().owner_index].discard_pile:
 			if discarded.card_data.card_type=="Tool": tools+=1
-		return -str(attack.get("cost","")).length() if tools>=9 else 0
+		if tools<9: return 0
+		# Rotom Motor removes the full cost, including added Colorless requirements.
+		var processor: EffectProcessor=state.shared_turn_flags["_draw_effect_processor"]
+		return -str(attack.get("cost","")).length()-maxi(0,processor.get_attack_colorless_cost_modifier(slot,attack,state))
 
 class ActiveCounters extends BaseEffect:
 	var count: int
@@ -355,6 +358,10 @@ class LowHPBonus extends BaseEffect:
 		amount=bonus
 		threshold=max_remaining
 		damage_required=needs_damage
+
+	func get_attack_modifier_for_attacker(source: PokemonSlot,attacker: PokemonSlot,state: GameState,defender: PokemonSlot=null) -> int:
+		if source!=attacker or defender!=state.players[1-source.get_top_card().owner_index].active_pokemon: return 0
+		return get_attack_modifier(attacker,state)
 
 	func get_attack_modifier(attacker: PokemonSlot,state: GameState) -> int:
 		if damage_required and attacker.damage_counters==0: return 0

@@ -11,9 +11,10 @@ func _init(flipper: CoinFlipper = null) -> void:
 	_coin_flipper = flipper
 
 
-func can_execute(_card: CardInstance, state: GameState) -> bool:
+func can_execute(card: CardInstance, state: GameState) -> bool:
 	var opp: PlayerState = state.players[1 - state.current_player_index]
 	for slot: PokemonSlot in opp.get_all_pokemon():
+		if _protected(slot, card, state): continue
 		if not slot.attached_energy.is_empty():
 			return true
 	return false
@@ -38,6 +39,7 @@ func build_ucis_interaction_steps_spec_steps(card: CardInstance, state: GameStat
 	var energy_items: Array = []
 	var energy_labels: Array[String] = []
 	for slot: PokemonSlot in opp.get_all_pokemon():
+		if _protected(slot, card, state): continue
 		for energy: CardInstance in slot.attached_energy:
 			energy_items.append(energy)
 			energy_labels.append("%s - %s" % [slot.get_pokemon_name(), energy.card_data.name])
@@ -76,17 +78,19 @@ func execute(card: CardInstance, targets: Array, state: GameState) -> void:
 		if raw[0] is CardInstance:
 			var selected_energy := raw[0] as CardInstance
 			for slot: PokemonSlot in opp.get_all_pokemon():
+				if _protected(slot, card, state): continue
 				if selected_energy in slot.attached_energy:
 					target_slot = slot
 					target_energy = selected_energy
 					break
 		elif raw[0] is PokemonSlot:
 			var selected: PokemonSlot = raw[0]
-			if selected in opp.get_all_pokemon() and not selected.attached_energy.is_empty():
+			if selected in opp.get_all_pokemon() and not _protected(selected, card, state) and not selected.attached_energy.is_empty():
 				target_slot = selected
 
 	if target_slot == null:
 		for slot: PokemonSlot in opp.get_all_pokemon():
+			if _protected(slot, card, state): continue
 			if not slot.attached_energy.is_empty():
 				target_slot = slot
 				break
@@ -99,6 +103,11 @@ func execute(card: CardInstance, targets: Array, state: GameState) -> void:
 	target_slot.attached_energy.erase(energy)
 	opp.discard_card(energy)
 	_has_pending_flip = false
+
+
+func _protected(slot: PokemonSlot, card: CardInstance, state: GameState) -> bool:
+	var processor: EffectProcessor = state.shared_turn_flags.get("_draw_effect_processor")
+	return processor != null and processor.is_protected_from_opponent_hand_trainer_effect(slot, card, state)
 
 
 func get_description() -> String:

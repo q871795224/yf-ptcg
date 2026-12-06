@@ -35,6 +35,10 @@ def verify(apk,tools,jdk,expected_certificate=None):
         if provenance.get('pocket_extracted_assets') is not False:raise ValueError('Private Pocket asset profile')
         prints=provenance['card_images'].get('complete_chinese_prints',{})
         names=set(z.namelist())
+        rust_entries={'assets/native-battle-rules.json','assets/ptcg.gdextension','lib/arm64-v8a/libptcg_godot.so'}
+        rust_enabled=bool(names & rust_entries)
+        if rust_enabled and not rust_entries <= names:
+            raise ValueError('Missing Rust battle files: '+', '.join(sorted(rust_entries - names)))
         for card in gallery:
             original=card.get('cn_original',card.get('full_print'))
             if original:
@@ -51,7 +55,7 @@ def verify(apk,tools,jdk,expected_certificate=None):
     with Path(apk).open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
     return dict(version=config['version_name'],version_code=config['version_code'],package=config['package_name'],sha256=digest,
                 certificate_sha256=certificate,signature_v2=True,signature_v3=True,alignment_kb=16,debuggable=False,providers=providers,
-                public_asset_profile=True,card_numbers=461,printing_records=604,android_device_tested=False)
+                public_asset_profile=True,card_numbers=461,printing_records=604,rust_battle=rust_enabled,android_device_tested=False)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

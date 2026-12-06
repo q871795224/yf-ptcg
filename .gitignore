@@ -10,3 +10,9 @@ __pycache__/
 *.save
 *.tmp
 .DS_Store
+/rust/target
+/game/native-battle-rules.json
+/game/ptcg.gdextension
+/game/ptcg.gdextension.uid
+/game/lib/libptcg_godot.dylib
+/game/lib/libptcg_godot.so

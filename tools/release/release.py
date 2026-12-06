@@ -89,6 +89,10 @@ def test(job,state):
                 if '..'in relative.parts:raise RuntimeError('Unsafe APK path')
                 target=exported/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(archive.read(name))
     shutil.copyfile(job/'project/project.godot',exported/'project.godot')
+    desktop_library = job/'project/lib/libptcg_godot.dylib'
+    if (exported/'ptcg.gdextension').exists() and desktop_library.is_file():
+        (exported/'lib').mkdir(exist_ok=True)
+        shutil.copyfile(desktop_library, exported/'lib'/desktop_library.name)
     tools=job/'inputs/tools/release'
     checked_run([sys.executable,'-m','unittest','discover','-s',tools/'tests','-p','test_*.py'],job/'tooling-tests.log')
     args=[sys.executable,tools/'tests/run_update_tests.py','--godot',cfg['godot'],'--project',exported,'--out',job/'updater-tests','--apk',job/'game.apk']
@@ -99,6 +103,8 @@ def test(job,state):
     if binary.exists():binary.rename(exported/'project.binary.original')
     path=exported/'project.godot';text=path.read_text().replace('[application]','[application]\nconfig/use_custom_user_dir=true\nconfig/custom_user_dir_name="yf-ptcg-a-theme-test-'+job.name+'"');path.write_text(text)
     checks=job/'inputs/tools/pocket/tests'
+    if desktop_library.is_file():
+        checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'native_board_check.gd','--','--rust-battle'],job/'native-board.log')
     checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'standard_a_theme_check.gd'],job/'rules.log')
     if Path(cfg['legacy_save']).is_file():checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'legacy_resume_check.gd','--','read',cfg['legacy_save']],job/'legacy-save.log')
     # Verify the shipped collection UI using its normal buttons and drag input.
@@ -192,7 +198,7 @@ def publish(job,state):
     if not state.get('commit'):
         if source_hashes(repo)!=state['source_hashes']:raise RuntimeError('Release worktree changed after bundling; refusing to include unrelated changes')
         checked_run(['git','diff','--check'],job/'publish.log',repo)
-        paths=['game','docs','tools','LICENSE','NOTICE','README.md','source-manifest.json','.gitignore','AGENTS.md','.agents/skills/yf-ptcg-release']
+        paths=['game','rust','docs','tools','LICENSE','NOTICE','README.md','source-manifest.json','.gitignore','AGENTS.md','.agents/skills/yf-ptcg-release']
         checked_run(['git','add','--',*[p for p in paths if (repo/p).exists()]],job/'publish.log',repo)
         diff=subprocess.run(['git','diff','--cached','--quiet'],cwd=repo)
         if diff.returncode==1:checked_run(['git','commit','-m',f'Release {cfg["version"]}: '+cfg['title']],job/'publish.log',repo)
@@ -262,9 +268,9 @@ def worker(job):
         write(job/'state.json',state);signal.signal(signal.SIGTERM,previous_signal);lock.close()
 
 def freeze_inputs(root,dest):
-    for path in ['tools/release','tools/pocket/tests','.agents/skills/yf-ptcg-release','docs']:
+    for path in ['tools/release','tools/pocket/tests','tools/rust-engine','rust','.agents/skills/yf-ptcg-release','docs']:
         source=root/path
-        if source.exists():shutil.copytree(source,dest/path,ignore=shutil.ignore_patterns('__pycache__'),dirs_exist_ok=True)
+        if source.exists():shutil.copytree(source,dest/path,ignore=shutil.ignore_patterns('__pycache__','target'),dirs_exist_ok=True)
     for name in ['README.md','LICENSE']:
         source=root/name
         if name=='LICENSE' and not source.exists():source=root/'PtcgDeckAgent-Windows/source/LICENSE'

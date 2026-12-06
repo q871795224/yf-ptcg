@@ -20,6 +20,17 @@ python3 tools/release/release.py resume --job <任务路径>
 
 CLI 校验最终 APK 的清单元数据、签名及全部下载更新路径，再验证规则整局与可用的旧存档；完整附件先上传 draft，逐份比对 GitHub 的长度和 SHA-256 后才设为 latest，并真实下载最终 APK。任务结果写入 JSON，模型只需读取摘要及失败步骤日志。Android 系统安装仍需设备验收。
 
+### Rust 对战验证包
+
+在发版工程准备好同版本资源后，使用 NDK r28b 生成规则目录和 macOS、Android 原生库，再启动本地签名任务。
+
+```sh
+python3 tools/rust-engine/stage_game.py --ndk /path/to/android-ndk-r28b
+python3 tools/release/release.py doctor
+```
+
+Android 验证包在普通对战和冒险中逐步执行 Rust 命令，并核对现有牌桌所使用的状态。macOS 可在 Godot 用户参数中添加 `--rust-battle` 启用同一对照。验收报告中的 `rust_battle` 表示 APK 含规则目录、扩展注册和 arm64 库。打包脚本会从 APK 提取资源并用 macOS 原生库跑整局和中途续局。真机安装及操作单独验收。
+
 ### 上传失败后的恢复
 
 1. 用 `status --job <任务路径>` 查看失败步骤。第 0.19.10 版在 `publish` 步骤遇到 `lookup uploads.github.com: no such host`，详见任务的 `publish.log`。这时 GitHub 可能已收到部分附件，先确认该 tag 对应的发行仍是本次任务的 draft。

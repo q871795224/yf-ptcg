@@ -1,0 +1,364 @@
+{
+  "schema": 2,
+  "rules": {
+    "pokemon": {
+      "CSM1DC_028": {
+        "hp": 70,
+        "mechanic": "Regular",
+        "element": "R",
+        "weakness": "W",
+        "resistance": null,
+        "retreat": 1,
+        "attacks": [
+          {
+            "cost": [
+              "C"
+            ],
+            "damage": {
+              "kind": "fixed",
+              "amount": 10
+            },
+            "target": "active"
+          },
+          {
+            "cost": [
+              "R",
+              "C"
+            ],
+            "damage": {
+              "kind": "fixed",
+              "amount": 20
+            },
+            "target": "active"
+          }
+        ]
+      },
+      "CSM1DC_029": {
+        "hp": 90,
+        "mechanic": "Regular",
+        "element": "R",
+        "weakness": "W",
+        "resistance": null,
+        "retreat": 2,
+        "attacks": [
+          {
+            "cost": [
+              "C",
+              "C"
+            ],
+            "damage": {
+              "kind": "fixed",
+              "amount": 30
+            },
+            "target": "active"
+          },
+          {
+            "cost": [
+              "R",
+              "R",
+              "C"
+            ],
+            "damage": {
+              "kind": "fixed",
+              "amount": 70
+            },
+            "target": "active"
+          }
+        ],
+        "evolves_from": [
+          "CSM1DC_028"
+        ]
+      },
+      "CSM1DC_001": {
+        "hp": 70,
+        "mechanic": "Regular",
+        "element": "G",
+        "weakness": "R",
+        "resistance": null,
+        "retreat": 2,
+        "attacks": [
+          {
+            "cost": [
+              "G",
+              "C"
+            ],
+            "damage": {
+              "kind": "fixed",
+              "amount": 30
+            },
+            "target": "active"
+          }
+        ]
+      }
+    },
+    "basic_energy": {
+      "CSM1DC_FIR": "R",
+      "CSM1DC_GRA": "G"
+    },
+    "switch_items": [
+      "CSM1DC_257"
+    ],
+    "draw_supporters": {
+      "CSM1DC_295": 3
+    }
+  },
+  "initial": {
+    "first_side": 0,
+    "ordered_decks": [
+      [
+        "CSM1DC_028",
+        "CSM1DC_029",
+        "CSM1DC_001",
+        "CSM1DC_295",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_257",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR"
+      ],
+      [
+        "CSM1DC_001",
+        "CSM1DC_028",
+        "CSM1DC_FIR",
+        "CSM1DC_GRA",
+        "CSM1DC_GRA",
+        "CSM1DC_295",
+        "CSM1DC_257",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR",
+        "CSM1DC_FIR"
+      ]
+    ]
+  },
+  "actions": [
+    {
+      "kind": "lead",
+      "uid": "CSM1DC_028"
+    },
+    {
+      "kind": "bench",
+      "uid": "CSM1DC_001"
+    },
+    {
+      "kind": "ready"
+    },
+    {
+      "kind": "lead",
+      "uid": "CSM1DC_001"
+    },
+    {
+      "kind": "bench",
+      "uid": "CSM1DC_028"
+    },
+    {
+      "kind": "ready"
+    },
+    {
+      "kind": "attach",
+      "uid": "CSM1DC_FIR",
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "end"
+    },
+    {
+      "kind": "attach",
+      "uid": "CSM1DC_GRA",
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "end"
+    },
+    {
+      "kind": "evolve",
+      "uid": "CSM1DC_029",
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "attach",
+      "uid": "CSM1DC_FIR",
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "draw_supporter",
+      "uid": "CSM1DC_295"
+    },
+    {
+      "kind": "attack",
+      "index": 0,
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "attach",
+      "uid": "CSM1DC_GRA",
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "attack",
+      "index": 0,
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "attack",
+      "index": 0,
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "take_prize",
+      "slot": 0
+    },
+    {
+      "kind": "promote",
+      "bench": 0
+    },
+    {
+      "kind": "attach",
+      "uid": "CSM1DC_FIR",
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "attack",
+      "index": 0,
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "attach",
+      "uid": "CSM1DC_FIR",
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "attack",
+      "index": 1,
+      "target": {
+        "kind": "active"
+      }
+    },
+    {
+      "kind": "take_prize",
+      "slot": 1
+    }
+  ]
+}

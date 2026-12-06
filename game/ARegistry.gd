@@ -44,9 +44,13 @@ static func register(gsm: GameStateMachine, spec: Dictionary) -> Dictionary:
 	var registered: Dictionary = {}
 	var recipes: Dictionary = spec.get("a_effects", {})
 	# Mark the complete supported set before replacing the upstream text-based registrations.
-	for value: Dictionary in spec.cards:
-		if value.card_type == "Pokemon":
-			gsm.effect_processor.register_pokemon_card(CardData.from_dict(value))
+	if spec.has("prepared_pokemon"):
+		for card: CardData in spec.prepared_pokemon:
+			gsm.effect_processor.register_pokemon_card(card)
+	else:
+		for value: Dictionary in spec.cards:
+			if value.card_type == "Pokemon":
+				gsm.effect_processor.register_pokemon_card(CardData.from_dict(value))
 	for effect_id: String in recipes:
 		var recipe: Dictionary = recipes[effect_id]
 		var card_effect: Variant = recipe.get("ability") if recipe.get("ability") != null else recipe.get("card_effect")

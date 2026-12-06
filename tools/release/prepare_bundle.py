@@ -97,7 +97,7 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
         relative=p.relative_to(project)
         if not p.is_file() or p.is_symlink() or relative.parts[0] in ['assets','print_art','.godot']:continue
         if p.suffix not in ['.gd','.tscn','.gdshaderinc','.gdshader','.json','.uid'] and p.name!='project.godot':continue
-        if p.name=='export_presets.cfg':continue
+        if p.name in ('export_presets.cfg','native-battle-rules.json','ptcg.gdextension.uid'):continue
         destination=game/relative;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,destination)
         copied[str(relative)]=sha256(destination)
     portable='''[preset.0]
@@ -128,6 +128,9 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
     for name in ['release.py','prepare_bundle.py','fetch_assets.py','public_assets.py','finalize_apk.py','verify_android_release.py','apk_delta.py']:
         shutil.copyfile(ROOT/'tools/release'/name,tool_dest/name)
     shutil.copytree(ROOT/'tools/release/tests',tool_dest/'tests',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+    for name in ('rust','tools/rust-engine'):
+        if (ROOT/name).is_dir():
+            shutil.copytree(ROOT/name,source_repo/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','target'))
     skill=ROOT/'.agents/skills/yf-ptcg-release'
     if skill.exists():shutil.copytree(skill,source_repo/'.agents/skills/yf-ptcg-release',dirs_exist_ok=True)
     tests=source_repo/'tools/pocket/tests';tests.mkdir(parents=True,exist_ok=True)
@@ -185,6 +188,12 @@ This is an unofficial, noncommercial fan project.
 - 密钥、存档、Godot 缓存和临时产物不进入源码提交。
 ''')
     (source_repo/'.gitignore').write_text('''game/.godot/
+game/native-battle-rules.json
+game/ptcg.gdextension
+game/ptcg.gdextension.uid
+game/lib/libptcg_godot.dylib
+game/lib/libptcg_godot.so
+rust/target
 game/assets/
 game/print_art/
 .local/

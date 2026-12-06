@@ -1,0 +1,471 @@
+{
+  "seed": 3,
+  "deck": {
+    "CSM1DC_013": 3,
+    "CSM1DC_016": 1,
+    "CSM1DC_226": 1,
+    "CSM1DC_231": 1,
+    "CSM1DC_243": 1,
+    "CSM1DC_244": 2,
+    "CSM1DC_245": 1,
+    "CSM1DC_247": 3,
+    "CSM1DC_249": 3,
+    "CSM1DC_251": 1,
+    "CSM1DC_255": 1,
+    "CSM1DC_257": 1,
+    "CSM1DC_258": 1,
+    "CSM1DC_265": 2,
+    "CSM1DC_273": 2,
+    "CSM1DC_274": 1,
+    "CSM1DC_277": 1,
+    "CSM1DC_279": 1,
+    "CSM1DC_293": 1,
+    "CSM1DC_298": 2,
+    "CSM1DC_302": 1,
+    "CSM1DC_307": 1,
+    "CSM1DC_311": 1,
+    "CSM1DC_GRA": 9,
+    "CSM1aC_143": 1,
+    "CSM1bC_015": 4,
+    "CSM1bC_016": 4,
+    "CSM1bC_018": 4,
+    "CSM1bC_042": 1,
+    "CSM1bC_104": 1,
+    "CSM1bC_119": 1,
+    "CSM1bC_120": 1,
+    "CSM1cC_132": 1
+  },
+  "opponent": {
+    "CSM1DC_082": 1,
+    "CSM1DC_084": 1,
+    "CSM1DC_085": 1,
+    "CSM1DC_088": 3,
+    "CSM1DC_091": 1,
+    "CSM1DC_095": 1,
+    "CSM1DC_231": 1,
+    "CSM1DC_235": 1,
+    "CSM1DC_245": 1,
+    "CSM1DC_246": 2,
+    "CSM1DC_247": 4,
+    "CSM1DC_249": 4,
+    "CSM1DC_251": 2,
+    "CSM1DC_257": 1,
+    "CSM1DC_269": 1,
+    "CSM1DC_279": 1,
+    "CSM1DC_284": 1,
+    "CSM1DC_296": 1,
+    "CSM1DC_298": 2,
+    "CSM1DC_300": 1,
+    "CSM1DC_304": 2,
+    "CSM1DC_310": 1,
+    "CSM1DC_311": 1,
+    "CSM1DC_LIG": 11,
+    "CSM1aC_077": 1,
+    "CSM1aC_119": 2,
+    "CSM1aC_125": 1,
+    "CSM1aC_129": 1,
+    "CSM1aC_136": 1,
+    "CSM1aC_187": 1,
+    "CSM1bC_044": 1,
+    "CSM1bC_063": 4,
+    "CSM1cC_101": 1,
+    "CSM1cC_130": 1
+  },
+  "actions": [
+    [
+      "first",
+      1,
+      1,
+      0
+    ],
+    [
+      "lead",
+      0,
+      3,
+      0
+    ],
+    [
+      "lead",
+      1,
+      0,
+      0
+    ],
+    [
+      "ready",
+      1,
+      0,
+      0
+    ],
+    [
+      "bench",
+      1,
+      4,
+      0
+    ],
+    [
+      "declare_tool",
+      1,
+      0,
+      0
+    ],
+    [
+      "effect_choice",
+      1,
+      6,
+      0,
+      [
+        0
+      ]
+    ],
+    [
+      "declare_trainer",
+      1,
+      3,
+      0
+    ],
+    [
+      "effect_choice",
+      1,
+      8,
+      0,
+      [
+        2,
+        0
+      ]
+    ],
+    [
+      "effect_choice",
+      1,
+      9,
+      0
+    ],
+    [
+      "end",
+      1,
+      0,
+      0
+    ],
+    [
+      "bench",
+      0,
+      6,
+      0
+    ],
+    [
+      "declare_trainer",
+      0,
+      2,
+      0
+    ],
+    [
+      "declare_trainer",
+      0,
+      2,
+      0
+    ],
+    [
+      "effect_choice",
+      0,
+      14,
+      0,
+      [
+        1
+      ]
+    ],
+    [
+      "declare_trainer",
+      0,
+      4,
+      0
+    ],
+    [
+      "effect_choice",
+      0,
+      16,
+      0,
+      [
+        0
+      ]
+    ],
+    [
+      "attach",
+      0,
+      2,
+      0
+    ],
+    [
+      "declare_attack",
+      0,
+      0,
+      0
+    ],
+    [
+      "declare_trainer",
+      1,
+      1,
+      0
+    ],
+    [
+      "bench",
+      1,
+      3,
+      0
+    ],
+    [
+      "declare_trainer",
+      1,
+      1,
+      0
+    ],
+    [
+      "effect_choice",
+      1,
+      22,
+      0,
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      "end",
+      1,
+      0,
+      0
+    ],
+    [
+      "evolve",
+      0,
+      0,
+      0
+    ],
+    [
+      "declare_ability",
+      0,
+      0,
+      0
+    ],
+    [
+      "effect_choice",
+      0,
+      26,
+      0,
+      [
+        11
+      ]
+    ],
+    [
+      "bench",
+      0,
+      4,
+      0
+    ],
+    [
+      "declare_trainer",
+      0,
+      1,
+      0
+    ],
+    [
+      "attach",
+      0,
+      1,
+      0
+    ],
+    [
+      "declare_attack",
+      0,
+      0,
+      0
+    ],
+    [
+      "prize",
+      0,
+      0,
+      0
+    ],
+    [
+      "promote",
+      1,
+      0,
+      1
+    ],
+    [
+      "declare_trainer",
+      1,
+      0,
+      0
+    ],
+    [
+      "effect_choice",
+      1,
+      34,
+      0,
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      "bench",
+      1,
+      0,
+      0
+    ],
+    [
+      "declare_trainer",
+      1,
+      1,
+      0
+    ],
+    [
+      "effect_choice",
+      1,
+      37,
+      0,
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      "effect_choice",
+      1,
+      38,
+      0
+    ],
+    [
+      "end",
+      1,
+      0,
+      0
+    ],
+    [
+      "declare_ability",
+      0,
+      0,
+      0
+    ],
+    [
+      "effect_choice",
+      0,
+      41,
+      0,
+      [
+        11
+      ]
+    ],
+    [
+      "bench",
+      0,
+      6,
+      0
+    ],
+    [
+      "declare_trainer",
+      0,
+      3,
+      0
+    ],
+    [
+      "declare_trainer",
+      0,
+      3,
+      0
+    ],
+    [
+      "effect_choice",
+      0,
+      45,
+      0,
+      [
+        3,
+        5
+      ]
+    ],
+    [
+      "effect_choice",
+      0,
+      46,
+      0,
+      [
+        11
+      ]
+    ],
+    [
+      "bench",
+      0,
+      4,
+      0
+    ],
+    [
+      "declare_tool",
+      0,
+      3,
+      0
+    ],
+    [
+      "effect_choice",
+      0,
+      49,
+      0,
+      [
+        2
+      ]
+    ],
+    [
+      "attach",
+      0,
+      1,
+      1
+    ],
+    [
+      "declare_attack",
+      0,
+      0,
+      0
+    ],
+    [
+      "end",
+      1,
+      0,
+      0
+    ],
+    [
+      "evolve",
+      0,
+      2,
+      0
+    ],
+    [
+      "attach",
+      0,
+      1,
+      2
+    ],
+    [
+      "declare_attack",
+      0,
+      1,
+      0
+    ],
+    [
+      "effect_choice",
+      0,
+      56,
+      0,
+      [
+        0
+      ]
+    ],
+    [
+      "effect_choice",
+      0,
+      57,
+      0,
+      [
+        1
+      ]
+    ]
+  ]
+}

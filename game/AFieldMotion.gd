@@ -67,7 +67,10 @@ func resolve(card: CardInstance,state: GameState,ctx: Dictionary,is_attack: bool
 		if target not in candidates(card,state) or moved>=count: continue
 		var owner:=target.get_top_card().owner_index
 		if is_attack and owner!=card.owner_index and processor.is_attack_effect_prevented_by_defender_ability(state.players[card.owner_index].active_pokemon,target,state): continue
-		if destination=="knockout": target.damage_counters=processor.get_effective_max_hp(target,state); continue
+		if destination=="knockout":
+			if is_attack: _mark_attack_damage_counter_placement(target,state)
+			target.damage_counters=processor.get_effective_max_hp(target,state)
+			continue
 		var p:=state.players[owner]
 		if target==p.active_pokemon:
 			if not ctx.get("a_motion_replacement",[]).is_empty(): _remove_active_and_promote(state,owner,target,ctx.a_motion_replacement[0],"a_field_motion")

@@ -10,6 +10,10 @@ const ZoneEffect=preload("res://AZoneEffect.gd")
 const Effects=preload("res://AEffects.gd")
 const Activated=preload("res://AAbility.gd")
 const Interaction=preload("res://AInteraction.gd")
+const BattleAiV2=preload("res://BattleAiV2.gd")
+const NativeMatch=preload("res://NativeMatch.gd")
+var battle_spec: Dictionary
+var ai_versions: Array = [1, 1]
 var interaction: Interaction
 var pending_scene_choice: Dictionary={}
 var scene_choice_serial:=0
@@ -22,10 +26,16 @@ var persistent:=false
 var coin_shown:=false
 var save_ok:=true
 var save_path:=Store.BATTLE
+var native: NativeMatch
+var native_error := ""
 
-func _init(spec: Dictionary, staged:=false, counts: Dictionary={}, resume: Dictionary={}) -> void:
+func _init(spec: Dictionary, staged:=false, counts: Dictionary={}, resume: Dictionary={}, search_probe:=false) -> void:
+	battle_spec=spec
 	gsm.action_logged.connect(record_action)
 	gsm.player_choice_required.connect(record_choice)
+	if search_probe:
+		gsm.register_a_effects(spec)
+		return
 	if staged:
 		setup_regression_fixture(spec)
 		return
@@ -68,21 +78,43 @@ func add_entry(deck: DeckData, entry: Dictionary, count: int) -> void:
 	deck.total_cards+=count
 
 func checkpoint() -> void:
-	if not persistent or not restored: return
+	if not persistent or not restored or not native_error.is_empty(): return
 	var snapshot:={"seed":battle_seed,"deck":chosen,"opponent":opponent_deck,"actions":journal,"coin":coin_shown}
 	if gsm.game_state.is_game_over():
 		if save_path==Store.BATTLE:
 			if FileAccess.file_exists(save_path): save_ok=DirAccess.remove_absolute(save_path)==OK
 			return
-		snapshot.merge(result(gsm.game_state))
+		var summary := result(gsm.game_state)
+		if native != null:
+			summary.winner = winner()
+			summary.prizes = [prizes_remaining(0), prizes_remaining(1)]
+		snapshot.merge(summary)
 	save_ok=Store.write(save_path,snapshot)
 
 static func result(state: GameState) -> Dictionary:
 	return {"winner":state.winner_index,"reason":state.win_reason,
 		"prizes":[state.players[0].prizes.size(),state.players[1].prizes.size()]}
 
+func winner() -> int:
+	if native == null: return gsm.game_state.winner_index
+	return int(native.position.phase.get("side", -1))
+
+func prizes_remaining(side: int) -> int:
+	if native == null: return gsm.game_state.players[side].prizes.size()
+	return int(native.position.board[side].prizes_remaining)
+
+func start_native() -> bool:
+	native = NativeMatch.new()
+	var own: Dictionary = battle_spec.legacy_deck if chosen.is_empty() else chosen
+	if not native.start(battle_seed, [own, opponent_deck], journal):
+		native_error = native.error
+	elif not native.agrees_with(gsm.game_state, gsm.random_event_port.event_cursor()):
+		native_error = "opening position differs"
+	return native_error.is_empty()
+
 # Store public commands by zone position. The engine seed reproduces both hidden decks.
 func act(kind: String,side: int,value: Variant=0,target: PokemonSlot=null, choices: Array=[]) -> bool:
+	if not native_error.is_empty(): return false
 	var p:=gsm.game_state.players[side]
 	var index:=int(value) if value is int or value is bool else p.hand.find(value)
 	var slot: int=p.bench.find(target)+1 if target!=null and target!=p.active_pokemon else 0
@@ -90,6 +122,14 @@ func act(kind: String,side: int,value: Variant=0,target: PokemonSlot=null, choic
 	if not choices.is_empty(): step.append(choices.duplicate())
 	if not apply(step): return false
 	ensure_pending_interaction()
+	if native != null:
+		if not native.advance(journal.size(), step):
+			native_error = native.error
+		elif not native.agrees_with(gsm.game_state, gsm.random_event_port.event_cursor()):
+			native_error = "positions differ after %s on turn %s" % [kind, gsm.game_state.turn_number]
+		if not native_error.is_empty():
+			push_error("Rust battle action %d: %s" % [journal.size(), native_error])
+			return false
 	journal.append(step)
 	checkpoint()
 	return true
@@ -114,7 +154,7 @@ func apply(step: Array) -> bool:
 			var top:=source.get_top_card()
 			if previous.has(top.instance_id) or not hands.has(top.instance_id): continue
 			var effect:=gsm.effect_processor.get_ability_effect(source,0,state)
-			if effect is Activated and effect.condition!="normal":
+			if effect is Activated and effect.condition in ["bench","evolve"]:
 				state.shared_turn_flags["a_trigger_source"]=top.instance_id
 				if not gsm.effect_processor.can_use_ability(source,state,0): state.shared_turn_flags.erase("a_trigger_source")
 		var active:=state.players[state.current_player_index].active_pokemon
@@ -313,6 +353,16 @@ func empty_attack_reason(side: int,index: int) -> String:
 
 # Each step is chosen anew from the current position; prizes are chosen face down.
 func opponent_action(side:=1) -> Dictionary:
+	if ai_versions[side]==2 and interaction!=null:
+		var target_choice:=BattleAiV2.damage_target_action(interaction,side)
+		if not target_choice.is_empty(): return target_choice
+	if ai_versions[side]==2 and interaction==null and gsm.game_state.phase==GameState.GamePhase.MAIN \
+			and gsm.game_state.current_player_index==side and gsm.get_pending_decision_snapshot().is_empty():
+		var selected := BattleAiV2.new(self,side).choose()
+		if not selected.is_empty(): return selected
+	return opponent_action_v1(side)
+
+func opponent_action_v1(side: int) -> Dictionary:
 	var state := gsm.game_state
 	var p := state.players[side]
 	if interaction!=null:
@@ -421,6 +471,32 @@ func opponent_action(side:=1) -> Dictionary:
 				if slot_can_attack(slot): return {"kind":"retreat", "slot":slot, "choices":choices}
 	return {"kind":"end"}
 
+func apply_ai_action(side: int, action: Dictionary) -> bool:
+	match str(action.get("kind","")):
+		"declare":
+			return act("declare_"+action.action,side,action.get("card",action.get("index",0)),action.get("slot"))
+		"attack", "granted_attack":
+			return act("declare_"+action.kind,side,action.index)
+		"bench", "evolve":
+			return act(action.kind,side,action.card,action.get("slot"))
+		"trainer":
+			return act("declare_trainer",side,action.card)
+		"trainer_target":
+			return act("trainer",side,action.card,action.slot)
+		"energy":
+			return act("attach",side,action.card,action.slot)
+		"retreat":
+			return act("retreat",side,0,action.slot,action.choices)
+		"effect_choice":
+			return act("effect_choice",side,action.token,null,action.choices)
+		"prize":
+			return act("prize",side,action.index)
+		"replace":
+			return act("promote",side,0,action.slot)
+		"end":
+			return act("end",side)
+	return false
+
 func field_targets(side: int, card: CardInstance) -> Array[PokemonSlot]:
 	var result: Array[PokemonSlot] = []
 	var p := gsm.game_state.players[side]
@@ -443,7 +519,7 @@ func field_targets(side: int, card: CardInstance) -> Array[PokemonSlot]:
 			if gsm.rule_validator.can_evolve(gsm.game_state,side,slot,card,gsm.effect_processor): result.append(slot)
 		elif card.card_data.card_type=="Tool":
 			if gsm.rule_validator.can_attach_tool(gsm.game_state,side,slot,gsm.effect_processor,card): result.append(slot)
-		elif card.card_data.name == "伤药" and slot.damage_counters>0: result.append(slot)
+		elif card.card_data.name == "伤药" and slot.damage_counters>0 and gsm.effect_processor.can_heal_pokemon(slot,gsm.game_state): result.append(slot)
 		elif card.card_data.name == "宝可梦交替" and slot in p.bench: result.append(slot)
 	return result
 

@@ -52,6 +52,7 @@ func build_ucis_interaction_steps_spec_steps(card: CardInstance, state: GameStat
 	)
 	step["source_groups"] = source_groups
 	step["source_exclude_targets"] = exclude_map
+	step["exclude_target_indices_by_source"] = exclude_map
 	# The first window chooses an attached Energy card, not an ordinary field
 	# card.  The second fresh window chooses the Pokemon that receives it.
 	# Naming both UCIS contexts prevents the structural card-assignment default

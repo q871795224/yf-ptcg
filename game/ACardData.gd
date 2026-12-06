@@ -1,5 +1,5 @@
 extends CardData
-## The upstream card representation plus the A-era GX rule box.
+## Loads records from the launch catalog.
 
 static func from_record(record: Dictionary) -> CardData:
 	var upstream:=CardData.from_dict(record)
@@ -8,9 +8,3 @@ static func from_record(record: Dictionary) -> CardData:
 		if int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			result.set(str(property.name),upstream.get(str(property.name)))
 	return result
-
-func is_rule_box_pokemon() -> bool:
-	return mechanic=="GX" or super.is_rule_box_pokemon()
-
-func get_prize_count() -> int:
-	return 2 if mechanic=="GX" else super.get_prize_count()

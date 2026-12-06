@@ -206,6 +206,7 @@ func use_b_hand_ability(side: int,card: CardInstance,targets: Array) -> bool:
 func attach_energy(side: int,energy: CardInstance,target: PokemonSlot) -> bool:
 	var second:=bool(game_state.shared_turn_flags.get("_b_harmony_second",false))
 	if not super.attach_energy(side,energy,target): return false
+	if target not in game_state.players[side].get_all_pokemon(): return true
 	if not second:
 		for source: PokemonSlot in game_state.players[side].get_all_pokemon():
 			if effect_processor.is_ability_disabled(source,game_state): continue

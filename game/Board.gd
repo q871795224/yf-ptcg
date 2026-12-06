@@ -120,6 +120,9 @@ func new_match(staged := false) -> void:
 	game = Practice.new(spec,staged,chosen_deck,resume_data)
 	resume_data={}
 	if not game.restored: return
+	if not staged and ("--rust-battle" in OS.get_cmdline_user_args() or
+			(OS.has_feature("android") and FileAccess.file_exists(Practice.NativeMatch.RULES_PATH))):
+		game.start_native()
 	game.save_path=save_path
 	game.persistent=local_game and not staged
 	game.checkpoint()
@@ -327,6 +330,12 @@ func render_board() -> void:
 	clear(hud)
 	clear(modal)
 	for plane in planes: plane.hide()
+	if not game.native_error.is_empty():
+		ai_timer.stop()
+		caption(hud,"对战校验失败",Rect2(70,460,400,48),28,true)
+		caption(hud,game.native_error,Rect2(30,515,480,48),16,true)
+		button(hud,"返回菜单",Rect2(145,580,250,54),func(): leave_board.emit())
+		return
 	var state := game.gsm.game_state
 	for side in 2:
 		var p := state.players[side]
@@ -349,7 +358,7 @@ func render_board() -> void:
 		var prize_x := 19 if side==0 else 346
 		var prize_y := 1139 if side==0 else 8
 		var meter:=preload("res://PrizeMeter.gd").new()
-		meter.remaining=state.players[1-side].prizes.size()
+		meter.remaining=game.prizes_remaining(1-side)
 		meter.side=side
 		meter.set_meta("board_side",side)
 		meter.set_meta("prize_owner",1-side)
@@ -390,7 +399,7 @@ func render_board() -> void:
 	draw_hand(state.players[0])
 	if state.stadium_card!=null: draw_stadium()
 	if state.is_game_over():
-		if state.winner_index==0: victory_screen()
+		if game.winner()==0: victory_screen()
 		else: defeat_screen(state.win_reason)
 	elif game.interaction!=null and not busy:
 		if pending_attack_visual.is_empty() and game.interaction.kind in ["attack","granted_attack"]:
@@ -1475,6 +1484,9 @@ func ai_step() -> void:
 			return
 		"trainer":
 			if game.act("declare_trainer",1,a.card):
+				message="对手使用了%s" % a.card.get_name()
+		"trainer_target":
+			if game.apply_ai_action(1,a):
 				message="对手使用了%s" % a.card.get_name()
 		"declare":
 			game.act("declare_"+a.action,1,a.get("card",a.get("index",0)),a.get("slot"))

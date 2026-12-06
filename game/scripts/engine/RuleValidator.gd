@@ -10,6 +10,9 @@ const ITEM_LOCK_PREFIX := "item_lock_"
 const ATTACK_LOCK_ALL_TYPE := "attack_lock_all"
 const AttackSelfLockUntilLeaveActiveEffect = preload("res://scripts/effects/pokemon_effects/AttackSelfLockUntilLeaveActive.gd")
 
+static var attack_energy_bridge: RefCounted = ClassDB.instantiate("PtcgAttackEnergy") \
+	if ClassDB.class_exists("PtcgAttackEnergy") else null
+
 func can_attach_energy(
 	state: GameState,
 	player_index: int,
@@ -571,6 +574,8 @@ func has_enough_energy(
 	cost = CardData.normalize_attack_cost(cost)
 	if cost == "":
 		return true
+	if attack_energy_bridge != null:
+		return has_enough_energy_native(slot, cost, effect_processor, state)
 
 	var required: Dictionary = {}
 	for c: String in cost:
@@ -635,6 +640,29 @@ func has_enough_energy(
 
 	remaining_energy += any_pool
 	return remaining_energy >= colorless_needed
+
+
+func has_enough_energy_native(
+	slot: PokemonSlot,
+	cost: String,
+	effect_processor: EffectProcessor,
+	state: GameState
+) -> bool:
+	var types: Array[PackedStringArray] = []
+	var counts := PackedInt64Array()
+	for energy: CardInstance in slot.attached_energy:
+		var element := energy.card_data.energy_provides
+		var amount := 1
+		var supported := PackedStringArray()
+		if effect_processor != null:
+			element = effect_processor.get_energy_type(energy, state)
+			amount = effect_processor.get_energy_colorless_count(energy, state)
+			supported = effect_processor.get_energy_types(energy, state)
+		if supported.size() <= 1:
+			supported = PackedStringArray([element if not element.is_empty() else "C"])
+		types.append(supported)
+		counts.append(amount)
+	return attack_energy_bridge.call("can_pay", cost, types, counts)
 
 
 func can_play_basic_to_bench(

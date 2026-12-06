@@ -1515,12 +1515,13 @@ func get_retreat_cost_modifier(slot: PokemonSlot, state: GameState) -> int:
 		return total
 	var owner_index := _get_owner_index(slot)
 	if state != null and owner_index >= 0:
-		for source: PokemonSlot in state.players[owner_index].get_all_pokemon():
-			if source == null or source.get_card_data() == null or is_ability_disabled(source, state):
-				continue
-			var source_effect: BaseEffect = get_effect(source.get_card_data().effect_id)
-			if source_effect != null and source_effect.has_method("get_retreat_cost_modifier_for_slot"):
-				total += int(source_effect.call("get_retreat_cost_modifier_for_slot", source, slot, state))
+		for source_player: PlayerState in state.players:
+			for source: PokemonSlot in source_player.get_all_pokemon():
+				if source == null or source.get_card_data() == null or is_ability_disabled(source, state):
+					continue
+				var source_effect: BaseEffect = get_effect(source.get_card_data().effect_id)
+				if source_effect != null and source_effect.has_method("get_retreat_cost_modifier_for_slot"):
+					total += int(source_effect.call("get_retreat_cost_modifier_for_slot", source, slot, state))
 		for player: PlayerState in state.players:
 			var active_source: PokemonSlot = player.active_pokemon
 			if active_source == null or active_source.attached_tool == null or is_tool_effect_suppressed(active_source, state):
@@ -2037,6 +2038,10 @@ func get_knockout_prize_modifier(slot: PokemonSlot, state: GameState) -> int:
 		var effect: BaseEffect = get_effect(energy.card_data.effect_id)
 		if effect != null and effect.has_method("get_knockout_prize_modifier"):
 			total += int(effect.call("get_knockout_prize_modifier", slot, state))
+	if state != null and state.stadium_card != null and state.stadium_card.card_data != null:
+		var stadium_effect := get_effect(state.stadium_card.card_data.effect_id)
+		if stadium_effect != null and stadium_effect.has_method("get_knockout_prize_modifier"):
+			total += int(stadium_effect.call("get_knockout_prize_modifier", slot, state))
 	return total
 
 

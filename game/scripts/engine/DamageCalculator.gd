@@ -1,6 +1,9 @@
 class_name DamageCalculator
 extends RefCounted
 
+static var damage_bridge: RefCounted = ClassDB.instantiate("PtcgDamageCalculator") \
+	if ClassDB.class_exists("PtcgDamageCalculator") else null
+
 
 func calculate_damage(
 	attacker: PokemonSlot,
@@ -15,31 +18,28 @@ func calculate_damage(
 	weakness_value_override: String = "",
 	weakness_energy_override: String = ""
 ) -> int:
-	var damage_str: String = str(attack.get("damage", ""))
-	var base_damage: int = parse_damage(damage_str) if damage_str != "" else 0
-
-	# 如果基础伤害为0且没有修正值，视为无伤害招式直接返回
+	var damage_str := str(attack.get("damage", ""))
+	var base_damage := parse_damage(damage_str)
 	if base_damage == 0 and damage_str != "0" and attack_modifier == 0 and attacker_modifier == 0:
 		return 0
-
-	base_damage += attack_modifier
-	base_damage += attacker_modifier
-
-	var attacker_type: String = attacker.get_energy_type()
+	var attacker_type := attacker.get_energy_type()
+	var defender_data := defender.get_card_data()
+	var weakness := ""
+	var resistance := ""
 	if not ignore_weakness:
-		var weakness_energy: String = weakness_energy_override if weakness_energy_override != "" else defender.get_card_data().weakness_energy
-		var weakness_value: String = weakness_value_override if weakness_value_override != "" else defender.get_card_data().weakness_value
-		if weakness_energy != "" and weakness_energy == attacker_type:
-			base_damage = apply_weakness(base_damage, weakness_value)
+		var element := weakness_energy_override if not weakness_energy_override.is_empty() else defender_data.weakness_energy
+		if not element.is_empty() and element == attacker_type:
+			weakness = weakness_value_override if not weakness_value_override.is_empty() else defender_data.weakness_value
+	if not ignore_resistance and not defender_data.resistance_energy.is_empty() and defender_data.resistance_energy == attacker_type:
+		resistance = defender_data.resistance_value
+	if damage_bridge != null:
+		return damage_bridge.call("calculate", damage_str, attack_modifier, attacker_modifier,
+			defender_modifier, weakness, resistance)
 
-	if not ignore_resistance:
-		var resistance_energy: String = defender.get_card_data().resistance_energy
-		var resistance_value: String = defender.get_card_data().resistance_value
-		if resistance_energy != "" and resistance_energy == attacker_type:
-			base_damage = apply_resistance(base_damage, resistance_value)
-
-	base_damage += defender_modifier
-	return max(0, base_damage)
+	base_damage += attack_modifier + attacker_modifier
+	base_damage = apply_weakness(base_damage, weakness)
+	base_damage = apply_resistance(base_damage, resistance)
+	return maxi(0, base_damage + defender_modifier)
 
 
 func parse_damage(damage_str: String) -> int:

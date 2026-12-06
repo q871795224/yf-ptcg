@@ -13,7 +13,10 @@ func execute_ability(slot: PokemonSlot,_index: int,_targets: Array,state: GameSt
 	player.discard_cards(slot.pokemon_stack)
 	player.discard_cards(slot.attached_energy)
 	player.discard_cards(slot.get_attached_tools())
-	if player.active_pokemon==slot: preload("res://scripts/engine/BattleFieldTransitionService.gd").remove_active(state,player.player_index,slot,"fossil_discard")
+	if player.active_pokemon==slot:
+		preload("res://scripts/engine/BattleFieldTransitionService.gd").remove_active(state,player.player_index,slot,"fossil_discard")
+		var machine: GameStateMachine=state.shared_turn_flags["_draw_effect_processor"]._get_bound_game_state_machine()
+		machine._knockout_return_to_main=true
 	else: player.bench.erase(slot)
 	var processor: EffectProcessor=state.shared_turn_flags["_draw_effect_processor"]
 	processor._get_bound_game_state_machine()._request_empty_active_replacement_if_needed()

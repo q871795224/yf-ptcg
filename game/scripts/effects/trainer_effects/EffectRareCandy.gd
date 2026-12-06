@@ -56,9 +56,9 @@ func _can_rare_candy_evolve(stage2_card: CardInstance, target_slot: PokemonSlot,
 		return false
 
 	var target_top: CardInstance = target_slot.get_top_card()
-	if target_top == null or target_top.card_data == null or not target_top.card_data.is_basic_pokemon():
+	if target_top == null or target_slot.get_card_data() == null or not target_slot.get_card_data().is_basic_pokemon():
 		return false
-	var target_data: CardData = target_top.card_data
+	var target_data: CardData = target_slot.get_card_data()
 
 	var evolves_from: String = stage2_card.card_data.evolves_from
 	if evolves_from == "":
