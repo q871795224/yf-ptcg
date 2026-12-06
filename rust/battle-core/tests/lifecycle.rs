@@ -6,6 +6,68 @@ fn command(session: &mut Session, command: Value) -> Value {
 }
 
 #[test]
+fn the_first_player_can_use_only_attacks_with_the_printed_exception() {
+    let ordered: Value = serde_json::from_str(include_str!("data/ordered-match.json")).unwrap();
+    let mut rules = ordered["rules"].clone();
+    rules["pokemon"]["CSM1DC_028"]["attacks"] = json!([
+        {"cost": [], "damage": {"kind":"fixed", "amount": 10}, "target":"active"},
+        {"cost": [], "damage": {"kind":"fixed", "amount": 10}, "target":"active", "allow_first_turn":true}
+    ]);
+    let player = |uid| json!({
+        "active":{"uid":uid,"damage":0,"energy":[]}, "bench":[], "hand":[],
+        "deck":["CSM1DC_FIR"], "prizes":["CSM1DC_FIR"], "discard":[]
+    });
+    let mut session = Session::default();
+    let opened = command(&mut session, json!({"kind":"start", "config":{
+        "schema":2, "rules":rules, "initial":{"acting_side":0, "first_side":0, "turn":1,
+            "players":[player("CSM1DC_028"), player("CSM1DC_001")]}
+    }}));
+    let attack = |index| json!({"kind":"attack","index":index,"target":{"kind":"active"}});
+    let legal = opened["position"]["legal_actions"].as_array().unwrap();
+    assert!(!legal.contains(&attack(0)));
+    assert!(legal.contains(&attack(1)));
+    let outcome = command(&mut session, json!({"kind":"act", "side":0, "action":attack(1)}));
+    assert_eq!(outcome["position"]["board"][1]["active"]["damage"], 20);
+}
+
+#[test]
+fn an_ability_that_attaches_energy_from_hand_offers_energy_evolution() {
+    let ordered: Value = serde_json::from_str(include_str!("data/ordered-match.json")).unwrap();
+    let mut rules = ordered["rules"].clone();
+    rules["pokemon"]["CSM1DC_028"]["ability"] = json!({"kind":"energy_evolution"});
+    rules["pokemon"]["CSM1DC_001"]["ability"] = json!({
+        "kind":"zone", "trigger":"normal", "once":true,
+        "rule":{"supporter":false,"source":"hand","destination":"attach","limit":1,
+            "filter":{"type":"R","card_type":["basic_energy"]},"field":"all"}
+    });
+    rules["card_kinds"] = json!({"CSM1DC_FIR":"basic_energy", "CSM1DC_029":"pokemon"});
+    let slot = |uid| json!({"uid":uid,"damage":0,"energy":[]});
+    let own = json!({"active":slot("CSM1DC_028"),"bench":[slot("CSM1DC_001")],
+        "hand":["CSM1DC_FIR"],"deck":["CSM1DC_029"],"prizes":["CSM1DC_FIR"],"discard":[]});
+    let enemy = json!({"active":slot("CSM1DC_001"),"bench":[],
+        "hand":[],"deck":["CSM1DC_FIR"],"prizes":["CSM1DC_FIR"],"discard":[]});
+    let mut session = Session::default();
+    let opened = command(&mut session, json!({"kind":"start", "config":{
+        "schema":2,"rules":rules,"initial":{"acting_side":0, "first_side":0, "turn":3,
+            "players":[own,enemy]}
+    }}));
+    assert_eq!(opened["status"], "ok", "{opened}");
+    let act = |action| json!({"kind":"act", "side":0, "action":action});
+    for action in [
+        json!({"kind":"activate_ability","source":{"kind":"bench","index":0},"index":0}),
+        json!({"kind":"select_zone","index":0}),
+        json!({"kind":"confirm_zone"}),
+    ] {
+        let result = command(&mut session, act(action));
+        assert_eq!(result["status"], "ok", "{result}");
+    }
+    let attached = command(&mut session, act(json!({"kind":"assign_zone","target":{"kind":"active"}})));
+    assert_eq!(attached["position"]["phase"]["kind"], "energy_evolution_choice", "{attached}");
+    let accepted = command(&mut session, act(json!({"kind":"choose_energy_evolution","use_ability":true})));
+    assert_eq!(accepted["position"]["zone"]["eligible"], json!([0]), "{accepted}");
+}
+
+#[test]
 fn victory_star_replays_the_chosen_coin_group_without_extra_random_draws() {
     let ordered: Value = serde_json::from_str(include_str!("data/ordered-match.json")).unwrap();
     let mut rules = ordered["rules"].clone();

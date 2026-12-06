@@ -11,6 +11,12 @@ pub(super) struct LegacySave {
     actions: Vec<LegacyAction>,
 }
 
+impl LegacySave {
+    pub(super) fn action_count(&self) -> usize {
+        self.actions.len()
+    }
+}
+
 #[derive(Clone, Deserialize, Serialize)]
 pub(super) struct LegacyAction(
     String,

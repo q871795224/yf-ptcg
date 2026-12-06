@@ -91,6 +91,7 @@ func build_steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
 	if limit<=0: return []
 	var legal:=legal_cards(card,state)
 	if origin=="deck":
+		if cards(card,state).is_empty(): return []
 		var required: bool=filters.get("required",false)
 		var count:=mini(limit,legal.size())
 		var step:=build_full_library_search_step("a_zone_cards","选择卡牌",cards(card,state),legal,VISIBLE_SCOPE_OWN_FULL_DECK,count if required else 0,count,{"force_confirm":true,"allow_cancel":false,"allow_hidden_search_whiff":not required})

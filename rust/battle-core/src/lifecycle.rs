@@ -216,6 +216,7 @@ pub struct Position {
     #[serde(skip_serializing_if = "Option::is_none")]
     search_deck: Option<Vec<String>>,
     board: [PlayerView; 2],
+    slot_max_hp: [Vec<u16>; 2],
     legal_actions: Vec<Action>,
 }
 
@@ -510,6 +511,11 @@ impl Battle {
             search_deck: (self.phase == Phase::SearchDeck)
                 .then(|| self.players[self.acting].deck.iter().cloned().collect()),
             board: self.players.each_ref().map(PlayerView::from),
+            slot_max_hp: self.players.each_ref().map(|player| {
+                std::iter::once(player.active.as_ref().map_or(0, |pokemon| self.rules.hp(pokemon)))
+                    .chain(player.bench.iter().map(|pokemon| self.rules.hp(pokemon)))
+                    .collect()
+            }),
             legal_actions: self.legal_actions()?,
         })
     }
@@ -517,7 +523,7 @@ impl Battle {
     pub(super) fn attack_allowed(&self, attack: &Attack) -> bool {
         if self.card_locks[self.acting][3] == Some(self.turn) { return false; }
         !self.ongoing
-            || (self.turn > 1
+            || ((self.turn > 1 || self.turn == 1 && attack.allow_first_turn)
                 && attack.requires_bench_types.iter().all(|element| self.players[self.acting].bench.iter().any(|pokemon| self.rules.element(pokemon) == *element))
                 && !self.players[1 - self.acting].active.as_ref().is_some_and(|opponent|
                     matches!(self.rules.passive(opponent), Some(passive::Passive::BasicAttackLock))

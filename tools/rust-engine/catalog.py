@@ -328,6 +328,8 @@ def attack_rule(attack, recipe, index):
     else:
         native_damage = damage_formula(damage)
     effects, modifiers = [], {key: recipe[key] for key in ("allow_sleep", "only_second_player_first_turn", "combined_prize_limit", "requires_bench_types") if key in recipe}
+    if attack["name"] == "快速充能" or "即使是先攻玩家的最初回合也可以使用" in attack["text"]:
+        modifiers["allow_first_turn"] = True
     spread, zone = None, None
     dual_discard = recipe["effects"] == [
         {"script": "res://AEffects.gd", "class": "DiscardEnergy", "args": [1, "", False]},

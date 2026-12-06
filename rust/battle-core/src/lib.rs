@@ -232,6 +232,8 @@ struct Attack {
     #[serde(default)]
     allow_sleep: bool,
     #[serde(default)]
+    allow_first_turn: bool,
+    #[serde(default)]
     only_second_player_first_turn: bool,
     #[serde(default)]
     combined_prize_limit: Option<usize>,

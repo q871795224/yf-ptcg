@@ -1338,7 +1338,11 @@ impl Battle {
                     self.players[self.acting].slot_mut(source)?.ability_used_turn = Some(self.turn);
                 }
                 events.push(Event::AbilityUsed { side: self.acting, pokemon: source_uid, index: 0 });
-                self.phase = Phase::Main;
+                self.phase = if self.pending_energy_evolution.is_some() {
+                    Phase::EnergyEvolutionChoice
+                } else {
+                    Phase::Main
+                };
                 Ok(())
             }
             ZoneOrigin::BenchAbility { source } => {

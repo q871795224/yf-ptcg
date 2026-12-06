@@ -29,7 +29,14 @@ python3 tools/rust-engine/stage_game.py --ndk /path/to/android-ndk-r28b
 python3 tools/release/release.py doctor
 ```
 
-Android 验证包在普通对战和冒险中逐步执行 Rust 命令，并核对现有牌桌所使用的状态。macOS 可在 Godot 用户参数中添加 `--rust-battle` 启用同一对照。验收报告中的 `rust_battle` 表示 APK 含规则目录、扩展注册和 arm64 库。打包脚本会从 APK 提取资源并用 macOS 原生库跑整局和中途续局。真机安装及操作单独验收。
+Android 验证包在普通对战和冒险中先用 Rust 校验指令，现有牌桌完成表现所需的处理后，再核对并提交 Rust 的状态。macOS 可在 Godot 用户参数中添加 `--rust-battle` 启用同一对照。验收报告中的 `rust_battle` 表示 APK 含规则目录、扩展注册和 arm64 库。打包脚本会从 APK 提取资源并用 macOS 原生库跑整局、取消未提交动作和恢复后继续出牌。真机安装及操作单独验收。
+
+批量验证实际对局入口时，使用同一牌表档，让现有 V1 AI 分别坐在两侧对战深圳牌组，并记录每场的对局命令数和失败日志。
+
+```sh
+godot --headless --path game --script tools/pocket/tests/native_live_roster_check.gd -- \
+  data/decks/research/native-ladder-roster.json .local/native-live-roster-report.json
+```
 
 ### 上传失败后的恢复
 

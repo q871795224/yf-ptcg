@@ -274,8 +274,7 @@ func texture(card: CardData) -> Texture2D:
 	return fronts[uid]
 
 func player_input() -> bool:
-	var state := game.gsm.game_state
-	return game.interaction==null and not busy and not focus.visible and not state.is_game_over() and state.phase==GameState.GamePhase.MAIN and state.current_player_index==0 and game.gsm.get_pending_decision_snapshot().is_empty()
+	return game.interaction==null and not busy and not focus.visible and game.is_main_turn(0)
 
 var draw_game: Practice
 var draw_cursor:=0
@@ -347,7 +346,7 @@ func render_board() -> void:
 		var offset := (1-side)*2
 		for pile in 2:
 			var plane := piles[offset+pile]
-			var count := p.deck.size() if pile==0 else p.discard_pile.size()
+			var count := game.deck_count(side) if pile==0 else p.discard_pile.size()
 			plane.visible = count>0
 			if pile==1 and count>0: table.pile_face(plane,texture(p.discard_pile.back().card_data))
 			var rect := table.bounds(plane)
@@ -365,15 +364,15 @@ func render_board() -> void:
 		hud.add_child(meter)
 		meter.position=Vector2(prize_x,prize_y)
 		meter.size=Vector2(175,30)
-	var enemy := state.players[1]
-	for i in (mini(8,enemy.hand.size()) if dealt else 0):
-		var shift := i-(mini(8,enemy.hand.size())-1)*.5
+	var enemy_hand := game.hand_count(1)
+	for i in (mini(8,enemy_hand) if dealt else 0):
+		var shift := i-(mini(8,enemy_hand)-1)*.5
 		var image := art(hud,back,Rect2(237+shift*26,56-shift*shift,65,90))
 		image.set_meta("enemy_hand_index",i)
 		image.pivot_offset = image.size*.5
 		image.rotation_degrees = -shift*5
 	var pending := game.gsm.get_pending_decision_snapshot()
-	var count_text := "对手手牌  %d" % enemy.hand.size()
+	var count_text := "对手手牌  %d" % enemy_hand
 	var replacing: bool=pending.get("kind")=="send_out" and pending.get("owner_player_index")==0
 	var notice:=caption(hud,count_text,Rect2(34,151,472,34),16,true)
 	notice.visible=dealt
@@ -393,7 +392,7 @@ func render_board() -> void:
 				notice.modulate.a=1.
 			)
 	if state.phase==GameState.GamePhase.MAIN and not busy: button(hud,"记录",Rect2(91,14,72,36),show_log)
-	if state.turn_number>0: caption(hud,"第 %d 回合"%state.turn_number,Rect2(10,52,82,28),14,true)
+	if game.turn_number()>0: caption(hud,"第 %d 回合"%game.turn_number(),Rect2(10,52,82,28),14,true)
 	if local_game and not busy: button(hud,"菜单",Rect2(12,14,72,36),func(): leave_board.emit())
 	if not game.save_ok: caption(hud,"本局存档写入失败",Rect2(100,184,340,38),18,true)
 	draw_hand(state.players[0])
@@ -424,7 +423,7 @@ func render_board() -> void:
 					board_move_button(abilities[i].name,i,perform_field_ability.bind(action),action.allowed,action.reason)
 				for i in active.get_card_data().attacks.size():
 					var move: Dictionary=active.get_card_data().attacks[i]
-					board_move_button(move.name,abilities.size()+i,attack.bind(0,i),game.gsm.can_use_attack(0,i),game.gsm.get_attack_unusable_reason(0,i))
+					board_move_button(move.name,abilities.size()+i,attack.bind(0,i),game.can_attack(0,i),game.gsm.get_attack_unusable_reason(0,i))
 			button(hud,"结束回合",Rect2(390,628,118,46),confirm_end)
 	elif not testing and not busy and ai_timer.is_stopped():
 		ai_timer.start(.68)
@@ -527,7 +526,7 @@ func use_stadium() -> void:
 	if card==null: return
 	var view:=preview_card(modal,card.card_data)
 	view.dismissed.connect(refresh)
-	if game.gsm.can_use_stadium_effect(0):
+	if game.can_use_stadium(0):
 		button(view,"使用竞技场效果",Rect2(138,1010,264,54),func(): game.act("declare_stadium",0); refresh())
 
 func draw_stadium() -> void:
@@ -567,7 +566,8 @@ func draw_slot(side: int,slot: PokemonSlot,index: int,center: Vector2,width: flo
 	hud.add_child(hp)
 	hp.position = rect.position+Vector2(rect.size.x*.56,-3)
 	hp.size = Vector2(rect.size.x*.43,rect.size.y*.15)
-	hp.update_value(remaining_hp(slot),game.gsm.effect_processor.get_effective_max_hp(slot,game.gsm.game_state))
+	var health := game.field_health(side,slot)
+	hp.update_value(health.x,health.y)
 	var attached:=slot.attached_energy.duplicate()
 	if slot==arrival_slot and arrival_energy: attached.pop_back()
 	attached.erase(effect_choices.reserved_energy(slot))
@@ -842,7 +842,7 @@ func start_drag(card: CardInstance,at: Vector2) -> void:
 		drop_slots.append(null)
 	elif not player_input(): return
 	elif card.is_energy() and game.can_attach(0,card):
-		for slot: PokemonSlot in [p.active_pokemon]+p.bench:
+		for slot: PokemonSlot in (game.field_targets(0,card) if game.native != null else [p.active_pokemon]+p.bench):
 			drop_polygons.append(projected_zone(Vector2.ZERO,Vector2.ZERO,planes[slot_index(slot,0)]))
 			drop_slots.append(slot)
 	elif not game.field_targets(0,card).is_empty() and (card.card_data.stage in ["Stage 1","Stage 2"] or game.can_train(0,card) or card.card_data.card_type=="Tool"):
@@ -918,8 +918,11 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 	focused_slot=slot
 	var record: Dictionary=records[cd.get_uid()].duplicate(true)
 	if slot!=null and cd.field_pokemon_hp>0: record.merge(cd.to_dict(),true)
-	record.remaining=remaining_hp(slot) if slot else cd.hp
-	if slot: record.hp=game.gsm.effect_processor.get_effective_max_hp(slot,game.gsm.game_state)
+	if slot:
+		var health := game.field_health(slot.get_top_card().owner_index,slot)
+		record.remaining=health.x
+		record.hp=health.y
+	else: record.remaining=cd.hp
 	if slot:
 		record.status_text=Status.names(slot)
 		var names:=PackedStringArray()
@@ -956,7 +959,7 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 				move.preview_damage=game.gsm.get_attack_preview_damage(0,i)
 			displayed.append(move)
 			var active:=slot==game.gsm.game_state.players[0].active_pokemon
-			allowed.append(active and game.gsm.can_use_attack(0,i))
+			allowed.append(active and game.can_attack(0,i))
 			record.attack_reasons.append(game.gsm.get_attack_unusable_reason(0,i) if active else ("战斗场的宝可梦才能使用招式" if own else "对手的宝可梦"))
 			focus_actions.append({"kind":"attack","index":i,"slot":slot})
 		record.attacks=displayed
@@ -964,7 +967,7 @@ func open_focus(cd: CardData,slot: PokemonSlot,from_hand: bool,moves: bool,hand_
 		if node is Button and not node.text.is_empty(): node.hide()
 		elif node.has_meta("turn_message"): node.hide()
 	focus.present(record,texture(cd),allowed)
-	focus.retreat.disabled=not moves or slot!=game.gsm.game_state.players[0].active_pokemon or not game.gsm.rule_validator.can_retreat(game.gsm.game_state,0,game.gsm.effect_processor)
+	focus.retreat.disabled=not moves or slot!=game.gsm.game_state.players[0].active_pokemon or not game.can_retreat(0)
 	focus.retreat.tooltip_text=game.gsm.rule_validator.get_retreat_unusable_reason(game.gsm.game_state,0,game.gsm.effect_processor) if moves else ""
 
 func slot_index(slot: PokemonSlot,side: int) -> int:
@@ -1076,7 +1079,7 @@ func confirm_end() -> void:
 	for card in p.hand:
 		if card.is_energy() and game.can_attach(0,card) and "附能" not in options: options.append("附能")
 	for i in p.active_pokemon.get_card_data().attacks.size():
-		if game.gsm.can_use_attack(0,i):
+		if game.can_attack(0,i):
 			options.append("攻击")
 			break
 	if options.is_empty():
@@ -1451,7 +1454,7 @@ func prompt_decision(pending: Dictionary) -> void:
 		var layer := board_ribbon("选择 %d 张奖赏卡" % int(pending.get("count",1)),520,p.get_prize_layout().size()>6)
 		for i in p.get_prize_layout().size():
 			var pick := button(layer,"已领取",Rect2(17+(i%6)*85,588+(i/6)*118,77,105),prize.bind(i))
-			if p.get_prize_at_slot(i):
+			if p.get_prize_at_slot(i) and (game.native == null or game.native.allows(0,"take_prize",{"slot":i})):
 				var card:=p.get_prize_at_slot(i)
 				art(pick,texture(card.card_data) if card.face_up else back,Rect2(0,0,77,105))
 			else: pick.disabled=true
@@ -1780,7 +1783,7 @@ func selfcheck(folder: String) -> void:
 					while busy: await get_tree().process_frame
 			var best := -1
 			for i in p.active_pokemon.get_card_data().attacks.size():
-				if game.gsm.can_use_attack(0,i): best=i
+				if game.can_attack(0,i): best=i
 			own_turns+=1
 			if best>=0: await attack(0,best)
 			else: end_player_turn()
@@ -1871,7 +1874,7 @@ func animate_draws(drawn: Array,side: int) -> void:
 func begin_retreat() -> void:
 	if not player_input(): return
 	var state := game.gsm.game_state
-	if not game.gsm.rule_validator.can_retreat(state,0,game.gsm.effect_processor): return
+	if not game.can_retreat(0): return
 	var p := state.players[0]
 	var cost := game.gsm.effect_processor.get_effective_retreat_cost(p.active_pokemon,state)
 	field_choice={"kind":"retreat", "slots":p.bench.duplicate(), "choices":[]}

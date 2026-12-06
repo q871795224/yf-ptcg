@@ -51,12 +51,16 @@ func play_case(opening: Dictionary) -> bool:
 	while board.busy: await process_frame
 	if game.gsm.game_state.turn_number == 0 or not game.native_error.is_empty():
 		return fail("finish opening: " + game.native_error)
+	if not check_staged_action(game):
+		return fail("abandon a staged turn without committing its effects")
 
 	for _action in 600:
 		var state := game.gsm.game_state
 		if state.is_game_over(): break
-		if _action == 20 and not resume_match(game):
-			return fail("a new battle resumes at the same position")
+		if _action == 20:
+			if not resume_match(game):
+				return fail("a new battle resumes and accepts the next action at the same position")
+			continue
 		var pending := game.gsm.get_pending_decision_snapshot()
 		var actor := int(pending.get("owner_player_index", state.current_player_index))
 		if game.interaction != null: actor = game.interaction.chooser()
@@ -86,6 +90,16 @@ func fail(message: String) -> bool:
 	quit(1)
 	return false
 
+func check_staged_action(game: Board.Practice) -> bool:
+	var native := game.native
+	var position := native.position.duplicate(true)
+	var side := int(position.actor)
+	if not native.allows(side,"end") or not native.prepare(game.journal.size(), ["end", side, 0, 0]):
+		return false
+	var reply: Dictionary = JSON.parse_string(native.session.call("command", '{"kind":"position"}'))
+	var unchanged: bool = reply.position == position and native.position == position and native.staged_position != position
+	return native.resolve(false) and unchanged and native.position == position and native.allows(side,"end")
+
 func resume_match(game: Board.Practice) -> bool:
 	var path := "user://native-board-test-%d.save" % Time.get_ticks_usec()
 	game.save_path = path
@@ -97,5 +111,11 @@ func resume_match(game: Board.Practice) -> bool:
 	if saved.is_empty() or saved.has("winner"): return false
 	var resumed := Board.Practice.new(game.battle_spec, false, {}, saved)
 	var matches := resumed.restored and resumed.start_native() and resumed.native.position == game.native.position
+	if matches:
+		var side := int(game.native.position.actor)
+		var game_action := game.opponent_action_v1(side)
+		var resumed_action := resumed.opponent_action_v1(side)
+		matches = game.apply_ai_action(side, game_action) and resumed.apply_ai_action(side, resumed_action)
+		matches = matches and resumed.native.position == game.native.position
 	resumed.dispose()
 	return matches

@@ -103,6 +103,30 @@ func prizes_remaining(side: int) -> int:
 	if native == null: return gsm.game_state.players[side].prizes.size()
 	return int(native.position.board[side].prizes_remaining)
 
+func turn_number() -> int:
+	return gsm.game_state.turn_number if native == null else int(native.position.turn)
+
+func hand_count(side: int) -> int:
+	return gsm.game_state.players[side].hand.size() if native == null else int(native.position.board[side].hand_count)
+
+func deck_count(side: int) -> int:
+	return gsm.game_state.players[side].deck.size() if native == null else int(native.position.board[side].deck_count)
+
+func is_main_turn(side: int) -> bool:
+	if native != null: return native.position.phase.kind == "main" and native.position.actor == side
+	return gsm.game_state.phase==GameState.GamePhase.MAIN and gsm.game_state.current_player_index==side and gsm.get_pending_decision_snapshot().is_empty()
+
+func field_health(side: int, slot: PokemonSlot) -> Vector2i:
+	if native == null:
+		return Vector2i(gsm.effect_processor.get_effective_remaining_hp(slot,gsm.game_state),
+			gsm.effect_processor.get_effective_max_hp(slot,gsm.game_state))
+	var address := slot_address(side,slot)
+	var player: Dictionary = native.position.board[side]
+	var pokemon: Dictionary = player.active if address.kind=="active" else player.bench[int(address.index)]
+	var index := 0 if address.kind=="active" else int(address.index)+1
+	var maximum := int(native.position.slot_max_hp[side][index])
+	return Vector2i(maxi(0,maximum-int(pokemon.damage)),maximum)
+
 func start_native() -> bool:
 	native = NativeMatch.new()
 	var own: Dictionary = battle_spec.legacy_deck if chosen.is_empty() else chosen
@@ -120,13 +144,21 @@ func act(kind: String,side: int,value: Variant=0,target: PokemonSlot=null, choic
 	var slot: int=p.bench.find(target)+1 if target!=null and target!=p.active_pokemon else 0
 	var step:=[kind,side,index,slot]
 	if not choices.is_empty(): step.append(choices.duplicate())
-	if not apply(step): return false
+	if native != null and not native.prepare(journal.size(), step):
+		var reason := "Rust battle action %d (%s): %s" % [journal.size(), kind, native.error]
+		if side==1: native_error = reason
+		push_warning(reason)
+		return false
+	if not apply(step):
+		if native != null and not native.resolve(false): native_error = native.error
+		return false
 	ensure_pending_interaction()
 	if native != null:
-		if not native.advance(journal.size(), step):
-			native_error = native.error
-		elif not native.agrees_with(gsm.game_state, gsm.random_event_port.event_cursor()):
+		if not native.agrees_with(gsm.game_state, gsm.random_event_port.event_cursor(), true):
+			native.resolve(false)
 			native_error = "positions differ after %s on turn %s" % [kind, gsm.game_state.turn_number]
+		elif not native.resolve(true):
+			native_error = native.error
 		if not native_error.is_empty():
 			push_error("Rust battle action %d: %s" % [journal.size(), native_error])
 			return false
@@ -324,10 +356,29 @@ func dispose() -> void:
 	gsm.prepare_for_disposal()
 
 func can_bench(side: int,card: CardInstance) -> bool:
+	if native != null: return native.allows(side,"bench",{"uid":card.card_data.get_uid()})
 	return gsm.rule_validator.can_play_basic_to_bench(gsm.game_state,side,card,gsm.effect_processor)
 
 func can_attach(side: int,card: CardInstance) -> bool:
+	if native != null: return native.allows(side,"attach",{"uid":card.card_data.get_uid()})
 	return gsm.rule_validator.can_attach_energy(gsm.game_state,side,card,gsm.effect_processor)
+
+func can_attack(side: int, index: int) -> bool:
+	if native != null: return native.allows(side,"attack",{"index":index})
+	return gsm.can_use_attack(side,index)
+
+func can_retreat(side: int) -> bool:
+	if native != null: return native.allows(side,"retreat")
+	return gsm.rule_validator.can_retreat(gsm.game_state,side,gsm.effect_processor)
+
+func can_use_stadium(side: int) -> bool:
+	if native != null: return native.allows(side,"use_stadium")
+	return gsm.can_use_stadium_effect(side)
+
+func slot_address(side: int, slot: PokemonSlot) -> Dictionary:
+	var player := gsm.game_state.players[side]
+	if slot == player.active_pokemon: return {"kind":"active"}
+	return {"kind":"bench", "index":player.bench.find(slot)}
 
 func empty_attack_reason(side: int,index: int) -> String:
 	var state:=gsm.game_state
@@ -500,6 +551,16 @@ func apply_ai_action(side: int, action: Dictionary) -> bool:
 func field_targets(side: int, card: CardInstance) -> Array[PokemonSlot]:
 	var result: Array[PokemonSlot] = []
 	var p := gsm.game_state.players[side]
+	if native != null:
+		var kind := ""
+		if card.is_energy(): kind="attach"
+		elif card.card_data.stage in ["Stage 1", "Stage 2"]: kind="evolve"
+		elif card.card_data.card_type=="Tool": kind="attach_tool"
+		if not kind.is_empty():
+			for slot: PokemonSlot in p.get_all_pokemon():
+				if native.allows(side,kind,{"uid":card.card_data.get_uid(),"target":slot_address(side,slot)}):
+					result.append(slot)
+			return result
 	var effect:=gsm.effect_processor.get_effect(card.card_data.effect_id)
 	if effect is EffectEnergySwitch:
 		if not can_train(side,card): return result
