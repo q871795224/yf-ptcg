@@ -1,4 +1,4 @@
-use ptcg_battle_core::{Response, Session, replay_json};
+use ptcg_battle_core::{Response, Session, ladder_json, replay_json};
 use std::{
     env, fs,
     io::{self, BufRead, Read, Write},
@@ -16,7 +16,7 @@ fn input() -> io::Result<String> {
         }
         _ => Err(io::Error::new(
             io::ErrorKind::InvalidInput,
-            "usage: ptcg-replay [fixture.json | --play]",
+            "usage: ptcg-replay [fixture.json | --play | --ladder <schedule.json|->]",
         )),
     }
 }
@@ -32,6 +32,29 @@ fn play() -> io::Result<()> {
 }
 
 fn main() -> ExitCode {
+    if let [_, mode, path] = &env::args_os().collect::<Vec<_>>()[..]
+        && mode == "--ladder"
+    {
+        let schedule = if path == "-" {
+            let mut text = String::new();
+            io::stdin().read_to_string(&mut text).map(|_| text)
+        } else {
+            fs::read_to_string(path)
+        };
+        return match schedule
+            .map_err(|error| error.to_string())
+            .and_then(|text| ladder_json(&text))
+        {
+            Ok(result) => {
+                println!("{result}");
+                ExitCode::SUCCESS
+            }
+            Err(error) => {
+                eprintln!("{error}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     if env::args_os().len() == 2 && env::args_os().nth(1).as_deref() == Some("--play".as_ref()) {
         return match play() {
             Ok(()) => ExitCode::SUCCESS,

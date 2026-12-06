@@ -629,7 +629,7 @@ impl Battle {
     }
 }
 
-fn legacy_deck(
+pub(super) fn legacy_deck(
     rules: &Rules,
     counts: &BTreeMap<String, usize>,
 ) -> Result<VecDeque<String>, String> {

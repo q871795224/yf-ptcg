@@ -44,6 +44,7 @@ mod formula;
 mod field_motion;
 mod fossil;
 mod legacy;
+mod ladder;
 mod healing;
 mod knockout_energy;
 mod nanu;
@@ -61,6 +62,7 @@ mod trainer_switch;
 mod turn_rules;
 mod zone;
 pub use lifecycle::{Battle, Position};
+pub use ladder::ladder_json;
 pub use session::Session;
 
 use serde::{Deserialize, Serialize};
