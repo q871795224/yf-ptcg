@@ -183,6 +183,7 @@ func run() -> void:
 		await create_timer(.02).timeout
 	check(coin!=null and coin.size==Vector2(360,352),"the throw uses the original large viewport")
 	await snap("feedback-coin-throw")
+	await toss_player_coin()
 	var results: Control
 	for frame in 230:
 		results=board.modal.find_child("CoinResults",true,false)
@@ -197,6 +198,23 @@ func run() -> void:
 	await snap("feedback-pin-missile-coins")
 	await wait_idle()
 	check(state.players[1].active_pokemon.damage_counters==20 and board.game.gsm.coin_flipper.consumed==expected,"two heads deal 20 damage with no presentation reroll")
+	fixture()
+	var owner: PlayerState=board.game.gsm.game_state.players[0]
+	var nest:=add_card("CSM1DC_247")
+	for candidate: CardInstance in owner.deck.duplicate():
+		if not candidate.is_energy():
+			owner.deck.erase(candidate)
+			owner.discard_pile.append(candidate)
+	var energy_name:=owner.deck[0].get_name()
+	var bench_size:=owner.bench.size()
+	board.refresh(); await settle()
+	await board.test_drag(nest,Vector2(250,690),output)
+	await tap(find(board.modal,energy_name))
+	await tap(find(board.modal,"×"))
+	check(board.effect_choices.selected.is_empty(),"viewing an ineligible card in the empty Nest Ball search does not select it")
+	await tap(find(board.modal,"继续"))
+	await wait_idle()
+	check(nest in owner.discard_pile and owner.bench.size()==bench_size and board.game.interaction==null,"the empty Nest Ball search closes without benching anything")
 	var pile: Sprite3D=board.piles[3]
 	var bounds: Rect2=board.table.bounds(pile)
 	board.table.pile_face(pile,ImageTexture.create_from_image(Image.create_empty(602,831,false,Image.FORMAT_RGB8)))

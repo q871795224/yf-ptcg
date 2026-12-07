@@ -63,7 +63,19 @@ func _init(spec: Dictionary, staged:=false, counts: Dictionary={}, resume: Dicti
 		return
 	gsm.start_game(own,standard,-1,true)
 	gsm.register_a_effects(spec)
-	for step: Array in resume.get("actions",[]):
+	var removed_nest_choices := 0
+	for saved_step: Array in resume.get("actions",[]):
+		var step := saved_step.duplicate()
+		if step.size()>=3 and step[0] in ["effect_choice", "cancel_effect"]:
+			step[2] = int(step[2]) - removed_nest_choices
+		# Older saves could record an option before opening the empty search view.
+		if step.size()==5 and step[0]=="effect_choice" and interaction!=null and int(step[2])==interaction.token:
+			var selection := interaction.current_step()
+			if selection.get("id")=="basic_pokemon" and selection.get("readonly",false):
+				if step[4]==[1]:
+					removed_nest_choices+=1
+					continue
+				if step[4]==[0]: step.resize(4)
 		if not apply(step):
 			restored=false
 			return
@@ -601,10 +613,7 @@ func trainer_context(side: int, card: CardInstance, slot: PokemonSlot, choices: 
 		"巢穴球":
 			var p := gsm.game_state.players[side]
 			if choices.size()>1: return {"invalid":true}
-			if choices.is_empty():
-				for candidate: CardInstance in p.deck:
-					if candidate.is_basic_pokemon(): return {"basic_pokemon":[]}
-				return {"empty_search_resolution":[true]}
+			if choices.is_empty(): return {"basic_pokemon":[]}
 			var index: Variant = choices[0]
 			if not index is int or index<0 or index>=p.deck.size() or not p.deck[index].is_basic_pokemon(): return {"invalid":true}
 			return {"basic_pokemon":[p.deck[index]]}

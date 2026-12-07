@@ -1,4 +1,4 @@
-//! Damage Switch moves three counters; healing prevention does not apply.
+//! Damage Mover moves three counters, or all counters if the source has fewer.
 use super::*;
 
 #[derive(Clone)]
@@ -14,12 +14,12 @@ impl Battle {
     pub(super) fn can_move_counters(&self) -> bool {
         let player = &self.players[self.acting];
         player.active.iter().chain(&player.bench).count() > 1
-            && player.active.iter().chain(&player.bench).any(|pokemon| pokemon.damage >= 30)
+            && player.active.iter().chain(&player.bench).any(|pokemon| pokemon.damage >= 10)
     }
 
     pub(super) fn start_counter_move(&mut self, uid: String, target: Option<Slot>) -> Result<(), String> {
         if target.is_some() || !self.players[self.acting].hand.contains(&uid) || !self.can_move_counters() {
-            return Err("Damage Switch needs a damaged source and another Pokémon".into());
+            return Err("Damage Mover needs a damaged source and another Pokémon".into());
         }
         self.pending_counter_move = Some(Pending { uid, source: None });
         self.phase = Phase::CounterMoveSource;
@@ -29,8 +29,13 @@ impl Battle {
     pub(super) fn counter_move_view(&self) -> Option<View> {
         let pending = self.pending_counter_move.as_ref()?;
         let player = &self.players[self.acting];
+        let mut sources: Vec<_> = lifecycle::player_slots(player)
+            .filter(|&slot| player.slot(slot).is_some_and(|pokemon| pokemon.damage >= 10))
+            .collect();
+        // Preserve the source indices used by earlier battle journals.
+        sources.sort_by_key(|&slot| player.slot(slot).is_some_and(|pokemon| pokemon.damage < 30));
         Some(View {
-            sources: lifecycle::player_slots(player).filter(|&slot| player.slot(slot).is_some_and(|p| p.damage >= 30)).collect(),
+            sources,
             targets: lifecycle::player_slots(player).filter(|target| Some(*target) != pending.source).collect(),
             source: pending.source,
         })
@@ -59,9 +64,11 @@ impl Battle {
                 let pending = self.pending_counter_move.take().expect("counter movement exists");
                 let player = &mut self.players[self.acting];
                 let card = player.take_hand(&pending.uid)?;
-                player.slot_mut(pending.source.expect("source was chosen"))?.damage -= 30;
+                let source = player.slot_mut(pending.source.expect("source was chosen"))?;
+                let moved = (source.damage / 10).min(3) * 10;
+                source.damage -= moved;
                 let pokemon = player.slot_mut(target)?;
-                pokemon.damage = pokemon.damage.saturating_add(30);
+                pokemon.damage = pokemon.damage.saturating_add(moved);
                 player.discard_card(card);
                 events.push(Event::TrainerPlayed { side: self.acting, uid: pending.uid });
                 self.phase = Phase::Main;

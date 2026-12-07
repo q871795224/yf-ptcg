@@ -284,6 +284,8 @@ var shuffle_counts: Array[int]=[0,0]
 var automatic_energy_token: Array=[]
 
 func refresh() -> void:
+	if not busy and play_pending_attack_coins():
+		return
 	if not busy and presentation.pending():
 		presentation.play()
 		return
@@ -1129,6 +1131,39 @@ func attack(side: int,index: int,granted:=false,confirmed:=false) -> void:
 		return
 	await animate_attack(visual)
 
+func play_pending_attack_coins() -> bool:
+	var interaction := game.interaction
+	if interaction==null or interaction.owner!=0: return false
+	if interaction.kind not in ["attack","granted_attack"]: return false
+	if pending_attack_visual.is_empty():
+		pending_attack_visual=attack_visual(0,interaction.action_index,interaction.kind=="granted_attack")
+	var current := interaction.current_step()
+	var flipper := game.gsm.coin_flipper
+	var start := int(pending_attack_visual.get("coin_shown_until",pending_attack_visual.coin_start))
+	var outcomes: Array = []
+	for i in range(start,flipper.consumed.size()):
+		var detail: Dictionary=flipper.details[i]
+		if detail.get("effect_phase")!="confusion_check" and not (pending_attack_visual.has("victory_coin_token") and detail.get("victory_star",false)):
+			outcomes.append(flipper.consumed[i])
+	pending_attack_visual.coin_shown_until=flipper.consumed.size()
+	if outcomes.is_empty():
+		if pending_attack_visual.get("victory_coin_token",-1)==interaction.token: return false
+		outcomes=current.get("a_coin_results",[])
+		if outcomes.is_empty(): return false
+		pending_attack_visual.victory_coin_token=interaction.token
+	var manual: bool = not pending_attack_visual.get("player_tossed",false)
+	pending_attack_visual.player_tossed=true
+	present_pending_attack_coins(outcomes,manual)
+	return true
+
+func present_pending_attack_coins(outcomes: Array,manual: bool) -> void:
+	busy=true
+	ai_timer.stop()
+	clear(modal)
+	await show_attack_coins(outcomes,"",0,manual)
+	busy=false
+	refresh()
+
 func animate_attack(visual: Dictionary) -> void:
 	var coin_end:=attack_coin_end(visual)
 	if visual.get("was_confused",false) and visual.slot.damage_counters>=int(visual.get("attacker_damage",0))+30 and not game.gsm.attack_completed(int(visual.side),int(visual.get("log_start",0))):
@@ -1151,9 +1186,17 @@ func animate_attack(visual: Dictionary) -> void:
 	clear(modal)
 	var outcomes: Array=[]
 	var confusion: Array=[]
+	var unrevealed: Array=[]
+	var shown_until := int(visual.get("coin_shown_until",visual.coin_start))
 	for i in range(int(visual.coin_start),coin_end):
-		if game.gsm.coin_flipper.details[i].get("effect_phase")=="confusion_check": confusion.append(game.gsm.coin_flipper.consumed[i])
-		else: outcomes.append(game.gsm.coin_flipper.consumed[i])
+		var detail: Dictionary=game.gsm.coin_flipper.details[i]
+		var result: bool=game.gsm.coin_flipper.consumed[i]
+		if detail.get("effect_phase")=="confusion_check":
+			confusion.append(result)
+		else:
+			outcomes.append(result)
+			if i>=shown_until and not (visual.has("victory_coin_token") and detail.get("victory_star",false)):
+				unrevealed.append(result)
 	if not confusion.is_empty(): await show_attack_coins(confusion,"混乱判定",side)
 	var attacker := planes[6*side]
 	var origin_rect:=table.bounds(attacker)
@@ -1178,7 +1221,7 @@ func animate_attack(visual: Dictionary) -> void:
 	intro.queue_free()
 	attacker.show()
 	for child in hidden: child.show()
-	if not outcomes.is_empty(): await show_attack_coins(outcomes,"",side)
+	if not unrevealed.is_empty(): await show_attack_coins(unrevealed,"",side,side==0 and not visual.get("player_tossed",false))
 	presentation.coin_cursor=coin_end
 	var hits:=attack_hits(visual,outcomes)
 	var total:=0
@@ -1260,7 +1303,7 @@ func play_impact(hit: Dictionary,saved: Dictionary,element: String) -> void:
 	number.queue_free()
 	burst.queue_free()
 
-func show_attack_coins(outcomes: Array,context: String="",side: int=-1) -> void:
+func show_attack_coins(outcomes: Array,context: String="",side: int=-1,manual := false) -> void:
 	var layer:=Control.new()
 	modal.add_child(layer)
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1293,7 +1336,12 @@ func show_attack_coins(outcomes: Array,context: String="",side: int=-1) -> void:
 	coin_view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	coin.position=Vector2(90,top)
 	coin.size=Vector2(360,352)
-	coin.toss(1.)
+	if manual:
+		var prompt:=button(layer,"抛硬币",Rect2(180,top+339,180,48),coin.toss.bind(1.))
+		prompt.z_index=2
+		coin.tossed.connect(prompt.hide,CONNECT_ONE_SHOT)
+	else:
+		coin.toss(1.)
 	await coin.landed
 	var row:=Control.new()
 	row.name="CoinResults"

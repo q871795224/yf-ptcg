@@ -57,6 +57,18 @@ func tap(button: Button) -> void:
 	check(not button.disabled,"enabled touch target "+button.text)
 	await tap_at(button.get_global_rect().get_center())
 
+func toss_player_coin() -> void:
+	for i in 100:
+		var coin: Control=board.modal.find_child("AttackCoin",true,false)
+		if coin!=null:
+			await create_timer(.15).timeout
+			check(not coin.tossing,"the first attack coin waits for player input")
+			await tap(find(board.modal,"抛硬币"))
+			check(coin.tossing,"player input starts the first attack coin")
+			return
+		await create_timer(.04).timeout
+	check(false,"the attack opens the coin prompt")
+
 func take(p: PlayerState, uid: String) -> CardInstance:
 	for card: CardInstance in p.deck:
 		if card.card_data.get_uid()==uid:

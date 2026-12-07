@@ -3,6 +3,7 @@ extends CoinFlipper
 var consumed: Array[bool]=[]
 var planned: Array[bool]=[]
 var details: Array[Dictionary]=[]
+var victory_star_plan := false
 func _init(port: RefCounted=null) -> void: super(port)
 func flip() -> bool:
 	return flip_with_metadata({})
@@ -11,9 +12,13 @@ func flip_with_metadata(metadata: Dictionary) -> bool:
 	var result:=bool(planned.pop_front()) if prepared else super.flip_with_metadata(metadata)
 	if prepared: coin_flipped.emit(result)
 	consumed.append(result)
-	details.append(metadata.duplicate(true))
+	var detail := metadata.duplicate(true)
+	if prepared and victory_star_plan: detail["victory_star"] = true
+	details.append(detail)
 	return result
-func install(results: Array) -> void: planned.assign(results)
+func install(results: Array, from_victory_star := false) -> void:
+	planned.assign(results)
+	victory_star_plan = from_victory_star
 func sample(groups: Array,attacker: PokemonSlot,state: GameState,processor: EffectProcessor) -> Array:
 	var results: Array=[]
 	for group: Dictionary in groups:

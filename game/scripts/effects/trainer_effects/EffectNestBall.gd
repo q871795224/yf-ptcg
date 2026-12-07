@@ -10,24 +10,22 @@ func build_ucis_interaction_steps_spec_steps(card: CardInstance, state: GameStat
 	if BenchLimit.is_bench_full(state, player):
 		return []
 	var items: Array = _get_basic_targets(player)
-	var labels: Array[String] = []
-	for c: CardInstance in items:
-		labels.append("%s (HP %d)" % [c.card_data.name, c.card_data.hp])
-	if items.is_empty():
-		return [build_empty_search_resolution_step("牌库里没有可放到备战区的基础宝可梦。你仍可以使用巢穴球。")]
-	return [build_full_library_search_step(
+	var read_only := items.is_empty()
+	var step := build_full_library_search_step(
 		"basic_pokemon",
-		"选择 1 张基础宝可梦放入备战区",
+		"巢穴球 · 牌库中没有基础宝可梦" if read_only else "选择 1 张基础宝可梦放入备战区",
 		player.deck,
 		items,
 		VISIBLE_SCOPE_OWN_FULL_DECK,
-		1,
-		1,
+		0,
+		0 if read_only else 1,
 		{
-			"allow_cancel": true,
+			"allow_cancel": not read_only,
 			"ucis_context_name": "TO_BENCH",
 		}
-	)]
+	)
+	step["readonly"] = read_only
+	return [step]
 
 
 func can_execute(card: CardInstance, state: GameState) -> bool:
@@ -51,27 +49,12 @@ func can_headless_execute(card: CardInstance, state: GameState) -> bool:
 	return not _get_basic_targets(player).is_empty()
 
 
-func build_ucis_followup_interaction_steps_spec_steps(card: CardInstance, state: GameState, resolved_context: Dictionary) -> Array[Dictionary]:
-	if not should_preview_empty_search_deck(resolved_context):
-		return []
-	var player: PlayerState = state.players[card.owner_index]
-	return [build_readonly_deck_preview_step("巢穴球：查看剩余牌库", player.deck)]
-
-
 func validate_card_interaction(card: CardInstance, targets: Array, state: GameState) -> Dictionary:
 	if card == null or state == null or card.owner_index < 0 or card.owner_index >= state.players.size():
 		return interaction_validation_error("Nest Ball source card is invalid")
 	var player: PlayerState = state.players[card.owner_index]
 	var context := get_interaction_context(targets)
 	var legal_items := _get_basic_targets(player)
-	if legal_items.is_empty():
-		return validate_context_selection(
-			context,
-			"empty_search_resolution",
-			[true, false, EMPTY_SEARCH_CONTINUE, EMPTY_SEARCH_VIEW_DECK],
-			1,
-			1
-		)
 	return validate_context_selection(context, "basic_pokemon", legal_items, 0, 1, true, true)
 
 

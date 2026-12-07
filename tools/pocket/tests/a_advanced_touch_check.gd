@@ -104,8 +104,10 @@ func run() -> void:
 	attach(own,"CSM1DC_LIG")
 	board.refresh(); await settle(); await tap(find(board.hud,board.game.gsm.game_state.players[0].active_pokemon.get_card_data().attacks[0].name))
 	check(board.game.interaction!=null and board.game.interaction.current_step().id=="a_victory_choice","coin attack opens Victory Star through normal touch")
+	await toss_player_coin()
+	await wait_idle()
 	await snap("advanced-07-victory-star")
-	await tap(find(board.modal,"使用胜利之星重抛")); await snap("advanced-08-reroll-result")
+	await tap(find(board.modal,"使用胜利之星重抛")); await wait_idle(); await snap("advanced-08-reroll-result")
 	await tap(find(board.modal,"继续")); await wait_idle()
 	check(state.shared_turn_flags.get("a_victory_star_used_0")==5,"reroll touch consumes Victory Star once per turn")
 	fixture(); state=board.game.gsm.game_state
@@ -142,6 +144,7 @@ func run() -> void:
 	await settle()
 	await tap(board.board_buttons[board.game.gsm.game_state.players[0].active_pokemon])
 	await tap(board.focus.detail_attack)
+	await toss_player_coin()
 	var result: Control
 	for frame in 85:
 		result=board.modal.find_child("CoinResults",true,false)

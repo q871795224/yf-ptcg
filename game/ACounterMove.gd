@@ -4,12 +4,18 @@ func _init(operation:="magic") -> void: mode=operation
 
 func sources(card: CardInstance,state: GameState) -> Array:
 	var result: Array=[]
+	var partial_sources: Array=[]
 	var owner:=card.owner_index if mode=="trainer" else 1-card.owner_index
 	var processor: EffectProcessor=state.shared_turn_flags.get("_draw_effect_processor")
 	for target: PokemonSlot in state.players[owner].get_all_pokemon():
-		if target.damage_counters<(30 if mode=="trainer" else 10): continue
+		if target.damage_counters<10: continue
 		if mode!="trainer" and processor.is_attack_effect_prevented_by_defender_ability(state.players[card.owner_index].active_pokemon,target,state): continue
-		result.append(target)
+		if mode=="trainer" and target.damage_counters<30:
+			partial_sources.append(target)
+		else:
+			result.append(target)
+	# Preserve the indices used by saved Damage Mover choices.
+	result.append_array(partial_sources)
 	return result
 
 func targets(card: CardInstance,state: GameState) -> Array:
@@ -27,7 +33,7 @@ func can_execute(card: CardInstance,state: GameState) -> bool:
 func steps(card: CardInstance,state: GameState) -> Array[Dictionary]:
 	var items:=sources(card,state)
 	if items.is_empty() or targets(card,state).is_empty(): return []
-	if mode=="trainer": return [{"id":"a_counter_source","title":"选择移走 3 个伤害指示物的宝可梦","items":items,"min_select":1,"max_select":1,"allow_cancel":true}]
+	if mode=="trainer": return [{"id":"a_counter_source","title":"选择移走最多 3 个伤害指示物的宝可梦","items":items,"min_select":1,"max_select":1,"allow_cancel":true}]
 	var total:=0
 	var caps: Dictionary={}
 	for i in items.size(): caps[i]=items[i].damage_counters/10; total+=int(caps[i])
@@ -40,8 +46,10 @@ func followups(card: CardInstance,state: GameState,ctx: Dictionary) -> Array[Dic
 	if mode=="trainer":
 		if ctx.get("a_counter_source",[]).is_empty(): return []
 		var items:=targets(card,state)
-		items.erase(ctx.a_counter_source[0])
-		return [{"id":"a_counter_target","title":"选择接收 3 个伤害指示物的宝可梦","items":items,"min_select":1,"max_select":1,"allow_cancel":false}]
+		var source: PokemonSlot=ctx.a_counter_source[0]
+		items.erase(source)
+		var count := mini(3,source.damage_counters/10)
+		return [{"id":"a_counter_target","title":"选择接收 %d 个伤害指示物的宝可梦"%count,"items":items,"min_select":1,"max_select":1,"allow_cancel":false}]
 	var total:=0
 	for entry: Dictionary in ctx.get("a_counter_remove",[]): total+=int(entry.amount)/10
 	if total==0: return []
@@ -56,7 +64,8 @@ func resolve(card: CardInstance,state: GameState,ctx: Dictionary) -> void:
 		var source: PokemonSlot=ctx.a_counter_source[0]
 		var target: PokemonSlot=ctx.a_counter_target[0]
 		if source not in sources(card,state) or target==source or target not in targets(card,state): return
-		source.damage_counters-=30; target.damage_counters+=30
+		var moved := mini(3,source.damage_counters/10)*10
+		source.damage_counters-=moved; target.damage_counters+=moved
 		return
 	var removed: Array=ctx.get("a_counter_remove",[])
 	var placed: Array=ctx.get("a_counter_place",[])

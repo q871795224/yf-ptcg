@@ -196,8 +196,8 @@ func inject_followups() -> void:
 			if context.a_victory_choice==[true]:
 				gsm.game_state.shared_turn_flags["a_victory_star_used_"+str(owner)]=gsm.game_state.turn_number
 				victory_results=gsm.coin_flipper.sample(victory_groups,slot,gsm.game_state,gsm.effect_processor)
-				extra.append({"id":"a_victory_result","title":"重抛结果 · "+coin_summary(),"items":[],"min_select":0,"max_select":0,"allow_cancel":false,"readonly":true})
-			gsm.coin_flipper.install(victory_results)
+				extra.append({"id":"a_victory_result","title":"重抛结果 · "+coin_summary(),"items":[],"min_select":0,"max_select":0,"allow_cancel":false,"readonly":true,"a_coin_results":victory_results})
+			gsm.coin_flipper.install(victory_results, true)
 			victory_applied=true
 		if not attack_steps_ready: extra.append_array(build_attack_steps())
 		var reroll:=victory_step()

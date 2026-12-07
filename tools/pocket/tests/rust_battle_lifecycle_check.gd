@@ -7,6 +7,7 @@ func run() -> void:
 	check_seeded_openings(fixture)
 	check_voltage_start(fixture.rules)
 	check_legacy_hand_positions(fixture.rules)
+	check_nest_ball_without_targets(fixture.rules)
 	check_legacy_energy_switch_targets(fixture.rules)
 	check_committed_attack_choices(fixture.rules)
 	check_catalog_effects(fixture.rules)
@@ -3878,6 +3879,35 @@ func check_zone_extensions(rules: Dictionary) -> void:
 	check(outcomes.size() == 2, "Florges recovery covers both coin outcomes")
 	print("RUST_ZONE_EXTENSIONS_PASS cases=16")
 
+func check_nest_ball_without_targets(rules: Dictionary) -> void:
+	var uid := "CSM1DC_247"
+	var basic := "CSM1DC_028"
+	var deck := ["CSM1DC_FIR", "CSM1DC_WAT", "CSM1DC_029"]
+	var records := {}
+	for entry: Dictionary in spec.cards: records[entry.set_code + "_" + entry.card_index] = CardData.from_dict(entry)
+	var initial := {"acting_side": 0, "first_side": 0, "turn": 5, "players": [
+		{"active": {"uid": basic, "damage": 0, "energy": []}, "bench": [],
+			"hand": [uid], "deck": deck, "prizes": ["CSM1DC_FIR"], "discard": []},
+		{"active": {"uid": basic, "damage": 0, "energy": []}, "bench": [],
+			"hand": [], "deck": deck, "prizes": ["CSM1DC_FIR"], "discard": []},
+	]}
+	var game := reference_dealt(initial, records)
+	game.native = preload("res://NativeMatch.gd").new()
+	game.native.session = ClassDB.instantiate("PtcgBattle")
+	game.native.install(command(game.native.session, {"kind": "start", "config": {"schema": 2, "rules": rules, "initial": initial}}))
+	var owner := game.gsm.game_state.players[0]
+	var item := owner.hand[0]
+	check(game.act("declare_trainer", 0, item), "Nest Ball starts a search even when there are no Basic Pokémon")
+	var step := game.interaction.current_step()
+	var visible_deck: Array = step.card_items.map(func(card: CardInstance) -> String: return card.card_data.get_uid())
+	check(visible_deck == deck and step.items.is_empty() and step.readonly, "Nest Ball immediately opens the full deck with no selectable cards")
+	var token := game.interaction.token
+	check(not game.act("effect_choice", 0, token, null, [0]), "Nest Ball rejects picking an ineligible card")
+	check(game.act("effect_choice", 0, token), "both engines accept a zero-card confirmation")
+	check(game.interaction == null and item in owner.discard_pile and owner.bench.is_empty() and owner.deck.size() == deck.size()
+		and owner.shuffle_count == 1, "Nest Ball consumes the Item, shuffles once, and returns to the board")
+	game.dispose()
+
 func check_move_items(rules: Dictionary) -> void:
 	var fire := "CSM1DC_FIR"
 	var double := "CSM1DC_324"
@@ -3887,38 +3917,48 @@ func check_move_items(rules: Dictionary) -> void:
 	var bench := {"kind": "bench", "index": 0}
 	var records := {}
 	for entry: Dictionary in spec.cards: records[entry.set_code + "_" + entry.card_index] = CardData.from_dict(entry)
-	for mode: String in ["counter", "cancel", "counter_ko", "counter_low", "counter_alone", "energy", "energy_bench", "energy_basic", "energy_alone"]:
+	for mode: String in ["counter", "cancel", "counter_ko", "counter_one", "counter_low", "counter_zero", "counter_alone", "counter_saved_order", "energy", "energy_bench", "energy_basic", "energy_alone"]:
 		var counter := mode.begins_with("counter") or mode == "cancel"
 		var uid := "CSM1DC_244" if counter else "CSM1DC_229"
+		var active_damage := int({"counter_zero": 0, "counter_one": 10, "counter_low": 20, "counter_saved_order": 20}.get(mode, 40))
+		var bench_damage := 40 if mode in ["counter_ko", "counter_saved_order"] else 0
 		var initial := {"acting_side": 0, "first_side": 0, "turn": 5, "players": [
-			{"active": {"uid": basic, "damage": 20 if mode == "counter_low" else 40, "energy": []}, "bench": [] if mode == "counter_alone" else [{"uid": basic, "damage": 40 if mode == "counter_ko" else 0, "energy": []}], "hand": [uid], "deck": [fire, fire, fire], "prizes": [fire, fire], "discard": []},
+			{"active": {"uid": basic, "damage": active_damage, "energy": []}, "bench": [] if mode == "counter_alone" else [{"uid": basic, "damage": bench_damage, "energy": []}], "hand": [uid], "deck": [fire, fire, fire], "prizes": [fire, fire], "discard": []},
 			{"active": {"uid": basic, "damage": 0, "energy": [fire] if mode == "energy_basic" else [fire, double]}, "bench": [] if mode == "energy_alone" else [{"uid": basic, "damage": 0, "energy": [fire] if mode == "energy_basic" else [rainbow]}], "hand": [], "deck": [fire, fire, fire], "prizes": [fire, fire], "discard": []},
 		]}
 		var game := reference_dealt(initial, records)
 		var state := game.gsm.game_state
 		var native: RefCounted = ClassDB.instantiate("PtcgBattle")
 		var view := command(native, {"kind": "start", "config": {"schema": 2, "rules": rules, "initial": initial}})
-		if mode in ["counter_low", "counter_alone", "energy_basic", "energy_alone"]:
+		if mode in ["counter_zero", "counter_alone", "energy_basic", "energy_alone"]:
 			check(not game.can_train(0, find_hand(state.players[0], uid)) and not view.legal_actions.any(func(action: Dictionary) -> bool: return action.kind == "play_trainer" and action.uid == uid), "movement Items require a valid physical source and a different destination")
 		else:
 			check(game.act("declare_trainer", 0, find_hand(state.players[0], uid)), "Godot declares the movement Item")
 			view = native_act(native, 0, {"kind": "play_trainer", "uid": uid, "target": null})
 			if counter:
-				check(view.phase.kind == "counter_move_source" and game.interaction.current_step().id == "a_counter_source", "Damage Switch selects a source with at least three counters")
+				check(view.phase.kind == "counter_move_source" and game.interaction.current_step().id == "a_counter_source", "Damage Mover opens the source choice")
 				if mode == "cancel":
 					check(game.act("cancel_effect", 0, game.interaction.token), "Godot cancels before choosing the damaged source")
 					view = native_act(native, 0, {"kind": "cancel_counter_move"})
 				else:
-					check(game.act("effect_choice", 0, game.interaction.token, null, [0]), "Godot chooses the damaged Active Pokémon")
-					view = native_act(native, 0, {"kind": "choose_counter_source", "source": active})
+					var from_bench := mode == "counter_saved_order"
+					if from_bench:
+						check(normalized(view.counter_move.sources) == normalized([bench, active]), "Rust keeps earlier Damage Mover source indices")
+						check(game.interaction.current_step().items == [state.players[0].bench[0], state.players[0].active_pokemon], "Godot keeps earlier Damage Mover source indices")
+					check(game.act("effect_choice", 0, game.interaction.token, null, [0]), "Godot chooses a damaged Pokémon")
+					view = native_act(native, 0, {"kind": "choose_counter_source", "source": bench if from_bench else active})
 					check(not game.interaction.can_cancel() and not view.legal_actions.any(func(action: Dictionary) -> bool: return action.kind == "cancel_counter_move"), "choosing the counter source commits the Item")
 					var saved: Dictionary = JSON.parse_string(native.call("command", JSON.stringify({"kind": "checkpoint"})))
 					var resumed: RefCounted = ClassDB.instantiate("PtcgBattle")
 					check(normalized(command(resumed, {"kind": "restore", "checkpoint": saved.checkpoint})) == normalized(view), "counter movement retains its selected source through a checkpoint")
 					native = resumed
-					check(game.act("effect_choice", 0, game.interaction.token, null, [0]), "Godot moves three counters onto the other Pokémon")
-					view = native_act(native, 0, {"kind": "choose_counter_target", "target": bench})
-					check(view.board[0].active.damage == 10 and view.board[0].discard.has(uid), "Damage Switch moves exactly thirty damage and consumes the Item")
+					check(game.act("effect_choice", 0, game.interaction.token, null, [0]), "Godot moves the counters onto the other Pokémon")
+					view = native_act(native, 0, {"kind": "choose_counter_target", "target": active if from_bench else bench})
+					var expected_move := int({"counter_one": 10, "counter_low": 20}.get(mode, 30))
+					check(view.board[0].active.damage == (active_damage + expected_move if from_bench else active_damage - expected_move)
+						and view.board[0].discard.has(uid), "Damage Mover transfers the available counters up to three and consumes the Item")
+					if mode != "counter_ko":
+						check(view.board[0].bench[0].damage == (bench_damage - expected_move if from_bench else bench_damage + expected_move), "the other Pokémon receives exactly the counters removed")
 					if mode == "counter_ko":
 						check(view.phase.kind == "take_prize" and view.actor == 1 and view.board[0].bench.is_empty(), "moved counters can immediately knock out their recipient")
 						check(game.act("prize", 1, 0), "Godot takes the counter-movement knockout prize")
@@ -3939,7 +3979,7 @@ func check_move_items(rules: Dictionary) -> void:
 				check(view.board[1].active.energy == ([fire, double, rainbow] if mode == "energy_bench" else [fire]) and view.board[1].bench[0].energy == ([] if mode == "energy_bench" else [rainbow, double]), "moving Special Energy preserves the target's attachment order without reattaching from hand")
 		compare_position(game, rules, view, 0)
 		game.dispose()
-	print("RUST_MOVE_ITEMS_PASS cases=9")
+	print("RUST_MOVE_ITEMS_PASS cases=12")
 
 func check_fossil_rules(rules: Dictionary) -> void:
 	var fire := "CSM1DC_FIR"

@@ -1,4 +1,5 @@
 extends SubViewportContainer
+signal tossed
 signal landed
 var disk:=MeshInstance3D.new()
 var winner:=0
@@ -87,6 +88,7 @@ func sample_acceleration(sample: Vector3,delta: float) -> void:
 func toss(direction: float) -> void:
 	if tossing: return
 	tossing=true
+	tossed.emit()
 	last_direction=1. if direction>=0. else -1.
 	var landing:=PI*.5+(PI if winner==1 else 0.)
 	var target:=disk.rotation.x+last_direction*TAU*4+wrapf(landing-disk.rotation.x,-PI,PI)
