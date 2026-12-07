@@ -14,12 +14,17 @@ const PAPER:=Color("#e8f2f6")
 const TEAL:=Color("#477998")
 const CollectionScroll=preload("res://CollectionScroll.gd")
 const CollectionGrid=preload("res://CollectionGrid.gd")
+const CollectionOrder=preload("res://CollectionOrder.gd")
+const COLLECTION_PAGE_SIZE:=9
 const GX_PRIZE_RULE := "当宝可梦GX【昏厥】时，对手可拿取2张奖赏卡。"
 const GX_ATTACK_REMINDER := "[对战中，己方的GX招式只能使用1次。]"
 var page:=Control.new()
 var overlay:=Control.new()
 var board: Board
 var catalog: Array
+var collection_groups: Array
+var collection_pages: Array=[]
+var collection_page:=0
 var versions: Dictionary={}
 var presets: Array
 var chosen_preset: Dictionary={}
@@ -65,6 +70,7 @@ func _ready() -> void:
 	panel_title.base_font=theme_local.default_font
 	panel_title.variation_embolden=.65
 	catalog=preload("res://LaunchCatalog.gd").gallery()
+	collection_groups=CollectionOrder.groups(catalog)
 	for c: Dictionary in catalog:
 		by_id[c.id]=c
 		if not versions.has(c.group): versions[c.group]=[]
@@ -482,13 +488,13 @@ func gallery() -> void:
 	search.clear_button_enabled=true
 	place(page,search,18,211,504,53)
 	search.text_changed.connect(func(value: String): term=value.strip_edges(); filter_cards())
-	choose(page,["全部类别","宝可梦","训练家","物品","宝可梦道具","支援者","竞技场","能量"],kind,18,155,func(v): kind=v)
-	choose(page,["全部属性","草","火","水","雷","超","斗","恶","钢","妖","龙","无"],element,182,148,func(v): element=v)
+	choose(page,["全部类别","宝可梦","训练家"]+CollectionOrder.TRAINERS+["能量"],kind,18,155,func(v): kind=v)
+	choose(page,["全部属性"]+CollectionOrder.ELEMENTS,element,182,148,func(v): element=v)
 	if gallery_editing:
 		choose(page,["全部标签","GX 卡"],card_tag,339,183,func(v): card_tag=v)
 		status=null
 	else:
-		choose(page,["全部卡牌","已收藏","已接入对战","牌组内"],subset,339,183,func(v): subset=v)
+		choose(page,["全部卡牌","已收藏"],subset,339,183,func(v): subset=v)
 		status=label(page,"",22,330,496,31,17,TEAL)
 	entries=Control.new()
 	var top:=336 if gallery_editing else 373
@@ -500,30 +506,31 @@ func card_grid(parent: Control, values: Array, area: Rect2, pick: Callable, coun
 	place(parent,scroll,area.position.x,area.position.y,area.size.x,area.size.y)
 	var content:=CollectionGrid.new()
 	scroll.add_child(content)
-	content.configure(scroll,values,func(c: Dictionary):
-		var item:=Button.new()
-		item.custom_minimum_size=Vector2(164,217)
-		item.size=Vector2(164,217)
-		item.mouse_filter=MOUSE_FILTER_PASS
-		item.set_meta("card_id",str(c.id))
-		item.tooltip_text=c.name
-		item.add_theme_stylebox_override("normal",skin(Color("#ffffff80"),9))
-		item.add_theme_stylebox_override("pressed",skin(Color("#bdd4e6"),9))
-		item.add_theme_stylebox_override("hover",skin(Color("#ffffffc0"),9))
-		item.pressed.connect(pick.bind(c))
-		item.ready.connect(thumbnail.bind(item,c))
-		var count:=int(counts.get(c.id,0))
-		var badge_text:=str(caption.call(c)) if caption.is_valid() else ("×%d"%count if count>0 else "")
-		if not badge_text.is_empty():
-			var badge:=Panel.new()
-			badge.mouse_filter=MOUSE_FILTER_IGNORE
-			badge.add_theme_stylebox_override("panel",skin(Color("#3e638f"),11))
-			var w:=80 if caption.is_valid() else 52
-			place(item,badge,160-w,178,w,32)
-			label(badge,badge_text,4,0,w-7,31,18,Color.WHITE,true).mouse_filter=MOUSE_FILTER_IGNORE
-		return item
-	)
+	content.configure(scroll,values,card_tile.bind(pick,counts,caption))
 	return scroll
+
+func card_tile(card: Dictionary,pick: Callable,counts: Dictionary,caption:=Callable()) -> Button:
+	var item:=Button.new()
+	item.custom_minimum_size=Vector2(164,217)
+	item.size=Vector2(164,217)
+	item.mouse_filter=MOUSE_FILTER_PASS
+	item.set_meta("card_id",str(card.id))
+	item.tooltip_text=card.name
+	item.add_theme_stylebox_override("normal",skin(Color("#ffffff80"),9))
+	item.add_theme_stylebox_override("pressed",skin(Color("#bdd4e6"),9))
+	item.add_theme_stylebox_override("hover",skin(Color("#ffffffc0"),9))
+	item.pressed.connect(pick.bind(card))
+	item.ready.connect(thumbnail.bind(item,card))
+	var count:=int(counts.get(card.id,0))
+	var badge_text:=str(caption.call(card)) if caption.is_valid() else ("×%d"%count if count>0 else "")
+	if not badge_text.is_empty():
+		var badge:=Panel.new()
+		badge.mouse_filter=MOUSE_FILTER_IGNORE
+		badge.add_theme_stylebox_override("panel",skin(Color("#3e638f"),11))
+		var w:=80 if caption.is_valid() else 52
+		place(item,badge,160-w,178,w,32)
+		label(badge,badge_text,4,0,w-7,31,18,Color.WHITE,true).mouse_filter=MOUSE_FILTER_IGNORE
+	return item
 
 func print_image(key: String,small: bool=false) -> Texture2D:
 	var cache_key:=key+("#small" if small else "")
@@ -565,34 +572,76 @@ func thumbnail(item: Button,card: Dictionary,rect:=Rect2(4,3,156,211)) -> Textur
 	return image
 
 func filter_cards() -> void:
-	reset(entries)
 	matches_list.clear()
 	var seen: Dictionary={}
+	var owned:=packs.counts() if subset=="已收藏" else {}
+	var query:=term.to_lower()
 	for c: Dictionary in catalog:
 		if kind in ["物品","宝可梦道具","支援者","竞技场"]:
 			if c.sub!=kind: continue
 		elif kind!="全部类别" and c.kind!=kind: continue
 		if element!="全部属性" and c.element!=element: continue
 		if gallery_editing and card_tag=="GX 卡" and (c.kind!="宝可梦" or not str(c.name).ends_with("GX")): continue
-		if subset=="已接入对战" and not c.playable: continue
-		if subset=="牌组内" and not working.has(c.id): continue
-		if not term.is_empty() and not term.to_lower() in (str(c.name)+" "+str(c.uid)).to_lower(): continue
-		if subset=="已收藏" and not packs.counts().has(c.id): continue
+		if not query.is_empty() and not query in (str(c.name)+" "+str(c.uid)).to_lower(): continue
+		if subset=="已收藏" and not owned.has(c.id): continue
 		if adventure_edit and available_copies(c)==0: continue
 		if not route_edit and subset!="已收藏" and seen.has(c.group): continue
 		seen[c.group]=true
 		matches_list.append(c)
-	var counts: Dictionary={}
-	if status!=null:
-		status.text=("%d 个已收藏版本" if subset=="已收藏" else "%d 种卡牌")%matches_list.size()
-		if subset=="已收藏":
-			counts=packs.counts()
-			status.text+="　金币 %d"%int(packs.state.get("coins",0))
-	gallery_scroll=card_grid(entries,matches_list,Rect2(Vector2.ZERO,entries.size),open_detail,counts)
-	gallery_scroll.blocked_by_overlay=overlay
+	if gallery_editing:
+		reset(entries)
+		gallery_scroll=card_grid(entries,matches_list,Rect2(Vector2.ZERO,entries.size),open_detail)
+		gallery_scroll.blocked_by_overlay=overlay
+		if matches_list.is_empty(): label(entries,"没有符合条件的卡",106,247,320,80,23)
+		return
+	gallery_scroll=null
+	status.text=("%d 个已收藏版本" if subset=="已收藏" else "%d 种卡牌")%matches_list.size()
+	if subset=="已收藏": status.text+="　金币 %d"%int(packs.state.get("coins",0))
+	build_collection_pages()
+	show_collection_page()
+
+func build_collection_pages() -> void:
+	var matching: Dictionary={}
+	for card: Dictionary in matches_list: matching[card.id]=true
+	matches_list.clear()
+	collection_pages.clear()
+	collection_page=0
+	var current: Array=[]
+	for family: Array in collection_groups:
+		var visible:=family.filter(func(card: Dictionary): return matching.has(card.id))
+		if not current.is_empty() and current.size()+visible.size()>COLLECTION_PAGE_SIZE:
+			collection_pages.append(current)
+			current=[]
+		for card: Dictionary in visible:
+			if current.size()==COLLECTION_PAGE_SIZE:
+				collection_pages.append(current)
+				current=[]
+			current.append(card)
+		matches_list.append_array(visible)
+	if not current.is_empty(): collection_pages.append(current)
+
+func show_collection_page() -> void:
+	reset(entries)
 	if matches_list.is_empty():
-		label(entries,"还没有开过卡包" if subset=="已收藏" and packs.counts().is_empty() else "没有符合条件的卡",106,247,320,80,23)
-		if not gallery_editing and subset=="已收藏" and packs.counts().is_empty(): button(entries,"去开包",154,338,200,54,pack_room,true)
+		var unowned:=subset=="已收藏" and packs.counts().is_empty()
+		label(entries,"还没有开过卡包" if unowned else "没有符合条件的卡",106,247,320,80,23)
+		if unowned: button(entries,"去开包",154,338,200,54,pack_room,true)
+		return
+	var visible: Array=collection_pages[collection_page]
+	var counts:=packs.counts() if subset=="已收藏" else {}
+	for i in visible.size():
+		var tile:=card_tile(visible[i],open_detail,counts)
+		place(entries,tile,(i%3)*172,floori(i/3.0)*231,164,217)
+	if collection_pages.size()==1: return
+	button(entries,"‹ 上页",9,719,125,52,turn_collection_page.bind(-1)).disabled=collection_page==0
+	var number:=label(entries,"%d / %d"%[collection_page+1,collection_pages.size()],146,719,220,52,20,NAVY,true)
+	number.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	number.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	button(entries,"下页 ›",378,719,125,52,turn_collection_page.bind(1)).disabled=collection_page==collection_pages.size()-1
+
+func turn_collection_page(delta: int) -> void:
+	collection_page+=delta
+	show_collection_page()
 
 func total() -> int:
 	var n:=0
@@ -616,11 +665,13 @@ func open_detail(card: Dictionary) -> void:
 	original=false
 	detail_editable=gallery_editing
 	detail_in_deck=false
-	var previous_scroll:=gallery_scroll.scroll_vertical
-	detail_return=func():
-		reset(overlay)
-		filter_cards()
-		gallery_scroll.set_deferred("scroll_vertical",previous_scroll)
+	detail_return=reset.bind(overlay)
+	if gallery_editing:
+		var previous_scroll:=gallery_scroll.scroll_vertical
+		detail_return=func():
+			reset(overlay)
+			filter_cards()
+			gallery_scroll.set_deferred("scroll_vertical",previous_scroll)
 	card_detail(card)
 
 func open_deck_card(card: Dictionary) -> void:

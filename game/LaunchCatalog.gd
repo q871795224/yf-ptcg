@@ -32,11 +32,11 @@ static func battle_spec() -> Dictionary:
 
 static func gallery() -> Array:
 	var cards: Array=JSON.parse_string(FileAccess.get_file_as_string("res://gallery.json"))
-	var identities: Dictionary={}
+	var records: Dictionary={}
 	for record: Dictionary in a_launch.get("full_catalog",a_launch.cards):
-		identities[record.set_code+"_"+record.card_index]=record.rule_identity
+		records[record.set_code+"_"+record.card_index]=record
 	for record: Dictionary in b_launch.cards:
-		identities[record.set_code+"_"+record.card_index]=record.rule_identity
+		records[record.set_code+"_"+record.card_index]=record
 	for card: Dictionary in b_launch.gallery:
 		var entry:=card.duplicate(true)
 		if entry.sub!="基本能量" and not entry.has("artwork") and not entry.has("full_print"):
@@ -45,7 +45,9 @@ static func gallery() -> Array:
 				entry.collection_print=key
 		cards.append(entry)
 	for card: Dictionary in cards:
-		card.rule_identity=identities[card.uid]
+		var record: Dictionary=records[card.uid]
+		card.rule_identity=record.rule_identity
+		card.collection_parent=record.get("evolves_from",card.rules.get("parent",""))
 		var art: Dictionary=generated_art.artworks.get(str(card.get("artwork","")),{})
 		if not art.is_empty():
 			card.artwork=art.asset_key

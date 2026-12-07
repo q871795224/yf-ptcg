@@ -52,11 +52,33 @@ func run() -> void:
 	await tap(find(lobby.page,"卡牌图鉴"))
 	await snap("collection-01-gallery")
 	var initial: Button=card_tile(lobby.page)
+	var first_id: String=initial.get_meta("card_id")
 	var at:=initial.get_global_rect().get_center()
 	await swipe(at+Vector2(0,90),at-Vector2(0,170))
-	check(lobby.gallery_scroll.scroll_vertical>100,"dragging card area scrolls catalog")
-	check(lobby.overlay.get_child_count()==0,"drag does not open a card")
-	check(lobby.gallery_scroll.get_child(0).get_child_count()<=21,"full catalog keeps only visible thumbnails alive")
+	check(lobby.collection_page==0 and lobby.overlay.get_child_count()==0,"dragging neither turns the page nor opens a card")
+	check(lobby.entries.find_children("*","SubViewport",true,false).size()<=9,"only the current page renders thumbnails")
+	check(find(lobby.page,"‹ 上页").disabled,"first page has no previous page")
+	await tap(find(lobby.page,"下页"))
+	var next_id: String=card_tile(lobby.page).get_meta("card_id")
+	check(lobby.collection_page==1 and next_id!=first_id,"next page displays a different batch")
+	await tap(card_tile(lobby.page))
+	await tap(find(lobby.overlay,"完成"))
+	check(lobby.collection_page==1 and card_tile(lobby.page).get_meta("card_id")==next_id,"closing detail stays on the same page")
+	await tap(find(lobby.page,"‹ 上页"))
+	check(card_tile(lobby.page).get_meta("card_id")==first_id,"previous page restores the original batch")
+	await tap(find(lobby.page,"全部卡牌"))
+	var scopes: Array=lobby.overlay.find_children("*","Button",true,false).map(func(item: Button): return item.text)
+	check(scopes==["全部卡牌","已收藏","关闭"],"the collection scope keeps only all cards and owned cards")
+	await tap(find(lobby.overlay,"关闭"))
+	check_catalog_order(lobby)
+	await tap(find(lobby.page,"下页"))
+	var search: LineEdit=lobby.page.find_children("*","LineEdit",true,false)[0]
+	search.text="暴雪王"
+	search.text_changed.emit(search.text)
+	await settle()
+	check(lobby.collection_page==0 and lobby.matches_list.size()==1 and card_tile(lobby.page).tooltip_text=="暴雪王","search resets pagination and reaches the matching card")
+	search.text=""
+	search.text_changed.emit("")
 	await tap(lobby.deck_button)
 	check(lobby.deck_mode=="library" and lobby.overlay.find_children("*","LineEdit",true,false).is_empty(),"My decks opens library, not an empty editor")
 	await snap("collection-02-empty-library")
@@ -132,3 +154,27 @@ func run() -> void:
 	lobby.queue_free();await settle()
 	if not failed: print("COLLECTION_TOUCH_PASS checks=",checks)
 	quit(1 if failed else 0)
+
+func check_catalog_order(lobby: Control) -> void:
+	var ranks:=["宝可梦","训练家","能量"]
+	var elements:=["草","火","水","雷","超","斗","恶","钢","妖","龙","无"]
+	var trainers:=["支援者","宝可梦道具","竞技场","物品"]
+	var categories: Array=[]
+	var pokemon_types: Array=[]
+	var trainer_types: Array=[]
+	for card: Dictionary in lobby.matches_list:
+		if categories.is_empty() or categories.back()!=card.kind: categories.append(card.kind)
+		if card.kind=="宝可梦" and (pokemon_types.is_empty() or pokemon_types.back()!=card.element): pokemon_types.append(card.element)
+		if card.kind=="训练家" and (trainer_types.is_empty() or trainer_types.back()!=card.sub): trainer_types.append(card.sub)
+	check(categories==ranks and pokemon_types==elements and trainer_types==trainers,"catalog order follows categories, elements, and trainer subtypes")
+	for line: Array in [["妙蛙种子","妙蛙草","妙蛙花"],["小火龙","火恐龙","喷火龙","喷火龙GX"]]:
+		var same_page:=false
+		for cards: Array in lobby.collection_pages:
+			var names: Array=cards.map(func(card: Dictionary): return card.name)
+			var family: Array=[]
+			for name: String in names:
+				if name in line and name not in family: family.append(name)
+			if family==line:
+				same_page=true
+				break
+		check(same_page,"complete evolution line is ordered on one page: "+str(line))
