@@ -14,6 +14,20 @@ func run() -> void:
 	lobby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	lobby.gallery()
 	await settle()
+	var abomasnow: Dictionary=lobby.by_id["1102"]
+	var row:=Button.new()
+	lobby.add_child(row)
+	lobby.thumbnail(row,abomasnow)
+	var thumbnail_view: SubViewport=row.get_child(1)
+	var thumbnail_face: Control=thumbnail_view.get_child(0)
+	check(thumbnail_face.art_plate.texture!=null and thumbnail_face.surface.get_shader_parameter("printed"),"Abomasnow thumbnail displays the bundled Chinese print")
+	row.queue_free()
+	lobby.open_detail(abomasnow)
+	await settle()
+	var print_face: Control=lobby.inspector.layer
+	var print_size: Vector2=print_face.art_plate.texture.get_size() if print_face.art_plate.texture else Vector2.ZERO
+	check(print_size==Vector2(300,417) and print_face.move_rows.is_empty(),"Abomasnow details show the complete local print at the original aspect ratio")
+	await snap("face-CSM1DC_015")
 	var new_art:={"CSM1aC_113":"sm8-160","CSM1DC_151":"sm9-86","CSM1aC_149":"sm6-111"}
 	var battle: Dictionary={}
 	for card: Dictionary in preload("res://LaunchCatalog.gd").battle_spec().cards:

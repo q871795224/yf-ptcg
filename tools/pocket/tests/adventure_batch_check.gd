@@ -136,7 +136,21 @@ func adventure() -> void:
 	check(lobby.scene_name=="home","can leave adventure before naming")
 	await tap(find(lobby.page,"训练家冒险"))
 	var name_field: LineEdit=lobby.page.find_children("*","LineEdit",true,false)[0]
-	await tap(find(lobby.page,"叶子"))
+	var red: Button=lobby.page.find_child("Portrait_red",true,false)
+	var leaf: Button=lobby.page.find_child("Portrait_leaf",true,false)
+	var red_sprite: TextureRect=red.get_parent().get_child(red.get_index()-1)
+	var leaf_sprite: TextureRect=leaf.get_parent().get_child(leaf.get_index()-1)
+	await tap(leaf)
+	check(red_sprite.material!=null and leaf_sprite.material==null,"only the selected portrait remains in color")
+	name_field.text="阿星"
+	await tap(red)
+	check(name_field.text=="阿星","changing the portrait keeps the current name")
+	await tap(leaf)
+	name_field.text=""
+	name_field.text_changed.emit("")
+	await tap(find(lobby.page,"赤红"))
+	check(name_field.text=="赤红" and not find(lobby.page,"领取起始牌组").disabled,"fixed name fills the field and enables continuing")
+	check(red_sprite.material!=null and leaf_sprite.material==null,"changing the name keeps the selected portrait")
 	await snap("trainer-selection")
 	var initial:=name_field.text
 	await tap(find(lobby.page,"随机取名"))

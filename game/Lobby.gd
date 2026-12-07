@@ -543,7 +543,7 @@ func print_image(key: String,small: bool=false) -> Texture2D:
 	return texture
 
 func make_face(card: Dictionary) -> Face:
-	if card.full_art: return preload("res://LayeredFace.gd").new()
+	if card.full_art or card.has("collection_print"): return preload("res://LayeredFace.gd").new()
 	if card.kind=="能量": return preload("res://EnergyFace.gd").new()
 	return preload("res://PlainCardFace.gd").new()
 
@@ -638,6 +638,9 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	data.rarity=card.rarity
 	data.full_art=card.full_art
 	if card.has("full_print"): data.full_print=card.full_print
+	if card.has("collection_print"):
+		data.full_print="res://print_art/"+card.collection_print+".bin"
+		data.artwork_texture=print_image(card.collection_print,small)
 	data.stage={"1阶进化":"Stage 1","2阶进化":"Stage 2"}.get(card.sub,card.sub)
 	data.uid=card.uid
 	data.tag=card.sub

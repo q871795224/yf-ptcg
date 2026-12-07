@@ -37,7 +37,13 @@ static func gallery() -> Array:
 		identities[record.set_code+"_"+record.card_index]=record.rule_identity
 	for record: Dictionary in b_launch.cards:
 		identities[record.set_code+"_"+record.card_index]=record.rule_identity
-	cards.append_array(b_launch.gallery.duplicate(true))
+	for card: Dictionary in b_launch.gallery:
+		var entry:=card.duplicate(true)
+		if entry.sub!="基本能量" and not entry.has("artwork") and not entry.has("full_print"):
+			var key:="b-collection-"+str(entry.id)
+			if FileAccess.file_exists("res://print_art/"+key+".bin"):
+				entry.collection_print=key
+		cards.append(entry)
 	for card: Dictionary in cards:
 		card.rule_identity=identities[card.uid]
 		var art: Dictionary=generated_art.artworks.get(str(card.get("artwork","")),{})

@@ -408,9 +408,10 @@ static func round_icon_material() -> ShaderMaterial:
 	material.shader=preload("res://RoundIcon.gdshader")
 	return material
 
-func portrait(parent: Control,key: String,rect: Rect2) -> void:
+func portrait(parent: Control,key: String,rect: Rect2) -> TextureRect:
 	var sprite: TextureRect=host.picture(parent,load("res://assets/trainers/"+key+".png"),rect.position.x,rect.position.y,rect.size.x,rect.size.y)
 	sprite.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	return sprite
 
 func welcome() -> void:
 	frame(menu if restarting or run.has("deck") else host.home)
@@ -421,21 +422,21 @@ func welcome() -> void:
 	if run.has("deck"): speech.text="欢迎回来！我在整理这次道馆挑战的对战记录。你的训练家名该怎么写？"
 	speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	chosen_portrait=str(run.get("player_portrait","red"))
-	var choices: Array[Button]=[]
+	var portraits: Array[TextureRect]=[]
+	var gray:=ShaderMaterial.new()
+	gray.shader=preload("res://ShopCardGray.gdshader")
 	var field:=LineEdit.new()
 	for i in PLAYER_PORTRAITS.size():
 		var key: String=PLAYER_PORTRAITS[i]
-		var pick: Button=host.button(self,"✓ "+PORTRAIT_NAMES[i] if key==chosen_portrait else PORTRAIT_NAMES[i],24+i*130,666,122,54,func(): pass)
-		pick.set_meta("portrait",key)
-		choices.append(pick)
-		portrait(self,key,Rect2(24+i*130,501,122,152))
-		var image_pick:=Button.new()
-		host.place(self,image_pick,24+i*130,501,122,152)
-		image_pick.flat=true
-		image_pick.pressed.connect(func(): pick.pressed.emit())
-		pick.pressed.connect(func():
+		var rect:=Rect2(24+i*130,501,122,152)
+		var sprite:=portrait(self,key,rect)
+		sprite.material=null if key==chosen_portrait else gray
+		portraits.append(sprite)
+		picture_button(self,"Portrait_"+key,rect,func():
 			chosen_portrait=key
-			for j in choices.size(): choices[j].text=("✓ " if PLAYER_PORTRAITS[j]==key else "")+PORTRAIT_NAMES[j])
+			for candidate in portraits:
+				candidate.material=null if candidate==sprite else gray)
+		host.button(self,PORTRAIT_NAMES[i],24+i*130,666,122,54,set_player_name.bind(field,PORTRAIT_NAMES[i]))
 	host.place(self,field,32,786,315,67)
 	host.style_input(field)
 	field.max_length=12
@@ -459,7 +460,10 @@ func welcome() -> void:
 	field.text_changed.connect(func(value: String): submit.disabled=value.strip_edges().is_empty())
 
 func fill_random_name(field: LineEdit) -> void:
-	field.text=random_name(field.text)
+	set_player_name(field,random_name(field.text))
+
+func set_player_name(field: LineEdit,value: String) -> void:
+	field.text=value
 	field.text_changed.emit(field.text)
 
 func random_name(previous: String) -> String:

@@ -280,6 +280,7 @@ var draw_game: Practice
 var draw_cursor:=0
 var pending_draws: Array[Dictionary]=[]
 var shuffle_counts: Array[int]=[0,0]
+var opening_bonus_message:=""
 
 var automatic_energy_token: Array=[]
 
@@ -301,6 +302,7 @@ func refresh() -> void:
 		draw_game=game
 		draw_cursor=log_.size()
 		pending_draws.clear()
+		opening_bonus_message=""
 		for side in 2: shuffle_counts[side]=game.gsm.game_state.players[side].shuffle_count
 	for entry: GameAction in log_.slice(draw_cursor):
 		if entry.action_type==GameAction.ActionType.DRAW_CARD and entry.turn_number>0:
@@ -322,6 +324,15 @@ func refresh() -> void:
 			if not drawn.is_empty():
 				animate_draws(drawn,batch.side)
 				return
+		var opening:=game.gsm.get_pending_decision_snapshot()
+		if opening.get("kind")=="mulligan_extra_draw":
+			var side:=int(opening.owner_player_index)
+			var player:=game.gsm.game_state.players[side]
+			var before:=player.hand.size()
+			if game.act("bonus",side,int(opening.mulligan_count)):
+				var drawn:=player.hand.size()-before
+				if drawn>0:
+					opening_bonus_message=("对手重抽，你额外抽了 %d 张" if side==0 else "你重抽，对手额外抽了 %d 张")%drawn
 	render_board()
 
 func render_board() -> void:
@@ -1391,22 +1402,15 @@ func opening_panel(pending: Dictionary) -> void:
 					button(hud,"后攻",Rect2(292,567,142,50),choose_first.bind(0,false))
 				elif not testing: ai_timer.start(.8)
 		"mulligan_extra_draw":
-			caption(hud,"重抽补牌" if side==0 else "对手正在补牌",Rect2(30,468,480,48),22,true)
-			if side==0:
-				var amount:=SpinBox.new()
-				amount.max_value=int(pending.mulligan_count)
-				amount.value=amount.max_value
-				hud.add_child(amount)
-				amount.position=Vector2(100,550)
-				amount.size=Vector2(147,50)
-				button(hud,"确认补牌",Rect2(267,550,167,50),func(): bonus_draw(0,int(amount.value)))
-			elif not testing: ai_timer.start(.65)
+			caption(hud,"开局额外抽牌未完成",Rect2(30,468,480,48),22,true)
 		_:
+			var active:=game.gsm.game_state.players[0].active_pokemon
+			if not active and not opening_bonus_message.is_empty():
+				caption(hud,opening_bonus_message,Rect2(22,492,496,40),19,true)
 			if not dealt:
 				deal_opening()
 				return
 			if auto_opening(): return
-			var active:=game.gsm.game_state.players[0].active_pokemon
 			caption(hud,"拖动基础宝可梦到战斗位" if not active else "可继续拖动宝可梦到备战区",Rect2(22,538,496,40),19,true)
 			if game.gsm.game_state.players[0].bench.size()<5:
 				var light:=preload("res://DropLight.gd").new()
@@ -1468,9 +1472,6 @@ func choose_first(side: int,first: bool) -> void:
 	if not coin_revealed: return
 	if game.act("first",side,first): refresh()
 
-func bonus_draw(side: int,count: int) -> void:
-	if game.act("bonus",side,count): refresh()
-
 func opening_ready() -> bool:
 	return game.gsm.game_state.phase==GameState.GamePhase.SETUP and game.gsm.get_pending_decision_snapshot().is_empty() and dealt and not busy
 
@@ -1523,7 +1524,6 @@ func ai_step() -> void:
 		var prompt:=game.gsm.get_pending_decision_snapshot()
 		if prompt.get("owner_player_index")!=1: return
 		if prompt.kind=="choose_starting_player" and coin_revealed: choose_first(1,false)
-		elif prompt.kind=="mulligan_extra_draw": bonus_draw(1,prompt.mulligan_count)
 		return
 	var a := game.opponent_action()
 	if a.is_empty(): return
@@ -1770,10 +1770,6 @@ func selfcheck(folder: String) -> void:
 	while not coin_revealed: await get_tree().process_frame
 	if first_choice.owner_player_index==0: choose_first(0,true)
 	else: ai_step()
-	var bonus:=game.gsm.get_pending_decision_snapshot()
-	if bonus.get("kind")=="mulligan_extra_draw":
-		if bonus.owner_player_index==0: bonus_draw(0,bonus.mulligan_count)
-		else: ai_step()
 	while busy: await get_tree().process_frame
 	checks["opening_hand"]=p.hand.size()>=7 and not p.active_pokemon
 	await capture(folder,"opening")

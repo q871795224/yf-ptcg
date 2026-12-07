@@ -154,7 +154,8 @@ func bind(value: Dictionary, typeface: Font) -> void:
 	var printed:=not str(card.get("full_print","")).is_empty()
 	surface.set_shader_parameter("printed",printed)
 	art_plate.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED if printed else TextureRect.STRETCH_SCALE
-	art_plate.texture=load(card.full_print) if printed else card.get("artwork_texture")
+	art_plate.texture=card.get("artwork_texture")
+	if printed and not art_plate.texture: art_plate.texture=load(card.full_print)
 	if not art_plate.texture and card.has("illustration"):
 		art_plate.texture = preload("res://CardArt.gd").read(card.illustration)
 	portrait = load(card.portrait) if card.has("portrait") else null

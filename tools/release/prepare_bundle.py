@@ -28,6 +28,22 @@ def generated_art_files(provenance,read_bytes):
         files.add(Path(path).name)
     return files
 
+def b_collection_print_files(provenance, gallery, read_bytes):
+    records = provenance['card_images'].get('b_collection_prints', {})
+    expected = {c['id']: c['cn_url'] for c in gallery
+                if c['sub'] != '基本能量' and not (c.get('artwork') or c.get('full_print'))}
+    if records.keys() != expected.keys():
+        raise ValueError('B collection print inventory differs from gallery')
+    files = set()
+    for key, record in records.items():
+        if not re.fullmatch(r'[0-9]+', key) or record['source'] != expected[key]:
+            raise ValueError('B collection print source mismatch: ' + key)
+        name = f'b-collection-{key}.bin'
+        if hashlib.sha256(read_bytes('print_art/' + name)).hexdigest() != record['sha256']:
+            raise ValueError('B collection print changed: ' + key)
+        files.add(name)
+    return files
+
 def create_manifest(apk,config,tag):
     if tag!='v'+config['version_name']:raise ValueError('Release tag must match the built version')
     if type(config['version_code']) is not int or config['version_code']<=0:raise ValueError('Positive integer version code required')
@@ -73,6 +89,7 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
                 raise ValueError('Launch B artwork source mismatch: '+key)
             expected_art.add(name)
     expected_art |= generated_art_files(provenance,lambda name:(project/name).read_bytes())
+    expected_art |= b_collection_print_files(provenance, launch_gallery, lambda name:(project/name).read_bytes())
     if {p.name for p in (project/'print_art').iterdir() if p.is_file() and p.suffix=='.bin'}!=expected_art:raise ValueError('Unexpected card art files in public project')
     out.mkdir(parents=True,exist_ok=True);source_repo.mkdir(parents=True,exist_ok=True)
     target=out/f'PTCG-A-{config["version_name"]}.apk';shutil.copyfile(apk,target)

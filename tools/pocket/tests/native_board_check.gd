@@ -9,11 +9,49 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
+	if not await check_mulligan(1, [9, 7]): return
+	if not await check_mulligan(8, [7, 8]): return
+	if not await check_mulligan(19, [7, 7]): return
 	if not await play_case({"seed": 21}): return
 	var own := Starters.deck(0, Starters.PARTNERS[0])
 	if not await play_case({"seed": 21, "deck": counts_by_uid(own),
 			"opponent": counts_by_uid(Route.gx_decks[0].cards)}): return
 	quit()
+
+func check_mulligan(seed: int, expected_hands: Array) -> bool:
+	var deck := {"CSM1DC_004": 4, "CSM1DC_FIR": 56}
+	var opening := {"seed": seed, "deck": deck, "opponent": deck}
+	var board := Board.new()
+	board.testing = true
+	board.resume_data = opening
+	root.add_child(board)
+	board.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var start := board.game.gsm.get_pending_decision_snapshot()
+	board.coin_revealed = true
+	board.choose_first(int(start.owner_player_index), int(start.owner_player_index) == 0)
+	while board.busy and not board.game.gsm.get_pending_decision_snapshot().is_empty():
+		await process_frame
+	if not opening_hands_match(board, expected_hands):
+		return fail("incorrect automatic opening hands for seed %d: %s, pending=%s, journal=%s, native=%s" % [
+			seed, [board.game.hand_count(0), board.game.hand_count(1)],
+			board.game.gsm.get_pending_decision_snapshot(), board.game.journal, board.game.native_error])
+	if seed == 1:
+		# A journal saved before the automatic draw must grant the bonus once on restore.
+		while board.busy: await process_frame
+		board.resume_data = opening.merged({"actions": [board.game.journal.front()], "coin": true})
+		board.new_match()
+		board.refresh()
+		if not opening_hands_match(board, expected_hands) or board.game.journal.size() != 2:
+			return fail("opening bonus was not journaled once after resume")
+	while board.busy: await process_frame
+	board.queue_free()
+	await process_frame
+	return true
+
+func opening_hands_match(board: Control, expected_hands: Array) -> bool:
+	var game: Board.Practice = board.game
+	return game.native != null and game.native_error.is_empty() and game.gsm.get_pending_decision_snapshot().is_empty() \
+		and [game.hand_count(0), game.hand_count(1)] == expected_hands
 
 func counts_by_uid(counts: Dictionary) -> Dictionary:
 	var result := {}
@@ -35,12 +73,8 @@ func play_case(opening: Dictionary) -> bool:
 	board.coin_revealed = true
 	board.choose_first(int(start.owner_player_index), int(start.owner_player_index) == 0)
 	while board.busy: await process_frame
-	while not game.gsm.get_pending_decision_snapshot().is_empty():
-		var pending := game.gsm.get_pending_decision_snapshot()
-		if pending.kind != "mulligan_extra_draw" or not game.native_error.is_empty():
-			return fail("opening choice: " + str(pending) + " " + game.native_error)
-		board.bonus_draw(int(pending.owner_player_index), 0)
-		while board.busy: await process_frame
+	if not game.gsm.get_pending_decision_snapshot().is_empty() or not game.native_error.is_empty():
+		return fail("opening did not automatically resolve: " + game.native_error)
 
 	board.dealt = true
 	var hand := game.gsm.game_state.players[0].hand
