@@ -66,6 +66,12 @@ func run() -> void:
 			"homepage uses selected download path "+prefix)
 		updater.clear_download()
 		await tap(find(lobby.overlay,"关闭"))
+	updater.mode="delta-missing"
+	await tap(find(lobby.page,"检查更新"));await until(["available","error"])
+	await tap(find(lobby.overlay,"差分更新"));await until(["ready","error"])
+	var labels: Array[Node]=lobby.overlay.find_children("*","Label",true,false)
+	check(labels.any(func(label: Label): return label.text.contains("GitHub 差分下载失败（HTTP 404）")),
+		"the update dialog keeps the exact delta failure visible after the full package is ready")
 	DirAccess.remove_absolute(updater.base_path)
 	check(Store.read(Store.BATTLE).get("sentinel")=="battle" and Store.read(Store.DECKS).get("sentinel")=="decks","UI update keeps existing saves")
 	if not failed: print("UPDATE_TOUCH_PASS checks=",checks)

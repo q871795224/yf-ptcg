@@ -44,6 +44,25 @@ def b_collection_print_files(provenance, gallery, read_bytes):
         files.add(name)
     return files
 
+def b_rendered_print_files(provenance, gallery, read_bytes):
+    records = provenance['card_images'].get('b_rendered_prints', {})
+    eligible = {c['uid'] for c in gallery if not (c.get('artwork') or c.get('full_print'))
+                and c['sub'] != '基本能量' and not c['name'].endswith('GX')
+                and c['rarity'] not in {'RR', 'SR', 'SSR', 'UR'}}
+    if not records.keys() <= eligible:
+        raise ValueError('B rendered prints contain an unexpected printing')
+    files = set()
+    for uid, record in records.items():
+        key = record['asset']
+        if not re.fullmatch(r'b-en-[A-Za-z0-9-]+', key):
+            raise ValueError('Unexpected B rendered print path: ' + uid)
+        for suffix, checksum in [('.bin', 'reference_sha256'), ('-art.bin', 'artwork_sha256')]:
+            name = key + suffix
+            if hashlib.sha256(read_bytes('print_art/' + name)).hexdigest() != record[checksum]:
+                raise ValueError('B rendered print changed: ' + uid + ' ' + name)
+            files.add(name)
+    return files
+
 def create_manifest(apk,config,tag):
     if tag!='v'+config['version_name']:raise ValueError('Release tag must match the built version')
     if type(config['version_code']) is not int or config['version_code']<=0:raise ValueError('Positive integer version code required')
@@ -90,6 +109,7 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
             expected_art.add(name)
     expected_art |= generated_art_files(provenance,lambda name:(project/name).read_bytes())
     expected_art |= b_collection_print_files(provenance, launch_gallery, lambda name:(project/name).read_bytes())
+    expected_art |= b_rendered_print_files(provenance, launch_gallery, lambda name:(project/name).read_bytes())
     if {p.name for p in (project/'print_art').iterdir() if p.is_file() and p.suffix=='.bin'}!=expected_art:raise ValueError('Unexpected card art files in public project')
     out.mkdir(parents=True,exist_ok=True);source_repo.mkdir(parents=True,exist_ok=True)
     target=out/f'PTCG-A-{config["version_name"]}.apk';shutil.copyfile(apk,target)

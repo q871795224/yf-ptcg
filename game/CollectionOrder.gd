@@ -28,6 +28,10 @@ static func groups(catalog: Array) -> Array:
 	var print_order: Dictionary={}
 	var species_order: Dictionary={}
 	var depths: Dictionary={}
+	var species_elements: Dictionary={}
+	var family_elements: Dictionary={}
+	for card: Dictionary in prints:
+		if card.kind=="宝可梦": species_elements.get_or_add(species(card.name),card.element)
 	for card: Dictionary in prints:
 		print_order[card.id]=print_order.size()
 		match card.kind:
@@ -40,9 +44,10 @@ static func groups(catalog: Array) -> Array:
 					root=parents[root]
 					lineage.append(root)
 				depths[name]=lineage.size()-1
-				if not pokemon.has(card.element): pokemon[card.element]={}
-				if not pokemon[card.element].has(root): pokemon[card.element][root]=[]
-				pokemon[card.element][root].append(card)
+				var anchor: String=family_elements.get_or_add(root,species_elements.get(root,card.element))
+				if not pokemon.has(anchor): pokemon[anchor]={}
+				if not pokemon[anchor].has(root): pokemon[anchor][root]=[]
+				pokemon[anchor][root].append(card)
 			"训练家":
 				if not trainers.has(card.sub): trainers[card.sub]=[]
 				trainers[card.sub].append([card])

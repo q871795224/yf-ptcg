@@ -83,6 +83,7 @@ def verify():
     artworks = manifest["artworks"]
     gallery = json.loads((ROOT / "game/gallery.json").read_text())
     ids = {card["id"]: card for card in gallery}
+    b_gallery = json.loads((ROOT / "game/launch-b.json").read_text())["gallery"]
     total_printings = 0
     for key, entry in artworks.items():
         target = ROOT / "game" / entry["resource"].removeprefix("res://")
@@ -90,12 +91,15 @@ def verify():
             raise ValueError(f"Missing or changed bundled artwork: {key}")
         if target.read_bytes()[:4] != b"RIFF":
             raise ValueError(f"Expected WebP illustration: {key}")
-        actual = sorted(c["id"] for c in gallery if c.get("artwork") == key)
+        if key.startswith("b-full-"):
+            actual = sorted(c["id"] for c in b_gallery if "b-full-" + c["uid"] == key)
+        else:
+            actual = sorted(c["id"] for c in gallery if c.get("artwork") == key)
+            for ident in actual:
+                if ids[ident]["reference"] != key:
+                    raise ValueError(f"Artwork composition mismatch: {ident}")
         if not actual or actual != entry["printing_ids"]:
             raise ValueError(f"Changed printing mapping: {key}")
-        for ident in actual:
-            if ids[ident]["reference"] != key:
-                raise ValueError(f"Artwork composition mismatch: {ident}")
         total_printings += len(actual)
     provenance = json.loads((ROOT / "game/asset-provenance.json").read_text())
     record = provenance["card_images"]["generated_illustrations"]

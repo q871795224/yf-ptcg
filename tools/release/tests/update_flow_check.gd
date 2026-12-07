@@ -5,11 +5,11 @@ class FixtureUpdater extends Updater:
 	var endpoint: String
 	var mode:="normal"
 	var base_path:=""
+	var enough_space:=true
 	var downloads: Array[String]=[]
 	func installed_apk() -> String: return base_path
-	func base_verified(path: String,patch: Dictionary,_package_name: String) -> bool:
-		# The HTTP fixture uses raw bytes. Real Android metadata is covered separately.
-		return Delta.matches(path,patch.base_size,patch.base_sha256)
+	func has_download_space(required: int) -> bool:
+		return enough_space and super.has_download_space(required)
 	func start_request(url: String,kind: String,file:="") -> void:
 		if kind!="manifest": downloads.append(kind)
 		super.start_request(url,kind,file)
@@ -90,6 +90,22 @@ func run() -> void:
 	check(received[0]==HTTPRequest.RESULT_SUCCESS and received[1]==200,"base fixture downloaded")
 	fixture.queue_free()
 	updater.base_path="user://base.apk"
+	updater.mode="delta"
+	updater.check_update();await until(updater,["available","error"])
+	updater.enough_space=false
+	updater.downloads.clear()
+	updater.download_update()
+	check(updater.state=="error" and updater.delta_issue.contains("存储空间不足") and updater.downloads.is_empty(),
+		"insufficient storage is diagnosed before transferring either package")
+	updater.enough_space=true
+	var issues: Dictionary={
+		"delta-corrupt":"下载的差分包校验失败",
+		"delta-missing":"GitHub 差分下载失败（HTTP 404）",
+		"delta-range":"差分包格式有误，无法还原",
+		"delta-target":"还原后的 APK 校验失败",
+		"delta-skip":"差分仅支持版本码 16，当前为 17",
+		"delta-bad-base":"已安装 APK 的校验值与官方基准包不同",
+	}
 	for mode: String in ["delta","delta-corrupt","delta-missing","delta-range","delta-target","delta-skip","delta-manual","delta-bad-base"]:
 		updater.clear_download()
 		updater.mode=mode
@@ -99,15 +115,20 @@ func run() -> void:
 			file.store_8(0)
 			file.close()
 		updater.check_update();await until(updater,["available","error"])
+		check(updater.offers_delta()==(mode not in ["delta-skip","delta-bad-base"]),"delta is offered only after the installed APK passes verification")
 		updater.download_update(mode=="delta-manual");await until(updater,["ready","error"])
 		var expected: Array=["patch","apk"]
 		if mode=="delta": expected=["patch"]
 		if mode in ["delta-skip","delta-manual","delta-bad-base"]: expected=["apk"]
 		check(updater.downloads==expected,"download path "+mode+" "+str(updater.downloads))
 		check(updater.state=="ready" and updater.file_matches(Updater.APK),"verified complete APK "+mode)
+		check(updater.delta_issue==issues.get(mode,""),"specific cause remains available after fallback "+mode)
 		check(not FileAccess.file_exists(Updater.PART) and not FileAccess.file_exists(Updater.PATCH),"partial file cleanup "+mode)
 	updater.clear_download()
 	DirAccess.remove_absolute(updater.base_path)
+	updater.mode="delta"
+	updater.check_update();await until(updater,["available","error"])
+	check(not updater.offers_delta() and updater.delta_issue=="无法读取当前已安装的 APK","missing base reports unreadable instead of a hash mismatch")
 	var args:=OS.get_cmdline_user_args()
 	if args.size()>1:
 		var source:=ZIPReader.new();check(source.open(args[1])==OK,"open real APK cleanup fixture")

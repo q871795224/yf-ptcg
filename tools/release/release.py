@@ -107,6 +107,7 @@ def test(job,state):
         checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'native_board_check.gd','--','--rust-battle'],job/'native-board.log')
     checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'standard_a_theme_check.gd'],job/'rules.log')
     if Path(cfg['legacy_save']).is_file():checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'legacy_resume_check.gd','--','read',cfg['legacy_save']],job/'legacy-save.log')
+    checked_run([cfg['godot'],'--headless','--path',exported,'--script',checks/'generated_art_check.gd'],job/'generated-art.log')
     # Verify the shipped collection UI using its normal buttons and drag input.
     for name in ['collection_touch_check','collection_card_check','a_shared_touch_check','a_advanced_touch_check','pack_open_check','adventure_batch_check','adventure_ui_check','adventure_route_check','b_remaining_check','battle_feedback_check','adventure_rewards_check','mobile_state_feedback_check']:
         args=[cfg['godot']]

@@ -358,7 +358,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func switch_face(original: bool) -> void:
-	face_switch.text=preload("res://OriginalPrint.gd").switch_label(original)
+	face_switch.text=preload("res://OriginalPrint.gd").switch_label(original,record)
 	if original:
 		var image:=preload("res://OriginalPrint.gd").reference_texture(record)
 		if image!=null: floating.set_front(image)
@@ -371,7 +371,7 @@ func present(value: Dictionary, front: Texture2D, allowed: Array) -> void:
 	status_card.visible=not str(value.get("status_text","")).is_empty()
 	record=value
 	face_switch.set_pressed_no_signal(false)
-	face_switch.text=preload("res://OriginalPrint.gd").switch_label(false)
+	face_switch.text=preload("res://OriginalPrint.gd").switch_label(false,value)
 	face_switch.visible=preload("res://OriginalPrint.gd").has_reference(value)
 	skill_mode=not allowed.is_empty()
 	var skill := skill_mode

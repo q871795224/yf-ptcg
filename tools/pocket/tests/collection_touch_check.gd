@@ -56,11 +56,13 @@ func run() -> void:
 	var at:=initial.get_global_rect().get_center()
 	await swipe(at+Vector2(0,90),at-Vector2(0,170))
 	check(lobby.collection_page==0 and lobby.overlay.get_child_count()==0,"dragging neither turns the page nor opens a card")
-	check(lobby.entries.find_children("*","SubViewport",true,false).size()<=9,"only the current page renders thumbnails")
+	check(lobby.entries.find_children("*","SubViewport",true,false).size()==9,"the first page is full and only renders nine thumbnails")
+	check(lobby.status.global_position.y>find(lobby.page,"下页").get_global_rect().end.y,"the collection count is below the page controls")
 	check(find(lobby.page,"‹ 上页").disabled,"first page has no previous page")
 	await tap(find(lobby.page,"下页"))
 	var next_id: String=card_tile(lobby.page).get_meta("card_id")
 	check(lobby.collection_page==1 and next_id!=first_id,"next page displays a different batch")
+	check(lobby.entries.find_children("*","SubViewport",true,false).size()==9,"evolution grouping does not leave gaps on intermediate pages")
 	await tap(card_tile(lobby.page))
 	await tap(find(lobby.overlay,"完成"))
 	check(lobby.collection_page==1 and card_tile(lobby.page).get_meta("card_id")==next_id,"closing detail stays on the same page")
@@ -157,24 +159,16 @@ func run() -> void:
 
 func check_catalog_order(lobby: Control) -> void:
 	var ranks:=["宝可梦","训练家","能量"]
-	var elements:=["草","火","水","雷","超","斗","恶","钢","妖","龙","无"]
 	var trainers:=["支援者","宝可梦道具","竞技场","物品"]
 	var categories: Array=[]
-	var pokemon_types: Array=[]
 	var trainer_types: Array=[]
+	var names: Array=[]
 	for card: Dictionary in lobby.matches_list:
 		if categories.is_empty() or categories.back()!=card.kind: categories.append(card.kind)
-		if card.kind=="宝可梦" and (pokemon_types.is_empty() or pokemon_types.back()!=card.element): pokemon_types.append(card.element)
 		if card.kind=="训练家" and (trainer_types.is_empty() or trainer_types.back()!=card.sub): trainer_types.append(card.sub)
-	check(categories==ranks and pokemon_types==elements and trainer_types==trainers,"catalog order follows categories, elements, and trainer subtypes")
-	for line: Array in [["妙蛙种子","妙蛙草","妙蛙花"],["小火龙","火恐龙","喷火龙","喷火龙GX"]]:
-		var same_page:=false
-		for cards: Array in lobby.collection_pages:
-			var names: Array=cards.map(func(card: Dictionary): return card.name)
-			var family: Array=[]
-			for name: String in names:
-				if name in line and name not in family: family.append(name)
-			if family==line:
-				same_page=true
-				break
-		check(same_page,"complete evolution line is ordered on one page: "+str(line))
+		if names.is_empty() or names.back()!=card.name: names.append(card.name)
+	check(categories==ranks and trainer_types==trainers,"catalog order follows categories and trainer subtypes")
+	for line: Array in [["妙蛙种子","妙蛙草","妙蛙花"],["蛋蛋","阿罗拉 椰蛋树","阿罗拉 椰蛋树GX"],["小火龙","火恐龙","喷火龙","喷火龙GX"]]:
+		var start:=names.find(line[0])
+		check(start>=0 and names.slice(start,start+line.size())==line,"evolution line stays consecutive: "+str(line))
+	check(names.find("蛋蛋")<names.find("小火龙"),"the cross-type evolution line is anchored to the grass-type basic Pokémon")

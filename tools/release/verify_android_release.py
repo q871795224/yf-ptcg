@@ -1,7 +1,7 @@
 """Check the shipped APK with independent Android tools before publishing."""
 import argparse,hashlib,json,os,re,subprocess,zipfile
 from pathlib import Path
-from prepare_bundle import b_collection_print_files, generated_art_files
+from prepare_bundle import b_collection_print_files, b_rendered_print_files, generated_art_files
 
 def verify(apk,tools,jdk,expected_certificate=None):
     tools=Path(tools);env=dict(os.environ,JAVA_HOME=str(jdk),PATH=str(Path(jdk)/'bin')+os.pathsep+os.environ['PATH'])
@@ -49,6 +49,7 @@ def verify(apk,tools,jdk,expected_certificate=None):
         generated_art_files(provenance,lambda name:z.read('assets/'+name))
         launch_gallery = json.loads(z.read('assets/launch-b.json'))['gallery']
         b_collection_print_files(provenance, launch_gallery, lambda name:z.read('assets/'+name))
+        b_rendered_print_files(provenance, launch_gallery, lambda name:z.read('assets/'+name))
         if not all(c['artwork']in references for c in gallery):raise ValueError('Untracked illustration remains')
         for key,spec in provenance['card_images'].get('authored_illustrations',{}).items():
             if hashlib.sha256(z.read('assets/print_art/'+key+'-art.bin')).hexdigest()!=spec['sha256']:raise ValueError('Authored illustration changed in APK: '+key)

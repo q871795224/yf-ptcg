@@ -28,7 +28,7 @@ func setup(value: Dictionary,face: Face,typeface: Font) -> void:
 	original.size=Vector2(158,48)
 	style_button(original)
 	original.toggle_mode=true
-	original.text=preload("res://OriginalPrint.gd").switch_label(false)
+	original.text=preload("res://OriginalPrint.gd").switch_label(false,record)
 	original.visible=preload("res://OriginalPrint.gd").has_reference(record)
 	original.toggled.connect(switch_face)
 	var close:=Button.new()
@@ -58,7 +58,7 @@ func over_card(at: Vector2) -> bool:
 	return Geometry2D.is_point_in_polygon(at,polygon)
 
 func switch_face(alternate: bool) -> void:
-	original.text=preload("res://OriginalPrint.gd").switch_label(alternate)
+	original.text=preload("res://OriginalPrint.gd").switch_label(alternate,record)
 	if alternate:
 		var image:=preload("res://OriginalPrint.gd").reference_texture(record)
 		if image!=null: floating.set_front(image)

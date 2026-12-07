@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-12-02",
+  "date": "2026-12-07",
   "artworks": {
     "sm1-100": {
       "name": "肯泰罗GX",
@@ -2282,6 +2282,1825 @@
         "1412"
       ],
       "conversion": "Lossless WebP; original composition and dimensions preserved"
+    },
+    "sm1-12": {
+      "name": "狙射树枭GX",
+      "asset_key": "sm1-12-generated",
+      "resource": "res://print_art/sm1-12-generated-art.bin",
+      "sha256": "291e42373ae1dfd5e369c325bee9db78d8b82bccef180f847daf183b79e53202",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/sm1-12/result.png",
+      "source_sha256": "8fb1f3ec58d58c799a9abe162e589435009ae0ef9d160c3a3f1780cb45987713",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "review-page approval",
+      "reference_url": "https://images.pokemontcg.io/sm1/12_hires.png",
+      "reference_sha256": "f9cfa8cddca4776457d2631cb37ad909ee2d8530b1ce68b70001617071dada0d",
+      "printing_ids": [
+        "1112",
+        "461"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "sm1-66": {
+      "name": "露奈雅拉GX",
+      "asset_key": "sm1-66-generated",
+      "resource": "res://print_art/sm1-66-generated-art.bin",
+      "sha256": "82421942105795f9f9a73d6a106f90dcd42657eafb8f0953dd24c9c3f1103332",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/sm1-66/result.png",
+      "source_sha256": "2ac51ea129932b728cdece2f9703cd418ceb10340feafb481b159c9ce975cb23",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://images.pokemontcg.io/sm1/66_hires.png",
+      "reference_sha256": "200dc6fdcdf35f4fa46d4fa4258e1c2ea0661c502b0b31f16fc6e32ff40ec368",
+      "printing_ids": [
+        "157"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "sm1-89": {
+      "name": "索尔迦雷欧GX",
+      "asset_key": "sm1-89-generated",
+      "resource": "res://print_art/sm1-89-generated-art.bin",
+      "sha256": "2d4e0986d1ff55fdae7eb38934d8de0aa26a8d21174ce372eeb851f0a16337c5",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/sm1-89/result.png",
+      "source_sha256": "3293cdf4c57d7bb68e5aa46889fdb03094b94759a50fed3cc033871f8e60e6f7",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://images.pokemontcg.io/sm1/89_hires.png",
+      "reference_sha256": "09e8ebbf9ec7985e9f7f9c0e80c8cb07ab5c45374d68d34efd774be5a8e24605",
+      "printing_ids": [
+        "190"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "sm2-92": {
+      "name": "仙子伊布GX",
+      "asset_key": "sm2-92-generated",
+      "resource": "res://print_art/sm2-92-generated-art.bin",
+      "sha256": "f0f706fbe2a9ceb796f3f2f6ed27c51969f1748222e2ecd9c39bab76631e544d",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/sm2-92/result.png",
+      "source_sha256": "3a561e8688623a5e6561732b886cbee9d97a6ea07effaa9ece22c33b74d48280",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://images.pokemontcg.io/sm2/92_hires.png",
+      "reference_sha256": "b0f827959734c29d8d0f721480894be6781916b3e92aa8dc5a929a5bcd67a105",
+      "printing_ids": [
+        "838"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "sm35-73": {
+      "name": "宝可梦培育家",
+      "asset_key": "sm35-73-generated",
+      "resource": "res://print_art/sm35-73-generated-art.bin",
+      "sha256": "db17ceccfc8d5e4d27fc00ecc81ff2471853d45200a9f032d7ea677dfb2416da",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/sm35-73/result.png",
+      "source_sha256": "3ddeb4ecb2e592419d3c9bcfdfb3ffc2ad1827f87f6dd2517f414c53afb6c8f1",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://images.pokemontcg.io/sm35/73_hires.png",
+      "reference_sha256": "a2ec54fb64f5985017d633cb15c70c1425bb8e5027b21255c611160c78fc7ff0",
+      "printing_ids": [
+        "608"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_327": {
+      "name": "卡露妮",
+      "asset_key": "b-full-CSM1DC_327-generated",
+      "resource": "res://print_art/b-full-CSM1DC_327-generated-art.bin",
+      "sha256": "2b36e12d4abd94013d615e857046f0164b57a0d16c1daf674c5c1a8e71ce48ff",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1DC_327/result.png",
+      "source_sha256": "62175dbd4733cbdc33fb90659ce093c091011f2790d79d91776f40d4e20c2f51",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-130-diantha.png",
+      "reference_sha256": "91e8cc9ed4640f3033b70b4f24bb81fc253cb6e0d1ca663a7451acc4bc609b7e",
+      "printing_ids": [
+        "1414"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_328": {
+      "name": "地底探险队",
+      "asset_key": "b-full-CSM1DC_328-generated",
+      "resource": "res://print_art/b-full-CSM1DC_328-generated-art.bin",
+      "sha256": "6bbea82220f48deb01e107b134e113c9ea7aafcddcd3dca6c3f48faf98b0f4bc",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1DC_328/result.png",
+      "source_sha256": "1f258b97c2c8b73384fa03c4620078b6829b2ea5f900f1100eb3b01ae60df939",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-168-underground_expedition.png",
+      "reference_sha256": "3a42c5fb281f70cc9d79bf845f3138f4e229038c54c8a07a44fe74414a2abfcd",
+      "printing_ids": [
+        "1415"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_330": {
+      "name": "松叶",
+      "asset_key": "b-full-CSM1DC_330-generated",
+      "resource": "res://print_art/b-full-CSM1DC_330-generated-art.bin",
+      "sha256": "93607a0c13e6341d50272949618d43c41bb394517bbd5dffa652e5611d8deda7",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1DC_330/result.png",
+      "source_sha256": "2d042a9f7ace0f0a50ce4133e002c28a9c67afde7f1c3b9955e170fe1176e2fc",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM8-212-morty.png",
+      "reference_sha256": "49642b194703daf960b8cc173a1ea745c7adbd6ecaa3c3f74aeb99224e44c844",
+      "printing_ids": [
+        "1417"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_333": {
+      "name": "交替泳圈",
+      "asset_key": "b-full-CSM1DC_333-generated",
+      "resource": "res://print_art/b-full-CSM1DC_333-generated-art.bin",
+      "sha256": "f78fd844d845bc6850ff0ad08e3efeaefb58b82bbb06db70d1f877f242397f75",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1DC_333/result.png",
+      "source_sha256": "2cee96dd2ffa814bc37608f25d89490bb7d6e698c671374e5581be328e8004bb",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm75/77/high.webp",
+      "reference_sha256": "478dc411c7df1dcd04b80f4213bc67b039e49e487db74b2956d893c890973764",
+      "printing_ids": [
+        "1420"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_182": {
+      "name": "千金小姐",
+      "asset_key": "b-full-CSM1aC_182-generated",
+      "resource": "res://print_art/b-full-CSM1aC_182-generated-art.bin",
+      "sha256": "8cc62115baf81958dd244b4a4dccf7aba93791f63167dae8d8234ae0c61d38e1",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1aC_182/result.png",
+      "source_sha256": "86b870eba5c534cd574b64bc81e907e0d2f003f5207a5cfcf312006ae6f6c198",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sma/SV86/high.webp",
+      "reference_sha256": "101b2990afc3c7611c2ca9fc9bd3f564a3c0f4dfd29ca04daba863d0c36221f5",
+      "printing_ids": [
+        "282"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_185": {
+      "name": "大吾的决断",
+      "asset_key": "b-full-CSM1aC_185-generated",
+      "resource": "res://print_art/b-full-CSM1aC_185-generated-art.bin",
+      "sha256": "6c0f41d2e7386d3eb418d4b6654258c633102c9a298d2b121c3da14d67dddd2f",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1aC_185/result.png",
+      "source_sha256": "47db571688a7cd4ea8d57d7e461886cedccd180cda26457b1d8de517bc09dabf",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-165-stevens_resolve.png",
+      "reference_sha256": "79595bd469b74cd656b63cd2cde9ef541ddc1c53a74c549d27b04243aad20016",
+      "printing_ids": [
+        "285"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_186": {
+      "name": "北尚与南厦",
+      "asset_key": "b-full-CSM1aC_186-generated",
+      "resource": "res://print_art/b-full-CSM1aC_186-generated-art.bin",
+      "sha256": "41a591f9356481dec0306e53a810f981c6c41143e656d6314ebba2311120fa98",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1aC_186/result.png",
+      "source_sha256": "7d4d2575e5a761d8ec054a1c0afe0886935c0d0ecff2e83618e23cd90f31b74e",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm9/176/high.webp",
+      "reference_sha256": "57bc2a6cf525e600433e9fbdf473851780844dffbd97dd833bc4dd4b3311726b",
+      "printing_ids": [
+        "286"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_187": {
+      "name": "小枫与小南",
+      "asset_key": "b-full-CSM1aC_187-generated",
+      "resource": "res://print_art/b-full-CSM1aC_187-generated-art.bin",
+      "sha256": "423efa9e5df45029f4d332a901ae8bdb5b1b0d4bc4a435d0a5fc1aeba81c78ae",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1aC_187/result.png",
+      "source_sha256": "c9a7bf844b1b7ada735d3efaa9ce3b8c6a486779a10cf0ddacc415d504f43bad",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm7/166/high.webp",
+      "reference_sha256": "46c6ab810a5da052981d9811986cef2a755ea12336770a6d51b51d6bd0a81fd4",
+      "printing_ids": [
+        "287"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_189": {
+      "name": "阿蜜",
+      "asset_key": "b-full-CSM1aC_189-generated",
+      "resource": "res://print_art/b-full-CSM1aC_189-generated-art.bin",
+      "sha256": "4d652b1521b996febb601f01cabf99caa27d00a4b85fd5a49214bb4f6f6af7ba",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1aC_189/result.png",
+      "source_sha256": "ec07b2d8325a45b73bb0786ef95f6d3a5ed9c89d56bdaa420a3038d3fc9209c4",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm9/177/high.webp",
+      "reference_sha256": "a64f597bb7025229bd84100b98b992426332d39170b2a84ff569e69e1611d12e",
+      "printing_ids": [
+        "289"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_208": {
+      "name": "异兽之环",
+      "asset_key": "b-full-CSM1aC_208-generated",
+      "resource": "res://print_art/b-full-CSM1aC_208-generated-art.bin",
+      "sha256": "87a1f9a64a48efa425913ba7d3c5c9948c8d8d512ec5777be224e1caf5dfefee",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1aC_208/result.png",
+      "source_sha256": "ec2ee71ab46c513eed9f2118f2a8ba6b3eb09f3b5d4fb80f7f941aba13ff4337",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-141-beast_ring.png",
+      "reference_sha256": "31f9e5653799347e9608f4a9c212e38b912d8af58b137f7bbab5b78552cf26ec",
+      "printing_ids": [
+        "308"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_209": {
+      "name": "逃脱滑板",
+      "asset_key": "b-full-CSM1aC_209-generated",
+      "resource": "res://print_art/b-full-CSM1aC_209-generated-art.bin",
+      "sha256": "e62440c9d2677ff1d30cc98f3b8716bc682cc1157da2f47a0b61597517da62e8",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1aC_209/result.png",
+      "source_sha256": "3f4c27d34fbf657e17da2f2e2d303b8d3c64394257b14acc471d1f5b0efc0fd5",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM5-167-escape_board.png",
+      "reference_sha256": "2b07e92e81aaea7f43e4de802c7e338ce3283b6ef6f643693fd2d8a1849533ea",
+      "printing_ids": [
+        "309"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_210": {
+      "name": "钢铁平底锅",
+      "asset_key": "b-full-CSM1aC_210-generated",
+      "resource": "res://print_art/b-full-CSM1aC_210-generated-art.bin",
+      "sha256": "68acd1c42a3d0ff3c0d8e60f0389f7b7d31ffcbba3a53034224efb9a4203fd3f",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1aC_210/result.png",
+      "source_sha256": "628c1046c7e55d806b77ab57331d7d1ab4f51a5e1cfb269729878cf2e9c8f0e8",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-144-metal_frying_pan.png",
+      "reference_sha256": "4d4b15c76ffe65bf60553d442d3641d40189e0971145182b1126c0b27da913bb",
+      "printing_ids": [
+        "310"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_175": {
+      "name": "小茜",
+      "asset_key": "b-full-CSM1bC_175-generated",
+      "resource": "res://print_art/b-full-CSM1bC_175-generated-art.bin",
+      "sha256": "58f4c48fda2ef0a3d0c8bc6f27705ddf413ad9e2f87a0354e637a3aa6be473a0",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1bC_175/result.png",
+      "source_sha256": "c6fe014daf49b5af0a9c0bff0404a797786f7b618b8baf1b0d0a84028360ded5",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM8-214-whitney.png",
+      "reference_sha256": "989dfef8ffa51b7aa1629b2030284605468580a183811516436c2ea68af8cca8",
+      "printing_ids": [
+        "606"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_176": {
+      "name": "菜种",
+      "asset_key": "b-full-CSM1bC_176-generated",
+      "resource": "res://print_art/b-full-CSM1bC_176-generated-art.bin",
+      "sha256": "317b9a29a131e2c79c91951f219be94c36922ecf8411047a23d84393ceeda688",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1bC_176/result.png",
+      "source_sha256": "732961173d8e3ecaef4c3c3aea661b1ce8b4703d979aae8603de9d2a47cb7040",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM5-149-gardenia.png",
+      "reference_sha256": "21d51ba9dc473612900d6a336cb4774ac179474272868e888b7c771eb5caa40e",
+      "printing_ids": [
+        "607"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_179": {
+      "name": "伙星",
+      "asset_key": "b-full-CSM1bC_179-generated",
+      "resource": "res://print_art/b-full-CSM1bC_179-generated-art.bin",
+      "sha256": "f26e5e1dd2aa57b5e837652cc0b05544e4e89e6042491f93850abb2e937fcf2f",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1bC_179/result.png",
+      "source_sha256": "38c0fc4709e3aacfcfb69728135c65bc17f3055c6558b2ebdd0ed3310ca60b19",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM5-154-mars.png",
+      "reference_sha256": "7ef1b9c0eb29100133b19790f22c01400a2e50a40c2a284b04bacd1c2f78ab91",
+      "printing_ids": [
+        "610"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_180": {
+      "name": "模仿少女",
+      "asset_key": "b-full-CSM1bC_180-generated",
+      "resource": "res://print_art/b-full-CSM1bC_180-generated-art.bin",
+      "sha256": "d76151843046af0d42bdb18011ae48e1682aae9a5ffc44ca5247f341078c4c60",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1bC_180/result.png",
+      "source_sha256": "0b765fe094323d9e144f905a87dca67d1d5f3347b8a627146e4f7811910051e2",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-163-copycat.png",
+      "reference_sha256": "9113a136adbc8c610a620252943d42e18af96929cc7e91da07d147dce401d607",
+      "printing_ids": [
+        "611"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_197": {
+      "name": "捕网球",
+      "asset_key": "b-full-CSM1bC_197-generated",
+      "resource": "res://print_art/b-full-CSM1bC_197-generated-art.bin",
+      "sha256": "de5b1c7012494aa2ee180daf4ee1e9693c0dac8c3b22075cc7eb43bcb5b6746a",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1bC_197/result.png",
+      "source_sha256": "e2d6866db70fed9a6ac50be6760f28b246b2d38ce6e60ad916b61029029cd164",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM8-234-net_ball.png",
+      "reference_sha256": "6809f25a5c1253da3790acbe7f6be39fee566cabcfd86889c5a6ffd7d98feefe",
+      "printing_ids": [
+        "628"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_199": {
+      "name": "冒险包包",
+      "asset_key": "b-full-CSM1bC_199-generated",
+      "resource": "res://print_art/b-full-CSM1bC_199-generated-art.bin",
+      "sha256": "c415f5ae4b56db648cbda4fdae98d596d913d9b3d996f00fa28b06351a3ae4d3",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1bC_199/result.png",
+      "source_sha256": "1a53b87e24e386009acf9918b785a741085feca5b05d66ce30f44401164f5746",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM8-228-adventure_bag.png",
+      "reference_sha256": "f71341d6e565ea59f451adbeff90d4e07da3b8ad20e91844399ea32324e1b309",
+      "printing_ids": [
+        "630"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_183": {
+      "name": "游客",
+      "asset_key": "b-full-CSM1cC_183-generated",
+      "resource": "res://print_art/b-full-CSM1cC_183-generated-art.bin",
+      "sha256": "77ec2d0d7b2260713373ddb678d5d358b08c43726ddc4b4a30332440fe392303",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1cC_183/result.png",
+      "source_sha256": "99ded57fb21b35f7eaa527510a3643e5ead7393f5b9f59aec315ff094e65d9dc",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://www.pokemon-card.com/assets/images/card_images/large/SM12a/037460_T_KANKOUKYAKU.jpg",
+      "reference_sha256": "fe16958c1426c42ec7a1c3a612eff085c4509bd99f31243724474e9187173062",
+      "printing_ids": [
+        "938"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_186": {
+      "name": "竹兰",
+      "asset_key": "b-full-CSM1cC_186-generated",
+      "resource": "res://print_art/b-full-CSM1cC_186-generated-art.bin",
+      "sha256": "2e0166eb83e3b1a3631547010cc4c0f0421fdfa11608e1889561ad2748586c48",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1cC_186/result.png",
+      "source_sha256": "297f237c0ac19236f3504f28ae1cb3aaede3a0365abccad4a51ffb935c66a1f6",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM5-148-cynthia.png",
+      "reference_sha256": "54824d87aa8064b0c8b76954c04c73324c9d1473347c3c9ee9062f5bcbfb5094",
+      "printing_ids": [
+        "941"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_188": {
+      "name": "宝可梦发烧友俱乐部",
+      "asset_key": "b-full-CSM1cC_188-generated",
+      "resource": "res://print_art/b-full-CSM1cC_188-generated-art.bin",
+      "sha256": "0b953c8fff915d2d1407c56e6daf1a7dee172926d74a446a811db737f3c9390b",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1cC_188/result.png",
+      "source_sha256": "617c0a0bdf29b4b55caa8a5ab7479eae389ac36eb8192679bc28976bf75ac73d",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm5/155/high.webp",
+      "reference_sha256": "f1b14ad58fcc15fa96786f52a7db8adb47f7f9747229380a5999277307f28eba",
+      "printing_ids": [
+        "943"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_189": {
+      "name": "茉莉",
+      "asset_key": "b-full-CSM1cC_189-generated",
+      "resource": "res://print_art/b-full-CSM1cC_189-generated-art.bin",
+      "sha256": "d6fc34b88e4d03403671a8d7af7b941e252458e1682d319ae957dd0b2f7de33d",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1cC_189/result.png",
+      "source_sha256": "a59190364c5d7ef8a5680dee9e6e214e3af5cbc308d5714fbe1c86145df18841",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM8-211-mina.png",
+      "reference_sha256": "1cc99df9f462572bd144175e032042b5b81a698deb88eb3a7f356cde3dea6ae2",
+      "printing_ids": [
+        "944"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_190": {
+      "name": "柚丽嘉",
+      "asset_key": "b-full-CSM1cC_190-generated",
+      "resource": "res://print_art/b-full-CSM1cC_190-generated-art.bin",
+      "sha256": "bd84c7a9d0ecdd7f3bccaec810038829c93fb152b6fc5ca441b27e66f49c41fc",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1cC_190/result.png",
+      "source_sha256": "8783f5ff5637d54319774469915dcd7ef8305eb50c7b437bce5cfa37bb141a15",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-128-bonnie.png",
+      "reference_sha256": "b74648a56cbce5a75e8b82b8ce783c6d2ef18f615d4ad1b2ce5c9400c1091f11",
+      "printing_ids": [
+        "945"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_208": {
+      "name": "越野自行车",
+      "asset_key": "b-full-CSM1cC_208-generated",
+      "resource": "res://print_art/b-full-CSM1cC_208-generated-art.bin",
+      "sha256": "083b5ad7cab57bc0fea00584eef735c293f33b0a9643421a7ec85c3478792db1",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3/CSM1cC_208/result.png",
+      "source_sha256": "ce0a822c15cf84bb38bed5571ddc29c9f1cb4f0d361390d1274176d6a33d0a7e",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-178-acro_bike.png",
+      "reference_sha256": "707e5e8f037e5cea3398b0d503e6cb92fd7a9b343d80e811375663dd8dc1a3ba",
+      "printing_ids": [
+        "963"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_017": {
+      "name": "毕力吉翁GX",
+      "asset_key": "b-full-CSM1DC_017-generated",
+      "resource": "res://print_art/b-full-CSM1DC_017-generated-art.bin",
+      "sha256": "3b817a8a668d2026ceeb63ab61959dbe0013e284b139a1962a854d2e01a85632",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_017/result.png",
+      "source_sha256": "9a60e82d302436bb3ae60183e1256b7508969ffa644874bdfb4643443efd1edb",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/34/high.webp",
+      "reference_sha256": "1e95ae8fc787567985a4c86db12db1dd8771ef679410720732388e76b4779707",
+      "printing_ids": [
+        "1104"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_073": {
+      "name": "甲贺忍蛙GX",
+      "asset_key": "b-full-CSM1DC_073-generated",
+      "resource": "res://print_art/b-full-CSM1DC_073-generated-art.bin",
+      "sha256": "f9d8648d16f44b65200a8a7f48fa997c44ec90bdb90d265d79729368eeca1b9e",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_073/result.png",
+      "source_sha256": "64290eba50ccf9098bc21251eeae4f3552020e3379452ab3ecc5cad7cb7f8973",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-024-greninja_gx.png",
+      "reference_sha256": "4db32caa882c3fe0c7c4cb50c3d12d9d8d97f2acff3341bb885fa092d134448c",
+      "printing_ids": [
+        "1160"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_085": {
+      "name": "雷公GX",
+      "asset_key": "b-full-CSM1DC_085-generated",
+      "resource": "res://print_art/b-full-CSM1DC_085-generated-art.bin",
+      "sha256": "898f43177ef122425d55f0678304805c23d930893c5bcc5ebb2d0bf7f132d5fa",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_085/result.png",
+      "source_sha256": "4fd050ece84b11c183031cbcde7d396ccc3a9c6a750b7f97075469436cd85b8c",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/smp/SM121/high.webp",
+      "reference_sha256": "8ee633d7ced958ae8252502532ecae812ba1d2b9a3f1c5eb41b75bccde61ba39",
+      "printing_ids": [
+        "1172"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_162": {
+      "name": "伊裴尔塔尔GX",
+      "asset_key": "b-full-CSM1DC_162-generated",
+      "resource": "res://print_art/b-full-CSM1DC_162-generated-art.bin",
+      "sha256": "6fb410586ae9e7ff1000cc258bca18185a8bd9faefa06aa0aa49a93c59c49541",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_162/result.png",
+      "source_sha256": "92599addd712d3ce52bf7ca14860978bf160e1187e1e7984f883afd23d95dfcb",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-079-yveltal_gx.png",
+      "reference_sha256": "54bc64acc7aed8d66cafad833061cbc4c0c1b6321e6ca822ede12ccf9bbe526e",
+      "printing_ids": [
+        "1249"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_166": {
+      "name": "巨钳螳螂GX",
+      "asset_key": "b-full-CSM1DC_166-generated",
+      "resource": "res://print_art/b-full-CSM1DC_166-generated-art.bin",
+      "sha256": "cfb66df0ea12a1886c8fdb0cd2a1f748d6d411246b8ae437b6305fc3f784b20f",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_166/result.png",
+      "source_sha256": "3431e344010ec01296a3592b48cf9c6e3b129cb5883e30d1d6b2b1da7b65af08",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-090-scizor_gx.png",
+      "reference_sha256": "da381478b25d7830e2d7ffdf76ef17250396622dd87c3eb97cc782ed7f02b176",
+      "printing_ids": [
+        "1253"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_183": {
+      "name": "阿罗拉 九尾GX",
+      "asset_key": "b-full-CSM1DC_183-generated",
+      "resource": "res://print_art/b-full-CSM1DC_183-generated-art.bin",
+      "sha256": "6ace20819a0eca5574f4c25c0d06aa77ea91b5d6c219276bb0f16d85981b920a",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_183/result.png",
+      "source_sha256": "bbd1380d70ee6ec65358f07780e650082b5440c3d42b58ef35ca935c6721421d",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/132/high.webp",
+      "reference_sha256": "a9776887a12474f4f8111263e14c4e0c3ef31a5e67696cf5cc41cedccb1b1c4d",
+      "printing_ids": [
+        "1270"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_195": {
+      "name": "哲尔尼亚斯GX",
+      "asset_key": "b-full-CSM1DC_195-generated",
+      "resource": "res://print_art/b-full-CSM1DC_195-generated-art.bin",
+      "sha256": "5ab5eb2bf9c3156f5be4a76d2b0bd4f5b40c712e4a01cc7f3a1499effde3a817",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_195/result.png",
+      "source_sha256": "35f0062da5d76fb0e335f9719f8e5bb099c5d22d666068a6d2a9b190794e2ed7",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-090-xerneas_gx.png",
+      "reference_sha256": "a0033fe813adb2f1513e013d91c2fa991eebb5b110baac4d53405cd1f28c6d32",
+      "printing_ids": [
+        "1282"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_326": {
+      "name": "阿罗拉 九尾GX",
+      "asset_key": "b-full-CSM1DC_326-generated",
+      "resource": "res://print_art/b-full-CSM1DC_326-generated-art.bin",
+      "sha256": "91b05d46ea2376d83d8c5764ba929b099f8ea13ee14e8f91d5df6902e73e9a11",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_326/result.png",
+      "source_sha256": "0dfba8fb41f5bff82927118307a536ab3cf7e1af7c426e44d8495e3b179b07ac",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM8-205-alolan_ninetales_gx.png",
+      "reference_sha256": "8eec0aecd7999ebf60404ad6e907b1615291209cc251b9da7e7e401f2b98bf2d",
+      "printing_ids": [
+        "1413"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1DC_332": {
+      "name": "阿罗拉 九尾GX",
+      "asset_key": "b-full-CSM1DC_332-generated",
+      "resource": "res://print_art/b-full-CSM1DC_332-generated-art.bin",
+      "sha256": "2ddbd24725d2df19fb9509a4ee200301eacc13aaa64be312b874ce8b4611b2da",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1DC_332/result.png",
+      "source_sha256": "faf48255dea1fee1bbc84eb5ab4f4d1a021ec2439373ba895d86603be5e7d257",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM8-225-alolan_ninetales_gx.png",
+      "reference_sha256": "34a21811d39910a1049b7238142c304b76cbf04d9dab30a228ed5f6f8a1050f8",
+      "printing_ids": [
+        "1419"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_012": {
+      "name": "熔岩蜗牛GX",
+      "asset_key": "b-full-CSM1aC_012-generated",
+      "resource": "res://print_art/b-full-CSM1aC_012-generated-art.bin",
+      "sha256": "3d7ee00d86e9bedf71cc7ac3306de6ecbdccf8b38cd8d3d2eba739f74a35fe73",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_012/result.png",
+      "source_sha256": "efb29901db5b92dcf1a5a98684b9e8e75770b1dcde36d251ac14be5faf18ce15",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/44/high.webp",
+      "reference_sha256": "2536d9cb6b2124106b577e6367e56a0b0a09d7cbe6afec1c7abbbdb1fc5cc549",
+      "printing_ids": [
+        "112"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_017": {
+      "name": "火焰鸡GX",
+      "asset_key": "b-full-CSM1aC_017-generated",
+      "resource": "res://print_art/b-full-CSM1aC_017-generated-art.bin",
+      "sha256": "c872171dec07dc036c2bba3d2080f06d6ccc89138ff97cb712c3f3de59f36e71",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_017/result.png",
+      "source_sha256": "51b9bb8177888c450149f1138eb6e0835ed8f67036dfc734f64e6bbbebbe1644",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-028-blaziken_gx.png",
+      "reference_sha256": "912223279712089102e7e86d9b833c9161f0431d9ea6aa26a91dec70ba303d07",
+      "printing_ids": [
+        "117"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_024": {
+      "name": "莱希拉姆GX",
+      "asset_key": "b-full-CSM1aC_024-generated",
+      "resource": "res://print_art/b-full-CSM1aC_024-generated-art.bin",
+      "sha256": "fb29eee748e443d203f9f853e54cbfb3abafac8701d92e26348c6ae68dd13d63",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_024/result.png",
+      "source_sha256": "dca41c491e3e9abe573a3d6a0d43ca90d8da624cf26652c97718fddaefd4acbd",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm75/11/high.webp",
+      "reference_sha256": "c9fda792e8d8725a38fe964d66e20d893b29a1e25c599467aec4cc350729ffbc",
+      "printing_ids": [
+        "124"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_041": {
+      "name": "诅咒娃娃GX",
+      "asset_key": "b-full-CSM1aC_041-generated",
+      "resource": "res://print_art/b-full-CSM1aC_041-generated-art.bin",
+      "sha256": "03a0d3cd633524474e4eb5c7b1ac12cfa9ca6d1b818a689f4a4d4f740462c76d",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_041/result.png",
+      "source_sha256": "65cee793de338298eceb0b127dce8531f6e3dc4846310bb264da5396f63ba2e7",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-066-banette_gx.png",
+      "reference_sha256": "470673ebae57c64078c7e7cf740ed4909fd0d567e2d87d062431d2b2ec3db572",
+      "printing_ids": [
+        "141"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_063": {
+      "name": "四颚针龙GX",
+      "asset_key": "b-full-CSM1aC_063-generated",
+      "resource": "res://print_art/b-full-CSM1aC_063-generated-art.bin",
+      "sha256": "e444bf75c188cc3c6ea83ab655f8530d0a1661273bf5903486c50979e9ee2d53",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_063/result.png",
+      "source_sha256": "a3dbd9d28cf178543f70a4274e0adebc82d8653108e9dd3f01f358f27ac0eb7f",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-056-naganadel_gx.png",
+      "reference_sha256": "66bf19d7e3ef5b3c08e6f835ed123617c8b297f54991dd95863d2c549bd655f3",
+      "printing_ids": [
+        "163"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_070": {
+      "name": "巨钳螳螂GX",
+      "asset_key": "b-full-CSM1aC_070-generated",
+      "resource": "res://print_art/b-full-CSM1aC_070-generated-art.bin",
+      "sha256": "cfb66df0ea12a1886c8fdb0cd2a1f748d6d411246b8ae437b6305fc3f784b20f",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_070/result.png",
+      "source_sha256": "1f071d61cb2b365d63e2028edba8b490a72f3c4e1656865209c6d186a69e45dd",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-090-scizor_gx.png",
+      "reference_sha256": "da381478b25d7830e2d7ffdf76ef17250396622dd87c3eb97cc782ed7f02b176",
+      "printing_ids": [
+        "170"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_081": {
+      "name": "帝牙卢卡GX",
+      "asset_key": "b-full-CSM1aC_081-generated",
+      "resource": "res://print_art/b-full-CSM1aC_081-generated-art.bin",
+      "sha256": "8b834739d4bda0fe44a8b80f55cbeea6d7b637b00e5fa7d44cc12623f29692cf",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_081/result.png",
+      "source_sha256": "dd9bd68b0bd80912399ed655a2c35698129205271319012098ae3dccae597f0c",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-082-dialga_gx.png",
+      "reference_sha256": "6bce8d58b54702a02062b483c177b06291ae4559cca5ccbce92969601ad1ed8e",
+      "printing_ids": [
+        "181"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_085": {
+      "name": "勾帕路翁GX",
+      "asset_key": "b-full-CSM1aC_085-generated",
+      "resource": "res://print_art/b-full-CSM1aC_085-generated-art.bin",
+      "sha256": "ba3e480ecd7c3f2e06a3599334e51169ba903566ffcc2281fb00d5961e123121",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_085/result.png",
+      "source_sha256": "dc2ec0a2c8dde06aefd1cc43b06a986e5fb74a9db80d0bcfae5c426d24d4556a",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm9/106/high.webp",
+      "reference_sha256": "f2fa2a03b71d37509eaa0f63b8a207c7534d46ded40bee31c9b9c29b31776829",
+      "printing_ids": [
+        "185"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_086": {
+      "name": "盖诺赛克特GX",
+      "asset_key": "b-full-CSM1aC_086-generated",
+      "resource": "res://print_art/b-full-CSM1aC_086-generated-art.bin",
+      "sha256": "2a98599fc7caa3bf746f4460e8a8bf1d654cb5cd82703aad6eca44259fab6ed9",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_086/result.png",
+      "source_sha256": "5024afe2a6510f72f4d16e3d86c59885e8dadb7eb7b676b68477b17c39b3a6db",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/130/high.webp",
+      "reference_sha256": "a8b03c3e8a2cc75642449eef0c46e063d6852850baff81a4884c27b9d8fa3890",
+      "printing_ids": [
+        "186"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_095": {
+      "name": "垒磊石GX",
+      "asset_key": "b-full-CSM1aC_095-generated",
+      "resource": "res://print_art/b-full-CSM1aC_095-generated-art.bin",
+      "sha256": "d2c0fba3981076a578cea023de7041b89343fcdd253df2c06591ef61c93ced05",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_095/result.png",
+      "source_sha256": "4aa2f143648f40b4954c257a0306816db99740ea8b7a3db348f383ef1cbbb589",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-102-stakataka_gx.png",
+      "reference_sha256": "dcaba3a1443ab0fb30090714473644c589471afc26250c88b2feea2d31903972",
+      "printing_ids": [
+        "195"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_099": {
+      "name": "暴飞龙GX",
+      "asset_key": "b-full-CSM1aC_099-generated",
+      "resource": "res://print_art/b-full-CSM1aC_099-generated-art.bin",
+      "sha256": "3f480cdced6e5d860315dd2ce3208c3234e0c420ee539f50a4239b79a1c73933",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_099/result.png",
+      "source_sha256": "b1f35e7270edf374cd8fda3f012626e024f53474ce4fb47ed7c15bc71f096ebc",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm75/44/high.webp",
+      "reference_sha256": "8b296f31555546741d32eaf99b3594b501e497db4e0fc2b8275bc829972e6484",
+      "printing_ids": [
+        "199"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_106": {
+      "name": "究极奈克洛兹玛GX",
+      "asset_key": "b-full-CSM1aC_106-generated",
+      "resource": "res://print_art/b-full-CSM1aC_106-generated-art.bin",
+      "sha256": "a359ffa19a3fd0db82c24cbf1d480ddca16053e385aa113ac144228b67d8ffa4",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_106/result.png",
+      "source_sha256": "65bb4a3a4b2722c6789ddff6234f50bc36f97ceb6f1453d356c5e49c07f894ff",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-095-ultra_necrozma_gx.png",
+      "reference_sha256": "28ca9f37bc292eae00d72d9a7e6cbf8657e843323ee561f254e8bc2dfd6b112c",
+      "printing_ids": [
+        "206"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_170": {
+      "name": "莱希拉姆GX",
+      "asset_key": "b-full-CSM1aC_170-generated",
+      "resource": "res://print_art/b-full-CSM1aC_170-generated-art.bin",
+      "sha256": "03826c1e10bbc01f3c32e81685730e07ada71306a7a5d39a764b83ad2df6e770",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_170/result.png",
+      "source_sha256": "5b769f1b05fd41864168c0d8f83a468439143a448ce24b1bf4eb3c491467b4b4",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sma/SV51/high.webp",
+      "reference_sha256": "c2f67dc7852acc7dd5a34f7e25b07b0e4871457627270ed0449c418bef68812f",
+      "printing_ids": [
+        "270"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_173": {
+      "name": "诅咒娃娃GX",
+      "asset_key": "b-full-CSM1aC_173-generated",
+      "resource": "res://print_art/b-full-CSM1aC_173-generated-art.bin",
+      "sha256": "3e6eff38aab31fd5f81aa13dec7663e5c7a9205d7cf6baacd2926088d88fb699",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_173/result.png",
+      "source_sha256": "48c890b416ca5a81a19279f666be2262276aee0ed35f7df35c647473cf7ae056",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/292.png",
+      "reference_sha256": "9ce0c95f94b03ddc361a9c68a897f52e879c9e12d6f0ae738b0a882842accc6b",
+      "printing_ids": [
+        "273"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_176": {
+      "name": "四颚针龙GX",
+      "asset_key": "b-full-CSM1aC_176-generated",
+      "resource": "res://print_art/b-full-CSM1aC_176-generated-art.bin",
+      "sha256": "0afd5bebd2b8a1dbba249d299f40ec2322898f6c8cfdb4496865b20430fcb56c",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_176/result.png",
+      "source_sha256": "130aa5b94ec0c2e38d628d42b5b60ca4dd7fbf41a82522bab88831f768546baa",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/295.png",
+      "reference_sha256": "c48137cb672a764c840b6b87543c1f256dc4a2255e2bf807ffae498b1f5ffa83",
+      "printing_ids": [
+        "276"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_180": {
+      "name": "垒磊石GX",
+      "asset_key": "b-full-CSM1aC_180-generated",
+      "resource": "res://print_art/b-full-CSM1aC_180-generated-art.bin",
+      "sha256": "9eef341058eeadcadfc6c55c447568085230016ca51df629ea606c7e601050aa",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_180/masked-refine.png",
+      "source_sha256": "9a6a6ddaed4398a27a1034d6acfb10b6624c735c3afff6179c564e76e642d332",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6; selected localized overlay cleanup",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/299.png",
+      "reference_sha256": "6f1d8930f6d9c7ae7b3cf892024e7b5be9039a5fb010054f66dfa9e9c78acb21",
+      "printing_ids": [
+        "280"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_181": {
+      "name": "究极奈克洛兹玛GX",
+      "asset_key": "b-full-CSM1aC_181-generated",
+      "resource": "res://print_art/b-full-CSM1aC_181-generated-art.bin",
+      "sha256": "4cd516e1971a89daba4c65fb634f4d5a501805d2d146656163897d11cba6db25",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_181/result.png",
+      "source_sha256": "ae94d23fb27c95aa6b3fa03043ae0d042aefec5cacff9eea249e38fafcf2a08f",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-127-ultra_necrozma_gx.png",
+      "reference_sha256": "fb1b7a00271dc51581c351b0611d022287e8eadc566e656111ffd4a55ade458c",
+      "printing_ids": [
+        "281"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_192": {
+      "name": "莱希拉姆GX",
+      "asset_key": "b-full-CSM1aC_192-generated",
+      "resource": "res://print_art/b-full-CSM1aC_192-generated-art.bin",
+      "sha256": "1b5a542d6d39c4749a346ad627edb1228c32a8d324595b2cfe5d0f920b9ccf0b",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_192/result.png",
+      "source_sha256": "57e9a6846afc1f452a31bcc559f405d862262ef02d4f83b5dc9ea173b27d3142",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/311.png",
+      "reference_sha256": "2ad7ebeef3fe0c5e874ace4f722822fd21681ae38e8bb36f56ab009d0e0f5c14",
+      "printing_ids": [
+        "292"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_196": {
+      "name": "诅咒娃娃GX",
+      "asset_key": "b-full-CSM1aC_196-generated",
+      "resource": "res://print_art/b-full-CSM1aC_196-generated-art.bin",
+      "sha256": "0ef1940ec4d1d440cf5cf4afd37b7b19aded8a906d0629e80df8705fa143c58c",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_196/result.png",
+      "source_sha256": "7e2747f5aaabb901e0adadd250d31dbf954c773f2cf4178da5fa0d81c5160f59",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/315.png",
+      "reference_sha256": "1d1ea928ff2a363aa10a0e9f9dd99338d82b6d4ab3a5a63d21126aa0b848a5e8",
+      "printing_ids": [
+        "296"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_197": {
+      "name": "四颚针龙GX",
+      "asset_key": "b-full-CSM1aC_197-generated",
+      "resource": "res://print_art/b-full-CSM1aC_197-generated-art.bin",
+      "sha256": "8869d8309602d9241e032e10dbc80a8079324e90c11e5d26e7ebc52175eddba9",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_197/result.png",
+      "source_sha256": "71a18e88eeba1dfab189af9286bba758ba92601e57a3906a2ba024460376d2e1",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/316.png",
+      "reference_sha256": "7e76384aca89994ea45c39975cfe76c6c5db4a3584a945a4576c3a94ff72bc53",
+      "printing_ids": [
+        "297"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_198": {
+      "name": "巨钳螳螂GX",
+      "asset_key": "b-full-CSM1aC_198-generated",
+      "resource": "res://print_art/b-full-CSM1aC_198-generated-art.bin",
+      "sha256": "a9af38f6a1de3727584c45dd0bed1736a8ad5fc3e1ca1f7d3a9e92133922ee16",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_198/result.png",
+      "source_sha256": "4395ce0b99aa0ccf6fc9d84eadf66ba9eb61644f497cd919cfdf21ee84284fa0",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/317.png",
+      "reference_sha256": "37e469efc27cc00459a95fa04a16c00e6c10ca9ad5518f01ef10da807a7c287f",
+      "printing_ids": [
+        "298"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_201": {
+      "name": "垒磊石GX",
+      "asset_key": "b-full-CSM1aC_201-generated",
+      "resource": "res://print_art/b-full-CSM1aC_201-generated-art.bin",
+      "sha256": "0c5cbb66dea0eb057ec7234cec5e62f2c615e5b3d36f5560fc35f9f9e2f115e2",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_201/masked-refine.png",
+      "source_sha256": "693e3fbc166116cb53be2fdab3b7f089834c702001aed241bca0c59d97b68a22",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6; selected localized overlay cleanup",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/320.png",
+      "reference_sha256": "918f2fad86ca37770cc1d97db87071091be13b17d2af9c923a5076ca096899fe",
+      "printing_ids": [
+        "301"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1aC_205": {
+      "name": "究极奈克洛兹玛GX",
+      "asset_key": "b-full-CSM1aC_205-generated",
+      "resource": "res://print_art/b-full-CSM1aC_205-generated-art.bin",
+      "sha256": "933c1e75a5963a760b26f1c0374c2034b96bcf671a9067d3f9e92e5ba9a96084",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1aC_205/result.png",
+      "source_sha256": "cdcbf520877143a5ffc5e23353e52bf735b452687422e39b669d2f57898937a2",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/1/324.png",
+      "reference_sha256": "ca5d27a4b2b402fe69153ae6824bff6e2f1142bd123ee10143c79b41bc881c86",
+      "printing_ids": [
+        "305"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_014": {
+      "name": "壶壶GX",
+      "asset_key": "b-full-CSM1bC_014-generated",
+      "resource": "res://print_art/b-full-CSM1bC_014-generated-art.bin",
+      "sha256": "6c143564e2ff18cf4ff21a7974f73c046b4649b64d21dd977d1bf74d7f5c445c",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_014/result.png",
+      "source_sha256": "adee27a2258f7012855de98131e95312e170692ada75afbf48d6615e138fad10",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/17/high.webp",
+      "reference_sha256": "7fd6c7364a26b8791bd9947984b61c38ac38dba5971c8f1f9879a4ebd007dd1b",
+      "printing_ids": [
+        "445"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_018": {
+      "name": "蜥蜴王GX",
+      "asset_key": "b-full-CSM1bC_018-generated",
+      "resource": "res://print_art/b-full-CSM1bC_018-generated-art.bin",
+      "sha256": "8475dc7f3982fba3208eef986d7da5e82a599cbc2f01a24ed0cf6d963f0966ef",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_018/result.png",
+      "source_sha256": "9bc6c7521d5e10e967d6f251d42f12a9d88a94e630560f91a765ae90ea110839",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/22/high.webp",
+      "reference_sha256": "36f914ef3266f25bdb19afa125abe5707341659c2dfed18c436ee65fff8b356b",
+      "printing_ids": [
+        "449"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_025": {
+      "name": "叶伊布GX",
+      "asset_key": "b-full-CSM1bC_025-generated",
+      "resource": "res://print_art/b-full-CSM1bC_025-generated-art.bin",
+      "sha256": "f032047bac125b0645141d563d0bef963dcd3ca85a914b63435fb7dc31e05595",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_025/result.png",
+      "source_sha256": "7609e9570a4b5a59030e14d048566974140b7c5c2b75b4f4ce301acb06ffa236",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM5-013-leafeon_gx.png",
+      "reference_sha256": "fa41cd95aa5702930015d46fddc8e245851e07bd8df48c232c25ff0910f52610",
+      "printing_ids": [
+        "456"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_050": {
+      "name": "顽皮雷弹GX",
+      "asset_key": "b-full-CSM1bC_050-generated",
+      "resource": "res://print_art/b-full-CSM1bC_050-generated-art.bin",
+      "sha256": "455894c18c7de6557145ec3c69d2e2e60efa1f27af740f13acbd0a94db22e8d2",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_050/result.png",
+      "source_sha256": "822a5d192e835b3c50ba7ca250d5d75fa8f6b884fe2f92f6f5e3116cca075725",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-048-electrode_gx.png",
+      "reference_sha256": "dde0964b44359d73a25199016149089ef9db830cb6ef4a313eb0f59ee24b77f7",
+      "printing_ids": [
+        "481"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_055": {
+      "name": "电龙GX",
+      "asset_key": "b-full-CSM1bC_055-generated",
+      "resource": "res://print_art/b-full-CSM1bC_055-generated-art.bin",
+      "sha256": "048de99d2a72beee2dd6b511fe0d92f42122e5083478f81e25808b5299f76c5b",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_055/result.png",
+      "source_sha256": "0e2e91c1e3ac7d48be3fc52f12085cd98eb84e361b62ba77dda5aa16a4baa719",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm9/43/high.webp",
+      "reference_sha256": "b825787fd981123cd4c4e37adc64a24dc6edb604f009a63df5a4af81c7a934e4",
+      "printing_ids": [
+        "486"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_063": {
+      "name": "捷克罗姆GX",
+      "asset_key": "b-full-CSM1bC_063-generated",
+      "resource": "res://print_art/b-full-CSM1bC_063-generated-art.bin",
+      "sha256": "819fcdad3a1daf96f22b7885d9b4e436ae9a5440e3bfc68af2830c34b7b17cbf",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_063/result.png",
+      "source_sha256": "17200d4f5ee3ec964990736376ef72cea501e614f41cfbfa6dce033d8d077386",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/smp/SM138/high.webp",
+      "reference_sha256": "aaad61ae130fd1775450d8b0f1dd64b4938371093279393bcbc0e13acef4fd26",
+      "printing_ids": [
+        "494"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_076": {
+      "name": "阿罗拉 拉达GX",
+      "asset_key": "b-full-CSM1bC_076-generated",
+      "resource": "res://print_art/b-full-CSM1bC_076-generated-art.bin",
+      "sha256": "a2d41b382eddfe0423553eef93fcece3c82b8b07c4203c6c5068c1ca57682a59",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_076/result.png",
+      "source_sha256": "bf65e64941b3aae680cf70a7393cd03f74847c8567e853d0c3cc747dbd778f91",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-085-alolan_raticate_gx.png",
+      "reference_sha256": "dee20adf08a1f9ad72b14348dc670c861e65b39c8a6b2bc9202064b0820922fd",
+      "printing_ids": [
+        "507"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_098": {
+      "name": "胡帕GX",
+      "asset_key": "b-full-CSM1bC_098-generated",
+      "resource": "res://print_art/b-full-CSM1bC_098-generated-art.bin",
+      "sha256": "bffe1fe7083238211331f5c5324db589713f260c98b05f5d0b38ead845512853",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_098/result.png",
+      "source_sha256": "f25acce58fc546e931c0228a57fe7c98800cb0d3e34ddb0d462c87094d0cfdce",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm9/96/high.webp",
+      "reference_sha256": "0c6c04c77c6f4eb52ed237ddeb36e57b09dfb8e7ba814f4cf7fb529e89f563d4",
+      "printing_ids": [
+        "529"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_103": {
+      "name": "快龙GX",
+      "asset_key": "b-full-CSM1bC_103-generated",
+      "resource": "res://print_art/b-full-CSM1bC_103-generated-art.bin",
+      "sha256": "efc0ba972cfcab8b84dd13ff5bc5d87dac5e77741fa8e51693a888a8d2c61e87",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_103/result.png",
+      "source_sha256": "48c49987a9e3c3873722144837adaa118c53cee9d8b0899cef6a74a72631a82b",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm75/37/high.webp",
+      "reference_sha256": "df40ed19727f2b66cba0caf3efcf80fd2858861c14debe578ba5306790df29a6",
+      "printing_ids": [
+        "534"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_104": {
+      "name": "烈空坐GX",
+      "asset_key": "b-full-CSM1bC_104-generated",
+      "resource": "res://print_art/b-full-CSM1bC_104-generated-art.bin",
+      "sha256": "3bfd5cf0c676e55cbf8434085eb115d965d6840e334b8bc1507c6a9b7b62e240",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_104/result.png",
+      "source_sha256": "342a648a844309f3386555d2660e9994f425ddc67cb860663d0c4ecfe557466b",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-109-rayquaza_gx.png",
+      "reference_sha256": "3a4f453dd8daabdc9fac830c95feb9df06c686ce98690b0d4041db8b34b71d6d",
+      "printing_ids": [
+        "535"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_161": {
+      "name": "叶伊布GX",
+      "asset_key": "b-full-CSM1bC_161-generated",
+      "resource": "res://print_art/b-full-CSM1bC_161-generated-art.bin",
+      "sha256": "5fe6862c069f6271014bc44d037ee6b148055d0a20b909f0541c395796a8549b",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_161/result.png",
+      "source_sha256": "e1b75b44f5e2ce35388fb4704c8a64abaecd7f206e604758c9ba97b05c0f582e",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/280.png",
+      "reference_sha256": "1a3ce678dc0c73b8d206f508ff4d5900f06af615137ce317ccdafcf8456e33d3",
+      "printing_ids": [
+        "592"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_165": {
+      "name": "顽皮雷弹GX",
+      "asset_key": "b-full-CSM1bC_165-generated",
+      "resource": "res://print_art/b-full-CSM1bC_165-generated-art.bin",
+      "sha256": "1be9a9da8b798d798aedae4667a42c8c8fff6bde1af7ee2d480fb0275dc622f9",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_165/result.png",
+      "source_sha256": "3e84ceadb32278866d8a3fc1549ed45e799d95dd63f5581ba1b4cf84411d84e4",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/284.png",
+      "reference_sha256": "cba1a079df69c9d4316fdf87f1b6569c80d758d14bff792238f9d056c25313c3",
+      "printing_ids": [
+        "596"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_172": {
+      "name": "烈空坐GX",
+      "asset_key": "b-full-CSM1bC_172-generated",
+      "resource": "res://print_art/b-full-CSM1bC_172-generated-art.bin",
+      "sha256": "03b65bdbdb38739f4f8819723d6fe7180f2cb62d87f4b63085a792f13358b742",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_172/result.png",
+      "source_sha256": "b84b4d439efcaec245fe6f24fbaa0dc7ba44e49d46fa6db4acd4d104013c92a4",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/291.png",
+      "reference_sha256": "a1f0463ab28843845f814688ccb44a73eae9aa3184ee7b94fd0dcc3d4e03a9d1",
+      "printing_ids": [
+        "603"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_183": {
+      "name": "叶伊布GX",
+      "asset_key": "b-full-CSM1bC_183-generated",
+      "resource": "res://print_art/b-full-CSM1bC_183-generated-art.bin",
+      "sha256": "d14b523dd2c20d66589a4cca797bfe0a9b6ccb944fac1ba89c5a034f6ffe69b1",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_183/result.png",
+      "source_sha256": "582e06fb6a62eb27267d06c6f67acc809811bce29a93547991ed9d39f53fe932",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/302.png",
+      "reference_sha256": "be0cf0c972f143a894fa9ea14bc8c5664ab0d43df4ca2e8771b12c03f4b17b86",
+      "printing_ids": [
+        "614"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_186": {
+      "name": "顽皮雷弹GX",
+      "asset_key": "b-full-CSM1bC_186-generated",
+      "resource": "res://print_art/b-full-CSM1bC_186-generated-art.bin",
+      "sha256": "dcdf331ab9cd9779baadb2d733e035a29f2db3f898b072ccfe7dac6d5e8e0b0e",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_186/result.png",
+      "source_sha256": "4a324a050933429ac89f90a0ff40e692b21885e62f470a9d98ca61b50ac77c95",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/305.png",
+      "reference_sha256": "539a8d33385fa47a93f98319e763d793c5c080b691ff6143e4155d5bb8d616b4",
+      "printing_ids": [
+        "617"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1bC_192": {
+      "name": "烈空坐GX",
+      "asset_key": "b-full-CSM1bC_192-generated",
+      "resource": "res://print_art/b-full-CSM1bC_192-generated-art.bin",
+      "sha256": "67df15eec57f51a5c114e0559e0b943480661e3e24da3eea76f710cd690046d8",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1bC_192/result.png",
+      "source_sha256": "7668ae15ee129fd4837e186ad2dade0ff5813d3f2e3ed1ff5891b34e4cc457f3",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/2/311.png",
+      "reference_sha256": "769234f25ed196b44197698561ec90ffec4d6089bf5a464992c3add1b26a8467",
+      "printing_ids": [
+        "623"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_016": {
+      "name": "急冻鸟GX",
+      "asset_key": "b-full-CSM1cC_016-generated",
+      "resource": "res://print_art/b-full-CSM1cC_016-generated-art.bin",
+      "sha256": "579f8b74d64faf69bce03be4d8f39832377b66b8a928b2bd4244cf67623fb3b8",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_016/result.png",
+      "source_sha256": "c133a382c9e6c0e5623ccb29c0a29e2a1a1ae1378a8d78ae1273f4cb901ccebf",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM7-031-articuno_gx.png",
+      "reference_sha256": "4e1aa542d5336f4a73c3ed8675cd7bf3b737b0cb6bf10b8c66731aa4a1623748",
+      "printing_ids": [
+        "771"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_021": {
+      "name": "水君GX",
+      "asset_key": "b-full-CSM1cC_021-generated",
+      "resource": "res://print_art/b-full-CSM1cC_021-generated-art.bin",
+      "sha256": "a43c5a343fb66cdf92f8f99d54d51a89611e28e07e55f5d34762d1b1deec0c41",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_021/result.png",
+      "source_sha256": "48f4149494f13e67e9b56a0f63762e7a7ac2440fb5e06fa1a7a47e2d0f5f2a4f",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/60/high.webp",
+      "reference_sha256": "dba8b4cc35e088c9ed289ee2892ea0dd6ae16662fe552ffdac95c931de82f6ba",
+      "printing_ids": [
+        "776"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_026": {
+      "name": "冰伊布GX",
+      "asset_key": "b-full-CSM1cC_026-generated",
+      "resource": "res://print_art/b-full-CSM1cC_026-generated-art.bin",
+      "sha256": "0e12768a268c4512c1fc19ca500562e5ce7662addb4031d97c4c8657d8ecdbe2",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_026/result.png",
+      "source_sha256": "dcdca9530bd652e539142734c7a8a9fd9f843915beec60fe9389e3fe12c0912f",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM5-039-glaceon_gx.png",
+      "reference_sha256": "c917e9927dceb9667265a7591b87b6c6e0cd20619e5ad829000d10aac043a3ea",
+      "printing_ids": [
+        "781"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_029": {
+      "name": "帕路奇亚GX",
+      "asset_key": "b-full-CSM1cC_029-generated",
+      "resource": "res://print_art/b-full-CSM1cC_029-generated-art.bin",
+      "sha256": "90829662949b49ed9ed781aa664b4ba55d9613acfc09ccefe0cc7a7533202fb4",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_029/result.png",
+      "source_sha256": "cfe95d6b2aea8bf4d5acbe73353b04cb7abaa220a5b40c6ec33b92173f01aae2",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-020-palkia_gx.png",
+      "reference_sha256": "f2ca79c7e18b01247560c717210fbb07f4f4ce3cba30a512250e440c2d8f0794",
+      "printing_ids": [
+        "784"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_032": {
+      "name": "甲贺忍蛙GX",
+      "asset_key": "b-full-CSM1cC_032-generated",
+      "resource": "res://print_art/b-full-CSM1cC_032-generated-art.bin",
+      "sha256": "f9d8648d16f44b65200a8a7f48fa997c44ec90bdb90d265d79729368eeca1b9e",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_032/result.png",
+      "source_sha256": "77abefb0d027be5557de3ec6f8f03b678121bdde9928cb0080a7c94497b1f32d",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-024-greninja_gx.png",
+      "reference_sha256": "4db32caa882c3fe0c7c4cb50c3d12d9d8d97f2acff3341bb885fa092d134448c",
+      "printing_ids": [
+        "787"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_050": {
+      "name": "路卡利欧GX",
+      "asset_key": "b-full-CSM1cC_050-generated",
+      "resource": "res://print_art/b-full-CSM1cC_050-generated-art.bin",
+      "sha256": "a94d27d27d1ada1ecee8dc8e3b9ea6a74dbba7fce7dacb0c9926f11715a19f7b",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_050/result.png",
+      "source_sha256": "721a98c639af9e46096d5022ef408eea33786f0d6a035f8869c00410a35b7735",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/smp/SM100/high.webp",
+      "reference_sha256": "e139ce1c3bb6643f6ce613ff42bc277956ccd1748dce8c44664527e02d1a6b5c",
+      "printing_ids": [
+        "805"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_054": {
+      "name": "基格尔德GX",
+      "asset_key": "b-full-CSM1cC_054-generated",
+      "resource": "res://print_art/b-full-CSM1cC_054-generated-art.bin",
+      "sha256": "25edc836296b1554ac3673a83acb126ddd0fa2016c23f5db79a8fa4f46573bb5",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_054/result.png",
+      "source_sha256": "53077f704d84031bfe389c6504dba9efdf0609bf1cf88b16b8a319b3543c0d64",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-073-zygarde_gx.png",
+      "reference_sha256": "ad8ec0952a5f3fefe177596bbd6db317f74db6bccf367e71ce6a406577212d79",
+      "printing_ids": [
+        "809"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_068": {
+      "name": "阿罗拉 九尾GX",
+      "asset_key": "b-full-CSM1cC_068-generated",
+      "resource": "res://print_art/b-full-CSM1cC_068-generated-art.bin",
+      "sha256": "6ace20819a0eca5574f4c25c0d06aa77ea91b5d6c219276bb0f16d85981b920a",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_068/result.png",
+      "source_sha256": "83814c54f4195163778a53611459e13ed600232bc68c31ba348f311af6abeb8f",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/132/high.webp",
+      "reference_sha256": "a9776887a12474f4f8111263e14c4e0c3ef31a5e67696cf5cc41cedccb1b1c4d",
+      "printing_ids": [
+        "823"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_084": {
+      "name": "哲尔尼亚斯GX",
+      "asset_key": "b-full-CSM1cC_084-generated",
+      "resource": "res://print_art/b-full-CSM1cC_084-generated-art.bin",
+      "sha256": "5ab5eb2bf9c3156f5be4a76d2b0bd4f5b40c712e4a01cc7f3a1499effde3a817",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_084/result.png",
+      "source_sha256": "010d8522a66e1420db9bea23ba2375c39682bc6257ec042c10f2aaf4575c2608",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-090-xerneas_gx.png",
+      "reference_sha256": "a0033fe813adb2f1513e013d91c2fa991eebb5b110baac4d53405cd1f28c6d32",
+      "printing_ids": [
+        "839"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_093": {
+      "name": "谜拟丘GX",
+      "asset_key": "b-full-CSM1cC_093-generated",
+      "resource": "res://print_art/b-full-CSM1cC_093-generated-art.bin",
+      "sha256": "5412a743d3ffe59020f941467dcce03d444cb37cba46592499cb2b428ec33dac",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_093/result.png",
+      "source_sha256": "cb41854909f9cbe4e70a6c855867fa1f441366d6009e40527cb41af8e128c4c2",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm8/149/high.webp",
+      "reference_sha256": "b6598282bfc4b7eeb643a9ff2d98e1a91610b307a97348ad015a1d3429255440",
+      "printing_ids": [
+        "848"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_096": {
+      "name": "七夕青鸟GX",
+      "asset_key": "b-full-CSM1cC_096-generated",
+      "resource": "res://print_art/b-full-CSM1cC_096-generated-art.bin",
+      "sha256": "ffdb11fe70e0481ac7d5251df3f318b948e7ca76b922c97b60665828a1ee231c",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_096/result.png",
+      "source_sha256": "b5799e2f1b9d227f3b717b4ee0f1b365753b14355e91a5c3ec365cc0b11bb141",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm75/41/high.webp",
+      "reference_sha256": "53e45b7e7cfda84ee43aaaf7a81e86799039b3a0608fce91133b1b7adf49906a",
+      "printing_ids": [
+        "851"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_099": {
+      "name": "焰白酋雷姆GX",
+      "asset_key": "b-full-CSM1cC_099-generated",
+      "resource": "res://print_art/b-full-CSM1cC_099-generated-art.bin",
+      "sha256": "781122003fbe6f093345739330751cfe60b62074cd76ef81a9560bfc15e7db88",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_099/result.png",
+      "source_sha256": "793d65302d138765e01c65c758fbd867436f9b8826d928859293b08b875cbfd2",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm75/48/high.webp",
+      "reference_sha256": "7cbd2ff18c8372cbeca06c57ddafa061e2b3e0d2b889f38f1245f9556a53e5c6",
+      "printing_ids": [
+        "854"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_170": {
+      "name": "急冻鸟GX",
+      "asset_key": "b-full-CSM1cC_170-generated",
+      "resource": "res://print_art/b-full-CSM1cC_170-generated-art.bin",
+      "sha256": "2c67cae37e945b46ffdc3a9385d497848bcbba9c1b8fa8ab91f7d95fe4c6f7fb",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_170/result.png",
+      "source_sha256": "dbb12448e256ee1fda4ba2a2e63383150f54609857180db99fa5093548eb0aec",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/289.png",
+      "reference_sha256": "9c2ba37cc5e57d53a36035c2434ad5ecd092fd85b919881fc96f29cf173d1bbe",
+      "printing_ids": [
+        "925"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_171": {
+      "name": "冰伊布GX",
+      "asset_key": "b-full-CSM1cC_171-generated",
+      "resource": "res://print_art/b-full-CSM1cC_171-generated-art.bin",
+      "sha256": "21a2e3626367f690bed9c33052eb68bf0197ae120ec1753e87eecd0739bc8aca",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_171/result.png",
+      "source_sha256": "ee34734cb5cb18020b531a7685a33ae64afb185c5c062d08ddb1fbf2d6a61ecc",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/290.png",
+      "reference_sha256": "2c60a0102f00dcf68edb6430c5a41971addd9d1a6f620f27279781b9321c8ebe",
+      "printing_ids": [
+        "926"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_172": {
+      "name": "甲贺忍蛙GX",
+      "asset_key": "b-full-CSM1cC_172-generated",
+      "resource": "res://print_art/b-full-CSM1cC_172-generated-art.bin",
+      "sha256": "9dd18ac3c559b8e0f8df39efb61f9b850ec057237cb8d6b05550c0fb7b42b8dd",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_172/result.png",
+      "source_sha256": "f134cdb0c8a87b9a5610d1cbf9dd4597bb5da716ea95c057f157c4db2d4e9a0f",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/291.png",
+      "reference_sha256": "717e7aa420fd7f40dae8e092c247497241dc1f4934e085c519a87ace58ca4246",
+      "printing_ids": [
+        "927"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_174": {
+      "name": "路卡利欧GX",
+      "asset_key": "b-full-CSM1cC_174-generated",
+      "resource": "res://print_art/b-full-CSM1cC_174-generated-art.bin",
+      "sha256": "a8686677bdf20275560fdc5cd06c2ae99f28ae834afae27c1447fda966973502",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_174/result.png",
+      "source_sha256": "747ad200133b7aaffde3c6015ef17279e3a338d7399c8fddea5536eaee012103",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/293.png",
+      "reference_sha256": "1c000246e40dc22925ddadc6be0bc31bd5c8a54136f66fb027253538d35c6ed9",
+      "printing_ids": [
+        "929"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_175": {
+      "name": "基格尔德GX",
+      "asset_key": "b-full-CSM1cC_175-generated",
+      "resource": "res://print_art/b-full-CSM1cC_175-generated-art.bin",
+      "sha256": "6d84e0f2eec6aeaf7d45545c1f62add77dad7480ab90c858a7531c89ab89205b",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_175/result.png",
+      "source_sha256": "029a01110a0a9d7156d61c34c8e25c7d6aeef1b37174e88df144fe958e90c3a1",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://pkmncards.com/wp-content/uploads/en_US-SM6-123-zygarde_gx.png",
+      "reference_sha256": "842af4b62c792988fd16f82b3fb89bd9da1bc1f234f09bc66cd1ea73f5390113",
+      "printing_ids": [
+        "930"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_180": {
+      "name": "七夕青鸟GX",
+      "asset_key": "b-full-CSM1cC_180-generated",
+      "resource": "res://print_art/b-full-CSM1cC_180-generated-art.bin",
+      "sha256": "a70b96186332b062b8a3f98bac0d4a6c5261617fe8d0fc3b94361c7d0a3b0f20",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_180/result.png",
+      "source_sha256": "e1324daa14c7466ec73b045264392be74de868c6aa80ef6c9fb877e2fc8b273b",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sm75/68/high.webp",
+      "reference_sha256": "332242db3ba4a0213c186eac626d1d29ad27693ec943b69199aa426eb93ee09a",
+      "printing_ids": [
+        "935"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_192": {
+      "name": "急冻鸟GX",
+      "asset_key": "b-full-CSM1cC_192-generated",
+      "resource": "res://print_art/b-full-CSM1cC_192-generated-art.bin",
+      "sha256": "d982f4b273edc6f211e63ecb6a6c35fc22aaa1e6e95999c52c3fe6ca1daa5909",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_192/result.png",
+      "source_sha256": "18e27ddd82a5da1cc169df7fa1535416450f6a9ec199fcfa7948f55548266006",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sma/SV54/high.webp",
+      "reference_sha256": "fc7bdfdc0b3be9b4dd6adc45ca4b54731d599a49352fd5a671eaaa5f20f1a091",
+      "printing_ids": [
+        "947"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_193": {
+      "name": "冰伊布GX",
+      "asset_key": "b-full-CSM1cC_193-generated",
+      "resource": "res://print_art/b-full-CSM1cC_193-generated-art.bin",
+      "sha256": "35800b34c7990b080c61eb1dad9bd93c4804fb4934c15fc7e553907b5a867ac2",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_193/result.png",
+      "source_sha256": "83568d9a787247c0122c2122303cf6444978d6b355237e1eda01cd79abef47da",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/312.png",
+      "reference_sha256": "ae6bbccc9d7e25d482db973b2aaafff9ad524f97b5bda043b6a90065c9fe8173",
+      "printing_ids": [
+        "948"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_194": {
+      "name": "甲贺忍蛙GX",
+      "asset_key": "b-full-CSM1cC_194-generated",
+      "resource": "res://print_art/b-full-CSM1cC_194-generated-art.bin",
+      "sha256": "b9712073c1f67dfa67271f0dd05c815c0dab7a0224641413545d4ba7f4a36967",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_194/result.png",
+      "source_sha256": "8ee0e6837df676b9f1245d985ab14c3d7a24467b9e7c1a9779d2be913f6f125d",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/313.png",
+      "reference_sha256": "11c3f9af3dbb61816a62ca28cfda99ad8042a4047cfe4dd53e137e10c8b1c5a3",
+      "printing_ids": [
+        "949"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_195": {
+      "name": "路卡利欧GX",
+      "asset_key": "b-full-CSM1cC_195-generated",
+      "resource": "res://print_art/b-full-CSM1cC_195-generated-art.bin",
+      "sha256": "4fdf048fb2e46ee2810f3e9887ba139fb3815ae19d830c00ea14730d540d9eb5",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_195/result.png",
+      "source_sha256": "9910a793aa2489ee581e0d75a43d97d2f2e6b260e6ef4b95779388f7afff0c74",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sma/SV64/high.webp",
+      "reference_sha256": "ce2e20c15669718b414d58ff9312488bd044d790b84b2d5466c2b0b49e1d4294",
+      "printing_ids": [
+        "950"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_196": {
+      "name": "基格尔德GX",
+      "asset_key": "b-full-CSM1cC_196-generated",
+      "resource": "res://print_art/b-full-CSM1cC_196-generated-art.bin",
+      "sha256": "07155bdca1639d8d7af2acf70196dc289bf25461ad51fbfe02376d9a735c53f4",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_196/result.png",
+      "source_sha256": "cd5a78733e87739f627fa16b4a0bbdb569d6365e1b939d38b6c1d05af0997bb5",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://assets.tcgdex.net/en/sm/sma/SV65/high.webp",
+      "reference_sha256": "2631649272c0de0611db99debc4f4d3997f37e0e0b3fee0bb414a2ceab289387",
+      "printing_ids": [
+        "951"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
+    },
+    "b-full-CSM1cC_201": {
+      "name": "七夕青鸟GX",
+      "asset_key": "b-full-CSM1cC_201-generated",
+      "resource": "res://print_art/b-full-CSM1cC_201-generated-art.bin",
+      "sha256": "b50f19fdc84dcb3c8d213b8028eaafda525391cdc695ba87c675a86bd8a38ac6",
+      "width": 512,
+      "height": 720,
+      "source_file": "work/full-art-followup/flux3-full-reference/CSM1cC_201/result.png",
+      "source_sha256": "d3d2d2f533c12c98a3208c7a5edcbf1e558f7198002d774d8bd4ed7ccf7c8a70",
+      "model": "FLUX.3 Image Klein Q4 (local MLX)",
+      "review": "maintainer approved the batch for 0.20.6",
+      "reference_url": "https://raw.githubusercontent.com/duanxr/PTCG-CHS-Datasets/76c1f5214bcd766a6ae15ef2904fb0adeb4d5a94/img/3/320.png",
+      "reference_sha256": "f6aa57e0ce3cec4d9c3b961c09f14026be571812a87435f4548698a45b22cfee",
+      "printing_ids": [
+        "956"
+      ],
+      "conversion": "Lossless WebP from FLUX.3 selected artwork; original card retained"
     }
   }
 }

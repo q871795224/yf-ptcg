@@ -20,18 +20,36 @@ func run() -> void:
 	lobby.thumbnail(row,abomasnow)
 	var thumbnail_view: SubViewport=row.get_child(1)
 	var thumbnail_face: Control=thumbnail_view.get_child(0)
-	check(thumbnail_face.art_plate.texture!=null and thumbnail_face.surface.get_shader_parameter("printed"),"Abomasnow thumbnail displays the bundled Chinese print")
+	check(thumbnail_face.artwork!=null and not thumbnail_face.move_rows.is_empty(),"Abomasnow thumbnail draws the template over a separate illustration")
 	row.queue_free()
 	lobby.open_detail(abomasnow)
 	await settle()
-	var print_face: Control=lobby.inspector.layer
-	var print_size: Vector2=print_face.art_plate.texture.get_size() if print_face.art_plate.texture else Vector2.ZERO
-	check(print_size==Vector2(300,417) and print_face.move_rows.is_empty(),"Abomasnow details show the complete local print at the original aspect ratio")
+	var rendered_face: Control=lobby.inspector.layer
+	check(rendered_face.artwork.get_width()>=480 and not rendered_face.move_rows.is_empty(),
+		"Abomasnow details show the high-resolution illustration with rendered Chinese rules")
 	await snap("face-CSM1DC_015")
+	var abomasnow_inspect: Control=lobby.overlay.get_node("CardInspect")
+	await tap(abomasnow_inspect.original)
+	check(lobby.inspector.front.texture.get_size().x>=600 and abomasnow_inspect.original.text=="中文卡面",
+		"Abomasnow can show the bundled high-resolution English reference")
+	await tap(abomasnow_inspect.original)
+	lobby.open_detail(lobby.by_id["456"])
+	await settle()
+	var gx_face: Control=lobby.inspector.layer
+	check(gx_face.art_plate.texture.get_size()==Vector2(512,720) and not gx_face.move_rows.is_empty(),
+		"B Leafeon GX uses the selected illustration and live Chinese card text")
+	var gx_inspect: Control=lobby.overlay.get_node("CardInspect")
+	check(gx_inspect.original.visible and gx_inspect.original.text=="原卡参考","the original printing is available on demand")
+	await tap(gx_inspect.original)
+	check(lobby.inspector.front.texture==preload("res://CardArt.gd").read("res://print_art/b-collection-456.bin"),
+		"the original Chinese printing is bundled for comparison")
+	await tap(gx_inspect.original)
 	var new_art:={"CSM1aC_113":"sm8-160","CSM1DC_151":"sm9-86","CSM1aC_149":"sm6-111"}
 	var battle: Dictionary={}
 	for card: Dictionary in preload("res://LaunchCatalog.gd").battle_spec().cards:
 		battle[card.set_code+"_"+card.card_index]=card
+	check(battle["CSM1DC_015"].illustration==abomasnow.collection_illustration,
+		"battle uses the same ordinary B illustration as the collection")
 	var samples:=["CSM1cC_012","CSM1bC_143","CSM1cC_076","CSM1cC_178","CSM1cC_199","CSM1DC_249","CSM1cC_139","CSM1cC_184","CSM1bC_181","CSM1aC_004","CSM1aC_168","CSM1aC_190","CSM1bC_189","CSM1cC_212","CSM1DC_144","CSM1cC_114"]+new_art.keys()
 	for uid: String in samples:
 		for card: Dictionary in lobby.catalog:
@@ -67,6 +85,8 @@ func run() -> void:
 				check(inspect.original.text=="中文卡面" and lobby.inspector.front.texture==preload("res://CardArt.gd").read("res://print_art/"+str(card.reference)+".bin"),"local reference displays without downloading")
 				await tap(inspect.original)
 				check(lobby.inspector.front.texture==lobby.inspector.face_view.get_texture(),"Chinese card face is rendered by the game")
+			elif card.has("cn_original"):
+				check(inspect.original.visible and inspect.original.text=="原卡参考","Chinese print comparison is available")
 			else:
 				check(not inspect.original.visible,"printing without an English reference hides the toggle")
 			await snap("reference-"+uid)

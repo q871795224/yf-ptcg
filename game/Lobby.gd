@@ -23,7 +23,6 @@ var overlay:=Control.new()
 var board: Board
 var catalog: Array
 var collection_groups: Array
-var collection_pages: Array=[]
 var collection_page:=0
 var versions: Dictionary={}
 var presets: Array
@@ -495,9 +494,10 @@ func gallery() -> void:
 		status=null
 	else:
 		choose(page,["全部卡牌","已收藏"],subset,339,183,func(v): subset=v)
-		status=label(page,"",22,330,496,31,17,TEAL)
+		status=label(page,"",22,1127,496,31,17,TEAL)
+		status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	entries=Control.new()
-	var top:=336 if gallery_editing else 373
+	var top:=336 if gallery_editing else 344
 	place(page,entries,14,top,512,1165-top)
 	filter_cards()
 
@@ -597,28 +597,17 @@ func filter_cards() -> void:
 	gallery_scroll=null
 	status.text=("%d 个已收藏版本" if subset=="已收藏" else "%d 种卡牌")%matches_list.size()
 	if subset=="已收藏": status.text+="　金币 %d"%int(packs.state.get("coins",0))
-	build_collection_pages()
+	order_collection_matches()
 	show_collection_page()
 
-func build_collection_pages() -> void:
+func order_collection_matches() -> void:
 	var matching: Dictionary={}
 	for card: Dictionary in matches_list: matching[card.id]=true
 	matches_list.clear()
-	collection_pages.clear()
 	collection_page=0
-	var current: Array=[]
 	for family: Array in collection_groups:
-		var visible:=family.filter(func(card: Dictionary): return matching.has(card.id))
-		if not current.is_empty() and current.size()+visible.size()>COLLECTION_PAGE_SIZE:
-			collection_pages.append(current)
-			current=[]
-		for card: Dictionary in visible:
-			if current.size()==COLLECTION_PAGE_SIZE:
-				collection_pages.append(current)
-				current=[]
-			current.append(card)
-		matches_list.append_array(visible)
-	if not current.is_empty(): collection_pages.append(current)
+		for card: Dictionary in family:
+			if matching.has(card.id): matches_list.append(card)
 
 func show_collection_page() -> void:
 	reset(entries)
@@ -627,17 +616,19 @@ func show_collection_page() -> void:
 		label(entries,"还没有开过卡包" if unowned else "没有符合条件的卡",106,247,320,80,23)
 		if unowned: button(entries,"去开包",154,338,200,54,pack_room,true)
 		return
-	var visible: Array=collection_pages[collection_page]
+	var first:=collection_page*COLLECTION_PAGE_SIZE
+	var visible:=matches_list.slice(first,first+COLLECTION_PAGE_SIZE)
+	var pages:=ceili(matches_list.size()/float(COLLECTION_PAGE_SIZE))
 	var counts:=packs.counts() if subset=="已收藏" else {}
 	for i in visible.size():
 		var tile:=card_tile(visible[i],open_detail,counts)
 		place(entries,tile,(i%3)*172,floori(i/3.0)*231,164,217)
-	if collection_pages.size()==1: return
+	if pages==1: return
 	button(entries,"‹ 上页",9,719,125,52,turn_collection_page.bind(-1)).disabled=collection_page==0
-	var number:=label(entries,"%d / %d"%[collection_page+1,collection_pages.size()],146,719,220,52,20,NAVY,true)
+	var number:=label(entries,"%d / %d"%[collection_page+1,pages],146,719,220,52,20,NAVY,true)
 	number.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	number.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-	button(entries,"下页 ›",378,719,125,52,turn_collection_page.bind(1)).disabled=collection_page==collection_pages.size()-1
+	button(entries,"下页 ›",378,719,125,52,turn_collection_page.bind(1)).disabled=collection_page==pages-1
 
 func turn_collection_page(delta: int) -> void:
 	collection_page+=delta
@@ -715,7 +706,7 @@ func template_data(card: Dictionary,small: bool=false) -> Dictionary:
 	return data
 
 func detail_version(next: Dictionary,reward_view: bool) -> void:
-	original=original and next.has("reference")
+	original=original and (next.has("reference") or next.has("cn_original"))
 	card_detail(next,reward_view)
 
 func inspect_card(card: Dictionary) -> Control:
@@ -1044,7 +1035,9 @@ func show_update() -> void:
 	if not updater.info.is_empty():
 		label(body,"最新版本  "+str(updater.info.version_name),26,122,240,35,20,NAVY,true)
 		button(body,"发行说明",292,122,132,38,func(): OS.shell_open(str(updater.info.release_page)))
-	var text:=label(body,updater.message,26,174,402,85,20)
+	var message:=str(updater.message)
+	if not updater.delta_issue.is_empty(): message+="\n差分不可用 · "+updater.delta_issue
+	var text:=label(body,message,26,174,402,85,20)
 	text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	text.clip_text=false
 	update_progress=label(body,"",26,266,402,35,17,TEAL)
@@ -1068,7 +1061,7 @@ func show_update() -> void:
 		action.pressed.disconnect(updater.check_update)
 		action.pressed.connect(updater.download_update)
 		show_full_download=updater.offers_delta()
-		if updater.delta_disabled:
+		if not updater.delta_issue.is_empty():
 			action.text="下载完整包 %.1f MB" % (updater.info.size/1048576.)
 		if show_full_download:
 			action.text="差分更新 %.1f MB" % (updater.info.delta.size/1048576.)

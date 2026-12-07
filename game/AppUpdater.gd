@@ -13,7 +13,8 @@ var message:="点击检查，获取最新正式版。"
 var info: Dictionary={}
 var request_node: HTTPRequest
 var generation:=0
-var delta_disabled:=false
+var delta_issue:=""
+var delta_base_path:=""
 var patch_worker: Thread
 var transfer_size:=0
 var installer: RefCounted=Installer.new()
@@ -36,7 +37,8 @@ func check_update() -> void:
 	if busy(): return
 	if not Policy.repository_valid(str(config.get("github_repository",""))): status("error","尚未配置更新仓库"); return
 	info.clear()
-	delta_disabled=false
+	delta_issue=""
+	delta_base_path=""
 	status("checking","正在检查新版本…")
 	start_request(latest_url(),"manifest")
 
@@ -53,7 +55,7 @@ func start_request(url: String,kind: String,file:="") -> void:
 	var err:=request_node.request(transport_url(url),PackedStringArray(["User-Agent: yf-ptcg-updater","Accept: application/octet-stream"]))
 	if err!=OK:
 		request_node.queue_free(); request_node=null
-		if kind=="patch": fallback(); return
+		if kind=="patch": fallback("补丁请求启动失败（错误 %d）"%err); return
 		status("error","无法发起更新请求，请检查网络后重试")
 
 func completed(result: int,code: int,_headers: PackedStringArray,body: PackedByteArray,serial: int,kind: String,node: HTTPRequest) -> void:
@@ -61,7 +63,7 @@ func completed(result: int,code: int,_headers: PackedStringArray,body: PackedByt
 	if serial!=generation: return
 	request_node=null
 	if result!=HTTPRequest.RESULT_SUCCESS or code!=200:
-		if kind=="patch": fallback(); return
+		if kind=="patch": fallback(patch_download_issue(result,code)); return
 		if kind=="apk": remove_partial()
 		var reason:="下载失败，请检查网络后重试" if kind=="apk" else "检查失败，请检查网络后重试"
 		if code==404: reason="暂时没有可用的正式发行版"
@@ -69,9 +71,9 @@ func completed(result: int,code: int,_headers: PackedStringArray,body: PackedByt
 		status("error",reason); return
 	if kind=="patch":
 		status("verifying","正在校验并还原差分安装包…")
-		var valid:=await run_patch_task(restore_update.bind(installed_apk(),info.delta,info.size,info.sha256))
+		var issue:=await run_patch_task(restore_update.bind(delta_base_path,info.delta,info.size,info.sha256))
 		if serial!=generation: remove_partial(); changed.emit(); return
-		if not valid: fallback(); return
+		if not issue.is_empty(): fallback(issue); return
 		DirAccess.remove_absolute(PATCH)
 	if kind in ["apk","patch"]:
 		status("verifying","下载完成，正在校验安装包…")
@@ -80,7 +82,7 @@ func completed(result: int,code: int,_headers: PackedStringArray,body: PackedByt
 		if kind=="apk" and not file_matches(PART): remove_partial(); status("error","安装包校验失败，请重新下载"); return
 		if FileAccess.file_exists(APK): DirAccess.remove_absolute(APK)
 		if DirAccess.rename_absolute(PART,APK)!=OK:
-			if kind=="patch": fallback(); return
+			if kind=="patch": fallback("还原后无法保存安装包，请检查存储空间"); return
 			remove_partial()
 			status("error","无法保存安装包，请检查存储空间")
 			return
@@ -95,7 +97,25 @@ func completed(result: int,code: int,_headers: PackedStringArray,body: PackedByt
 	info=checked
 	if info.version_code<=int(config.get("version_code",0)): status("current","当前已是最新版本。")
 	elif file_matches(APK): status("ready","新版本已下载并校验，可以安装。")
-	else: status("available","发现新版本 "+str(info.version_name))
+	else: await check_delta(serial)
+
+func check_delta(serial: int) -> void:
+	if info.has("delta"):
+		var base_code:=int(info.delta.base_version_code)
+		var current_code:=int(config.version_code)
+		if base_code!=current_code:
+			delta_issue="差分仅支持版本码 %d，当前为 %d"%[base_code,current_code]
+		else:
+			var path:=installed_apk()
+			status("checking","正在核对已安装的 APK…")
+			var issue:=await run_patch_task(check_base_apk.bind(path,info.delta))
+			if serial!=generation: changed.emit(); return
+			delta_issue=issue
+			if issue.is_empty(): delta_base_path=path
+	elif OS.get_name()=="Android":
+		delta_issue="本次发布没有可用的差分包"
+	if not delta_issue.is_empty(): print("差分更新：",delta_issue)
+	status("available","发现新版本 "+str(info.version_name))
 
 func file_matches(path: String) -> bool:
 	if info.is_empty() or not FileAccess.file_exists(path): return false
@@ -111,37 +131,51 @@ func installed_apk() -> String:
 	return str(activity.getPackageCodePath()) if activity!=null else ""
 
 func offers_delta() -> bool:
-	return not delta_disabled and info.has("delta") and int(info.delta.base_version_code)==int(config.version_code) and not installed_apk().is_empty()
+	return not delta_base_path.is_empty() and delta_issue.is_empty()
 
-func base_verified(path: String,patch: Dictionary,package_name: String) -> bool:
-	if not Delta.matches(path,patch.base_size,patch.base_sha256): return false
-	return Metadata.matches(Metadata.read_apk(path),package_name,patch.base_version_code)
+func check_base_apk(path: String,patch: Dictionary) -> String:
+	if path.is_empty(): return "系统没有提供当前 APK 的位置"
+	var file:=FileAccess.open(path,FileAccess.READ)
+	if file==null: return "无法读取当前已安装的 APK"
+	var length:=file.get_length()
+	file.close()
+	if length!=int(patch.base_size): return "已安装 APK 的大小与官方基准包不同"
+	# The manifest pins the exact signed base. The version code alone is insufficient.
+	var sha:=FileAccess.get_sha256(path)
+	if sha.is_empty(): return "无法校验当前已安装的 APK"
+	if sha!=str(patch.base_sha256): return "已安装 APK 的校验值与官方基准包不同"
+	return ""
 
-func restore_update(base_path: String,patch: Dictionary,size: int,sha: String) -> bool:
-	return Delta.matches(PATCH,patch.size,patch.sha256) and Delta.matches(base_path,patch.base_size,patch.base_sha256) \
-		and Delta.restore(base_path,PATCH,PART,size) and Delta.matches(PART,size,sha)
+func restore_update(base_path: String,patch: Dictionary,size: int,sha: String) -> String:
+	if not Delta.matches(PATCH,patch.size,patch.sha256): return "下载的差分包校验失败"
+	var err:=Delta.restore(base_path,PATCH,PART,size)
+	if err==ERR_FILE_CANT_WRITE: return "无法写入还原文件，请检查存储空间"
+	if err==ERR_FILE_CANT_READ: return "还原时无法读取已安装 APK 或补丁"
+	if err!=OK: return "差分包格式有误，无法还原"
+	if not Delta.matches(PART,size,sha): return "还原后的 APK 校验失败"
+	return ""
 
-func run_patch_task(task: Callable) -> bool:
+func run_patch_task(task: Callable) -> String:
 	patch_worker=Thread.new()
 	if patch_worker.start(task)!=OK:
 		patch_worker=null
-		return false
+		return "无法启动差分校验，请稍后重试"
 	while patch_worker.is_alive(): await get_tree().process_frame
-	var valid: bool=patch_worker.wait_to_finish()
+	var issue: String=patch_worker.wait_to_finish()
 	patch_worker=null
-	return valid
+	return issue
 
 func download_update(full:=false) -> void:
 	if busy() or info.is_empty() or int(info.version_code)<=int(config.get("version_code",0)): return
 	if DirAccess.make_dir_recursive_absolute("user://updates")!=OK: status("error","无法创建下载目录，请检查存储空间"); return
 	remove_partial()
 	if not full and offers_delta():
-		var serial:=generation
-		status("verifying","正在核对已安装的 APK…")
-		var valid:=await run_patch_task(base_verified.bind(installed_apk(),info.delta,str(config.package_name)))
-		if serial!=generation: remove_partial(); changed.emit(); return
-		if not valid: fallback(); return
 		transfer_size=int(info.delta.size)
+		if not has_download_space(transfer_size+int(info.size)):
+			delta_issue="存储空间不足，无法下载并还原差分包"
+			print("差分更新：",delta_issue)
+			status("error","请释放空间后重新检查更新")
+			return
 		status("downloading","正在下载差分更新…")
 		start_request(str(info.delta.url),"patch",PATCH)
 		return
@@ -149,13 +183,32 @@ func download_update(full:=false) -> void:
 
 func download_full(text:="正在下载更新…") -> void:
 	transfer_size=int(info.size)
+	if not has_download_space(transfer_size):
+		status("error","存储空间不足，无法下载完整安装包")
+		return
 	status("downloading",text)
 	start_request(str(info.url),"apk",PART)
 
-func fallback() -> void:
+func has_download_space(required: int) -> bool:
+	var dir:=DirAccess.open("user://updates")
+	if dir==null: return false
+	var available:=dir.get_space_left()
+	return available==0 or available>=required
+
+func patch_download_issue(result: int,code: int) -> String:
+	if code!=0 and code!=200: return "GitHub 差分下载失败（HTTP %d）"%code
+	if result in [HTTPRequest.RESULT_DOWNLOAD_FILE_CANT_OPEN,HTTPRequest.RESULT_DOWNLOAD_FILE_WRITE_ERROR]:
+		return "无法写入差分包，请检查存储空间"
+	if result==HTTPRequest.RESULT_TIMEOUT: return "差分包下载超时"
+	if result==HTTPRequest.RESULT_BODY_SIZE_LIMIT_EXCEEDED: return "差分包大小超过清单标注"
+	return "差分包下载中断（网络错误 %d）"%result
+
+func fallback(reason: String) -> void:
 	remove_partial()
-	delta_disabled=true
-	download_full("差分更新不可用，正在下载完整安装包…")
+	delta_issue=reason
+	delta_base_path=""
+	print("差分更新：",reason)
+	download_full("正在改用完整安装包…")
 
 func install_update() -> void:
 	if busy() or state not in ["ready","permission","installing"]: return

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡图审阅</title>
+<style>
+:root{color-scheme:light;--ink:#192d40;--muted:#50697a;--paper:#f7fafb;--wash:#eaf1f4;--line:#cbdbe2;--accent:#116454;--light:#dcefe7;--white:#fff;font:15px/1.5 "PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select{font:inherit;color:inherit}button,a,input,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}button,a.action,select{border:1px solid var(--line);background:var(--white);border-radius:6px;padding:7px 12px;cursor:pointer}a.action{text-decoration:none;color:inherit;white-space:nowrap}button:hover,a.action:hover{border-color:var(--accent)}button:disabled{cursor:default;opacity:.45}button[aria-pressed=true],.choose{background:var(--light);border-color:#91b9aa;color:#124b40}.selected{background:var(--accent);border-color:var(--accent);color:white}.mast{padding:18px clamp(14px,3vw,48px);border-top:5px solid var(--accent);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--white)}h1,h2,p,figure{margin:0}h1{font-size:clamp(22px,3vw,31px);letter-spacing:-.04em}h2{font-size:clamp(20px,2.5vw,29px);line-height:1.2}.sub,.hint,.id,.count{color:var(--muted)}.sub,.hint,.count{font-size:13px}.layout{display:grid;grid-template-columns:234px minmax(0,1fr);min-height:calc(100vh - 89px)}aside{background:var(--wash);padding:17px 13px;border-right:1px solid var(--line);align-self:start;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:9px}#search, #filters{width:100%;border:1px solid var(--line);border-radius:6px;background:white;padding:8px 9px}#cards{overflow:auto;min-height:75px}.item{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;margin-bottom:4px;background:transparent;border-color:transparent;gap:6px}.item[aria-current=true]{background:white;border-color:#8bb3bf}.item span:first-child{display:grid}.item small{font-size:11px;color:var(--muted)}.dot{color:var(--accent);font-size:12px;white-space:nowrap}.controls,.bar,.meta,.tools,.foot,.slider-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}.main{padding:18px clamp(12px,2.5vw,36px);min-width:0}.meta{justify-content:space-between;margin-bottom:14px;align-items:flex-end}.meta .id{font-size:12px}.hintr{margin-top:5px}.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;align-items:start}.tile{background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden}.tile.approved{border:2px solid var(--accent)}.picture{display:grid;place-items:center;width:100%;border:0;border-radius:0;padding:8px;background:#e8eff2;aspect-ratio:5/7}.picture img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;min-height:0}.tile figcaption{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;padding:8px;min-height:56px;font-size:13px}.tile button.choose,.tile button.selected{padding:3px 8px}.foot{margin-top:15px}.foot .hint{margin-left:auto}.slider-tools{margin-bottom:12px}.slider-tools label{display:flex;align-items:center;gap:6px}.slider{position:relative;max-width:min(100%,52vh);margin:auto;aspect-ratio:5/7;background:var(--wash);--position:50%}.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.slider .overlay{clip-path:inset(0 calc(100% - var(--position)) 0 0)}.divider{position:absolute;inset:0 auto 0 var(--position);border-left:2px solid white;box-shadow:0 0 3px #263b48;pointer-events:none}.slider input{position:absolute;cursor:ew-resize;inset:0;opacity:0;width:100%;height:100%;margin:0}.slider:focus-within{outline:2px solid var(--accent)}.slider-label{text-align:center;margin-top:7px}.overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}.contact{padding:8px;text-align:left;display:block}.contact img{width:100%;height:100%;object-fit:contain;min-width:0}.thumbs{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;height:160px;background:var(--wash);gap:4px;margin-bottom:7px}.contact strong{display:block}.contact small{color:var(--muted)}dialog{max-width:96vw;max-height:94vh;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#152d41ce}dialog img{display:block;max-width:88vw;max-height:80vh;object-fit:contain;margin:auto}dialog .tools{justify-content:space-between;margin-bottom:8px}.notice{font-size:13px;color:var(--accent);min-height:20px}.notice.error{color:#a83726}
+@media(max-width:780px){.layout{grid-template-columns:160px minmax(0,1fr)}.sheet{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.main{padding:12px}}
+@media(max-width:520px){.layout{display:block}aside{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}#cards{grid-column:1/-1;max-height:99px}.count{grid-column:1/-1}.mast{gap:7px}.thumbs{height:110px}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div><h1 id="batch-title">卡图审阅</h1><p class="sub" id="progress">正在读取本机素材…</p></div>
+  <a class="action" href="/api/export" download="卡图审阅结果.json">导出选择</a>
+</header>
+<div class="layout">
+  <aside aria-label="卡图列表">
+    <input id="search" type="search" placeholder="搜索卡名或编号" aria-label="搜索卡名或编号">
+    <select id="filters" aria-label="筛选卡图">
+      <option value="all">全部卡图</option><option value="pending">还未决定</option>
+      <option value="adopted">已通过</option><option value="redo">标记重做</option>
+    </select>
+    <select id="groups" aria-label="卡图分组"><option value="">全部分组</option></select>
+    <p class="count" id="list-count"></p><div id="cards"></div>
+  </aside>
+  <main class="main">
+    <div class="bar">
+      <div class="controls" aria-label="对比布局">
+        <button data-mode="sheet" aria-pressed="true">并排对比</button><button data-mode="slider" aria-pressed="false">滑杆叠图</button><button data-mode="overview" aria-pressed="false">批量总览</button>
+      </div>
+      <div class="tools"><button id="previous">上一张</button><button id="next">下一张</button></div>
+    </div>
+    <div id="work"></div>
+    <p class="notice" id="notice" role="status"></p>
+  </main>
+</div>
+<dialog id="lightbox" aria-label="放大查看">
+  <div class="tools"><strong id="image-title"></strong><form method="dialog"><button>关闭</button></form></div>
+  <img id="large-image" alt="">
+</dialog>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const make = (tag, cls, label) => {
+  const element = document.createElement(tag);
+  if (cls) element.className = cls;
+  if (label) element.textContent = label;
+  return element;
+};
+const button = (label, fn, cls) => {
+  const element = make("button", cls, label);
+  element.addEventListener("click", fn);
+  return element;
+};
+let cards = [], decisions = {}, selected, mode = "sheet", reference, candidate, sliderBase, busy = false;
+const filtered = () => {
+  const query = el("search").value.trim().toLowerCase();
+  const filter = el("filters").value;
+  const group = el("groups").value;
+  return cards.filter(card => {
+    const pick = decisions[card.id];
+    const visible = {
+      all: true, pending: !pick,
+      adopted: Boolean(pick && pick !== "redo"), redo: pick === "redo"
+    }[filter];
+    return visible && (!group || group === card.group) &&
+      [card.name, card.id, card.note].some(value => value.toLowerCase().includes(query));
+  });
+};
+function openCard(card) {
+  selected = card.id;
+  reference = null;
+  candidate = null;
+  sliderBase = null;
+  if (mode === "overview") setMode("sheet");
+  else render();
+}
+function setMode(value) {
+  mode = value;
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  render();
+}
+function image(version, name) {
+  const img = make("img");
+  img.src = version.url;
+  img.alt = name + " · " + version.label;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.addEventListener("error", () => img.alt = "无法读取 · " + version.label);
+  return img;
+}
+function zoom(version, card) {
+  el("image-title").textContent = card.name + " · " + version.label;
+  el("large-image").src = version.url;
+  el("large-image").alt = el("image-title").textContent;
+  el("lightbox").showModal();
+}
+function saveButton(card, version) {
+  const isChosen = decisions[card.id] === version.id;
+  const choose = button(isChosen ? "已通过" : "标记通过", () => save(card, version.id), isChosen ? "selected" : "choose");
+  choose.disabled = busy || isChosen;
+  return choose;
+}
+function tile(card, version, ref = false) {
+  const approved = decisions[card.id] === version.id;
+  const figure = make("figure", approved ? "tile approved" : "tile");
+  const preview = button("", () => zoom(version, card), "picture");
+  preview.setAttribute("aria-label", "放大查看 " + version.label);
+  preview.append(image(version, card.name));
+  const caption = make("figcaption");
+  caption.append(make("strong", "", version.label));
+  if (!ref) caption.append(saveButton(card, version));
+  figure.append(preview, caption);
+  return figure;
+}
+function options(versions, active, label, onChange) {
+  const select = make("select");
+  select.setAttribute("aria-label", label);
+  for (const version of versions) {
+    const option = make("option", "", version.label);
+    option.value = version.id;
+    option.selected = version.id === active.id;
+    select.append(option);
+  }
+  select.addEventListener("change", () => onChange(select.value));
+  return select;
+}
+function slider(card) {
+  const leftOptions = [...card.refs, ...card.variants];
+  const base = leftOptions.find(v => v.id === sliderBase)
+    || card.refs.find(v => v.id === reference) || card.refs[0];
+  const top = card.variants.find(v => v.id === candidate)
+    || card.variants.find(v => v.id === decisions[card.id]) || card.variants[0];
+  const region = make("section");
+  if (!base || !top) {
+    region.append(make("p", "hint", "这张卡需要一张原卡和一个候选才能叠图。"));
+    return region;
+  }
+  const controls = make("div", "slider-tools");
+  const refField = make("label", "", "右侧");
+  const variantField = make("label", "", "左侧");
+  refField.append(options(leftOptions, base, "右侧版本", id => { sliderBase = id; render(); }));
+  variantField.append(options(card.variants, top, "左侧候选", id => { candidate = id; render(); }));
+  controls.append(variantField, refField, button("放大候选", () => zoom(top, card)), saveButton(card, top));
+  const area = make("div", "slider");
+  const artwork = image(top, card.name);
+  artwork.className = "overlay";
+  const range = make("input");
+  range.type = "range";
+  range.value = 50;
+  range.setAttribute("aria-label", "拖动分界线比较左右版本");
+  range.addEventListener("input", () => area.style.setProperty("--position", range.value + "%"));
+  area.append(image(base, card.name), artwork, make("div", "divider"), range);
+  region.append(controls, area, make("p", "hint slider-label", "左侧 " + top.label + " · 右侧 " + base.label));
+  return region;
+}
+function overview(list) {
+  const area = make("div", "overview");
+  for (const card of list) {
+    const contact = button("", () => openCard(card), "contact");
+    const photos = make("div", "thumbs");
+    const ver = card.variants.find(v => v.id === decisions[card.id])
+      || card.variants[0];
+    for (const version of [card.refs[0], ver].filter(Boolean)) photos.append(image(version, card.name));
+    contact.append(photos, make("strong", "", card.name), make("small", "", card.id + " · " + status(card)));
+    area.append(contact);
+  }
+  return area;
+}
+function status(card) {
+  const pick = decisions[card.id];
+  if (pick === "redo") return "重做";
+  if (pick) return "已通过";
+  if (!card.variants.length) return "等待候选";
+  return card.variants.length + " 个候选";
+}
+function render() {
+  const list = filtered();
+  const card = list.find(item => item.id === selected) || list[0];
+  selected = card?.id;
+  const index = list.indexOf(card);
+  const total = Object.values(decisions);
+  const waiting = cards.filter(item => !item.variants.length && !decisions[item.id]).length;
+  el("progress").textContent = cards.length + " 幅构图 · 待审 " + (cards.length - total.length - waiting)
+    + (waiting ? " · 等待候选 " + waiting : "")
+    + " · 已通过 " + total.filter(v => v !== "redo").length + " · 重做 " + total.filter(v => v === "redo").length;
+  el("list-count").textContent = "显示 " + list.length + " 张";
+  const navigation = el("cards");
+  const top = navigation.scrollTop;
+  navigation.replaceChildren(...list.map(item => {
+    const row = button("", () => openCard(item), "item");
+    row.setAttribute("aria-current", item.id === selected);
+    const info = make("span", "", item.name);
+    info.append(make("small", "", item.id));
+    row.append(info, make("span", "dot", decisions[item.id] ? (decisions[item.id] === "redo" ? "重做" : "已选") : ""));
+    return row;
+  }));
+  navigation.scrollTop = top;
+  el("previous").disabled = index <= 0;
+  el("next").disabled = index < 0 || index >= list.length - 1;
+  const work = el("work");
+  work.replaceChildren();
+  if (!card) {
+    work.append(make("p", "hint", "没有符合条件的卡图。试试调整搜索或筛选条件。"));
+    return;
+  }
+  if (mode === "overview") {
+    work.append(overview(list));
+    return;
+  }
+  const head = make("div", "meta");
+  const title = make("div");
+  title.append(make("p", "id", card.id + " · " + (index + 1) + " / " + list.length),
+               make("h2", "", card.name), make("p", "hint hintr", card.note));
+  head.append(title);
+  const refs = card.refs;
+  if (refs.length > 1 && mode === "sheet") {
+    const active = refs.find(v => v.id === reference) || refs[0];
+    head.append(options(refs, active, "切换原卡", id => { reference = id; render(); }));
+  }
+  work.append(head);
+  if (mode === "slider") work.append(slider(card));
+  else {
+    const area = make("div", "sheet");
+    const ref = refs.find(v => v.id === reference) || refs[0];
+    if (ref) area.append(tile(card, ref, true));
+    for (const version of card.variants) area.append(tile(card, version));
+    if (!card.variants.length) area.append(make("p", "hint", "等待本地模型生成候选"));
+    work.append(area);
+  }
+  const footer = make("div", "foot");
+  const redo = button(decisions[card.id] === "redo" ? "已标记重做" : "标记重做", () => save(card, "redo"));
+  redo.disabled = busy || decisions[card.id] === "redo";
+  footer.append(redo);
+  if (decisions[card.id]) {
+    const undo = button("撤销决定", () => save(card, null));
+    undo.disabled = busy;
+    footer.append(undo);
+  }
+  footer.append(make("span", "hint", mode === "sheet" ? "点图放大查看" : "拖动分界线比较细节"));
+  work.append(footer);
+}
+async function save(card, choice) {
+  if (busy) return;
+  busy = true;
+  render();
+  const notice = el("notice");
+  notice.classList.remove("error");
+  notice.textContent = "正在保存…";
+  try {
+    const response = await fetch("/api/decision", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({card: card.id, choice})
+    });
+    if (!response.ok) throw new Error(response.status);
+    decisions = await response.json();
+    notice.textContent = card.name + (choice === null ? " · 已撤销" : choice === "redo" ? " · 已标记重做" : " · 已保存选择");
+  } catch (error) {
+    notice.classList.add("error");
+    notice.textContent = "保存失败。请确认本地服务仍在运行，再重试。";
+  } finally {
+    busy = false;
+    render();
+  }
+}
+function step(direction) {
+  const list = filtered();
+  const next = list[list.findIndex(card => card.id === selected) + direction];
+  if (next) {
+    openCard(next);
+    el("cards").querySelector('[aria-current="true"]')?.scrollIntoView({block:"nearest"});
+  }
+}
+el("previous").addEventListener("click", () => step(-1));
+el("next").addEventListener("click", () => step(1));
+el("search").addEventListener("input", render);
+el("filters").addEventListener("change", render);
+el("groups").addEventListener("change", render);
+document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.addEventListener("keydown", event => {
+  if (el("lightbox").open || /INPUT|SELECT|TEXTAREA|BUTTON/.test(event.target.tagName)) return;
+  if (event.key === "ArrowLeft") step(-1);
+  if (event.key === "ArrowRight") step(1);
+});
+const params = new URLSearchParams(location.search);
+const initialFilter = params.get("filter");
+if (initialFilter && [...el("filters").options].some(option => option.value === initialFilter)) {
+  el("filters").value = initialFilter;
+}
+let catalogVersion;
+async function refreshCatalog() {
+  if (busy || el("lightbox").open || document.activeElement?.matches("#work input, #work select")) return;
+  try {
+    const response = await fetch("/api/catalog");
+    if (!response.ok) throw new Error(response.status);
+    const data = await response.json();
+    if (busy || el("lightbox").open || document.activeElement?.matches("#work input, #work select")) return;
+    const version = JSON.stringify(data);
+    if (version === catalogVersion) return;
+    catalogVersion = version;
+    ({cards, decisions} = data);
+    el("batch-title").textContent = data.title;
+    document.title = data.title;
+    const groups = el("groups");
+    const previous = groups.value;
+    const all = make("option", "", "全部分组");
+    all.value = "";
+    groups.replaceChildren(all);
+    for (const group of new Set(cards.map(card => card.group))) {
+      const option = make("option", "", group);
+      option.value = group;
+      groups.append(option);
+    }
+    if ([...groups.options].some(option => option.value === previous)) groups.value = previous;
+    render();
+  } catch (error) {
+    if (!cards.length) el("progress").textContent = "无法读取本机素材。请确认本地服务仍在运行后刷新。";
+  }
+}
+refreshCatalog();
+setInterval(refreshCatalog, 15000);
+</script>
+</body>
+</html>
