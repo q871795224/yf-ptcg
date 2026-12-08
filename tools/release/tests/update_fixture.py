@@ -8,6 +8,7 @@ BASE=PAYLOAD[:-1]+b'X'
 PATCH=b'YFAPKD1\0'+struct.pack('<BII',1,0,len(PAYLOAD)-1)+struct.pack('<BII',0,0,1)+PAYLOAD[-1:]
 BAD_RANGE=b'YFAPKD1\0'+struct.pack('<BII',1,len(BASE),len(PAYLOAD))
 WRONG_TARGET=PATCH[:-1]+b'Y'
+CONTENT=b'{"schema":1,"revision":1,"client_version_code":18,"railgun":{"core":5.6,"glow":0.42,"ring_radius":34.0}}'
 PREFIX='https://github.com/q871795224/yf-ptcg/releases/download/v0.18.0/'
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -30,7 +31,14 @@ class Handler(BaseHTTPRequestHandler):
                                        base_sha256=hashlib.sha256(BASE).hexdigest(),
                                        base_version_code=16 if mode=='delta-skip' else 17)
                 body=json.dumps(manifest).encode()
+            if mode.startswith('content'):
+                manifest=json.loads(body)
+                manifest['content']=dict(revision=1,client_version_code=18,name='runtime-content-18-1.json',
+                                         size=len(CONTENT),sha256=hashlib.sha256(CONTENT).hexdigest())
+                body=json.dumps(manifest).encode()
             if mode=='malformed': body=b'not json'
+        elif filename=='runtime-content-18-1.json':
+            body=(b'X'+CONTENT[1:]) if mode=='content-corrupt' else CONTENT
         elif filename=='update.apkd':
             if mode=='delta-missing':self.send_error(404);return
             body=(b'X'+patch[1:]) if mode=='delta-corrupt' else patch

@@ -1076,7 +1076,11 @@ func show_update() -> void:
 	scroll.add_child(notes)
 	var action:=button(body,"检查更新",230,565,194,57,updater.check_update,true)
 	var show_full_download:=false
-	if updater.state in ["ready","permission","installing"]:
+	if updater.state=="content_available":
+		action.text="下载内容补丁"
+		action.pressed.disconnect(updater.check_update)
+		action.pressed.connect(updater.download_content)
+	elif updater.state in ["ready","permission","installing"]:
 		action.text="继续安装" if updater.state!="ready" else "安装更新"
 		action.pressed.disconnect(updater.check_update)
 		action.pressed.connect(updater.install_update)
@@ -1093,7 +1097,8 @@ func show_update() -> void:
 				func(): updater.download_update(true))
 	action.disabled=updater.busy()
 	button(body,"取消下载" if updater.busy() else "关闭",26,565,188,57,close_update)
-	label(body,"安装由 Android 系统确认，原有存档会保留。",26,664 if show_full_download else 642,402,44,15,TEAL)
+	var content_update:=updater.state in ["content_available","content_ready"]
+	label(body,"内容补丁在游戏内应用。" if content_update else "安装由 Android 系统确认，原有存档会保留。",26,664 if show_full_download else 642,402,44,15,TEAL)
 	if updater.cached_download_size()>0 and not updater.busy():
 		update_progress.size.x=250
 		button(body,"清理安装包",292,264,132,38,updater.clear_download)
@@ -1107,7 +1112,8 @@ func update_download_progress() -> void:
 	var progress:=updater.progress()
 	var total:=int(progress.total)
 	var downloaded:=int(progress.downloaded)
-	update_progress.text="%.1f / %.1f MB  ·  %d%%" % [downloaded/1048576.,total/1048576.,mini(100,int(downloaded*100./maxi(1,total)))]
+	if total<1024: update_progress.text="%d / %d B"%[downloaded,total]
+	else: update_progress.text="%.1f / %.1f MB  ·  %d%%" % [downloaded/1048576.,total/1048576.,mini(100,int(downloaded*100./maxi(1,total)))]
 
 func _process(delta: float) -> void:
 	if not update_visible: return

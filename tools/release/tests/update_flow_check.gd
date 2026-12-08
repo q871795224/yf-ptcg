@@ -1,6 +1,7 @@
 extends SceneTree
 const Updater=preload("res://AppUpdater.gd")
 const Store=preload("res://LocalStore.gd")
+const Content=preload("res://RuntimeContent.gd")
 class FixtureUpdater extends Updater:
 	var endpoint: String
 	var mode:="normal"
@@ -129,6 +130,23 @@ func run() -> void:
 	updater.mode="delta"
 	updater.check_update();await until(updater,["available","error"])
 	check(not updater.offers_delta() and updater.delta_issue=="无法读取当前已安装的 APK","missing base reports unreadable instead of a hash mismatch")
+	DirAccess.remove_absolute(Content.PATH)
+	updater.config.version_code=18
+	updater.mode="content-corrupt"
+	updater.downloads.clear()
+	updater.check_update();await until(updater,["content_available","error"])
+	check(updater.offers_content() and not updater.offers_delta(),"same-version content does not need an installed APK")
+	updater.download_content();await until(updater,["content_available","error"])
+	check(updater.message=="内容补丁校验失败" and Content.installed(18).is_empty(),"altered content never activates")
+	updater.mode="content"
+	updater.check_update();await until(updater,["content_available","error"])
+	updater.download_content();await until(updater,["content_ready","error"])
+	var active:=Content.installed(18)
+	check(active.get("revision")==1 and is_equal_approx(float(active.get("railgun",{}).get("core",0)),5.6),"validated content applies persistently")
+	check(updater.downloads==["content","content"] and not FileAccess.file_exists(Updater.APK),"only the changed content was downloaded")
+	check(Content.installed(17).is_empty(),"content is bound to its client version")
+	updater.check_update();await until(updater,["current","error"])
+	check(updater.state=="current" and not updater.offers_content(),"installed revision does not download twice")
 	var args:=OS.get_cmdline_user_args()
 	if args.size()>1:
 		var source:=ZIPReader.new();check(source.open(args[1])==OK,"open real APK cleanup fixture")

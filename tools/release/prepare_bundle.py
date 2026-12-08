@@ -123,10 +123,22 @@ def prepare(project,apk,out,source_repo,aapt="aapt",notes_file=None):
     manifest=create_manifest(target,config,'v'+config['version_name'])
     if (project/'ApkDelta.gd').is_file():manifest['delta_capable']=True
     if notes_file:manifest['notes']=Path(notes_file).read_text()
+    files=[target,bundle,out/'update.json',out/'asset-provenance.json']
+    content_source=ROOT/'docs/releases'/f'{config["version_name"]}-content.json'
+    if content_source.is_file():
+        payload=json.loads(content_source.read_text())
+        revision=payload.get('revision')
+        if payload.get('schema')!=1 or payload.get('client_version_code')!=config['version_code'] or type(revision) is not int or not 1<=revision<=1000000:
+            raise ValueError('Content patch does not match the built version')
+        content_file=out/f'runtime-content-{config["version_code"]}-{revision}.json'
+        shutil.copyfile(content_source,content_file)
+        if not 1<=content_file.stat().st_size<=65536:raise ValueError('Content patch size exceeds bounds')
+        manifest['content']=dict(name=content_file.name,client_version_code=config['version_code'],
+            revision=revision,size=content_file.stat().st_size,sha256=sha256(content_file))
+        files.append(content_file)
     if len(json.dumps(manifest,ensure_ascii=False).encode())>65536:raise ValueError('Update manifest too large')
     (out/'update.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     shutil.copyfile(project/'asset-provenance.json',out/'asset-provenance.json')
-    files=[target,bundle,out/'update.json',out/'asset-provenance.json']
     (out/'SHA256SUMS').write_text(''.join(sha256(p)+'  '+p.name+'\n' for p in files))
     game=source_repo/'game';game.mkdir(exist_ok=True)
     copied={}
@@ -174,6 +186,9 @@ permissions/custom_permissions=PackedStringArray("android.permission.REQUEST_INS
     for p in (ROOT/'tools/pocket/tests').glob('*.gd'):shutil.copyfile(p,tests/p.name)
     docs=source_repo/'docs';docs.mkdir(exist_ok=True)
     for name in ['ROADMAP.md','RELEASING.md','ASSET-PROVENANCE.md']:shutil.copyfile(ROOT/'docs'/name,docs/name)
+    if content_source.is_file():
+        (docs/'releases').mkdir(exist_ok=True)
+        shutil.copyfile(content_source,docs/'releases'/content_source.name)
     collection_notes=ROOT/'docs/notes/collection-ui.md'
     if collection_notes.exists():
         (docs/'notes').mkdir(exist_ok=True)

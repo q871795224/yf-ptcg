@@ -3,6 +3,7 @@ signal changed
 const Policy=preload("res://UpdatePolicy.gd")
 const Metadata=preload("res://ApkMetadata.gd")
 const Delta=preload("res://ApkDelta.gd")
+const Content=preload("res://RuntimeContent.gd")
 const PATCH:="user://updates/update.apkd"
 const Installer=preload("res://AndroidInstaller.gd")
 const PART:="user://updates/update.part"
@@ -49,7 +50,7 @@ func start_request(url: String,kind: String,file:="") -> void:
 	request_node.use_threads=true
 	request_node.timeout=1800. if kind in ["apk","patch"] else 25.
 	request_node.max_redirects=8
-	request_node.body_size_limit=transfer_size if kind in ["apk","patch"] else (65536 if kind=="manifest" else 2*1024*1024)
+	request_node.body_size_limit=transfer_size if kind in ["apk","patch","content"] else 65536
 	request_node.download_file=file
 	request_node.request_completed.connect(completed.bind(generation,kind,request_node),CONNECT_ONE_SHOT)
 	var err:=request_node.request(transport_url(url),PackedStringArray(["User-Agent: yf-ptcg-updater","Accept: application/octet-stream"]))
@@ -63,12 +64,18 @@ func completed(result: int,code: int,_headers: PackedStringArray,body: PackedByt
 	if serial!=generation: return
 	request_node=null
 	if result!=HTTPRequest.RESULT_SUCCESS or code!=200:
+		if kind=="content": status("content_available","内容补丁下载失败，可以重试。"); return
 		if kind=="patch": fallback(patch_download_issue(result,code)); return
 		if kind=="apk": remove_partial()
 		var reason:="下载失败，请检查网络后重试" if kind=="apk" else "检查失败，请检查网络后重试"
 		if code==404: reason="暂时没有可用的正式发行版"
 		elif code in [403,429]: reason="GitHub 暂时限制了请求，请稍后重试"
 		status("error",reason); return
+	if kind=="content":
+		var issue:=Content.apply(body,info.content,int(config.version_code))
+		if issue.is_empty(): status("content_ready","内容修订 %d 已应用，重新打开招式试放即可查看。"%int(info.content.revision))
+		else: status("content_available",issue)
+		return
 	if kind=="patch":
 		status("verifying","正在校验并还原差分安装包…")
 		var issue:=await run_patch_task(restore_update.bind(delta_base_path,info.delta,info.size,info.sha256))
@@ -95,7 +102,9 @@ func completed(result: int,code: int,_headers: PackedStringArray,body: PackedByt
 	var checked:=Policy.validate(parsed,config)
 	if not checked.ok: status("error",checked.error); return
 	info=checked
-	if info.version_code<=int(config.get("version_code",0)): status("current","当前已是最新版本。")
+	if info.version_code<=int(config.get("version_code",0)):
+		if offers_content(): status("content_available","当前 APK 已是最新版，有新的游戏内容可以下载。")
+		else: status("current","当前已是最新版本。")
 	elif file_matches(APK): status("ready","新版本已下载并校验，可以安装。")
 	else: await check_delta(serial)
 
@@ -132,6 +141,16 @@ func installed_apk() -> String:
 
 func offers_delta() -> bool:
 	return not delta_base_path.is_empty() and delta_issue.is_empty()
+
+func offers_content() -> bool:
+	var code:=int(config.get("version_code",0))
+	return info.has("content") and int(info.version_code)<=code and int(info.content.revision)>int(Content.installed(code).get("revision",0))
+
+func download_content() -> void:
+	if busy() or not offers_content(): return
+	transfer_size=int(info.content.size)
+	status("downloading","正在下载游戏内容…")
+	start_request(str(info.content.url),"content")
 
 func check_base_apk(path: String,patch: Dictionary) -> String:
 	if path.is_empty(): return "系统没有提供当前 APK 的位置"
@@ -238,6 +257,7 @@ func clear_download() -> void:
 	if FileAccess.file_exists(APK) and DirAccess.remove_absolute(APK)!=OK:
 		status("error","无法清理安装包，请稍后重试");return
 	var next:="idle" if info.is_empty() else ("current" if int(info.version_code)<=int(config.get("version_code",0)) else "available")
+	if offers_content(): next="content_available"
 	status(next,"已清理下载的安装包，牌组和对战存档已保留。")
 
 func progress() -> Dictionary:
@@ -252,7 +272,10 @@ func cancel() -> void:
 	if is_instance_valid(request_node): request_node.cancel_request(); request_node.queue_free()
 	request_node=null
 	if patch_worker==null: remove_partial()
-	if state in ["checking","downloading","verifying"]: status("available" if not info.is_empty() else "idle","已取消，可以稍后继续。")
+	if state in ["checking","downloading","verifying"]:
+		var next:="idle" if info.is_empty() else ("current" if int(info.version_code)<=int(config.get("version_code",0)) else "available")
+		if offers_content(): next="content_available"
+		status(next,"已取消，可以稍后继续。")
 
 func _exit_tree() -> void:
 	generation+=1

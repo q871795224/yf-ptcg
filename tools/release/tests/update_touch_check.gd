@@ -72,6 +72,16 @@ func run() -> void:
 	var labels: Array[Node]=lobby.overlay.find_children("*","Label",true,false)
 	check(labels.any(func(label: Label): return label.text.contains("GitHub 差分下载失败（HTTP 404）")),
 		"the update dialog keeps the exact delta failure visible after the full package is ready")
+	await tap(find(lobby.overlay,"清理安装包"))
+	DirAccess.remove_absolute(updater.Content.PATH)
+	updater.mode="content"
+	updater.config.version_code=18
+	updater.downloads.clear()
+	await tap(find(lobby.overlay,"检查更新"));await until(["content_available","error"])
+	await tap(find(lobby.overlay,"下载内容补丁"));await until(["content_ready","error"])
+	check(updater.state=="content_ready" and updater.downloads==["content"],"homepage installs an in-game content update")
+	check(updater.Content.installed(18).get("revision")==1,"homepage applies the verified data revision")
+	await snap("update-06-content-ready")
 	DirAccess.remove_absolute(updater.base_path)
 	check(Store.read(Store.BATTLE).get("sentinel")=="battle" and Store.read(Store.DECKS).get("sentinel")=="decks","UI update keeps existing saves")
 	if not failed: print("UPDATE_TOUCH_PASS checks=",checks)

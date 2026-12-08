@@ -240,7 +240,13 @@ def online(job,state):
                 checksum.update(data)
         if count != delta['size'] or checksum.hexdigest() != delta['sha256'] or digest(local) != delta['sha256']:
             raise RuntimeError('Live delta integrity check failed')
-    write(job/'online-verification.json',dict(version=cfg['version'],size=manifest['size'],sha256=expected,full_download_verified=True))
+    if content := manifest.get('content'):
+        with release_download(cfg['repository'],manifest['tag_name'],content['name']) as response:
+            data=response.read(content['size']+1)
+        if len(data)!=content['size'] or hashlib.sha256(data).hexdigest()!=content['sha256']:
+            raise RuntimeError('Live content patch integrity check failed')
+    write(job/'online-verification.json',dict(version=cfg['version'],size=manifest['size'],sha256=expected,
+        full_download_verified=True,content_download_verified='content' in manifest))
 
 def worker(job):
     state=json.loads((job/'state.json').read_text());cfg=state['config'];root=Path(cfg['root']);lock=(root/'.local/release-worker.lock').open('w')

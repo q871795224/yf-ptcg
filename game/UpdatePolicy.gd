@@ -1,6 +1,7 @@
 extends RefCounted
 ## The trusted manifest is read from this repository's latest public Release.
 const MAX_APK_BYTES:=512*1024*1024
+const RuntimeContent=preload("res://RuntimeContent.gd")
 static func repository_valid(repo: String) -> bool:
 	var pattern:=RegEx.new();pattern.compile("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 	return pattern.search(repo)!=null and not ".." in repo
@@ -28,6 +29,9 @@ static func validate(manifest: Dictionary,config: Dictionary) -> Dictionary:
 	var page:="https://github.com/"+repo+"/releases/tag/"+tag.uri_encode()
 	var url:="https://github.com/"+repo+"/releases/download/"+tag.uri_encode()+"/"+name.uri_encode()
 	var result:={"ok":true,"version_code":int(code),"version_name":version,"sha256":sha,"size":int(size),"url":url,"release_page":page,"notes":str(manifest.get("notes","完整更新内容见发行说明。")),"tag_name":tag}
+
+	var content:=RuntimeContent.descriptor(manifest.get("content"),int(config.get("version_code",0)),url.get_base_dir())
+	if not content.is_empty(): result.content=content
 
 	var patch: Variant=manifest.get("delta")
 	if patch is Dictionary:

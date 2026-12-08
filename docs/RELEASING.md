@@ -112,3 +112,7 @@ godot --headless --path game --script tools/release/tests/update_policy_check.gd
 完整下载保存在应用私有目录 `user://updates/update.apk`（Android 的应用 `files/updates/`），临时下载为 `update.part`。它们不出现在系统下载列表。关闭更新窗口保留完整包，下载失败／取消清除临时文件。更新界面可查看已缓存大小并点击“清理安装包”；成功升级后，下次启动自动删除不高于当前已安装版本的缓存，牌组与对战存档保留。
 
 安装前直接读取 APK 的二进制 `AndroidManifest.xml` 检查实际包名与版本码，再交 Android 读取与安装。当前 Godot 4.7.1 Android 桥接仅支持静态字段，用 `JavaObject.get()` 读取 `PackageInfo.packageName/versionCode` 会失败，旧版因此误报信息不符。已校验的包在临时安装失败时保留供重试；真正的包名／版本不符则清理。0.17.2 及以前遇到此错误时，需要手动下载修复版并覆盖安装；不要清除应用数据或先卸载。
+
+### 游戏内内容补丁
+
+发行版可以在 `docs/releases/<版本>-content.json` 提供独立的数据补丁。发布任务会记录对应客户端版本码、内容修订、长度和 SHA-256，并校验 GitHub 上的下载。与版本码匹配的客户端可从首页「检查更新」获取内容，校验后写入应用私有目录。0.20.9 的首个补丁只覆盖招式试放的光束参数。
