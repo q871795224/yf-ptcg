@@ -1,7 +1,7 @@
 {
-  "version": "0.20.7",
-  "apk_sha256": "1a2a8b29b8eb4d553e9d2fcca7b8d3fc9921b8f1fbfb44c059ab110e71f66368",
-  "asset_bundle": "game-assets-v0.20.7.zip",
+  "version": "0.20.8",
+  "apk_sha256": "bea638c2647024db904c60741978ff31c2b660c04cdbc19f5ccc22fb1848ea1b",
+  "asset_bundle": "game-assets-v0.20.8.zip",
   "asset_bundle_sha256": "5e457a54489f7a9a0632cabeaca0b9d56548092e28ffa7e3c0b5224d2b4d9950",
   "upstream": "https://github.com/beralee/PtcgDeckAgent",
   "game_sources": {
@@ -251,7 +251,7 @@
     "adventure-gx-decks.json": "ef48fe46e0b990adc021aae349d6edd014772dbf5a22377826c82934131fd7a5",
     "adventure-npc-decks.json": "37018bc450af1f8ddc047a7b66b9b2182cb4317a740aab1104f4a372c0d39899",
     "adventure-reward-rules.json": "f3845b2943c72ca8727528b65ff6af0757b3193d23da8fa851b2cb088c205322",
-    "app-release.json": "91f28cbec8bcf7d6d517ad8b6389a4e6a4b463d1092727fd2a654f616dfe06bc",
+    "app-release.json": "6f48baf05dd1e57a420c9248ffbc1b6751478ddfb2d70ec5a9054d24e7550981",
     "asset-provenance.json": "d18c4a827da199af8eeb1e2973340ca8be5769f013a8cc82d82760b7ccb78e69",
     "contracts/ptcgdap/ucis_registry_v1.json": "ee3f7c8c8238fcc7925d5a523fefc3ff6e422bad8bb47ff81921c70c2e51e705",
     "data.json": "60a3d7bea6570e5eddd9cc608b69153c38b5e97dd5f03b7d54aab2dd04e9120e",
