@@ -24,7 +24,9 @@
     "pattern_R.png": "5b48a212cee812fb4b5f0256f1a1afe47580aaddd44cce90df4eace78a5b3fdd",
     "pattern_W.png": "8bb5a96d5f3063b769998fa03af32326f454e8b29c690914c72771a885dd7ae5"
   },
-  "generated_assets": {},
+  "generated_assets": {
+    "vfx-preview/vikavolt-railgun.png": "db8772a4938b2c3136ff28065ea83b49e7aee2d52b470f8f36f88190134b9e3f"
+  },
   "reserve_effects": {
     "yf_fire_v1": {
       "file": "assets/reserve/yf-fire-v1.png",

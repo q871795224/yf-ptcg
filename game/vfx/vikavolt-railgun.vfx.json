@@ -1,0 +1,371 @@
+{
+  "format": "vfx-file/1",
+  "id": "yf_vikavolt_railgun",
+  "name": "锹农炮虫·超电磁炮",
+  "category": "projectile",
+  "subtype": "雷属性光束",
+  "elements": [
+    "lightning"
+  ],
+  "pipeline": "pixel",
+  "playback": {
+    "mode": "oneshot",
+    "frames": 36,
+    "fps": 24
+  },
+  "anchor": {
+    "type": "caster_to_target",
+    "offset": [
+      0,
+      0
+    ],
+    "scale": 1
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "blue",
+        "type": "palette",
+        "x": 45,
+        "y": 40,
+        "data": {
+          "assetId": "elem_thunder"
+        }
+      },
+      {
+        "id": "gold",
+        "type": "palette",
+        "x": 45,
+        "y": 205,
+        "data": {
+          "assetId": "aurum"
+        }
+      },
+      {
+        "id": "lightning",
+        "type": "element",
+        "x": 45,
+        "y": 370,
+        "data": {
+          "assetId": "thunder"
+        }
+      },
+      {
+        "id": "crackle",
+        "type": "trait",
+        "x": 285,
+        "y": 370,
+        "data": {
+          "assetId": "edge_crackle",
+          "params": {
+            "bolts": 7,
+            "reach": 18
+          }
+        }
+      },
+      {
+        "id": "rings",
+        "type": "trait",
+        "x": 285,
+        "y": 570,
+        "data": {
+          "assetId": "shock_rings",
+          "params": {
+            "rings": 1,
+            "power": 1.05
+          }
+        }
+      },
+      {
+        "id": "charge",
+        "type": "custom_shape",
+        "x": 570,
+        "y": 30,
+        "data": {
+          "name": "双颚蓝白蓄电",
+          "seed": 213,
+          "zOrder": 10,
+          "curves": [
+            {
+              "mode": "bezier",
+              "points": [
+                [
+                  13,
+                  38
+                ],
+                [
+                  34,
+                  34
+                ],
+                [
+                  34,
+                  53
+                ],
+                [
+                  43,
+                  59
+                ]
+              ],
+              "widthPeak": 10,
+              "brushId": "arc_lightning",
+              "frameStart": 1,
+              "peakFrame": 8,
+              "frameEnd": 14
+            },
+            {
+              "mode": "bezier",
+              "points": [
+                [
+                  13,
+                  81
+                ],
+                [
+                  33,
+                  83
+                ],
+                [
+                  35,
+                  66
+                ],
+                [
+                  43,
+                  59
+                ]
+              ],
+              "widthPeak": 10,
+              "brushId": "arc_lightning",
+              "frameStart": 3,
+              "peakFrame": 10,
+              "frameEnd": 15
+            },
+            {
+              "mode": "bezier",
+              "points": [
+                [
+                  32,
+                  48
+                ],
+                [
+                  52,
+                  36
+                ],
+                [
+                  65,
+                  64
+                ],
+                [
+                  41,
+                  66
+                ]
+              ],
+              "widthPeak": 7,
+              "brushId": "arc_lightning",
+              "frameStart": 7,
+              "peakFrame": 12,
+              "frameEnd": 15
+            }
+          ]
+        }
+      },
+      {
+        "id": "corona",
+        "type": "custom_shape",
+        "x": 570,
+        "y": 208,
+        "data": {
+          "name": "炮身外侧分叉游弧",
+          "seed": 811,
+          "zOrder": 20,
+          "curves": [
+            {
+              "mode": "bezier",
+              "points": [
+                [
+                  40,
+                  57
+                ],
+                [
+                  66,
+                  20
+                ],
+                [
+                  118,
+                  36
+                ],
+                [
+                  146,
+                  55
+                ]
+              ],
+              "widthPeak": 12,
+              "brushId": "arc_lightning",
+              "frameStart": 13,
+              "peakFrame": 16,
+              "frameEnd": 23
+            },
+            {
+              "mode": "bezier",
+              "points": [
+                [
+                  41,
+                  61
+                ],
+                [
+                  62,
+                  88
+                ],
+                [
+                  120,
+                  80
+                ],
+                [
+                  146,
+                  55
+                ]
+              ],
+              "widthPeak": 10,
+              "brushId": "arc_lightning",
+              "frameStart": 14,
+              "peakFrame": 18,
+              "frameEnd": 25
+            },
+            {
+              "mode": "bezier",
+              "points": [
+                [
+                  93,
+                  72
+                ],
+                [
+                  114,
+                  94
+                ],
+                [
+                  130,
+                  68
+                ],
+                [
+                  148,
+                  55
+                ]
+              ],
+              "widthPeak": 7,
+              "brushId": "arc_lightning",
+              "frameStart": 16,
+              "peakFrame": 19,
+              "frameEnd": 24
+            }
+          ]
+        }
+      },
+      {
+        "id": "beam",
+        "type": "beam",
+        "x": 570,
+        "y": 385,
+        "data": {
+          "name": "超电磁炮·金白主光束",
+          "start": [
+            43,
+            59
+          ],
+          "end": [
+            146,
+            55
+          ],
+          "width": 18,
+          "frameStart": 13,
+          "chargeFrames": 2,
+          "holdFrames": 6,
+          "fadeFrames": 8,
+          "jagged": 0.17,
+          "pulseFreq": 2.1,
+          "endFlare": true,
+          "seed": 317,
+          "zOrder": 30
+        }
+      },
+      {
+        "id": "impact",
+        "type": "body",
+        "x": 570,
+        "y": 570,
+        "data": {
+          "name": "命中爆闪与扩散环",
+          "assetId": "hit_burst",
+          "frameStart": 15,
+          "offsetX": 50,
+          "offsetY": -1,
+          "scale": 0.75,
+          "seed": 409,
+          "zOrder": 40
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "blue-charge",
+        "from": "blue",
+        "to": "charge",
+        "port": "palette"
+      },
+      {
+        "id": "blue-corona",
+        "from": "blue",
+        "to": "corona",
+        "port": "palette"
+      },
+      {
+        "id": "gold-beam",
+        "from": "gold",
+        "to": "beam",
+        "port": "palette"
+      },
+      {
+        "id": "lightning-beam",
+        "from": "lightning",
+        "to": "beam",
+        "port": "element"
+      },
+      {
+        "id": "crackle-beam",
+        "from": "crackle",
+        "to": "beam",
+        "port": "trait"
+      },
+      {
+        "id": "gold-impact",
+        "from": "gold",
+        "to": "impact",
+        "port": "palette"
+      },
+      {
+        "id": "lightning-impact",
+        "from": "lightning",
+        "to": "impact",
+        "port": "element"
+      },
+      {
+        "id": "rings-impact",
+        "from": "rings",
+        "to": "impact",
+        "port": "trait"
+      }
+    ]
+  },
+  "stage": {
+    "scene": "dungeon",
+    "actor": "none",
+    "target": "none",
+    "zoom": 2,
+    "triggerFrame": 15,
+    "width": 192,
+    "height": 112
+  },
+  "meta": {
+    "source": "user",
+    "prompt": null,
+    "createdAt": "2026-12-08T07:10:41.559Z",
+    "updatedAt": "2026-12-08T07:10:41.746Z"
+  }
+}

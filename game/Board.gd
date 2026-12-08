@@ -1284,13 +1284,19 @@ func attack_hits(visual: Dictionary,outcomes: Array) -> Array[Dictionary]:
 		if extra>0: hits.append({"plane":plane,"amount":extra})
 	return hits
 
-func play_impact(hit: Dictionary,saved: Dictionary,element: String) -> void:
+func play_impact(hit: Dictionary,saved: Dictionary,element: String,show_burst:=true) -> void:
 	var plane:=planes[int(hit.plane)]
 	var where:=table.bounds(plane).get_center()
-	var burst:=preload("res://AttackImpact.gd").new()
-	hud.add_child(burst)
-	burst.position=where
-	var effect:=burst.play(element,spec.effect)
+	var burst: Node2D
+	var effect: Tween
+	if show_burst:
+		burst=preload("res://AttackImpact.gd").new()
+		hud.add_child(burst)
+		burst.position=where
+		effect=burst.play(element,spec.effect)
+	else:
+		effect=create_tween()
+		effect.tween_interval(.47)
 	var amount:=int(hit.amount)
 	var number:=caption(hud,"−%d"%amount,Rect2(where-Vector2(76,49),Vector2(152,65)),39)
 	number.set_meta("hit_plane",int(hit.plane))
@@ -1312,7 +1318,7 @@ func play_impact(hit: Dictionary,saved: Dictionary,element: String) -> void:
 	await effect.finished
 	if countdown and countdown.is_running(): await countdown.finished
 	number.queue_free()
-	burst.queue_free()
+	if burst: burst.queue_free()
 
 func show_attack_coins(outcomes: Array,context: String="",side: int=-1,manual := false) -> void:
 	var layer:=Control.new()

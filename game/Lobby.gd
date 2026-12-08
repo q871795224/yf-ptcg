@@ -4,6 +4,7 @@ const Adventure=preload("res://AdventureRoom.gd")
 var route_edit:=false
 const Face=preload("res://LayeredFace.gd")
 const Board=preload("res://Board.gd")
+const MovePreviewBoard=preload("res://MovePreviewBoard.gd")
 const Packs=preload("res://PackCollection.gd")
 const ADVENTURE_DECK:="user://a-adventure-deck-v1.save"
 var packs: Packs
@@ -755,7 +756,30 @@ func card_detail(card: Dictionary,reward_view:=false) -> void:
 	if detail_editable:
 		button(body,"−",26,1064,75,58,change.bind(card,-1)).disabled=count==0
 		button(body,"＋",112,1064,75,58,change.bind(card,1),true).disabled=not card.playable or total()>=60 or (adventure_edit and count>=available_copies(card)) or (card.sub!="基本能量" and name_count(card)>=4)
+	if scene_name=="gallery" and not (gallery_editing or detail_in_deck or reward_view) and card.kind=="宝可梦":
+		button(body,"试放招式",25,1064,166,58,open_move_preview.bind(card))
 	button(body,"完成",346,1064,170,58,body.dismiss)
+
+func open_move_preview(card: Dictionary) -> void:
+	var uid: PackedStringArray=str(card.uid).rsplit("_",false,1)
+	var record: Dictionary=card.rules.merged({
+		"name":card.name,"card_type":"Pokemon","set_code":uid[0],"card_index":uid[1]
+	},true)
+	var preview:=MovePreviewBoard.new()
+	preview.selected_card=CardData.from_dict(record)
+	preview.selected_face=template_data(card)
+	page.hide()
+	overlay.hide()
+	overlay.process_mode=Node.PROCESS_MODE_DISABLED
+	preview.leave_board.connect(func():
+		remove_child(preview)
+		preview.queue_free()
+		page.show()
+		overlay.show()
+		overlay.process_mode=Node.PROCESS_MODE_INHERIT
+	)
+	add_child(preview)
+	preview.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 
 func change(card: Dictionary,delta: int) -> void:
 	if delta>0 and not card.playable: return
