@@ -77,7 +77,8 @@ func run() -> void:
 	updater.mode="content"
 	updater.config.version_code=18
 	updater.downloads.clear()
-	await tap(find(lobby.overlay,"检查更新"));await until(["content_available","error"])
+	await tap(find(lobby.overlay,"关闭"))
+	await tap(find(lobby.page,"检查更新"));await until(["content_available","error"])
 	await tap(find(lobby.overlay,"下载内容补丁"));await until(["content_ready","error"])
 	check(updater.state=="content_ready" and updater.downloads==["content"],"homepage installs an in-game content update")
 	check(updater.Content.installed(18).get("revision")==1,"homepage applies the verified data revision")
