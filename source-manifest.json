@@ -1,8 +1,8 @@
 {
-  "version": "0.20.6",
-  "apk_sha256": "d9e24d4da9a579431907aff679a1cb83808fbf6db357c3cd56bc8ea2b662f174",
-  "asset_bundle": "game-assets-v0.20.6.zip",
-  "asset_bundle_sha256": "f18e6b1784dea696988dd56e3276069867bfda404109fe2a10531e188ef83cb0",
+  "version": "0.20.7",
+  "apk_sha256": "1a2a8b29b8eb4d553e9d2fcca7b8d3fc9921b8f1fbfb44c059ab110e71f66368",
+  "asset_bundle": "game-assets-v0.20.7.zip",
+  "asset_bundle_sha256": "5e457a54489f7a9a0632cabeaca0b9d56548092e28ffa7e3c0b5224d2b4d9950",
   "upstream": "https://github.com/beralee/PtcgDeckAgent",
   "game_sources": {
     "AAbility.gd": "f1ed45ffa8e3fbeab79c5aeca9bf0ed7de3c7bd3c8a3a0d238447061869c7ff5",
@@ -147,7 +147,7 @@
     "BTrainer.gd.uid": "41efe008941388f110cf893e4faa9f067a649d316560123919536812bc6d56dd",
     "BattleAiV2.gd": "39abce4d0b950b8ff589834e3eebc817404040db4cab7f049722bdcd0a22b77f",
     "BattleAiV2.gd.uid": "2c33fc1609c518c03106b991f845c6565fd426bed17f055f0c12a7be6c7c06f9",
-    "Board.gd": "435ea12380ec8c3dbce6f273064d689c8851190afebcc319ea992dde0a943b2a",
+    "Board.gd": "cafc0b0bcc7f8d43ee85aef3d038bfd5eb2259538dd53281bbd8a8c574921796",
     "Board.gd.uid": "a271188002351fbf34c44e362867d927b3a3a08083d472c581d26a99e78f0091",
     "BoardHealth.gd": "f33722ff133c2f2ace861cb17d3a054608a3991ee2a3f5e39b4ecdc9cf7fca22",
     "BoardHealth.gd.uid": "022ddadfabdc0db6bbcc9e96107c8a4b1ef62d703982debc0ea0227b755dbcbd",
@@ -187,13 +187,15 @@
     "LaunchCatalog.gd.uid": "4be02b1f41039ae25c6b246ce456871326ba4ee644846d9784df543463a537e0",
     "LayeredFace.gd": "b07dc14f0d7ed922b9d8281b9364c97e1e8882cc0d4732b26f015dfa0146095c",
     "LayeredFace.gd.uid": "8ca29dc961677b5003ae6f00f342322af4d58771feb35e5adb439d7e6e2c7741",
-    "Lobby.gd": "870bd3db939a2fa735b9448fb604aad665838a16af5eee3aa9e22db7764bfe37",
+    "Lobby.gd": "54d98bb17beb6afd4bf6add74066b066e4baf11c9f4cdbd0aed093871f2a7ec5",
     "Lobby.gd.uid": "ce8e307469d07544fab03ba007a7f2cab9a61cfe85cb2b63934525d3727b4852",
     "LocalStore.gd": "92bf03a64015a2f5c956e7fd1c34e4c61ff64e726380747e09d16b5466f661b6",
     "LocalStore.gd.uid": "7c809188bef129389cae1d4499c2179df139c9c2260997161e2c58d182474f04",
     "Main.tscn": "4d7ab839fbd52c8062e9227bb39085e103d9721c8ea4f03b979948601f9ab844",
     "Match.gd": "6e32b6cad303395fd7331ec281679b6c29d6bd9142af7f05cac35ac9bad1eeca",
     "Match.gd.uid": "06e9b5cded96ac15e1a4ff8f7910f42483ec03d141203d8aaac285b28991272e",
+    "MovePreviewBoard.gd": "bb6157755aaa6469b069933f2f2aed3563898e933b162cc1415ad66d1a3bb161",
+    "MovePreviewBoard.gd.uid": "cc5f83c98f210e9afb4aa338c26df48e91919624cc1fe13f3b7dc6f32eacd074",
     "MoveRow.gd": "da18ef9563b6dbd4c71b271b7ecd2d9f075291144efbf8a8e63869382b12bb47",
     "MoveRow.gd.uid": "dfbc160239c8bb153b2e380aead238d71fe5315c8d6b1b601cec17b5985ed2d4",
     "NativeMatch.gd": "c4acad64697f836a591c1e4d45b48dbfeb21c61e430fa82a0bdb7f2bef88f485",
@@ -249,8 +251,8 @@
     "adventure-gx-decks.json": "ef48fe46e0b990adc021aae349d6edd014772dbf5a22377826c82934131fd7a5",
     "adventure-npc-decks.json": "37018bc450af1f8ddc047a7b66b9b2182cb4317a740aab1104f4a372c0d39899",
     "adventure-reward-rules.json": "f3845b2943c72ca8727528b65ff6af0757b3193d23da8fa851b2cb088c205322",
-    "app-release.json": "c9b5be6c24106bf4931ab58572125e0b88585e96538f6b40b80de01d0d611851",
-    "asset-provenance.json": "a21ae23fbb64ece09699a3d20a2b5bcf4e0d0c128eebb6e720974079fc977ae1",
+    "app-release.json": "91f28cbec8bcf7d6d517ad8b6389a4e6a4b463d1092727fd2a654f616dfe06bc",
+    "asset-provenance.json": "d18c4a827da199af8eeb1e2973340ca8be5769f013a8cc82d82760b7ccb78e69",
     "contracts/ptcgdap/ucis_registry_v1.json": "ee3f7c8c8238fcc7925d5a523fefc3ff6e422bad8bb47ff81921c70c2e51e705",
     "data.json": "60a3d7bea6570e5eddd9cc608b69153c38b5e97dd5f03b7d54aab2dd04e9120e",
     "gallery.json": "5a32a3217f278717bb3b8a49e906b7758d9b4ada8a21b92cbc15fda17d8117e4",
@@ -1231,6 +1233,7 @@
     "scripts/engine/TournamentSeries59TrainerRegistry.gd": "c6ce90560532d3bca6489bc4f7c7a18489e05a7bb8cae71c0885c42db2032ed3",
     "scripts/engine/TournamentSeries59TrainerRegistry.gd.uid": "0a3aa6f59907fc806981be16af1169fc7a1073d0277c49f32ebb9a4ce95bd31d",
     "scripts/engine/ucis/UcisInteractionCompiler.gd": "b9c4df199c3929c278bf85f98af1ed3c53f72c58d19a056f472b1335eda1c7f6",
-    "scripts/engine/ucis/UcisInteractionCompiler.gd.uid": "345fd29d0c18fecd6942f7910309e7a4f3f38ed4d7cf3083dc9250499cd5bc6f"
+    "scripts/engine/ucis/UcisInteractionCompiler.gd.uid": "345fd29d0c18fecd6942f7910309e7a4f3f38ed4d7cf3083dc9250499cd5bc6f",
+    "vfx/vikavolt-railgun.vfx.json": "1755972c74f8f198ed9f55fdd5c7312f51839b7706fae4629e81ac672b280c82"
   }
 }
